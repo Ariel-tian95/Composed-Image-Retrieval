@@ -1,0 +1,15 @@
+{
+  "seed": 20261203,
+  "weight": 0.02,
+  "confidence": 0.35,
+  "margin": 0.06,
+  "gallery": "full shirt validation",
+  "selection": "text only",
+  "values": [
+    "sleeveless",
+    "short",
+    "three_quarter",
+    "long"
+  ],
+  "queries": 2
+}

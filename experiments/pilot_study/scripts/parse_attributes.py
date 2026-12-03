@@ -55,7 +55,9 @@ def matches(text: str, terms: list[str]) -> list[str]:
 
 def parse_one(attribute: str, text: str) -> dict[str, str]:
     spec = SPECS[attribute]
-    norm = re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
+    text = re.sub(r"\bsleeved\b", "sleeve", text.lower())
+    text = re.sub(r"\b(?:3/4|three-quarter)\s+sleeves?\b", "three quarter sleeve", text)
+    norm = re.sub(r"[^a-z0-9]+", " ", text).strip()
     domain_mentioned = any(re.search(r"(?<![a-z0-9])" + re.escape(t).replace(r"\ ", r"\s+") + r"(?![a-z0-9])", norm) for t in spec["triggers"])
     all_terms = {term: value for value, terms in spec["values"].items() for term in terms}
     found_terms = matches(norm, list(all_terms))

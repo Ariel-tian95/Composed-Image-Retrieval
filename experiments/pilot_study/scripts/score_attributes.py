@@ -8,6 +8,7 @@ import numpy as np
 
 from common import RESULTS, choose_device, expected_data_paths, load_config, load_context_model, pil_load, read_csv, resolve_image, set_seed, write_csv, write_json
 from parse_attributes import SPECS
+from feature_cache import image_cache
 
 
 def chunks(values, n):
@@ -56,6 +57,8 @@ def main() -> None:
         "garment_type": lambda value: f"a photo of a person wearing a {noun.get(value, value)}",
         "pattern": lambda value: f"a photo of a {pattern_phrase[value]} {cat}",
     }
+    cached_features, _ = image_cache(model, image_ids, [image_paths[i] for i in image_ids], transform, device, int(cfg["batch_size"]), checkpoint, RESULTS / "cache")
+    feature_by_id = dict(zip(image_ids, cached_features))
     text_features = {}
     with torch.inference_mode():
         for attr, values in value_names.items():
@@ -68,8 +71,7 @@ def main() -> None:
         predictions = []
         bs = int(cfg["batch_size"])
         for group in chunks(image_ids, bs):
-            imgs = torch.stack([transform(pil_load(image_paths[i])) for i in group]).to(device)
-            image_features = torch.nn.functional.normalize(model.encode_image(imgs).float(), dim=-1)
+            image_features = torch.stack([feature_by_id[i] for i in group]).to(device)
             for attr, values in value_names.items():
                 probs = torch.softmax(logit_scale * image_features @ text_features[attr].T, dim=-1).cpu().numpy()
                 for image_id, distribution in zip(group, probs):

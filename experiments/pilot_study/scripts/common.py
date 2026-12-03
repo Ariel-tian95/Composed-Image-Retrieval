@@ -13,7 +13,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
 STUDY = ROOT / "experiments" / "pilot_study"
-RESULTS = STUDY / "results"
+RESULTS = Path(os.environ.get("CIR_RESULTS", str(STUDY / "results")))
 CONFIG_PATH = STUDY / "configs" / "pilot.json"
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
@@ -80,9 +80,9 @@ def choose_device(torch_module: Any, requested: str = "auto"):
 
 
 def expected_data_paths(category: str) -> dict[str, Path]:
-    data_root = ROOT / "data" / "fashion-iq"
+    data_root = Path(os.environ.get("CIR_DATA", str(ROOT / "data" / "fashion-iq")))
     return {
-        "captions": data_root / "json" / f"cap.{category}.val.json",
+        "captions": data_root / ("json" if (data_root / "json").exists() else "captions") / f"cap.{category}.val.json",
         "gallery_split": data_root / "image_splits" / f"split.{category}.val.json",
         "images": data_root / "images",
     }

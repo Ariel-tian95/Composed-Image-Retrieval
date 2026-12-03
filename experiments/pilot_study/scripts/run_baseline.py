@@ -7,6 +7,8 @@ import time
 from pathlib import Path
 
 import numpy as np
+import torch
+from feature_cache import image_cache
 
 from common import RESULTS, choose_device, expected_data_paths, load_config, load_context_model, load_json, normalize_ids, pil_load, read_csv, rel, resolve_image, set_seed, write_csv, write_json
 
@@ -24,6 +26,7 @@ def batches(values, n):
         yield values[start:start + n]
 
 
+@torch.inference_mode()
 def encode_paths(model, paths, transform, device, batch_size):
     import torch
     out = []
@@ -78,7 +81,7 @@ def main() -> None:
     model, adapter, checkpoint_bundle = load_context_model(checkpoint, device, int(cfg["middle_dim"]), int(cfg["n_layer"]))
     transform = _transform(model.visual.input_resolution, is_train=False)
     print(f"Encoding full gallery: {len(gallery_ids)} images on {device}")
-    gallery_features = encode_paths(model, image_paths, transform, device, bs)
+    gallery_features, _ = image_cache(model, gallery_ids, image_paths, transform, device, bs, checkpoint, RESULTS / "cache")
 
     split_token = int(tokenize(["<|replace|>"])[0, 1].item())
     query_features = []

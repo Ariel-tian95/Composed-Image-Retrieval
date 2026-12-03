@@ -23,7 +23,7 @@ def metrics(rows, ordered, truth, evidence, ks=(10, 50, 100)):
             recalls[k].append(float(rank is not None and rank <= k))
         for k in (10, 50):
             states = [evidence.get((qid, cid)) for cid in ids[:k]]
-            states = [x for x in states if x and x["reliable_constraint_count"] > 0]
+            states = [x for x in states if x and int(x["reliable_constraint_count"]) > 0]
             denominator = sum(int(x["reliable_constraint_count"]) for x in states)
             violated = sum(int(x["violation_count"]) for x in states)
             vio[k].append(violated / denominator if denominator else np.nan)
