@@ -23,3 +23,8 @@ experiments/pilot_study/results/
 # Local runtime logs
 *.log
 wandb/
+
+# New research runtime assets and generated upload packages
+local_assets/
+delivery/
+experiments/attribute_transition/runs/

@@ -1,0 +1,35 @@
+test_exception_finally_restores (__main__.AdaptTests.test_exception_finally_restores) ... C:\Users\86139\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+ok
+test_gradient_effect_restore_repeat (__main__.AdaptTests.test_gradient_effect_restore_repeat) ... C:\Users\86139\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+ok
+test_nonfinite_rollback (__main__.AdaptTests.test_nonfinite_rollback) ... ok
+test_skip (__main__.AdaptTests.test_skip) ... ok
+test_unknown_mass_and_relevance_preserved (__main__.AdaptTests.test_unknown_mass_and_relevance_preserved) ... ok
+test_full_ranks_not_top100_censored (__main__.EvalTests.test_full_ranks_not_top100_censored) ... ok
+test_metrics_misses_zero (__main__.EvalTests.test_metrics_misses_zero) ... ok
+test_protocol_mutation_detected (__main__.EvalTests.test_protocol_mutation_detected) ... ok
+test_reference_exclusion_before_top100 (__main__.EvalTests.test_reference_exclusion_before_top100) ... ok
+test_all_groups_full_gallery_and_fixed_rerank_boundary (__main__.IntegrationTests.test_all_groups_full_gallery_and_fixed_rerank_boundary) ... ok
+test_offline_retains_skipped_and_beyond100_rank_changes (__main__.IntegrationTests.test_offline_retains_skipped_and_beyond100_rank_changes) ... ok
+test_chinese (__main__.ParserTests.test_chinese) ... ok
+test_conflict (__main__.ParserTests.test_conflict) ... ok
+test_from_to (__main__.ParserTests.test_from_to) ... ok
+test_modify_keep_remove (__main__.ParserTests.test_modify_keep_remove) ... ok
+test_multi_not_exclusive (__main__.ParserTests.test_multi_not_exclusive) ... ok
+test_no_implicit_keep (__main__.ParserTests.test_no_implicit_keep) ... ok
+test_reference_keep (__main__.ParserTests.test_reference_keep) ... ok
+test_relative_abstains (__main__.ParserTests.test_relative_abstains) ... ok
+test_unsupported_three_quarter (__main__.ParserTests.test_unsupported_three_quarter) ... ok
+test_exclusive_transition (__main__.ScoreTests.test_exclusive_transition) ... ok
+test_keep_uses_reference (__main__.ScoreTests.test_keep_uses_reference) ... ok
+test_multilabel_missing_neutral (__main__.ScoreTests.test_multilabel_missing_neutral) ... ok
+test_no_gate_still_no_negative_absence (__main__.ScoreTests.test_no_gate_still_no_negative_absence) ... ok
+test_reference_effect_distinct_from_stateless (__main__.ScoreTests.test_reference_effect_distinct_from_stateless) ... ok
+test_remove_only_positive_presence (__main__.ScoreTests.test_remove_only_positive_presence) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 4.750s
+
+OK

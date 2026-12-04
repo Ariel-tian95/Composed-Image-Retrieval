@@ -1,0 +1,74 @@
+[
+  {
+    "kind": "head",
+    "attribute": "category",
+    "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\attribute_recognition\\heads\\category_head.pt",
+    "sha256": "ad98c5220949ba0597b3be0001f3f8b3c1482000f35471c7a9a7ed4cd35b6518"
+  },
+  {
+    "kind": "head",
+    "attribute": "color",
+    "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\attribute_recognition\\heads\\color_weak_0p3_pilot.pt",
+    "sha256": "74cfa3b50c82e2eadb5b88ec7d1b1b30f585295415816717141269b4633931a5"
+  },
+  {
+    "kind": "head",
+    "attribute": "sleeve_length",
+    "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\attribute_recognition\\heads\\sleeve_head.pt",
+    "sha256": "edce1799202d01271862e3afb365200c5a0be89aa8423c58e247fb5948b05a2b"
+  },
+  {
+    "kind": "head",
+    "attribute": "neckline",
+    "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\attribute_recognition\\heads\\neckline_head.pt",
+    "sha256": "b0d585bfac0883cd3d0db9641cf51fb2a6f3d5fa73610c8e4f3497bbbe371fba"
+  },
+  {
+    "kind": "head",
+    "attribute": "pattern",
+    "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\attribute_recognition\\heads\\pattern_weak_0p1_pilot.pt",
+    "sha256": "98b3740aaef66a99ed9618bf475fe3b3ab7be5f0b1536f52fa1e7f1c930909e7"
+  },
+  {
+    "kind": "head",
+    "attribute": "material_texture",
+    "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\attribute_recognition\\heads\\material_texture_weak_0p1_pilot.pt",
+    "sha256": "1cd0b921302e339e79deb4d27b4ca3defe1abd703a38ad37c89728a0cc3fcf47"
+  },
+  {
+    "kind": "annotation",
+    "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\local_assets\\fashion-iq\\json\\cap.shirt.val.json",
+    "origin": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\data\\fashion-iq\\json\\cap.shirt.val.json",
+    "sha256": "7b7ca3797b85dddfd83e74cdb4454cb63e3e7c09acef2590155efbacea6d7feb"
+  },
+  {
+    "kind": "annotation",
+    "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\local_assets\\fashion-iq\\image_splits\\split.shirt.val.json",
+    "origin": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\data\\fashion-iq\\image_splits\\split.shirt.val.json",
+    "sha256": "b82effbf7352a6f828b38c45eb32e53d726bd4d6fd81d6290c81eeb2c68e3234"
+  },
+  {
+    "kind": "annotation",
+    "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\local_assets\\fashion-iq\\json\\cap.dress.val.json",
+    "origin": "https://raw.githubusercontent.com/XiaoxiaoGuo/fashion-iq/f71b16c3b09ef03b02c0fed160fa072fb3b8aa16/captions/cap.dress.val.json",
+    "sha256": "5e5117d45695df9c3ca91fac3e0bc49e6422ae9c8b3793f0ac9b3ab83adb7de9"
+  },
+  {
+    "kind": "annotation",
+    "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\local_assets\\fashion-iq\\image_splits\\split.dress.val.json",
+    "origin": "https://raw.githubusercontent.com/XiaoxiaoGuo/fashion-iq/f71b16c3b09ef03b02c0fed160fa072fb3b8aa16/image_splits/split.dress.val.json",
+    "sha256": "21ff91d53c23859da91bfd49f3acc139b7f3a3dc944fc4e4a80194468cf14bab"
+  },
+  {
+    "kind": "annotation",
+    "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\local_assets\\fashion-iq\\json\\cap.toptee.val.json",
+    "origin": "https://raw.githubusercontent.com/XiaoxiaoGuo/fashion-iq/f71b16c3b09ef03b02c0fed160fa072fb3b8aa16/captions/cap.toptee.val.json",
+    "sha256": "b4e09f428e6c255cc4b4ec46e77908305ab83075d82840c960be81af15cdc5eb"
+  },
+  {
+    "kind": "annotation",
+    "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\local_assets\\fashion-iq\\image_splits\\split.toptee.val.json",
+    "origin": "https://raw.githubusercontent.com/XiaoxiaoGuo/fashion-iq/f71b16c3b09ef03b02c0fed160fa072fb3b8aa16/image_splits/split.toptee.val.json",
+    "sha256": "ee42b2505275dd7a19b11ddb88c9264aab2d77f4e59b075fb1c7c3095d02f412"
+  }
+]

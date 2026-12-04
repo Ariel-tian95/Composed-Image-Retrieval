@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-04",
+  "command": "python -m unittest discover -s experiments/pilot_study/scripts -p 'test_*.py'",
+  "working_directory": "D:/Projects/CourseProjects/Context-I2W/context-i2w-sleeve",
+  "tests": 30,
+  "exit_code": 0,
+  "status": "passed",
+  "seconds_reported_by_unittest": 22.342,
+  "initial_new_worktree_run": "27 passed; 3 errors caused by legacy sibling-directory asset paths; historical code left unchanged"
+}

@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "input": "synthetic random pixels and synthetic candidate features",
+  "real_checkpoint": true,
+  "real_six_heads": true,
+  "real_queries": false,
+  "classification_accuracy": "not measured",
+  "retrieval_metrics": "not measured",
+  "diagnostics": {
+    "status": "updated",
+    "gradient_norm": 0.8401409387588501,
+    "update_ratio": 0.0014613950625061989,
+    "effective_weight_delta": 0.03428926691412926,
+    "query_drift": 0.04093119874596596,
+    "candidate_score_shift": 0.017865553498268127,
+    "steps": 1,
+    "reason": "",
+    "reliable_candidates": 100,
+    "target_kl": 0.47361665964126587,
+    "loss": 0.4736165404319763,
+    "pre_bound_query_drift": 0.11512546241283417,
+    "backtracks": 1,
+    "seconds": 1.4758363999426365
+  },
+  "query_delta": 0.04093119874596596,
+  "independent_repeat_equal": true,
+  "all_parameters_restored": true,
+  "synthetic_png_global_head_and_token_caches_verified": true,
+  "image_token_shape": [
+    1,
+    257,
+    1024
+  ],
+  "head_shapes": {
+    "category": [
+      1,
+      82
+    ],
+    "color": [
+      1,
+      20
+    ],
+    "sleeve_length": [
+      1,
+      3
+    ],
+    "neckline": [
+      1,
+      8
+    ],
+    "pattern": [
+      1,
+      20
+    ],
+    "material_texture": [
+      1,
+      34
+    ]
+  },
+  "provenance": {
+    "backend": "memberb",
+    "checkpoint": "155bb110234bc6aaba60045173eb6bfce402928ad288ba5188dbe13c46676eb4",
+    "transform": "Compose(\n    Resize(size=224, interpolation=bicubic, max_size=None, antialias=True)\n    CenterCrop(size=(224, 224))\n    <function _convert_to_rgb>\n    ToTensor()\n    Normalize(mean=(0.48145466, 0.4578275, 0.40821073), std=(0.26862954, 0.26130258, 0.27577711))\n)",
+    "encoder_sources": {
+      "model/model.py": "b17de590109b12be742ff1b5ab8620e765dea7814a59ef3961bd483533f8e007",
+      "model/clip.py": "b01d7d36dfd70d504fb373aa5a8f06a619c70852c97bfaa39389283c7b20a179",
+      "third_party/open_clip/simple_tokenizer.py": "a72093eb165b87ab5151afbdee22e8c987df597159c841782fe3ca44fd9d7d77",
+      "third_party/open_clip/bpe_simple_vocab_16e6.txt.gz": "924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a"
+    },
+    "package_sources": {
+      "example_usage.py": "8d0c32d6dde8557bd1e04d2f1ccc99a652d433e9bd6a1b187a757cd36fb01ef1",
+      "predict.py": "cd2ac942d8ec7ee94c0399e33cd252846d878d41c7dfb316e16e500b3f38b4fd",
+      "verify_delivery.py": "9313dd9ae11b3136fe662d128973aa011ba0b83eaf98df42084c0580b103a105"
+    },
+    "vocabulary": "1a91d90660f9d4742ddf95b521f5986aa9adc84599427c56c9fcb8c2267a2d5d",
+    "thresholds": "a9f4737d06d407f1502d4130c9291ea1669328d49b4840b451e40c70078f404b",
+    "frozen_heads": "895ca41c02472617f855edb475941710c1c9384ca5d1aa066331cccc239e5a08",
+    "head_files": {
+      "category": "ad98c5220949ba0597b3be0001f3f8b3c1482000f35471c7a9a7ed4cd35b6518",
+      "color": "74cfa3b50c82e2eadb5b88ec7d1b1b30f585295415816717141269b4633931a5",
+      "sleeve_length": "edce1799202d01271862e3afb365200c5a0be89aa8423c58e247fb5948b05a2b",
+      "neckline": "b0d585bfac0883cd3d0db9641cf51fb2a6f3d5fa73610c8e4f3497bbbe371fba",
+      "pattern": "98b3740aaef66a99ed9618bf475fe3b3ab7be5f0b1536f52fa1e7f1c930909e7",
+      "material_texture": "1cd0b921302e339e79deb4d27b4ca3defe1abd703a38ad37c89728a0cc3fcf47"
+    },
+    "training_encoder_equivalence": "unverified",
+    "fashioniq_accuracy": "unverified",
+    "torch": "2.12.0+cpu",
+    "device": "cpu",
+    "image_encoder": "Context-I2W encode_image float32 L2",
+    "input_resolution": 224
+  },
+  "torch": "2.12.0+cpu",
+  "device": "cpu"
+}

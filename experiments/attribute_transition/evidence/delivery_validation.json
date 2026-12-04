@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "notebook_schema": true,
+  "compiled_code_cells": 5,
+  "verified_archive_files": 74,
+  "cold_extracted_preflight": {
+    "status": "passed",
+    "phases": [
+      "multi_shirt",
+      "smoke_shirt",
+      "multi_dress",
+      "smoke_dress",
+      "multi_toptee",
+      "smoke_toptee",
+      "regression32",
+      "independent64"
+    ],
+    "protocol_sha256": "280a62c1c72a2acbaebd11f09a48cb55bcfef72708c00620db24a5afb3ca4e8a",
+    "targets_read": false
+  },
+  "archive_sha256": "8e93cd8a971ccaf68623c6f30dc226d31d30dc2d6f7a94f2c344223732fe747b",
+  "notebook_sha256": "eedd00ac64ef07ec50b5ff1791fbb34637fa1d247f584719b7247598da09541e",
+  "full_notebook_execution": false,
+  "reason": "Kaggle GPU and original FashionIQ images unavailable locally",
+  "visual_notebook_inspection": false
+}
