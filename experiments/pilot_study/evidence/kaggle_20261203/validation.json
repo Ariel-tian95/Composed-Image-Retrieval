@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-04",
+  "tests": 18,
+  "passed": true,
+  "synthetic_model_accuracy_claimed": false,
+  "original_notebook_unchanged": true,
+  "changed_historical_sources": [
+    "feature_cache.py",
+    "sleeve_pilot.py"
+  ],
+  "unchanged_historical_sources": 14,
+  "memberb_manifest_files_verified": 11,
+  "gpu_run_all": "not_run: CPU-only torch; local Kaggle assets and B heads missing",
+  "notebook_visual_inspection": "not performed",
+  "historical_training_encoder_equivalence": "unverified"
+}

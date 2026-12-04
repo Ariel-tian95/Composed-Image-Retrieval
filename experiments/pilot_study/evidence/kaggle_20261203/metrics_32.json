@@ -1,0 +1,36 @@
+{
+  "status": "real_execution",
+  "methods": {
+    "A": {
+      "queries": 32,
+      "R@10": 31.25,
+      "R@50": 46.875,
+      "R@100": 56.25,
+      "improved": 0,
+      "degraded": 0,
+      "unchanged": 32
+    },
+    "B": {
+      "queries": 32,
+      "R@10": 25.0,
+      "R@50": 46.875,
+      "R@100": 56.25,
+      "improved": 8,
+      "degraded": 7,
+      "unchanged": 17
+    },
+    "C": {
+      "queries": 32,
+      "R@10": 31.25,
+      "R@50": 46.875,
+      "R@100": 56.25,
+      "improved": 8,
+      "degraded": 9,
+      "unchanged": 15
+    }
+  },
+  "checkpoint": "155bb110234bc6aaba60045173eb6bfce402928ad288ba5188dbe13c46676eb4",
+  "torch": "2.11.0+cu130",
+  "gpu": "Tesla T4",
+  "ivs": false
+}

@@ -1,0 +1,15 @@
+[
+  {
+    "name": "stdout",
+    "text": "/usr/local/lib/python3.13/dist-packages/torch/nn/utils/weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.\n  WeightNorm.apply(module, name, dim)\n/kaggle/working/sleeve-code/third_party/open_clip/clip.py:6: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.\n  from pkg_resources import packaging\n{\n  \"A\": {\n    \"queries\": 32,\n    \"R@10\": 31.25,\n    \"R@50\": 46.875,\n    \"R@100\": 56.25,\n    \"improved\": 0,\n    \"degraded\": 0,\n    \"unchanged\": 32\n  },\n  \"B\": {\n    \"queries\": 32,\n    \"R@10\": 25.0,\n    \"R@50\": 46.875,\n    \"R@100\": 56.25,\n    \"improved\": 8,\n    \"degraded\": 7,\n    \"unchanged\": 17\n  },\n  \"C\": {\n    \"queries\": 32,\n    \"R@10\": 31.25,\n    \"R@50\": 46.875,\n    \"R@100\": 56.25,\n    \"improved\": 8,\n    \"degraded\": 9,\n    \"unchanged\": 15\n  }\n}\n",
+    "output_type": "stream"
+  },
+  {
+    "execution_count": 9,
+    "output_type": "execute_result",
+    "data": {
+      "text/plain": "{'status': 'real_execution',\n 'methods': {'A': {'queries': 32,\n   'R@10': 31.25,\n   'R@50': 46.875,\n   'R@100': 56.25,\n   'improved': 0,\n   'degraded': 0,\n   'unchanged': 32},\n  'B': {'queries': 32,\n   'R@10': 25.0,\n   'R@50': 46.875,\n   'R@100': 56.25,\n   'improved': 8,\n   'degraded': 7,\n   'unchanged': 17},\n  'C': {'queries': 32,\n   'R@10': 31.25,\n   'R@50': 46.875,\n   'R@100': 56.25,\n   'improved': 8,\n   'degraded': 9,\n   'unchanged': 15}},\n 'checkpoint': '155bb110234bc6aaba60045173eb6bfce402928ad288ba5188dbe13c46676eb4',\n 'torch': '2.11.0+cu130',\n 'gpu': 'Tesla T4',\n 'ivs': False}"
+    },
+    "metadata": {}
+  }
+]

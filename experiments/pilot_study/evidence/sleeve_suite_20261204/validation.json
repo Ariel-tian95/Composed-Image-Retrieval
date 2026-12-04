@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-04",
+  "new_tests": 12,
+  "new_tests_status": "passed",
+  "historical_tests": 18,
+  "historical_tests_rerun": false,
+  "real_feature_cpu_check": "passed: 3 actual historical image features and 6 actual frozen heads",
+  "real_image_forward": "not_run: FashionIQ pixels only available on Kaggle",
+  "kaggle_gpu_run_all": "not_run: upload pair and mount historical datasets",
+  "real_retrieval_metrics": "not generated",
+  "notebook_saved_outputs": 0,
+  "protocol_sha256": "d351e5a110f2a9ad8bec831d5103c1915fcf69b7cc4ee098941cbc770bf09e19",
+  "excluded_known_query_ids": 190,
+  "independent_queries": 64,
+  "independent_reference_clusters": 61,
+  "notebook_sha256": "890f47c4c9be116ff4b5e4649752d728276eb940c2980d3a7052309ee40a3ed1",
+  "resource_zip_sha256": "3082a1aeccc85f43464f3ab5c36d815dc63501cf713e5cde847059c6a215b681",
+  "resource_zip_bytes": 1939653,
+  "notebook_asset_discovery": "passed in temporary separated-mount fixture; dependency installation and checkpoint metadata simulated",
+  "full_phase_control_flow": "passed with synthetic features and synthetic targets; one gallery preparation call",
+  "visual_results_review": "pending real Kaggle execution",
+  "excluded_scope": [
+    "SoFT",
+    "IVS updates",
+    "VTE updates"
+  ]
+}

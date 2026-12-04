@@ -1,5 +1,7 @@
 # 袖长最小实验交付记录（2026-12-03）
 
+> 2026-12-04 更新：已收到包含真实 2/32 条输出的 Kaggle Notebook，完成缓存修复同步及成员 B 可选接口接入。最新结果、测试、运行方法与缺件边界见 [KAGGLE_SYNC_AND_MEMBERB.md](KAGGLE_SYNC_AND_MEMBERB.md)。下文保留为 12 月 3 日交付时的历史状态。
+
 ## 实际完成与证据
 
 独立工作目录 context-i2w-sleeve，分支 research/sleeve-pilot-20261203，基于 Pilot fefb717。原目录未修改。test_sleeve.log 为六项合成逻辑测试实际输出；这些不是检索成绩。results/sleeve_prepared/sample32.csv 为真实 shirt 修改文本选择的32条样本，目标字段已去除；config.json 固定 seed=20261203、weight=0.02、confidence=0.35、margin=0.06。选择不依赖目标排名或目标属性；仅在操作解析明确时入选，比较级和多值歧义保守排除。

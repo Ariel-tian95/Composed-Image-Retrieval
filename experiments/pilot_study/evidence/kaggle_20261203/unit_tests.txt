@@ -1,0 +1,23 @@
+test_cross_process_cache_and_legacy_reuse (test_cache_memberb.CacheTests.test_cross_process_cache_and_legacy_reuse) ... ok
+test_image_provenance_stays_strict (test_cache_memberb.CacheTests.test_image_provenance_stays_strict) ... ok
+test_normalization_is_narrow (test_cache_memberb.CacheTests.test_normalization_is_narrow) ... ok
+test_probability_cache_legacy_and_tampering (test_cache_memberb.CacheTests.test_probability_cache_legacy_and_tampering) ... ok
+test_B_frozen_head_hash_is_enforced (test_cache_memberb.MemberBTests.test_B_frozen_head_hash_is_enforced) ... ok
+test_B_rejects_bad_features_and_missing_heads (test_cache_memberb.MemberBTests.test_B_rejects_bad_features_and_missing_heads) ... ok
+test_actual_B_api_six_heads (test_cache_memberb.MemberBTests.test_actual_B_api_six_heads) ... ok
+test_six_attribute_feedback_unknown_and_multilabel (test_cache_memberb.MemberBTests.test_six_attribute_feedback_unknown_and_multilabel) ... ok
+test_six_attribute_scoring_keeps_all_queries (test_cache_memberb.MemberBTests.test_six_attribute_scoring_keeps_all_queries) ... ok
+test_sleeve_mapping_does_not_invent_fourth_class (test_cache_memberb.MemberBTests.test_sleeve_mapping_does_not_invent_fourth_class) ... ok
+test_default_experiment_matches_original_execution (test_notebook_regression.NotebookTests.test_default_experiment_matches_original_execution) ... ok
+test_sources_are_written_fixed_before_any_run (test_notebook_regression.NotebookTests.test_sources_are_written_fixed_before_any_run) ... ok
+test_ambiguous (test_sleeve.Tests.test_ambiguous) ... ok
+test_cache_rejects_bad_norm_or_ids (test_sleeve.Tests.test_cache_rejects_bad_norm_or_ids) ... ok
+test_csv_metrics (test_sleeve.Tests.test_csv_metrics) ... ok
+test_no_feedback_preserves_order (test_sleeve.Tests.test_no_feedback_preserves_order) ... ok
+test_selection_ignores_targets (test_sleeve.Tests.test_selection_ignores_targets) ... ok
+test_spelling (test_sleeve.Tests.test_spelling) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 15.220s
+
+OK

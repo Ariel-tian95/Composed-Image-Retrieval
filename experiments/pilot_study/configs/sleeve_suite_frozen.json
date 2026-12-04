@@ -1,0 +1,1833 @@
+{
+  "schema_version": 1,
+  "parameters": {
+    "seed": 20261204,
+    "original_selection_seed": 20261203,
+    "weight": 0.02,
+    "confidence": 0.35,
+    "margin": 0.06,
+    "top_k": 100,
+    "bootstrap_draws": 10000,
+    "permutation_draws": 20000,
+    "ivs": false,
+    "vte": false,
+    "soft": false,
+    "methods": {
+      "A": "Context-I2W",
+      "B": "CLIP sleeve 3 classes",
+      "B4": "CLIP sleeve 4 classes (historical vocabulary)",
+      "C": "member B sleeve 3 classes",
+      "D": "shuffled C feedback"
+    },
+    "primary_contrasts": [
+      [
+        "C",
+        "A"
+      ],
+      [
+        "C",
+        "B"
+      ],
+      [
+        "C",
+        "D"
+      ]
+    ],
+    "metrics": [
+      "R@10",
+      "R@50",
+      "R@100",
+      "MRR@100"
+    ]
+  },
+  "inputs_sha256": "fe1d672d585acc3716d8e76cd1b6777ba502453e5b2dd00bb1f425bbb4558b9a",
+  "gallery_ids_sha256": "20c9bbfb87e9baec64edd7c650a33e3a804c560be0730579ef3e23cf6554177c",
+  "gallery_count": 6346,
+  "phases": {
+    "smoke2": [
+      {
+        "query_id": "shirt-val-01254",
+        "source_index": 1254,
+        "reference_id": "B007T4JJCK",
+        "caption_1": "is solid blue",
+        "caption_2": "has long sleeve and is blue color",
+        "composed_text": "a photo of <|replace|> , has long sleeve and is blue color and is solid blue",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00762",
+        "source_index": 762,
+        "reference_id": "B007JSCBD0",
+        "caption_1": "has short sleeves with a small image",
+        "caption_2": "is heathered light gray design",
+        "composed_text": "a photo of <|replace|> , is heathered light gray design and has short sleeves with a small image",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      }
+    ],
+    "regression32": [
+      {
+        "query_id": "shirt-val-01254",
+        "source_index": 1254,
+        "reference_id": "B007T4JJCK",
+        "caption_1": "is solid blue",
+        "caption_2": "has long sleeve and is blue color",
+        "composed_text": "a photo of <|replace|> , has long sleeve and is blue color and is solid blue",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00762",
+        "source_index": 762,
+        "reference_id": "B007JSCBD0",
+        "caption_1": "has short sleeves with a small image",
+        "caption_2": "is heathered light gray design",
+        "composed_text": "a photo of <|replace|> , is heathered light gray design and has short sleeves with a small image",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01551",
+        "source_index": 1551,
+        "reference_id": "B004R1CKX8",
+        "caption_1": "is a short sleeved t-shirt with entire dog's face",
+        "caption_2": "Dark colors with dog",
+        "composed_text": "a photo of <|replace|> , Dark colors with dog and is a short sleeved t-shirt with entire dog's face",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00714",
+        "source_index": 714,
+        "reference_id": "B009X6CURI",
+        "caption_1": "is plain white with short sleeves",
+        "caption_2": "is white and not button down",
+        "composed_text": "a photo of <|replace|> , is white and not button down and is plain white with short sleeves",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01576",
+        "source_index": 1576,
+        "reference_id": "B00EAP7JAK",
+        "caption_1": "is a gray long sleeve",
+        "caption_2": "is gray and long sleeved",
+        "composed_text": "a photo of <|replace|> , is gray and long sleeved and is a gray long sleeve",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00245",
+        "source_index": 245,
+        "reference_id": "B00398WXHI",
+        "caption_1": "is multi-colored pattern and no sleeves",
+        "caption_2": "has short sleeves",
+        "composed_text": "a photo of <|replace|> , has short sleeves and is multi-colored pattern and no sleeves",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "exclude",
+          "requested_value": "",
+          "exclude_values": "short",
+          "parse_status": "parsed",
+          "parse_reason": "explicit negative/exclusion cue"
+        }
+      },
+      {
+        "query_id": "shirt-val-01393",
+        "source_index": 1393,
+        "reference_id": "B00G6UFA94",
+        "caption_1": "is grey with a image of two person and blackboard",
+        "caption_2": "has long sleeve and is grey color",
+        "composed_text": "a photo of <|replace|> , has long sleeve and is grey color and is grey with a image of two person and blackboard",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01311",
+        "source_index": 1311,
+        "reference_id": "B003EEN7MM",
+        "caption_1": "is a blue fitness short sleeve shirt",
+        "caption_2": "is blue with yellow",
+        "composed_text": "a photo of <|replace|> , is blue with yellow and is a blue fitness short sleeve shirt",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00971",
+        "source_index": 971,
+        "reference_id": "B003JY6WY2",
+        "caption_1": "has short sleeves and a circle logo",
+        "caption_2": "is white with black logo",
+        "composed_text": "a photo of <|replace|> , is white with black logo and has short sleeves and a circle logo",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00492",
+        "source_index": 492,
+        "reference_id": "B004QMA13O",
+        "caption_1": "is blue and short sleeved with a logo",
+        "caption_2": "is blue",
+        "composed_text": "a photo of <|replace|> , is blue and is blue and short sleeved with a logo",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00264",
+        "source_index": 264,
+        "reference_id": "B00CU8PDPW",
+        "caption_1": "is a beige colored long sleeve with text",
+        "caption_2": "is olive green with white logo",
+        "composed_text": "a photo of <|replace|> , is olive green with white logo and is a beige colored long sleeve with text",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01889",
+        "source_index": 1889,
+        "reference_id": "B00BCLMPQS",
+        "caption_1": "is black with gray patterns",
+        "caption_2": "has short sleeve and is black color",
+        "composed_text": "a photo of <|replace|> , has short sleeve and is black color and is black with gray patterns",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "exclude",
+          "requested_value": "",
+          "exclude_values": "short",
+          "parse_status": "parsed",
+          "parse_reason": "explicit negative/exclusion cue"
+        }
+      },
+      {
+        "query_id": "shirt-val-00991",
+        "source_index": 991,
+        "reference_id": "B00BARYBBG",
+        "caption_1": "a sleeveless Adidas white shirt",
+        "caption_2": "is white and sleeveless",
+        "composed_text": "a photo of <|replace|> , is white and sleeveless and a sleeveless Adidas white shirt",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "sleeveless",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00076",
+        "source_index": 76,
+        "reference_id": "B0073PSC3M",
+        "caption_1": "is black colored with long sleeves",
+        "caption_2": "is black colored",
+        "composed_text": "a photo of <|replace|> , is black colored and is black colored with long sleeves",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01947",
+        "source_index": 1947,
+        "reference_id": "B0037A2O7W",
+        "caption_1": "has short sleeves with a big logo",
+        "caption_2": "Desired is blue picturing large medical symbols",
+        "composed_text": "a photo of <|replace|> , Desired is blue picturing large medical symbols and has short sleeves with a big logo",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01196",
+        "source_index": 1196,
+        "reference_id": "B001LY2U70",
+        "caption_1": "a khaki and long sleeved with buttons.",
+        "caption_2": "is long sleeve beige colored",
+        "composed_text": "a photo of <|replace|> , is long sleeve beige colored and a khaki and long sleeved with buttons.",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01317",
+        "source_index": 1317,
+        "reference_id": "B008YEKTO6",
+        "caption_1": "is maroon colored short sleeved shirt with button collar",
+        "caption_2": "is dark red and has no graphics",
+        "composed_text": "a photo of <|replace|> , is dark red and has no graphics and is maroon colored short sleeved shirt with button collar",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01954",
+        "source_index": 1954,
+        "reference_id": "B00C5KHZTM",
+        "caption_1": "A blue short sleeved Famous tee shirt.",
+        "caption_2": "Is blue rather than black.",
+        "composed_text": "a photo of <|replace|> , Is blue rather than black. and A blue short sleeved Famous tee shirt.",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00315",
+        "source_index": 315,
+        "reference_id": "B00AREHSMM",
+        "caption_1": "is gray short sleeved shirt with white designs",
+        "caption_2": "is grey with a white pattern",
+        "composed_text": "a photo of <|replace|> , is grey with a white pattern and is gray short sleeved shirt with white designs",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00750",
+        "source_index": 750,
+        "reference_id": "B0080F3536",
+        "caption_1": "is a long sleeved army type sweater",
+        "caption_2": "is grey with long sleeves",
+        "composed_text": "a photo of <|replace|> , is grey with long sleeves and is a long sleeved army type sweater",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00521",
+        "source_index": 521,
+        "reference_id": "B007XX6790",
+        "caption_1": "is short sleeved polo",
+        "caption_2": "shirt with short sleeves",
+        "composed_text": "a photo of <|replace|> , shirt with short sleeves and is short sleeved polo",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01759",
+        "source_index": 1759,
+        "reference_id": "B008KAC0E6",
+        "caption_1": "is a tight gray sleeved shirt",
+        "caption_2": "is grey with long sleeves",
+        "composed_text": "a photo of <|replace|> , is grey with long sleeves and is a tight gray sleeved shirt",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00115",
+        "source_index": 115,
+        "reference_id": "B009L80RS2",
+        "caption_1": "is bright with short sleeves",
+        "caption_2": "has short sleeves",
+        "composed_text": "a photo of <|replace|> , has short sleeves and is bright with short sleeves",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01491",
+        "source_index": 1491,
+        "reference_id": "B005GT20QM",
+        "caption_1": "is a short sleeve collared button up",
+        "caption_2": "is a beige button down",
+        "composed_text": "a photo of <|replace|> , is a beige button down and is a short sleeve collared button up",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00197",
+        "source_index": 197,
+        "reference_id": "B000783TCQ",
+        "caption_1": "is a long sleeved button up light plaid",
+        "caption_2": "Black t-shirt with skeleton showing muscles and organs",
+        "composed_text": "a photo of <|replace|> , Black t-shirt with skeleton showing muscles and organs and is a long sleeved button up light plaid",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01179",
+        "source_index": 1179,
+        "reference_id": "B0045Y0YKS",
+        "caption_1": "This is a black t-shirt with short sleeves.",
+        "caption_2": "is elss formal",
+        "composed_text": "a photo of <|replace|> , is elss formal and This is a black t-shirt with short sleeves.",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01697",
+        "source_index": 1697,
+        "reference_id": "B0036C4NFW",
+        "caption_1": "has a black color with math humor",
+        "caption_2": "has long sleeves",
+        "composed_text": "a photo of <|replace|> , has long sleeves and has a black color with math humor",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01197",
+        "source_index": 1197,
+        "reference_id": "B003YOPRJS",
+        "caption_1": "is a tight fitness black long sleeved shirt",
+        "caption_2": "is a blue tshirt",
+        "composed_text": "a photo of <|replace|> , is a blue tshirt and is a tight fitness black long sleeved shirt",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00710",
+        "source_index": 710,
+        "reference_id": "B00E80PTRC",
+        "caption_1": "is long sleeved and dark",
+        "caption_2": "A solid grey shirt with stripes across the chest",
+        "composed_text": "a photo of <|replace|> , A solid grey shirt with stripes across the chest and is long sleeved and dark",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00578",
+        "source_index": 578,
+        "reference_id": "B008LJZV0G",
+        "caption_1": "has a short sleeve black color with a brand logo",
+        "caption_2": "has no collar and is black",
+        "composed_text": "a photo of <|replace|> , has no collar and is black and has a short sleeve black color with a brand logo",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01106",
+        "source_index": 1106,
+        "reference_id": "B005JQ2IFK",
+        "caption_1": "is green and long sleeves",
+        "caption_2": "is grey only",
+        "composed_text": "a photo of <|replace|> , is grey only and is green and long sleeves",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00427",
+        "source_index": 427,
+        "reference_id": "B007VHEYAM",
+        "caption_1": "is black with short sleeves",
+        "caption_2": "is black with iamge",
+        "composed_text": "a photo of <|replace|> , is black with iamge and is black with short sleeves",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      }
+    ],
+    "independent64": [
+      {
+        "query_id": "shirt-val-00212",
+        "source_index": 212,
+        "reference_id": "B0002X4OES",
+        "caption_1": "is a plain white t-shirt with short sleeves",
+        "caption_2": "is all white and t-shirt style",
+        "composed_text": "a photo of <|replace|> , is all white and t-shirt style and is a plain white t-shirt with short sleeves",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01364",
+        "source_index": 1364,
+        "reference_id": "B00BV2QEV0",
+        "caption_1": "is bright pink",
+        "caption_2": "is short sleeved and pink",
+        "composed_text": "a photo of <|replace|> , is short sleeved and pink and is bright pink",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00336",
+        "source_index": 336,
+        "reference_id": "B0013FJWT6",
+        "caption_1": "is sleeveless and plain white",
+        "caption_2": "is sleeveless and white",
+        "composed_text": "a photo of <|replace|> , is sleeveless and white and is sleeveless and plain white",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "sleeveless",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00768",
+        "source_index": 768,
+        "reference_id": "B008CLE0RI",
+        "caption_1": "The shirt is short sleeve and is orange in color.",
+        "caption_2": "is orange and has no logo",
+        "composed_text": "a photo of <|replace|> , is orange and has no logo and The shirt is short sleeve and is orange in color.",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00775",
+        "source_index": 775,
+        "reference_id": "B003HNA8WW",
+        "caption_1": "The shirt is long sleeve and white.",
+        "caption_2": "is grey",
+        "composed_text": "a photo of <|replace|> , is grey and The shirt is long sleeve and white.",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01670",
+        "source_index": 1670,
+        "reference_id": "B005NK3GCG",
+        "caption_1": "is a striped shirt with short sleeves",
+        "caption_2": "it has a short sleeve and has no collar",
+        "composed_text": "a photo of <|replace|> , it has a short sleeve and has no collar and is a striped shirt with short sleeves",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01367",
+        "source_index": 1367,
+        "reference_id": "B007X6BEF4",
+        "caption_1": "is a plaid shirt and has long sleeves",
+        "caption_2": "White with black",
+        "composed_text": "a photo of <|replace|> , White with black and is a plaid shirt and has long sleeves",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00396",
+        "source_index": 396,
+        "reference_id": "B00BW5K82C",
+        "caption_1": "has short sleeves and some writings",
+        "caption_2": "has no leggings",
+        "composed_text": "a photo of <|replace|> , has no leggings and has short sleeves and some writings",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00934",
+        "source_index": 934,
+        "reference_id": "B008MWJ5PO",
+        "caption_1": "is very tight and sporty",
+        "caption_2": "is short sleeved and white",
+        "composed_text": "a photo of <|replace|> , is short sleeved and white and is very tight and sporty",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00658",
+        "source_index": 658,
+        "reference_id": "B0040B640K",
+        "caption_1": "is a long sleeve red shirt with zipper",
+        "caption_2": "is orange and has a zipper",
+        "composed_text": "a photo of <|replace|> , is orange and has a zipper and is a long sleeve red shirt with zipper",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01444",
+        "source_index": 1444,
+        "reference_id": "B007R78YK2",
+        "caption_1": "is black with short sleeves",
+        "caption_2": "is a dark T with a graphic.",
+        "composed_text": "a photo of <|replace|> , is a dark T with a graphic. and is black with short sleeves",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00093",
+        "source_index": 93,
+        "reference_id": "B000TYT49U",
+        "caption_1": "has buttons",
+        "caption_2": "is sleeveless and buttons up",
+        "composed_text": "a photo of <|replace|> , is sleeveless and buttons up and has buttons",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "sleeveless",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00468",
+        "source_index": 468,
+        "reference_id": "B004YO7CFY",
+        "caption_1": "has horizontal striped pattern",
+        "caption_2": "has long sleeves and no buttons",
+        "composed_text": "a photo of <|replace|> , has long sleeves and no buttons and has horizontal striped pattern",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00648",
+        "source_index": 648,
+        "reference_id": "B00AZIB77W",
+        "caption_1": "is short sleeve and plaid",
+        "caption_2": "is striped with short sleeves",
+        "composed_text": "a photo of <|replace|> , is striped with short sleeves and is short sleeve and plaid",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00272",
+        "source_index": 272,
+        "reference_id": "B0015GIECO",
+        "caption_1": "is a gray long sleeved shirt",
+        "caption_2": "It has no pocket and has long sleeves",
+        "composed_text": "a photo of <|replace|> , It has no pocket and has long sleeves and is a gray long sleeved shirt",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "exclude",
+          "requested_value": "",
+          "exclude_values": "long",
+          "parse_status": "parsed",
+          "parse_reason": "explicit negative/exclusion cue"
+        }
+      },
+      {
+        "query_id": "shirt-val-00566",
+        "source_index": 566,
+        "reference_id": "B0036XODB0",
+        "caption_1": "The short sleeve shirt is orange in color.",
+        "caption_2": "Desired item is light brownish-orange in color",
+        "composed_text": "a photo of <|replace|> , Desired item is light brownish-orange in color and The short sleeve shirt is orange in color.",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01737",
+        "source_index": 1737,
+        "reference_id": "B00C51HF46",
+        "caption_1": "is black",
+        "caption_2": "A brown long sleeved shirt",
+        "composed_text": "a photo of <|replace|> , A brown long sleeved shirt and is black",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01461",
+        "source_index": 1461,
+        "reference_id": "B0085IGAU8",
+        "caption_1": "has buttons and is short sleeved.",
+        "caption_2": "it is checked and has a short sleeve",
+        "composed_text": "a photo of <|replace|> , it is checked and has a short sleeve and has buttons and is short sleeved.",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01245",
+        "source_index": 1245,
+        "reference_id": "B00APU4KE2",
+        "caption_1": "is a blue tee shirt",
+        "caption_2": "has short sleeves",
+        "composed_text": "a photo of <|replace|> , has short sleeves and is a blue tee shirt",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01117",
+        "source_index": 1117,
+        "reference_id": "B000KOU8E4",
+        "caption_1": "is sleeveless and has text on it",
+        "caption_2": "has no sleeves",
+        "composed_text": "a photo of <|replace|> , has no sleeves and is sleeveless and has text on it",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "sleeveless",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01948",
+        "source_index": 1948,
+        "reference_id": "B0089MUPWO",
+        "caption_1": "has a short sleeve gray shirt with cartoon art",
+        "caption_2": "has a large graphic on it",
+        "composed_text": "a photo of <|replace|> , has a large graphic on it and has a short sleeve gray shirt with cartoon art",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00045",
+        "source_index": 45,
+        "reference_id": "B008HO2HZ2",
+        "caption_1": "has long sleeves and is dressier",
+        "caption_2": "has long sleeves and buttons with pink stripes",
+        "composed_text": "a photo of <|replace|> , has long sleeves and buttons with pink stripes and has long sleeves and is dressier",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01777",
+        "source_index": 1777,
+        "reference_id": "B000GA5YPK",
+        "caption_1": "is solid black in color",
+        "caption_2": "is sleeveless and black with crewneck",
+        "composed_text": "a photo of <|replace|> , is sleeveless and black with crewneck and is solid black in color",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "sleeveless",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01990",
+        "source_index": 1990,
+        "reference_id": "B0030DG7TC",
+        "caption_1": "has short sleeves without collar",
+        "caption_2": "It has short sleeve and has no pocket",
+        "composed_text": "a photo of <|replace|> , It has short sleeve and has no pocket and has short sleeves without collar",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01059",
+        "source_index": 1059,
+        "reference_id": "B004L627X2",
+        "caption_1": "is a short sleeved checked shirt",
+        "caption_2": "has short sleeve and is stripe shirt",
+        "composed_text": "a photo of <|replace|> , has short sleeve and is stripe shirt and is a short sleeved checked shirt",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01409",
+        "source_index": 1409,
+        "reference_id": "B003IWGZQA",
+        "caption_1": "is burgundy and short sleeved",
+        "caption_2": "A solid red shirt",
+        "composed_text": "a photo of <|replace|> , A solid red shirt and is burgundy and short sleeved",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00464",
+        "source_index": 464,
+        "reference_id": "B00AKOIQDE",
+        "caption_1": "is a striped shirt with long sleeves",
+        "caption_2": "has buttons",
+        "composed_text": "a photo of <|replace|> , has buttons and is a striped shirt with long sleeves",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01987",
+        "source_index": 1987,
+        "reference_id": "B00974VG2G",
+        "caption_1": "is blue and has short sleeves",
+        "caption_2": "is plain colored",
+        "composed_text": "a photo of <|replace|> , is plain colored and is blue and has short sleeves",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01085",
+        "source_index": 1085,
+        "reference_id": "B0079085BA",
+        "caption_1": "is a floral green shirt with short sleeves",
+        "caption_2": "Desired item is short-sleeved and black with floral print",
+        "composed_text": "a photo of <|replace|> , Desired item is short-sleeved and black with floral print and is a floral green shirt with short sleeves",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00269",
+        "source_index": 269,
+        "reference_id": "B00ANR1M8Y",
+        "caption_1": "has long sleeves",
+        "caption_2": "is long sleeved and has a colored graphic",
+        "composed_text": "a photo of <|replace|> , is long sleeved and has a colored graphic and has long sleeves",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00797",
+        "source_index": 797,
+        "reference_id": "B004Q3PSU4",
+        "caption_1": "is a black short sleeved shirt with minimal art",
+        "caption_2": "Solid black shirt with white pattern on chest",
+        "composed_text": "a photo of <|replace|> , Solid black shirt with white pattern on chest and is a black short sleeved shirt with minimal art",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00606",
+        "source_index": 606,
+        "reference_id": "B007T4JJ5W",
+        "caption_1": "is olive green with short sleeves",
+        "caption_2": "is brown with pockets",
+        "composed_text": "a photo of <|replace|> , is brown with pockets and is olive green with short sleeves",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01230",
+        "source_index": 1230,
+        "reference_id": "B000LJASMK",
+        "caption_1": "is blue with short sleeves",
+        "caption_2": "is light blue and a short sleeved polo",
+        "composed_text": "a photo of <|replace|> , is light blue and a short sleeved polo and is blue with short sleeves",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00381",
+        "source_index": 381,
+        "reference_id": "B00AQR2JM4",
+        "caption_1": "is a blue v shaped neck short sleeve t-shirt",
+        "caption_2": "has a V neck and is pale blue/green",
+        "composed_text": "a photo of <|replace|> , has a V neck and is pale blue/green and is a blue v shaped neck short sleeve t-shirt",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00737",
+        "source_index": 737,
+        "reference_id": "B00CDL2BX8",
+        "caption_1": "The shirt is long sleeve and blue in color.",
+        "caption_2": "Desired item is solid navy blue",
+        "composed_text": "a photo of <|replace|> , Desired item is solid navy blue and The shirt is long sleeve and blue in color.",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01063",
+        "source_index": 1063,
+        "reference_id": "B00BU12D0I",
+        "caption_1": "Is solid in color and has short sleeves.",
+        "caption_2": "is grey and has short sleeves",
+        "composed_text": "a photo of <|replace|> , is grey and has short sleeves and Is solid in color and has short sleeves.",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00801",
+        "source_index": 801,
+        "reference_id": "B000JI5NY6",
+        "caption_1": "is a sleeved sports wear",
+        "caption_2": "is a long sleeved green tee",
+        "composed_text": "a photo of <|replace|> , is a long sleeved green tee and is a sleeved sports wear",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-02027",
+        "source_index": 2027,
+        "reference_id": "B008MATC54",
+        "caption_1": "is a black short sleeve tshirt full white logo",
+        "caption_2": "is a black tshirt with a white design covering it",
+        "composed_text": "a photo of <|replace|> , is a black tshirt with a white design covering it and is a black short sleeve tshirt full white logo",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01349",
+        "source_index": 1349,
+        "reference_id": "B004Q3PSU4",
+        "caption_1": "has short sleeves and is solid black",
+        "caption_2": "A solid black shirt with short sleeves",
+        "composed_text": "a photo of <|replace|> , A solid black shirt with short sleeves and has short sleeves and is solid black",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00707",
+        "source_index": 707,
+        "reference_id": "B002TUTMCG",
+        "caption_1": "The shirt is black in color with long sleeves.",
+        "caption_2": "is long sleeves and leather",
+        "composed_text": "a photo of <|replace|> , is long sleeves and leather and The shirt is black in color with long sleeves.",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01477",
+        "source_index": 1477,
+        "reference_id": "B0067K5MNC",
+        "caption_1": "The shirt is black in color with white and black symbols.",
+        "caption_2": "has short sleeves and no hood",
+        "composed_text": "a photo of <|replace|> , has short sleeves and no hood and The shirt is black in color with white and black symbols.",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01381",
+        "source_index": 1381,
+        "reference_id": "B00066ZKS0",
+        "caption_1": "is long sleeved and dark",
+        "caption_2": "is long-sleeved and dark blue in color",
+        "composed_text": "a photo of <|replace|> , is long-sleeved and dark blue in color and is long sleeved and dark",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01157",
+        "source_index": 1157,
+        "reference_id": "B00383INJQ",
+        "caption_1": "The shirt is tan and long sleeve.",
+        "caption_2": "has buttons",
+        "composed_text": "a photo of <|replace|> , has buttons and The shirt is tan and long sleeve.",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00109",
+        "source_index": 109,
+        "reference_id": "B000VSHLSK",
+        "caption_1": "Is white with long sleeves.",
+        "caption_2": "is grey with long sleeves",
+        "composed_text": "a photo of <|replace|> , is grey with long sleeves and Is white with long sleeves.",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01297",
+        "source_index": 1297,
+        "reference_id": "B00BR2B6W6",
+        "caption_1": "and gray print lower half",
+        "caption_2": "is purple and has long sleeve",
+        "composed_text": "a photo of <|replace|> , is purple and has long sleeve and and gray print lower half",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01497",
+        "source_index": 1497,
+        "reference_id": "B003OPUWH4",
+        "caption_1": "is a sleeveless black t-shirt",
+        "caption_2": "is black and has a different graphic",
+        "composed_text": "a photo of <|replace|> , is black and has a different graphic and is a sleeveless black t-shirt",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "sleeveless",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00032",
+        "source_index": 32,
+        "reference_id": "B006TTQX6G",
+        "caption_1": "is short sleeve and burgundy colored",
+        "caption_2": "is red with sleeves",
+        "composed_text": "a photo of <|replace|> , is red with sleeves and is short sleeve and burgundy colored",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00669",
+        "source_index": 669,
+        "reference_id": "B000GA5YPK",
+        "caption_1": "is red and long sleeves",
+        "caption_2": "is dark red with long sleeves",
+        "composed_text": "a photo of <|replace|> , is dark red with long sleeves and is red and long sleeves",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01305",
+        "source_index": 1305,
+        "reference_id": "B004DZAWJM",
+        "caption_1": "is blue and doesn't have a collar",
+        "caption_2": "A solid black short sleeved shirt",
+        "composed_text": "a photo of <|replace|> , A solid black short sleeved shirt and is blue and doesn't have a collar",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01718",
+        "source_index": 1718,
+        "reference_id": "B004TNLWVA",
+        "caption_1": "is a white button down long sleeved shirt with collar",
+        "caption_2": "is white and collared",
+        "composed_text": "a photo of <|replace|> , is white and collared and is a white button down long sleeved shirt with collar",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01851",
+        "source_index": 1851,
+        "reference_id": "B006QSYMFO",
+        "caption_1": "is a long sleeve tan brown shrit with buttons",
+        "caption_2": "is solid brown",
+        "composed_text": "a photo of <|replace|> , is solid brown and is a long sleeve tan brown shrit with buttons",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00706",
+        "source_index": 706,
+        "reference_id": "B00B92J932",
+        "caption_1": "is short sleeved",
+        "caption_2": "has a larger design on it",
+        "composed_text": "a photo of <|replace|> , has a larger design on it and is short sleeved",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01967",
+        "source_index": 1967,
+        "reference_id": "B0084YZBAI",
+        "caption_1": "has short sleeves",
+        "caption_2": "is light grey and sleeved",
+        "composed_text": "a photo of <|replace|> , is light grey and sleeved and has short sleeves",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01097",
+        "source_index": 1097,
+        "reference_id": "B0085428H6",
+        "caption_1": "is light colored plaid shirt with collar and short sleeves",
+        "caption_2": "has a collar",
+        "composed_text": "a photo of <|replace|> , has a collar and is light colored plaid shirt with collar and short sleeves",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01707",
+        "source_index": 1707,
+        "reference_id": "B00166XERS",
+        "caption_1": "is plaid",
+        "caption_2": "A white/red checkered long sleeved shirt",
+        "composed_text": "a photo of <|replace|> , A white/red checkered long sleeved shirt and is plaid",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01066",
+        "source_index": 1066,
+        "reference_id": "B000LUIBH8",
+        "caption_1": "is blue colored and a logo",
+        "caption_2": "has short sleeves",
+        "composed_text": "a photo of <|replace|> , has short sleeves and is blue colored and a logo",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00182",
+        "source_index": 182,
+        "reference_id": "B000GA5YPK",
+        "caption_1": "is sleeveless and black in color",
+        "caption_2": "is sleeveless and is black",
+        "composed_text": "a photo of <|replace|> , is sleeveless and is black and is sleeveless and black in color",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "sleeveless",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00376",
+        "source_index": 376,
+        "reference_id": "B004XQF8FE",
+        "caption_1": "is a dark tee shirt with a dragon graphic",
+        "caption_2": "is black and has short sleeves",
+        "composed_text": "a photo of <|replace|> , is black and has short sleeves and is a dark tee shirt with a dragon graphic",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01475",
+        "source_index": 1475,
+        "reference_id": "B0085OZ8HS",
+        "caption_1": "has long sleeves",
+        "caption_2": "is dark purple and has long sleeve",
+        "composed_text": "a photo of <|replace|> , is dark purple and has long sleeve and has long sleeves",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00389",
+        "source_index": 389,
+        "reference_id": "B002EEP43I",
+        "caption_1": "is warmer and has a hood",
+        "caption_2": "it has hood and it is long sleeved",
+        "composed_text": "a photo of <|replace|> , it has hood and it is long sleeved and is warmer and has a hood",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00146",
+        "source_index": 146,
+        "reference_id": "B003INE0Q6",
+        "caption_1": "This is a solid color and short sleeves.",
+        "caption_2": "buttons",
+        "composed_text": "a photo of <|replace|> , buttons and This is a solid color and short sleeves.",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "short",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00704",
+        "source_index": 704,
+        "reference_id": "B009ZYQ8RQ",
+        "caption_1": "The shirt is white with long sleeves.",
+        "caption_2": "is a white button down",
+        "composed_text": "a photo of <|replace|> , is a white button down and The shirt is white with long sleeves.",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-00025",
+        "source_index": 25,
+        "reference_id": "B00AYU2QZ8",
+        "caption_1": "is a long sleeved shirt",
+        "caption_2": "has long sleeve and is grey color",
+        "composed_text": "a photo of <|replace|> , has long sleeve and is grey color and is a long sleeved shirt",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      },
+      {
+        "query_id": "shirt-val-01992",
+        "source_index": 1992,
+        "reference_id": "B00680K0D8",
+        "caption_1": "is a gray long sleeved shirt",
+        "caption_2": "is solid gray with rolled sleeves",
+        "composed_text": "a photo of <|replace|> , is solid gray with rolled sleeves and is a gray long sleeved shirt",
+        "constraint": {
+          "attribute": "sleeve_length",
+          "operation": "modify",
+          "requested_value": "long",
+          "exclude_values": "",
+          "parse_status": "parsed",
+          "parse_reason": "discrete value stated in the modification text"
+        }
+      }
+    ]
+  },
+  "excluded_query_ids": [
+    "shirt-val-00010",
+    "shirt-val-00034",
+    "shirt-val-00073",
+    "shirt-val-00076",
+    "shirt-val-00077",
+    "shirt-val-00088",
+    "shirt-val-00090",
+    "shirt-val-00098",
+    "shirt-val-00103",
+    "shirt-val-00112",
+    "shirt-val-00115",
+    "shirt-val-00121",
+    "shirt-val-00127",
+    "shirt-val-00152",
+    "shirt-val-00154",
+    "shirt-val-00161",
+    "shirt-val-00168",
+    "shirt-val-00173",
+    "shirt-val-00176",
+    "shirt-val-00197",
+    "shirt-val-00203",
+    "shirt-val-00213",
+    "shirt-val-00239",
+    "shirt-val-00241",
+    "shirt-val-00245",
+    "shirt-val-00257",
+    "shirt-val-00264",
+    "shirt-val-00266",
+    "shirt-val-00267",
+    "shirt-val-00271",
+    "shirt-val-00315",
+    "shirt-val-00321",
+    "shirt-val-00338",
+    "shirt-val-00356",
+    "shirt-val-00360",
+    "shirt-val-00407",
+    "shirt-val-00410",
+    "shirt-val-00422",
+    "shirt-val-00427",
+    "shirt-val-00429",
+    "shirt-val-00448",
+    "shirt-val-00463",
+    "shirt-val-00482",
+    "shirt-val-00484",
+    "shirt-val-00486",
+    "shirt-val-00490",
+    "shirt-val-00492",
+    "shirt-val-00513",
+    "shirt-val-00517",
+    "shirt-val-00518",
+    "shirt-val-00521",
+    "shirt-val-00532",
+    "shirt-val-00533",
+    "shirt-val-00537",
+    "shirt-val-00549",
+    "shirt-val-00554",
+    "shirt-val-00558",
+    "shirt-val-00578",
+    "shirt-val-00589",
+    "shirt-val-00600",
+    "shirt-val-00605",
+    "shirt-val-00611",
+    "shirt-val-00643",
+    "shirt-val-00645",
+    "shirt-val-00667",
+    "shirt-val-00674",
+    "shirt-val-00681",
+    "shirt-val-00708",
+    "shirt-val-00710",
+    "shirt-val-00714",
+    "shirt-val-00717",
+    "shirt-val-00727",
+    "shirt-val-00730",
+    "shirt-val-00732",
+    "shirt-val-00746",
+    "shirt-val-00750",
+    "shirt-val-00751",
+    "shirt-val-00761",
+    "shirt-val-00762",
+    "shirt-val-00771",
+    "shirt-val-00779",
+    "shirt-val-00830",
+    "shirt-val-00865",
+    "shirt-val-00917",
+    "shirt-val-00925",
+    "shirt-val-00928",
+    "shirt-val-00971",
+    "shirt-val-00972",
+    "shirt-val-00989",
+    "shirt-val-00991",
+    "shirt-val-00996",
+    "shirt-val-00999",
+    "shirt-val-01009",
+    "shirt-val-01026",
+    "shirt-val-01032",
+    "shirt-val-01047",
+    "shirt-val-01054",
+    "shirt-val-01061",
+    "shirt-val-01067",
+    "shirt-val-01104",
+    "shirt-val-01106",
+    "shirt-val-01110",
+    "shirt-val-01133",
+    "shirt-val-01136",
+    "shirt-val-01158",
+    "shirt-val-01169",
+    "shirt-val-01179",
+    "shirt-val-01187",
+    "shirt-val-01196",
+    "shirt-val-01197",
+    "shirt-val-01222",
+    "shirt-val-01226",
+    "shirt-val-01236",
+    "shirt-val-01252",
+    "shirt-val-01254",
+    "shirt-val-01256",
+    "shirt-val-01264",
+    "shirt-val-01284",
+    "shirt-val-01309",
+    "shirt-val-01311",
+    "shirt-val-01315",
+    "shirt-val-01317",
+    "shirt-val-01322",
+    "shirt-val-01330",
+    "shirt-val-01334",
+    "shirt-val-01341",
+    "shirt-val-01393",
+    "shirt-val-01406",
+    "shirt-val-01413",
+    "shirt-val-01414",
+    "shirt-val-01428",
+    "shirt-val-01432",
+    "shirt-val-01439",
+    "shirt-val-01445",
+    "shirt-val-01458",
+    "shirt-val-01467",
+    "shirt-val-01476",
+    "shirt-val-01491",
+    "shirt-val-01498",
+    "shirt-val-01514",
+    "shirt-val-01537",
+    "shirt-val-01542",
+    "shirt-val-01544",
+    "shirt-val-01548",
+    "shirt-val-01549",
+    "shirt-val-01551",
+    "shirt-val-01572",
+    "shirt-val-01574",
+    "shirt-val-01576",
+    "shirt-val-01596",
+    "shirt-val-01609",
+    "shirt-val-01618",
+    "shirt-val-01642",
+    "shirt-val-01662",
+    "shirt-val-01668",
+    "shirt-val-01683",
+    "shirt-val-01697",
+    "shirt-val-01716",
+    "shirt-val-01738",
+    "shirt-val-01759",
+    "shirt-val-01760",
+    "shirt-val-01765",
+    "shirt-val-01791",
+    "shirt-val-01794",
+    "shirt-val-01798",
+    "shirt-val-01812",
+    "shirt-val-01836",
+    "shirt-val-01889",
+    "shirt-val-01890",
+    "shirt-val-01910",
+    "shirt-val-01919",
+    "shirt-val-01924",
+    "shirt-val-01925",
+    "shirt-val-01943",
+    "shirt-val-01947",
+    "shirt-val-01953",
+    "shirt-val-01954",
+    "shirt-val-01959",
+    "shirt-val-01961",
+    "shirt-val-01964",
+    "shirt-val-01969",
+    "shirt-val-01976",
+    "shirt-val-01979",
+    "shirt-val-01983",
+    "shirt-val-01996",
+    "shirt-val-02001",
+    "shirt-val-02008",
+    "shirt-val-02019",
+    "shirt-val-02032",
+    "shirt-val-02036"
+  ],
+  "exposure_sources": [
+    {
+      "name": "query_inputs_sampled.csv",
+      "sha256": "e9649a2287b2e82b419be4e0a2c6461c6e9f4be14f71a85108625938b65943a8"
+    },
+    {
+      "name": "per_query_target_ranks.csv",
+      "sha256": "db0329db68d0daf74d06e9d71a20619adb991b63a9f783acf37d483c4a5e78d8"
+    }
+  ],
+  "independence": "Disjoint query IDs, normalized reference/text and reference IDs from known prior exposed queries; shared references within holdout are handled by cluster resampling; undocumented exposure cannot be ruled out",
+  "independent_reference_clusters": 61,
+  "selection": "text only; no target filtering, training, or tuning",
+  "stage_role": {
+    "smoke2": "functional check",
+    "regression32": "previously exposed regression",
+    "independent64": "prespecified validation; never tune after viewing it"
+  },
+  "protocol_sha256": "d351e5a110f2a9ad8bec831d5103c1915fcf69b7cc4ee098941cbc770bf09e19"
+}

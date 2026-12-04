@@ -4,12 +4,39 @@ import json
 from pathlib import Path
 import torch
 
+def stable_transform_repr(transform):
+    s = transform if isinstance(transform, str) else repr(transform)
+    return __import__('re').sub(
+        r'<function _convert_to_rgb at 0x[0-9a-fA-F]+>',
+        '<function _convert_to_rgb>', s
+    )
+
 def digest(path):
     with Path(path).open('rb') as f:
         return hashlib.file_digest(f, 'sha256').hexdigest()
 
+def stable_metadata(metadata):
+    """Ignore only the known RGB function address, retaining every other field."""
+    result = dict(metadata)
+    if 'transform' in result:
+        result['transform'] = stable_transform_repr(result['transform'])
+    return result
+
+def load_probability_cache(path, metadata, shape):
+    """Accept verified historical keys without deleting or rewriting evidence."""
+    import numpy as np
+    with np.load(path, allow_pickle=False) as saved:
+        if stable_metadata(json.loads(str(saved['key']))) != stable_metadata(metadata):
+            raise ValueError('Attribute cache metadata mismatch')
+        probs = saved['probs'].copy()
+    if (probs.shape != shape or not np.issubdtype(probs.dtype, np.floating)
+            or not np.isfinite(probs).all() or (probs < 0).any() or (probs > 1).any()
+            or not np.allclose(probs.sum(1), 1, atol=1e-5)):
+        raise ValueError('Invalid attribute probability cache')
+    return probs
+
 def validate(bundle, metadata):
-    if bundle['metadata'] != metadata:
+    if stable_metadata(bundle['metadata']) != stable_metadata(metadata):
         raise ValueError('Feature provenance mismatch')
     f = bundle['features']
     if f.dtype != torch.float32 or f.shape != (len(metadata['ids']), 768):
@@ -23,7 +50,7 @@ def image_cache(model, ids, paths, transform, device, batch_size, checkpoint, di
     from common import pil_load
     directory = Path(directory); directory.mkdir(parents=True, exist_ok=True)
     meta = dict(checkpoint=digest(checkpoint), ids=list(ids),
-                images=[digest(p) for p in paths], transform=repr(transform),
+                images=[digest(p) for p in paths], transform=stable_transform_repr(transform),
                 encoder='Context-I2W encode_image float32 L2',
                 source=digest(Path(__file__).resolve().parents[3] / 'model/model.py'))
     key = hashlib.sha256(json.dumps(meta, sort_keys=True).encode()).hexdigest()
@@ -34,7 +61,7 @@ def image_cache(model, ids, paths, transform, device, batch_size, checkpoint, di
     found = {}
     for old in sorted(directory.glob('images_*.pt')):
         b = torch.load(old, weights_only=True, map_location='cpu'); m = b['metadata']
-        if any(m[k] != meta[k] for k in ('checkpoint', 'transform', 'encoder', 'source')):
+        if any((stable_transform_repr(m[k]) if k == 'transform' else m[k]) != meta[k] for k in ('checkpoint', 'transform', 'encoder', 'source')):
             continue
         f = validate(b, m)
         for i, name in enumerate(m['ids']):

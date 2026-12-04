@@ -1,0 +1,17 @@
+test_archives_separate_cache_and_analysis (test_sleeve_suite.DeliveryTests.test_archives_separate_cache_and_analysis) ... ok
+test_invalid_derived_cache_is_retained_and_recomputed (test_sleeve_suite.DeliveryTests.test_invalid_derived_cache_is_retained_and_recomputed) ... ok
+test_legacy_incomplete_caches_rejected_and_verified_variants_preserved (test_sleeve_suite.DeliveryTests.test_legacy_incomplete_caches_rejected_and_verified_variants_preserved) ... ok
+test_new_runner_executes_all_phases_with_one_gallery_preparation (test_sleeve_suite.DeliveryTests.test_new_runner_executes_all_phases_with_one_gallery_preparation) ... ok
+test_notebook_compiles_and_resource_manifest_includes_real_heads (test_sleeve_suite.DeliveryTests.test_notebook_compiles_and_resource_manifest_includes_real_heads) ... ok
+test_notebook_extracts_package_and_discovers_separate_asset_mounts (test_sleeve_suite.DeliveryTests.test_notebook_extracts_package_and_discovers_separate_asset_mounts) ... ok
+test_mrr_and_recall_hand_calculation (test_sleeve_suite.MetricTests.test_mrr_and_recall_hand_calculation) ... ok
+test_paired_stats_are_clustered_and_top100_constant (test_sleeve_suite.MetricTests.test_paired_stats_are_clustered_and_top100_constant) ... ok
+test_all_groups_share_top100_and_D_is_C_permutation (test_sleeve_suite.ProtocolTests.test_all_groups_share_top100_and_D_is_C_permutation) ... ok
+test_evidence_conflicts_unsupported_and_reference_gates (test_sleeve_suite.ProtocolTests.test_evidence_conflicts_unsupported_and_reference_gates) ... ok
+test_frozen_samples_and_known_exposure (test_sleeve_suite.ProtocolTests.test_frozen_samples_and_known_exposure) ... ok
+test_original32_B4_feedback_matches_historical_logic (test_sleeve_suite.ProtocolTests.test_original32_B4_feedback_matches_historical_logic) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 6.267s
+
+OK
