@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "tested_in_delivery_directory": true,
+  "default_model": "B",
+  "original_project_modules_imported": false,
+  "models": {
+    "A": {
+      "heads": 12,
+      "outputs": 258,
+      "trained": 206
+    },
+    "B": {
+      "heads": 12,
+      "outputs": 258,
+      "trained": 256
+    }
+  },
+  "checks": [
+    "strict weight loading",
+    "finite scores",
+    "NumPy/Torch inputs agree",
+    "attribute IDs/order match vocabulary and checkpoints",
+    "Clear and Maternity not trained",
+    "empty batch",
+    "wrong shape/zero vector/NaN rejected",
+    "fixed-feature demo A/B executed"
+  ],
+  "test_features": "fixed random seed interface tests, not semantic accuracy",
+  "runtime": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "torch": "2.12.0+cpu",
+    "numpy": "2.4.6"
+  },
+  "image_path_inference": "not shipped; compatible external CLIP required",
+  "git_lfs": false
+}
