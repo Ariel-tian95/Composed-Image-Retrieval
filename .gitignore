@@ -28,3 +28,19 @@ wandb/
 local_assets/
 delivery/
 experiments/attribute_transition/runs/
+
+# Research sync: private credentials and external/generated resources
+.env
+.env.*
+!.env.example
+kaggle.json
+access_token
+*.zip
+*.npy
+*.npz
+*.h5
+*.hdf5
+.ipynb_checkpoints/
+local_assets/
+delivery/
+attribute_recognition/heads/
