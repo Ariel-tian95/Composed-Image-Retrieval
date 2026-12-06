@@ -1,3 +1,5 @@
+> 当前研究状态与源码审查入口（2026-12-06）：[RESEARCH_STATUS](experiments/pilot_study/RESEARCH_STATUS.md)。历史描述保留原日期，执行状态以该入口及证据文件为准。
+
 <div align="center">
 	
 # Context-I2W: Mapping Images to Context-dependent words for Accurate Zero-Shot Composed Image Retrieval (AAAI 2024 Oral)
