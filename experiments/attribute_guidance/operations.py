@@ -76,9 +76,10 @@ def build_tokens(records, encode, reference=None, vocabulary=None, trained=None)
         a=r['attribute']; op=r['operation']; target=r['target_value']; source=r['source_value']
         rel=1.; valid=r['status']=='parsed' and r['explicit'] and op in OPS[:4]
         # Implicit Keep needs independently reliable reference evidence.
-        if op=='keep' and target is None:
-            evidence=(reference or {}).get(a,{})
-            target=evidence.get('value');rel=float(evidence.get('reliability',0.))
+        if op == 'keep' and target is None:
+            ref_evidence = (reference or {}).get(a, {})
+            target = ref_evidence.get('value')
+            rel = float(ref_evidence.get('reliability', 0.))
         labels=([target] if target else [])+r['excluded_values']+([source] if source else [])
         if trained is not None and any(not trained.get((a,v),False) for v in labels):valid=False
         if r['confidence'] is not None:rel*=r['confidence']

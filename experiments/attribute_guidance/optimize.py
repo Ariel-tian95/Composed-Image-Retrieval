@@ -30,9 +30,45 @@ def adapt(module,base,patches,tokens,features,feedback,reliability,cfg=None,atte
     diag['optimizer_groups']=[dict(parameter_names=diag['parameters'],lr=cfg['lr'],weight_decay=cfg['weight_decay'])]
     result=base.clone()
     try:
-        if not tokens['valid'].any():return result,diag
-        anchor,target,mask=feedback_target((base@features.T).flatten(),feedback.detach(),reliability.detach(),cfg)
-        if mask.sum()<cfg['min_candidates'] or torch.allclose(target,anchor,atol=1e-8,rtol=1e-6):return result,diag
+        if not tokens['valid'].any():
+            return result, diag
+
+        anchor, target, mask = feedback_target(
+            (base @ features.T).flatten(),
+            feedback.detach(),
+            reliability.detach(),
+            cfg
+        )
+
+        if (
+            mask.sum() < cfg['min_candidates']
+            or torch.allclose(
+                target, anchor,
+                atol=1e-8,
+                rtol=1e-6
+            )
+        ):
+            with torch.no_grad():
+                fixed_query, _ = module(
+                    base,
+                    patches,
+                    tokens,
+                    attention=attention,
+                    global_feature=global_feature
+                )
+
+            diag['reason'] = 'insufficient feedback'
+            diag['fallback'] = 'fixed_attribute_guidance'
+
+            if (
+                torch.isfinite(fixed_query).all()
+                and float((fixed_query - base).norm())
+                <= cfg['max_drift']
+            ):
+                return fixed_query.detach().clone(), diag
+
+            diag['fallback'] = 'original_query'
+            return base.clone(), diag
         optimizer=torch.optim.AdamW(module.parameters(),lr=cfg['lr'],weight_decay=cfg['weight_decay'])
         for step in range(cfg['steps']):
             optimizer.zero_grad(set_to_none=True)

@@ -34,6 +34,29 @@ class GuidanceTests(unittest.TestCase):
         r=rule_operations('short sleeves',self.vocab)
         t,_=build_tokens(r,lambda _:torch.ones(16),vocabulary=self.vocab,trained={})
         self.assertFalse(t['valid'].any())
+    def test_implicit_keep(self):
+        records = rule_operations(
+            'keep the color',
+            self.vocab
+        )
+
+        tokens, rows = build_tokens(
+            records,
+            lambda _: torch.ones(16),
+            reference={
+                'color': {
+                    'value': 'Red',
+                    'reliability': 0.9
+                }
+            },
+            vocabulary=self.vocab
+        )
+
+        self.assertTrue(tokens['valid'].any())
+        self.assertEqual(
+            rows[0]['effective_target'],
+            'Red'
+        )
     def test_unknown_source_no_subtract(self):
         r=rule_operations('add red',self.vocab);t,_=build_tokens(r,lambda _:torch.ones(16),vocabulary=self.vocab)
         self.assertTrue(torch.equal(t['direction'][0,0],torch.ones(16)))
@@ -62,8 +85,30 @@ class GuidanceTests(unittest.TestCase):
         r=experiment();self.assertGreater(r['short_gain'],0);self.assertLess(r['long_change'],0);self.assertLess(r['stripes_change'],0)
         self.assertLess(abs(r['red_change']),.03);self.assertGreater(r['interventions']['delete_high'],r['interventions']['delete_low'])
     def test_no_feedback(self):
-        q,d=adapt(self.model,self.base,self.patches,self.tokens,torch.eye(16),torch.zeros(16),torch.zeros(16))
-        self.assertTrue(torch.equal(q,self.base));self.assertEqual(d['status'],'skipped')
+        with torch.no_grad():
+            expected, _ = self.model(
+                self.base,
+                self.patches,
+                self.tokens
+            )
+
+        q, d = adapt(
+            self.model,
+            self.base,
+            self.patches,
+            self.tokens,
+            torch.eye(16),
+            torch.zeros(16),
+            torch.zeros(16)
+        )
+
+        self.assertTrue(torch.equal(q, expected))
+        self.assertEqual(d['status'], 'skipped')
+        self.assertEqual(
+            d['fallback'],
+            'fixed_attribute_guidance'
+        )
+        self.assertTrue(d['restored'])
     def test_drift_reverts_and_uniform_ablation(self):
         q,info=self.model(self.base,self.patches,self.tokens,attention=False)
         self.assertTrue(torch.allclose(info['attention'],torch.ones(1,3,4)/4))
@@ -74,7 +119,29 @@ class GuidanceTests(unittest.TestCase):
         self.tokens['operation'][:]=1
         q,info=self.model(self.base,self.patches,self.tokens);self.assertTrue(torch.equal(q,self.base))
     def test_constant_feedback_abstains(self):
-        q,d=adapt(self.model,self.base,self.patches,self.tokens,torch.eye(16),torch.zeros(16),torch.ones(16))
-        self.assertTrue(torch.equal(q,self.base));self.assertEqual(d['status'],'skipped')
+        with torch.no_grad():
+            expected, _ = self.model(
+                self.base,
+                self.patches,
+                self.tokens
+            )
+
+        q, d = adapt(
+            self.model,
+            self.base,
+            self.patches,
+            self.tokens,
+            torch.eye(16),
+            torch.zeros(16),
+            torch.ones(16)
+        )
+
+        self.assertTrue(torch.equal(q, expected))
+        self.assertEqual(d['status'], 'skipped')
+        self.assertEqual(
+            d['fallback'],
+            'fixed_attribute_guidance'
+        )
+        self.assertTrue(d['restored'])
 
 if __name__=='__main__':unittest.main()
