@@ -1,0 +1,50 @@
+{
+  "signature": "fa93496f8cc1de74a03499d39fb54e2809007ddfb99526d73c787d77131f922f",
+  "config": {
+    "seed": 20261206,
+    "model": {
+      "dim": 768,
+      "hidden": 64,
+      "alpha": 0.08,
+      "max_residual": 1.0
+    },
+    "optimization": {
+      "steps": 3,
+      "lr": 0.0001,
+      "weight_decay": 0.0,
+      "grad_clip": 0.1,
+      "temperature": 0.07,
+      "feedback_strength": 5.0,
+      "min_candidates": 5,
+      "operation_weight": 0.1,
+      "feedback_weight": 1.0,
+      "anchor_weight": 10.0,
+      "max_drift": 0.15
+    },
+    "groups": [
+      "A",
+      "D",
+      "E",
+      "F",
+      "G"
+    ],
+    "protocol": "episodic TTA only; target-free teacher; original parameters frozen"
+  },
+  "protocol": "280a62c1c72a2acbaebd11f09a48cb55bcfef72708c00620db24a5afb3ca4e8a",
+  "kind": "episodic_test_time_AMGM",
+  "source": {
+    "build_delivery.py": "14e4f0ddf6ee47ca554bce77958bd489a964489975e8a4eb9806d0d4404c2ccb",
+    "runtime.py": "a2fd81e9108f176a18ad58d27871fb7600b0da89269ab828e7a0c0e7d73031cd",
+    "check_local.py": "8c8d2788bcb8f5cf00a471a6acc71548b9dc8caee7e09e3d73a252037eeec287",
+    "heads12.py": "745442032f5ec17b01c2924e87d191f725a30c957de8bedaab2a7f0c37423cfe",
+    "check_heads12.py": "e244e98625200ed9162111a2cb3e98e91feb89029ecad565486e8536b72c3f13",
+    "evaluation.py": "f4a3446ad91103b20461489f4385a065fbd65f099217447bf119d50845f3278e",
+    "synthetic.py": "9405b1a10557dd4ad9a664fbb05e634a490facfcf007dd64e28e864c2cdb00db",
+    "module.py": "0ec7835e9b8cedbb34ff5ec4b8207bb1de609ca3861310faa50fbac44054851b",
+    "operations.py": "fb1e54a1a8dc155856ab250ec4177c57a2c82c981cd697da88e82fc29ac8330e",
+    "bootstrap.py": "7d40b223d2ceadd92f5d17164b3c1f0ff1bc36d77de0700eeffc4cdc6f7f21ca",
+    "validate_delivery.py": "0731fc7d31ea9eec4221935b2d3577fe8f5b9557cd6c64751f6aad4b0fd8ad39",
+    "optimize.py": "268ecde1e9caed55028b3ed54cf600baf708eba5f7982b4babc2d75f48a7d36a",
+    "run.py": "1eaee1b052cfc7914f8d0e848690377d31765969ce0011416bb44a32ec6e8ca1"
+  }
+}

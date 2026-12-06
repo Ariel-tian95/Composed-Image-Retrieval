@@ -1,0 +1,18 @@
+# 理论依据与相关代码来源
+
+本归档以原开题、项目提供论文、旧SOURCES.md/源码审查记录及公开论文/仓库题录为依据。链接用于定位原文，不表示本次重新逐行复现所有外部研究。实际运行代码只直接复用本仓库已有基线、属性模块和缓存；外部机制为独立实现的研究启发。详细原审查commit、文件与许可见 `references/amgm_pre_gpu/SOURCES.md`、`source_audit.json`。
+
+|论文及链接|代码仓库|主要方法与研究启发|本项目实际对应|
+|---|---|---|---|
+|[Learning Transferable Visual Models From Natural Language Supervision (ICML 2021)](https://proceedings.mlr.press/v139/radford21a.html)|[openai/CLIP](https://github.com/openai/CLIP)|图文对比学习共享空间，可用于零样本匹配；没有保证细粒度操作或向量线性可编辑|冻结编码器、全局/局部及属性文本向量；不训练CLIP|
+|[Context-I2W: Mapping Images to Context-Dependent Words for Accurate Zero-Shot Composed Image Retrieval (AAAI 2024)](https://arxiv.org/abs/2309.16137)|[Pter61/context-i2w](https://github.com/Pter61/context-i2w)|根据上下文用IVS旋转选择及VTE跨注意力聚合，映射上下文相关伪词|原模型完整保留；`model/model.py`，历史IVS路线与当前后置AMGM|
+|[iSEARLE: Improving Textual Inversion for Zero-Shot Composed Image Retrieval](https://arxiv.org/abs/2405.02951)|[miccunifi/SEARLE](https://github.com/miccunifi/SEARLE)|通过文本反演实现无需目标任务标注三元组的组合检索；与伪词方法比较|开题背景参考，不是AMGM实际调用或复现来源|
+|[Fine-grained Textual Inversion Network for Zero-Shot Composed Image Retrieval (SIGIR 2024)](https://doi.org/10.1145/3626772.3657831) / [arXiv](https://arxiv.org/abs/2503.19296)|[iLearn-Lab/SIGIR24-FTI4CIR](https://github.com/iLearn-Lab/SIGIR24-FTI4CIR)|主体及属性伪词、局部聚合、文本语义正则；多粒度信息表示可改善检索|参考`src/i2t_model.py`、`src/MHTransformer.py`、`src/train.py`（原审查记录），独立属性表示与AdamW；没有复现其多伪词训练|
+|[Attention-based Interpretability with Concept Transformers (ICLR 2022)](https://openreview.net/forum?id=kAa9eDS0RdO)|[IBM/concept_transformer](https://github.com/IBM/concept_transformer)|人类可理解概念与注意力，可用解释监督约束|`ctc/ctc.py`、`ctc/ctc_model.py`启发属性命名Query和干预；未使用区域/概念真值监督，不能宣称已获得忠实解释|
+|[Soft Filtering: Guiding Zero-shot Composed Image Retrieval with Prescriptive and Proscriptive Constraints (AAAI 2026 Workshop; 2025预印本)](https://arxiv.org/abs/2512.20781)|[jjungyujin/SoFT](https://github.com/jjungyujin/SoFT)|多模态LLM提取必须包含/排除的约束，再对候选评分|`constraints.py`、`scoring.py`双向约束、规则独立实现；当前无LLM实际调用|
+|[Duplex Rewards Optimization for Test-Time Composed Image Retrieval (AAAI 2026)](https://ojs.aaai.org/index.php/AAAI/article/view/38369)|[HaoliangZhou/TT-RLDR](https://github.com/HaoliangZhou/TT-RLDR)|测试时候选采样与双重奖励、反馈优化；奖励质量及稳定性重要|原审查`methods/reward.py`、`methods/base.py`；AMGM只借鉴逐查询优化/恢复，使用属性教师KL，不复现其强化学习或更新原模型|
+|[Self-guided Semantic Inspection for Zero-Shot Composed Image Retrieval (CVPR 2026)](https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_Self-guided_Semantic_Inspection_for_Zero-Shot_Composed_Image_Retrieval_CVPR_2026_paper.html)|[Orange1999/DiffComp](https://github.com/Orange1999/DiffComp)|训练对齐图文与推理差异，CSS语义super-patch、PSM短语遮蔽、DAC差异融合；局部表示与融合方式影响结果|论文启发早期引导与局部信息诊断；原审查未取得完整作者实现，本轮未实现CSS/PSM/DAC|
+|[An Efficient Post-hoc Framework for Reducing Task Discrepancy of Text Encoders for Composed Image Retrieval (ICCV 2025)](https://openaccess.thecvf.com/content/ICCV2025/html/Byun_An_Efficient_Post-hoc_Framework_for_Reducing_Task_Discrepancy_of_Text_ICCV_2025_paper.html)|[jaeseokbyun/RTD](https://github.com/jaeseokbyun/RTD)|纯文本任务训练增强组合语义，文本任务与原CLIP对齐有差异|参考训练任务及困难负样本，未微调文本编码器|
+|[FashionIQ: A New Dataset Towards Retrieving Images by Natural Language Feedback (CVPR 2021)](https://github.com/XiaoxiaoGuo/fashion-iq)|[XiaoxiaoGuo/fashion-iq](https://github.com/XiaoxiaoGuo/fashion-iq)|服装自然语言修改检索基准|实际验证集与图库，不作训练三元组监督|
+
+KL散度、余弦相似度、残差融合、AdamW、hinge损失是常用数学/优化工具；本项目的具体教师分布、有界属性方向及门控由实际代码决定，不应把整个AMGM归因给任何一篇论文。FTI4CIR与ConceptTransformer提供独立属性表示及概念引导启发，SoFT提供双向约束启发，TT-RLDR提供测试时优化启发。E6为组员独立实验报告。未许可的外部源码没有作为新算法直接复制；保留上游许可证和已有来源记录。

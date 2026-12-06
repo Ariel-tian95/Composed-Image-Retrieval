@@ -53,3 +53,11 @@ python -B experiments/attribute_guidance/build_delivery.py --destination local_a
 ## E6接口边界
 
 当前memberA仅有基线脚本，没有取得E6实际局部匹配实现；本地限定项目/交付目录中也未发现E6源码，不从描述伪造方法I/J。后续E6须提供 query_id、gallery_ids完整顺序、完整图库分数及方向/尺度、参考图排除规则、编码器/裁剪和局部特征来源。当前AMGM输出归一化768维query、逐操作残差和注意力；不要将E6三带裁剪向量冒充ViT的256个Patch，联合评分需新冻结协议。
+
+## 2026-12-06 真实实验归档
+
+[archive/2026-12-06/README.md](archive/2026-12-06/README.md) 是 AMGM 在 Kaggle 上实际研发与检索实验的归档入口：真实 Shirt 6346 图库、94 条开发查询、64 条独立验证、17 套开发配置，原样保留逐查询名次/注意力证据、自动汇总文件、源码字节快照与 SHA256 校验和。
+
+本目录的 [METHOD.md](METHOD.md)、[EXPERIMENT_REPORT.md](EXPERIMENT_REPORT.md)、[VALIDATION.md](VALIDATION.md) 是开发阶段记录，其中“尚无真实检索成绩”指当时状态。当前真实 Shirt 实验已完成，但未证明 AMGM 能稳定提升检索；独立 64 条验证未见显著改善，负向结果与失败原因见归档的 `RESULTS.md`。
+
+归档中的组员 E6 报告（`references/team_E6_report.md`）是另一项研究，其成绩不能混为 AMGM 的结果。

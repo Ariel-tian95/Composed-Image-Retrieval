@@ -1,0 +1,22 @@
+﻿split,variant,status,phases,reason
+development,original,complete,"regression32,multi_shirt",
+development,alpha_002,complete,"regression32,multi_shirt",
+development,alpha_004,complete,"regression32,multi_shirt",
+development,alpha_012,complete,"regression32,multi_shirt",
+development,anchor_1,complete,"regression32,multi_shirt",
+development,anchor_01,complete,"regression32,multi_shirt",
+development,anchor_0,complete,"regression32,multi_shirt",
+development,lr_001,complete,"regression32,multi_shirt",
+development,steps_10,complete,"regression32,multi_shirt",
+development,feedback_5,complete,"regression32,multi_shirt",
+development,fixed_control,complete,"regression32,multi_shirt",
+development,full768,complete,"regression32,multi_shirt",
+development,margin_005,complete,"regression32,multi_shirt",
+development,dedup,complete,"regression32,multi_shirt",
+development,source_fill,complete,"regression32,multi_shirt",
+development,balanced_combo,complete,"regression32,multi_shirt",
+development,semantic_combo,complete,"regression32,multi_shirt",
+independent64,original,complete,independent64,
+independent64,alpha_002,complete,independent64,
+multi_dress,all,skipped_missing_images,,"{'required': 3817, 'missing': 3817, 'missing_examples': ['B0007WIZYE', 'B0009T5VWY', 'B0009T8KS6', 'B0009VT6MI', 'B000AY2892', 'B000AYI3L4', 'B000BL6VJM', 'B000EC58G0', 'B000FCY9XM', 'B000FD3W3O', 'B000J4DX9M', 'B000JL47FE', 'B000LY7NC8', 'B000MWSM6A', 'B000NB1FAU', 'B000PUGW8O', 'B000QSGNOI', 'B000R362L6', 'B000RDGHN4', 'B000RL3V58']}"
+multi_toptee,all,skipped_missing_images,,"{'required': 5373, 'missing': 5252, 'missing_examples': ['B0000DZQD6', 'B00018A704', 'B00018A7Y0', 'B0001TOK8S', 'B0001TOLG4', 'B0001TOS2Q', 'B0001TOZRO', 'B0001TP406', 'B0001TPEPG', 'B0001W1KSI', 'B0002H75H2', 'B0002NZC58', 'B0002SJ448', 'B00065XUBU', 'B00066ZPNA', 'B0006UZHZM', 'B0007MVXES', 'B00081PZ3I', 'B000831PT4', 'B0009GAOYC']}"

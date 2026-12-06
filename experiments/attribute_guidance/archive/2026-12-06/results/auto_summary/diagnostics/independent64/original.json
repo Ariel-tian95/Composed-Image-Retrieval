@@ -1,0 +1,15 @@
+{
+  "n": 64,
+  "valid_query_count": 62,
+  "repeated_ops": 37,
+  "inferred_sources": 0,
+  "mean_feedback_coverage": 0.9559375000000001,
+  "updated_count": 62,
+  "skipped_count": 2,
+  "reverted_count": 0,
+  "operation_zero_all_steps_count": 59,
+  "gradient_diagnostic_n": 62,
+  "E_G_identical_order_count": 13,
+  "E_D_identical_order_count": 11,
+  "E_F_identical_order_count": 10
+}

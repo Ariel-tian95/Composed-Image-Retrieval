@@ -1,0 +1,638 @@
+{
+  "date": "2026-12-06",
+  "remote_base": "05da83da1b2ed37dd28f4c6912d5b38e157dfa0a",
+  "remote_lf_blob_hashes_verified": {
+    "operations.py": "a907500f3f9e18e93f6e5bf7ec10658904f0561a",
+    "optimize.py": "57eed7a6534213d589a91679a3cc1b20cc0159b9",
+    "run.py": "f783cbf4443946ef735ed894b506e3c980fc4753",
+    "module.py": "deb9df9dc93916919e8b5b58ff2bf6abbbb01281",
+    "runtime.py": "e081cfbaa5acff7ddbf209505345e41e4ebc683b",
+    "evaluation.py": "69b92b847435dff07824f3c84aafff76dcdb35ff",
+    "synthetic.py": "9ac0c2b689547f99925bb86789fd48dfec4eac8d"
+  },
+  "exact_kaggle_source_manifest_matches": [
+    "experiments/attribute_guidance/asset_audit.json",
+    "experiments/attribute_guidance/bootstrap.py",
+    "experiments/attribute_guidance/build_delivery.py",
+    "experiments/attribute_guidance/check_heads12.py",
+    "experiments/attribute_guidance/check_local.py",
+    "experiments/attribute_guidance/evaluation.py",
+    "experiments/attribute_guidance/heads12.py",
+    "experiments/attribute_guidance/module.py",
+    "experiments/attribute_guidance/operations.py",
+    "experiments/attribute_guidance/optimize.py",
+    "experiments/attribute_guidance/paper_audit.json",
+    "experiments/attribute_guidance/run.py",
+    "experiments/attribute_guidance/runtime.py",
+    "experiments/attribute_guidance/source_audit.json",
+    "experiments/attribute_guidance/synthetic.py",
+    "experiments/attribute_guidance/validate_delivery.py",
+    "experiments/attribute_guidance/configs/default.json",
+    "experiments/attribute_guidance/configs/manual_operations_example.json",
+    "experiments/attribute_guidance/results/delivery_initial_failure.json",
+    "experiments/attribute_guidance/results/heads12.json",
+    "experiments/attribute_guidance/results/local_contract.json",
+    "experiments/attribute_guidance/results/parameter_counts.json",
+    "experiments/attribute_guidance/results/process_memory_sample.json",
+    "experiments/attribute_guidance/results/synthetic.json",
+    "experiments/attribute_guidance/tests/test_guidance.py",
+    "experiments/attribute_guidance/tests/test_runtime.py"
+  ],
+  "overlays_changed_paths": {
+    "dedup": [
+      "experiments/attribute_guidance/operations.py"
+    ],
+    "margin_005": [
+      "experiments/attribute_guidance/optimize.py"
+    ],
+    "source_fill": [
+      "experiments/attribute_guidance/operations.py"
+    ],
+    "semantic_combo": [
+      "experiments/attribute_guidance/operations.py",
+      "experiments/attribute_guidance/optimize.py"
+    ]
+  },
+  "recomputed_metric_rows": 95,
+  "summary_rows_checked": [
+    {
+      "split": "development",
+      "variant": "original",
+      "method": "A",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "original",
+      "method": "D",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "original",
+      "method": "E",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "original",
+      "method": "F",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "original",
+      "method": "G",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "alpha_002",
+      "method": "A",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "alpha_002",
+      "method": "D",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "alpha_002",
+      "method": "E",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "alpha_002",
+      "method": "F",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "alpha_002",
+      "method": "G",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "alpha_004",
+      "method": "A",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "alpha_004",
+      "method": "D",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "alpha_004",
+      "method": "E",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "alpha_004",
+      "method": "F",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "alpha_004",
+      "method": "G",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "alpha_012",
+      "method": "A",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "alpha_012",
+      "method": "D",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "alpha_012",
+      "method": "E",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "alpha_012",
+      "method": "F",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "alpha_012",
+      "method": "G",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "anchor_1",
+      "method": "A",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "anchor_1",
+      "method": "D",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "anchor_1",
+      "method": "E",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "anchor_1",
+      "method": "F",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "anchor_1",
+      "method": "G",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "anchor_01",
+      "method": "A",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "anchor_01",
+      "method": "D",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "anchor_01",
+      "method": "E",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "anchor_01",
+      "method": "F",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "anchor_01",
+      "method": "G",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "anchor_0",
+      "method": "A",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "anchor_0",
+      "method": "D",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "anchor_0",
+      "method": "E",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "anchor_0",
+      "method": "F",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "anchor_0",
+      "method": "G",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "lr_001",
+      "method": "A",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "lr_001",
+      "method": "D",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "lr_001",
+      "method": "E",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "lr_001",
+      "method": "F",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "lr_001",
+      "method": "G",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "steps_10",
+      "method": "A",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "steps_10",
+      "method": "D",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "steps_10",
+      "method": "E",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "steps_10",
+      "method": "F",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "steps_10",
+      "method": "G",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "feedback_5",
+      "method": "A",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "feedback_5",
+      "method": "D",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "feedback_5",
+      "method": "E",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "feedback_5",
+      "method": "F",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "feedback_5",
+      "method": "G",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "fixed_control",
+      "method": "A",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "fixed_control",
+      "method": "D",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "fixed_control",
+      "method": "E",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "fixed_control",
+      "method": "F",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "fixed_control",
+      "method": "G",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "full768",
+      "method": "A",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "full768",
+      "method": "D",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "full768",
+      "method": "E",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "full768",
+      "method": "F",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "full768",
+      "method": "G",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "margin_005",
+      "method": "A",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "margin_005",
+      "method": "D",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "margin_005",
+      "method": "E",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "margin_005",
+      "method": "F",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "margin_005",
+      "method": "G",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "dedup",
+      "method": "A",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "dedup",
+      "method": "D",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "dedup",
+      "method": "E",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "dedup",
+      "method": "F",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "dedup",
+      "method": "G",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "source_fill",
+      "method": "A",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "source_fill",
+      "method": "D",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "source_fill",
+      "method": "E",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "source_fill",
+      "method": "F",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "source_fill",
+      "method": "G",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "balanced_combo",
+      "method": "A",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "balanced_combo",
+      "method": "D",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "balanced_combo",
+      "method": "E",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "balanced_combo",
+      "method": "F",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "balanced_combo",
+      "method": "G",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "semantic_combo",
+      "method": "A",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "semantic_combo",
+      "method": "D",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "semantic_combo",
+      "method": "E",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "semantic_combo",
+      "method": "F",
+      "n": 94
+    },
+    {
+      "split": "development",
+      "variant": "semantic_combo",
+      "method": "G",
+      "n": 94
+    },
+    {
+      "split": "independent64",
+      "variant": "original",
+      "method": "A",
+      "n": 64
+    },
+    {
+      "split": "independent64",
+      "variant": "original",
+      "method": "D",
+      "n": 64
+    },
+    {
+      "split": "independent64",
+      "variant": "original",
+      "method": "E",
+      "n": 64
+    },
+    {
+      "split": "independent64",
+      "variant": "original",
+      "method": "F",
+      "n": 64
+    },
+    {
+      "split": "independent64",
+      "variant": "original",
+      "method": "G",
+      "n": 64
+    },
+    {
+      "split": "independent64",
+      "variant": "alpha_002",
+      "method": "A",
+      "n": 64
+    },
+    {
+      "split": "independent64",
+      "variant": "alpha_002",
+      "method": "D",
+      "n": 64
+    },
+    {
+      "split": "independent64",
+      "variant": "alpha_002",
+      "method": "E",
+      "n": 64
+    },
+    {
+      "split": "independent64",
+      "variant": "alpha_002",
+      "method": "F",
+      "n": 64
+    },
+    {
+      "split": "independent64",
+      "variant": "alpha_002",
+      "method": "G",
+      "n": 64
+    }
+  ],
+  "source_script_syntax": "AST passed",
+  "gpu_rerun": false,
+  "live_notebook_exported": false,
+  "original_archive_sha256": {
+    "amgm-analysis.zip": "cc9b710b136a7e71ce9ff0b109236a4ee60f2f380ec48054b1b51e86b306c238",
+    "amgm-auto-summary.zip": "62b259a386abe770a1b086a1c5262bf25141b5cde51c7ae000ff6f6fbf845a53",
+    "amgm-auto-full.zip": "15030fdeda28b8e31fc8c21fbcb037eb99b2a566bb462a5856924a2448027439",
+    "amgm-features.zip": "33fc08c0c328941b8a86e62d2fdb7f4f5fd965a76b97447ce07924340acc1849"
+  }
+}

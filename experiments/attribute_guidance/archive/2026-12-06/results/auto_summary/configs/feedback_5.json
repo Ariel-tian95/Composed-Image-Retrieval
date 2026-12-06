@@ -1,0 +1,30 @@
+{
+  "seed": 20261206,
+  "model": {
+    "dim": 768,
+    "hidden": 64,
+    "alpha": 0.08,
+    "max_residual": 1.0
+  },
+  "optimization": {
+    "steps": 3,
+    "lr": 0.0001,
+    "weight_decay": 0.0,
+    "grad_clip": 0.1,
+    "temperature": 0.07,
+    "feedback_strength": 5.0,
+    "min_candidates": 5,
+    "operation_weight": 0.1,
+    "feedback_weight": 1.0,
+    "anchor_weight": 10.0,
+    "max_drift": 0.15
+  },
+  "groups": [
+    "A",
+    "D",
+    "E",
+    "F",
+    "G"
+  ],
+  "protocol": "episodic TTA only; target-free teacher; original parameters frozen"
+}

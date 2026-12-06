@@ -1,0 +1,10 @@
+{
+  "total": 49158,
+  "trainable": 49158,
+  "names": {
+    "operation_gain": 4,
+    "local_gain": 1,
+    "global_gain": 1,
+    "semantic_projection.weight": 49152
+  }
+}

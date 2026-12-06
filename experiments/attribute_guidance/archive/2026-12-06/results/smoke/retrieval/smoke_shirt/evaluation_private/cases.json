@@ -1,0 +1,152 @@
+[
+  {
+    "query_id": "shirt-val-01895",
+    "method": "A",
+    "text": "a photo of <|replace|> , is black with white lettering and is black with white writing",
+    "reference_id": "B001G0D1TA",
+    "target_id": "B008DXKT9S",
+    "top5": [
+      "B004NBGJYI",
+      "B004VSE9CM",
+      "B004ZITRGQ",
+      "B001PCBN9O",
+      "B005CTFBAI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01895",
+    "method": "D",
+    "text": "a photo of <|replace|> , is black with white lettering and is black with white writing",
+    "reference_id": "B001G0D1TA",
+    "target_id": "B008DXKT9S",
+    "top5": [
+      "B004NBGJYI",
+      "B004VSE9CM",
+      "B004ZITRGQ",
+      "B001PCBN9O",
+      "B00580L0YC"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01895",
+    "method": "E",
+    "text": "a photo of <|replace|> , is black with white lettering and is black with white writing",
+    "reference_id": "B001G0D1TA",
+    "target_id": "B008DXKT9S",
+    "top5": [
+      "B004NBGJYI",
+      "B004VSE9CM",
+      "B004ZITRGQ",
+      "B001PCBN9O",
+      "B00580L0YC"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01895",
+    "method": "F",
+    "text": "a photo of <|replace|> , is black with white lettering and is black with white writing",
+    "reference_id": "B001G0D1TA",
+    "target_id": "B008DXKT9S",
+    "top5": [
+      "B004NBGJYI",
+      "B004VSE9CM",
+      "B004ZITRGQ",
+      "B001PCBN9O",
+      "B00580L0YC"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01895",
+    "method": "G",
+    "text": "a photo of <|replace|> , is black with white lettering and is black with white writing",
+    "reference_id": "B001G0D1TA",
+    "target_id": "B008DXKT9S",
+    "top5": [
+      "B004NBGJYI",
+      "B004VSE9CM",
+      "B004ZITRGQ",
+      "B001PCBN9O",
+      "B00580L0YC"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00863",
+    "method": "A",
+    "text": "a photo of <|replace|> , is black and white with a cow on it and The shirt is black with a cows face.",
+    "reference_id": "B0077UO9PS",
+    "target_id": "B0077SXLPO",
+    "top5": [
+      "B0077SXLPO",
+      "B000BTMG0C",
+      "B000NCVT3M",
+      "B0064YDCWO",
+      "B00BEU3YAI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00863",
+    "method": "D",
+    "text": "a photo of <|replace|> , is black and white with a cow on it and The shirt is black with a cows face.",
+    "reference_id": "B0077UO9PS",
+    "target_id": "B0077SXLPO",
+    "top5": [
+      "B0077SXLPO",
+      "B000BTMG0C",
+      "B0064YDCWO",
+      "B000NCVT3M",
+      "B00BEU3YAI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00863",
+    "method": "E",
+    "text": "a photo of <|replace|> , is black and white with a cow on it and The shirt is black with a cows face.",
+    "reference_id": "B0077UO9PS",
+    "target_id": "B0077SXLPO",
+    "top5": [
+      "B0077SXLPO",
+      "B000BTMG0C",
+      "B0064YDCWO",
+      "B000NCVT3M",
+      "B00BEU3YAI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00863",
+    "method": "F",
+    "text": "a photo of <|replace|> , is black and white with a cow on it and The shirt is black with a cows face.",
+    "reference_id": "B0077UO9PS",
+    "target_id": "B0077SXLPO",
+    "top5": [
+      "B0077SXLPO",
+      "B000BTMG0C",
+      "B0064YDCWO",
+      "B000NCVT3M",
+      "B00BEU3YAI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00863",
+    "method": "G",
+    "text": "a photo of <|replace|> , is black and white with a cow on it and The shirt is black with a cows face.",
+    "reference_id": "B0077UO9PS",
+    "target_id": "B0077SXLPO",
+    "top5": [
+      "B0077SXLPO",
+      "B000BTMG0C",
+      "B0064YDCWO",
+      "B000NCVT3M",
+      "B00BEU3YAI"
+    ],
+    "human_satisfied": null
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "regression32": {
+    "required": 6346,
+    "missing": 0,
+    "missing_examples": []
+  },
+  "multi_shirt": {
+    "required": 6346,
+    "missing": 0,
+    "missing_examples": []
+  },
+  "independent64": {
+    "required": 6346,
+    "missing": 0,
+    "missing_examples": []
+  },
+  "multi_dress": {
+    "required": 3817,
+    "missing": 3817,
+    "missing_examples": [
+      "B0007WIZYE",
+      "B0009T5VWY",
+      "B0009T8KS6",
+      "B0009VT6MI",
+      "B000AY2892",
+      "B000AYI3L4",
+      "B000BL6VJM",
+      "B000EC58G0",
+      "B000FCY9XM",
+      "B000FD3W3O",
+      "B000J4DX9M",
+      "B000JL47FE",
+      "B000LY7NC8",
+      "B000MWSM6A",
+      "B000NB1FAU",
+      "B000PUGW8O",
+      "B000QSGNOI",
+      "B000R362L6",
+      "B000RDGHN4",
+      "B000RL3V58"
+    ]
+  },
+  "multi_toptee": {
+    "required": 5373,
+    "missing": 5252,
+    "missing_examples": [
+      "B0000DZQD6",
+      "B00018A704",
+      "B00018A7Y0",
+      "B0001TOK8S",
+      "B0001TOLG4",
+      "B0001TOS2Q",
+      "B0001TOZRO",
+      "B0001TP406",
+      "B0001TPEPG",
+      "B0001W1KSI",
+      "B0002H75H2",
+      "B0002NZC58",
+      "B0002SJ448",
+      "B00065XUBU",
+      "B00066ZPNA",
+      "B0006UZHZM",
+      "B0007MVXES",
+      "B00081PZ3I",
+      "B000831PT4",
+      "B0009GAOYC"
+    ]
+  }
+}

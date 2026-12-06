@@ -1,0 +1,4802 @@
+[
+  {
+    "query_id": "shirt-val-01895",
+    "method": "A",
+    "text": "a photo of <|replace|> , is black with white lettering and is black with white writing",
+    "reference_id": "B001G0D1TA",
+    "target_id": "B008DXKT9S",
+    "top5": [
+      "B004NBGJYI",
+      "B004VSE9CM",
+      "B004ZITRGQ",
+      "B001PCBN9O",
+      "B005CTFBAI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01895",
+    "method": "D",
+    "text": "a photo of <|replace|> , is black with white lettering and is black with white writing",
+    "reference_id": "B001G0D1TA",
+    "target_id": "B008DXKT9S",
+    "top5": [
+      "B004NBGJYI",
+      "B004VSE9CM",
+      "B004ZITRGQ",
+      "B001PCBN9O",
+      "B00580L0YC"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01895",
+    "method": "E",
+    "text": "a photo of <|replace|> , is black with white lettering and is black with white writing",
+    "reference_id": "B001G0D1TA",
+    "target_id": "B008DXKT9S",
+    "top5": [
+      "B004NBGJYI",
+      "B004VSE9CM",
+      "B004ZITRGQ",
+      "B001PCBN9O",
+      "B00580L0YC"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01895",
+    "method": "F",
+    "text": "a photo of <|replace|> , is black with white lettering and is black with white writing",
+    "reference_id": "B001G0D1TA",
+    "target_id": "B008DXKT9S",
+    "top5": [
+      "B004NBGJYI",
+      "B004VSE9CM",
+      "B004ZITRGQ",
+      "B001PCBN9O",
+      "B00580L0YC"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01895",
+    "method": "G",
+    "text": "a photo of <|replace|> , is black with white lettering and is black with white writing",
+    "reference_id": "B001G0D1TA",
+    "target_id": "B008DXKT9S",
+    "top5": [
+      "B004NBGJYI",
+      "B004VSE9CM",
+      "B004ZITRGQ",
+      "B001PCBN9O",
+      "B00580L0YC"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00863",
+    "method": "A",
+    "text": "a photo of <|replace|> , is black and white with a cow on it and The shirt is black with a cows face.",
+    "reference_id": "B0077UO9PS",
+    "target_id": "B0077SXLPO",
+    "top5": [
+      "B0077SXLPO",
+      "B000BTMG0C",
+      "B000NCVT3M",
+      "B0064YDCWO",
+      "B00BEU3YAI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00863",
+    "method": "D",
+    "text": "a photo of <|replace|> , is black and white with a cow on it and The shirt is black with a cows face.",
+    "reference_id": "B0077UO9PS",
+    "target_id": "B0077SXLPO",
+    "top5": [
+      "B0077SXLPO",
+      "B000BTMG0C",
+      "B0064YDCWO",
+      "B000NCVT3M",
+      "B00BEU3YAI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00863",
+    "method": "E",
+    "text": "a photo of <|replace|> , is black and white with a cow on it and The shirt is black with a cows face.",
+    "reference_id": "B0077UO9PS",
+    "target_id": "B0077SXLPO",
+    "top5": [
+      "B0077SXLPO",
+      "B000BTMG0C",
+      "B0064YDCWO",
+      "B000NCVT3M",
+      "B00BEU3YAI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00863",
+    "method": "F",
+    "text": "a photo of <|replace|> , is black and white with a cow on it and The shirt is black with a cows face.",
+    "reference_id": "B0077UO9PS",
+    "target_id": "B0077SXLPO",
+    "top5": [
+      "B0077SXLPO",
+      "B000BTMG0C",
+      "B0064YDCWO",
+      "B000NCVT3M",
+      "B00BEU3YAI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00863",
+    "method": "G",
+    "text": "a photo of <|replace|> , is black and white with a cow on it and The shirt is black with a cows face.",
+    "reference_id": "B0077UO9PS",
+    "target_id": "B0077SXLPO",
+    "top5": [
+      "B0077SXLPO",
+      "B000BTMG0C",
+      "B0064YDCWO",
+      "B000NCVT3M",
+      "B00BEU3YAI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00085",
+    "method": "A",
+    "text": "a photo of <|replace|> , is a black tshirt with falling in reverse and is a black T shirt with a blonde girl on it",
+    "reference_id": "B0045KCG7Q",
+    "target_id": "B006JPU6JA",
+    "top5": [
+      "B006JPU6JA",
+      "B00CJLMHKO",
+      "B002QH4BLO",
+      "B00C1LSHL0",
+      "B008A04VL6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00085",
+    "method": "D",
+    "text": "a photo of <|replace|> , is a black tshirt with falling in reverse and is a black T shirt with a blonde girl on it",
+    "reference_id": "B0045KCG7Q",
+    "target_id": "B006JPU6JA",
+    "top5": [
+      "B006JPU6JA",
+      "B00CJLMHKO",
+      "B002QH4BLO",
+      "B00C1LSHL0",
+      "B008A04VL6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00085",
+    "method": "E",
+    "text": "a photo of <|replace|> , is a black tshirt with falling in reverse and is a black T shirt with a blonde girl on it",
+    "reference_id": "B0045KCG7Q",
+    "target_id": "B006JPU6JA",
+    "top5": [
+      "B006JPU6JA",
+      "B00CJLMHKO",
+      "B002QH4BLO",
+      "B00C1LSHL0",
+      "B008A04VL6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00085",
+    "method": "F",
+    "text": "a photo of <|replace|> , is a black tshirt with falling in reverse and is a black T shirt with a blonde girl on it",
+    "reference_id": "B0045KCG7Q",
+    "target_id": "B006JPU6JA",
+    "top5": [
+      "B006JPU6JA",
+      "B00CJLMHKO",
+      "B002QH4BLO",
+      "B00C1LSHL0",
+      "B008A04VL6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00085",
+    "method": "G",
+    "text": "a photo of <|replace|> , is a black tshirt with falling in reverse and is a black T shirt with a blonde girl on it",
+    "reference_id": "B0045KCG7Q",
+    "target_id": "B006JPU6JA",
+    "top5": [
+      "B006JPU6JA",
+      "B00CJLMHKO",
+      "B002QH4BLO",
+      "B00C1LSHL0",
+      "B008A04VL6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01690",
+    "method": "A",
+    "text": "a photo of <|replace|> , is more colorful and is red colored with a clock in center",
+    "reference_id": "B00B7679FU",
+    "target_id": "B009BHF8XW",
+    "top5": [
+      "B009BHF8XW",
+      "B006BJ9X6G",
+      "B0015GOC66",
+      "B00C8660N0",
+      "B007FBL1ZA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01690",
+    "method": "D",
+    "text": "a photo of <|replace|> , is more colorful and is red colored with a clock in center",
+    "reference_id": "B00B7679FU",
+    "target_id": "B009BHF8XW",
+    "top5": [
+      "B009BHF8XW",
+      "B006BJ9X6G",
+      "B0015GOC66",
+      "B00C8660N0",
+      "B007FBL1ZA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01690",
+    "method": "E",
+    "text": "a photo of <|replace|> , is more colorful and is red colored with a clock in center",
+    "reference_id": "B00B7679FU",
+    "target_id": "B009BHF8XW",
+    "top5": [
+      "B009BHF8XW",
+      "B006BJ9X6G",
+      "B0015GOC66",
+      "B00C8660N0",
+      "B007FBL1ZA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01690",
+    "method": "F",
+    "text": "a photo of <|replace|> , is more colorful and is red colored with a clock in center",
+    "reference_id": "B00B7679FU",
+    "target_id": "B009BHF8XW",
+    "top5": [
+      "B009BHF8XW",
+      "B006BJ9X6G",
+      "B0015GOC66",
+      "B00C8660N0",
+      "B007FBL1ZA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01690",
+    "method": "G",
+    "text": "a photo of <|replace|> , is more colorful and is red colored with a clock in center",
+    "reference_id": "B00B7679FU",
+    "target_id": "B009BHF8XW",
+    "top5": [
+      "B009BHF8XW",
+      "B006BJ9X6G",
+      "B0015GOC66",
+      "B00C8660N0",
+      "B007FBL1ZA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00850",
+    "method": "A",
+    "text": "a photo of <|replace|> , has larger text and and more animated and has a gun",
+    "reference_id": "B005XS00E0",
+    "target_id": "B007XT82VU",
+    "top5": [
+      "B009R75PMU",
+      "B006PFYVAO",
+      "B00BN3RDDA",
+      "B0035MGPW2",
+      "B003UKCZBE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00850",
+    "method": "D",
+    "text": "a photo of <|replace|> , has larger text and and more animated and has a gun",
+    "reference_id": "B005XS00E0",
+    "target_id": "B007XT82VU",
+    "top5": [
+      "B009R75PMU",
+      "B006PFYVAO",
+      "B00BN3RDDA",
+      "B0035MGPW2",
+      "B003UKCZBE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00850",
+    "method": "E",
+    "text": "a photo of <|replace|> , has larger text and and more animated and has a gun",
+    "reference_id": "B005XS00E0",
+    "target_id": "B007XT82VU",
+    "top5": [
+      "B009R75PMU",
+      "B006PFYVAO",
+      "B00BN3RDDA",
+      "B0035MGPW2",
+      "B003UKCZBE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00850",
+    "method": "F",
+    "text": "a photo of <|replace|> , has larger text and and more animated and has a gun",
+    "reference_id": "B005XS00E0",
+    "target_id": "B007XT82VU",
+    "top5": [
+      "B009R75PMU",
+      "B006PFYVAO",
+      "B00BN3RDDA",
+      "B0035MGPW2",
+      "B003UKCZBE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00850",
+    "method": "G",
+    "text": "a photo of <|replace|> , has larger text and and more animated and has a gun",
+    "reference_id": "B005XS00E0",
+    "target_id": "B007XT82VU",
+    "top5": [
+      "B009R75PMU",
+      "B006PFYVAO",
+      "B00BN3RDDA",
+      "B0035MGPW2",
+      "B003UKCZBE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01231",
+    "method": "A",
+    "text": "a photo of <|replace|> , is darker and has shorter sleeves and The shirt is black and tan.",
+    "reference_id": "B00493VVOS",
+    "target_id": "B00F6FD5UG",
+    "top5": [
+      "B004BJQ9AG",
+      "B006X23XXK",
+      "9828378779",
+      "B004ZC7Z7A",
+      "B004ZC7YKI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01231",
+    "method": "D",
+    "text": "a photo of <|replace|> , is darker and has shorter sleeves and The shirt is black and tan.",
+    "reference_id": "B00493VVOS",
+    "target_id": "B00F6FD5UG",
+    "top5": [
+      "B004BJQ9AG",
+      "9828378779",
+      "B0059BG2SE",
+      "B006X23XXK",
+      "B004ZC7Z7A"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01231",
+    "method": "E",
+    "text": "a photo of <|replace|> , is darker and has shorter sleeves and The shirt is black and tan.",
+    "reference_id": "B00493VVOS",
+    "target_id": "B00F6FD5UG",
+    "top5": [
+      "B004BJQ9AG",
+      "9828378779",
+      "B0059BG2SE",
+      "B006X23XXK",
+      "B004ZC7Z7A"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01231",
+    "method": "F",
+    "text": "a photo of <|replace|> , is darker and has shorter sleeves and The shirt is black and tan.",
+    "reference_id": "B00493VVOS",
+    "target_id": "B00F6FD5UG",
+    "top5": [
+      "B004BJQ9AG",
+      "9828378779",
+      "B0059BG2SE",
+      "B006X23XXK",
+      "B004ZC7Z7A"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01231",
+    "method": "G",
+    "text": "a photo of <|replace|> , is darker and has shorter sleeves and The shirt is black and tan.",
+    "reference_id": "B00493VVOS",
+    "target_id": "B00F6FD5UG",
+    "top5": [
+      "B004BJQ9AG",
+      "9828378779",
+      "B0059BG2SE",
+      "B006X23XXK",
+      "B004ZC7Z7A"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01181",
+    "method": "A",
+    "text": "a photo of <|replace|> , solid black shirt with green and is more colorful and more solid",
+    "reference_id": "B0041FZUL4",
+    "target_id": "B00C45IEES",
+    "top5": [
+      "B0083WQ3MQ",
+      "B002FTNYVQ",
+      "B00A7UC02E",
+      "B004D99N4S",
+      "B00817551I"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01181",
+    "method": "D",
+    "text": "a photo of <|replace|> , solid black shirt with green and is more colorful and more solid",
+    "reference_id": "B0041FZUL4",
+    "target_id": "B00C45IEES",
+    "top5": [
+      "B0083WQ3MQ",
+      "B002FTNYVQ",
+      "B00A7UC02E",
+      "B004D99N4S",
+      "B00817551I"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01181",
+    "method": "E",
+    "text": "a photo of <|replace|> , solid black shirt with green and is more colorful and more solid",
+    "reference_id": "B0041FZUL4",
+    "target_id": "B00C45IEES",
+    "top5": [
+      "B0083WQ3MQ",
+      "B002FTNYVQ",
+      "B00A7UC02E",
+      "B004D99N4S",
+      "B00817551I"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01181",
+    "method": "F",
+    "text": "a photo of <|replace|> , solid black shirt with green and is more colorful and more solid",
+    "reference_id": "B0041FZUL4",
+    "target_id": "B00C45IEES",
+    "top5": [
+      "B0083WQ3MQ",
+      "B002FTNYVQ",
+      "B00A7UC02E",
+      "B004D99N4S",
+      "B00817551I"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01181",
+    "method": "G",
+    "text": "a photo of <|replace|> , solid black shirt with green and is more colorful and more solid",
+    "reference_id": "B0041FZUL4",
+    "target_id": "B00C45IEES",
+    "top5": [
+      "B0083WQ3MQ",
+      "B002FTNYVQ",
+      "B00A7UC02E",
+      "B004D99N4S",
+      "B00817551I"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01432",
+    "method": "A",
+    "text": "a photo of <|replace|> , Is white and Is white",
+    "reference_id": "B00DI9YY8O",
+    "target_id": "B00CFPGOH6",
+    "top5": [
+      "B00920Y8YI",
+      "B00C865IWY",
+      "B00DD1J4S2",
+      "B008AVN2AQ",
+      "B0079K3IAS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01432",
+    "method": "D",
+    "text": "a photo of <|replace|> , Is white and Is white",
+    "reference_id": "B00DI9YY8O",
+    "target_id": "B00CFPGOH6",
+    "top5": [
+      "B00920Y8YI",
+      "B00C865IWY",
+      "B008AVN2AQ",
+      "B00DD1J4S2",
+      "B005W7XKTO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01432",
+    "method": "E",
+    "text": "a photo of <|replace|> , Is white and Is white",
+    "reference_id": "B00DI9YY8O",
+    "target_id": "B00CFPGOH6",
+    "top5": [
+      "B00920Y8YI",
+      "B00C865IWY",
+      "B008AVN2AQ",
+      "B00DD1J4S2",
+      "B005W7XKTO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01432",
+    "method": "F",
+    "text": "a photo of <|replace|> , Is white and Is white",
+    "reference_id": "B00DI9YY8O",
+    "target_id": "B00CFPGOH6",
+    "top5": [
+      "B00920Y8YI",
+      "B00C865IWY",
+      "B008AVN2AQ",
+      "B00DD1J4S2",
+      "B005W7XKTO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01432",
+    "method": "G",
+    "text": "a photo of <|replace|> , Is white and Is white",
+    "reference_id": "B00DI9YY8O",
+    "target_id": "B00CFPGOH6",
+    "top5": [
+      "B00920Y8YI",
+      "B00C865IWY",
+      "B008AVN2AQ",
+      "B00DD1J4S2",
+      "B005W7XKTO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01411",
+    "method": "A",
+    "text": "a photo of <|replace|> , has longer sleeves and buttons down the front and is a brown shirt",
+    "reference_id": "B008EYOK2S",
+    "target_id": "B00GINTLRQ",
+    "top5": [
+      "B00700XVVS",
+      "B00EW46JWS",
+      "B000EJM6X6",
+      "B0031U0W72",
+      "B009ZOJL1Q"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01411",
+    "method": "D",
+    "text": "a photo of <|replace|> , has longer sleeves and buttons down the front and is a brown shirt",
+    "reference_id": "B008EYOK2S",
+    "target_id": "B00GINTLRQ",
+    "top5": [
+      "B00700XVVS",
+      "B000EJM6X6",
+      "B00EW46JWS",
+      "B0031U0W72",
+      "B009ZOJL1Q"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01411",
+    "method": "E",
+    "text": "a photo of <|replace|> , has longer sleeves and buttons down the front and is a brown shirt",
+    "reference_id": "B008EYOK2S",
+    "target_id": "B00GINTLRQ",
+    "top5": [
+      "B00700XVVS",
+      "B000EJM6X6",
+      "B00EW46JWS",
+      "B0031U0W72",
+      "B009ZOJL1Q"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01411",
+    "method": "F",
+    "text": "a photo of <|replace|> , has longer sleeves and buttons down the front and is a brown shirt",
+    "reference_id": "B008EYOK2S",
+    "target_id": "B00GINTLRQ",
+    "top5": [
+      "B00700XVVS",
+      "B000EJM6X6",
+      "B00EW46JWS",
+      "B0031U0W72",
+      "B009ZOJL1Q"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01411",
+    "method": "G",
+    "text": "a photo of <|replace|> , has longer sleeves and buttons down the front and is a brown shirt",
+    "reference_id": "B008EYOK2S",
+    "target_id": "B00GINTLRQ",
+    "top5": [
+      "B00700XVVS",
+      "B000EJM6X6",
+      "B00EW46JWS",
+      "B0031U0W72",
+      "B009ZOJL1Q"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00039",
+    "method": "A",
+    "text": "a photo of <|replace|> , is a t-shirt with writing and is purple with white designs",
+    "reference_id": "B0059A4A5C",
+    "target_id": "B004BGYQPO",
+    "top5": [
+      "B00AO7K6TE",
+      "B004JHP10E",
+      "B003XEFOQK",
+      "B003ARBGJ4",
+      "B004MPQHYW"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00039",
+    "method": "D",
+    "text": "a photo of <|replace|> , is a t-shirt with writing and is purple with white designs",
+    "reference_id": "B0059A4A5C",
+    "target_id": "B004BGYQPO",
+    "top5": [
+      "B004JHP10E",
+      "B00AO7K6TE",
+      "B003XEFOQK",
+      "B008NAGF26",
+      "B00GMD8X26"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00039",
+    "method": "E",
+    "text": "a photo of <|replace|> , is a t-shirt with writing and is purple with white designs",
+    "reference_id": "B0059A4A5C",
+    "target_id": "B004BGYQPO",
+    "top5": [
+      "B004JHP10E",
+      "B00AO7K6TE",
+      "B003XEFOQK",
+      "B008NAGF26",
+      "B00GMD8X26"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00039",
+    "method": "F",
+    "text": "a photo of <|replace|> , is a t-shirt with writing and is purple with white designs",
+    "reference_id": "B0059A4A5C",
+    "target_id": "B004BGYQPO",
+    "top5": [
+      "B00AO7K6TE",
+      "B004JHP10E",
+      "B003XEFOQK",
+      "B008NAGF26",
+      "B00GMD8X26"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00039",
+    "method": "G",
+    "text": "a photo of <|replace|> , is a t-shirt with writing and is purple with white designs",
+    "reference_id": "B0059A4A5C",
+    "target_id": "B004BGYQPO",
+    "top5": [
+      "B004JHP10E",
+      "B00AO7K6TE",
+      "B003XEFOQK",
+      "B008NAGF26",
+      "B00GMD8X26"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01909",
+    "method": "A",
+    "text": "a photo of <|replace|> , is more simple and is blue in color with text",
+    "reference_id": "B0090UWAVI",
+    "target_id": "B0099RQYTQ",
+    "top5": [
+      "B002KH8IBE",
+      "B003VAN5M6",
+      "B005NJWXTE",
+      "B00FV0FKXQ",
+      "B006BZ8690"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01909",
+    "method": "D",
+    "text": "a photo of <|replace|> , is more simple and is blue in color with text",
+    "reference_id": "B0090UWAVI",
+    "target_id": "B0099RQYTQ",
+    "top5": [
+      "B002KH8IBE",
+      "B003VAN5M6",
+      "B005NJWXTE",
+      "B00FV0FKXQ",
+      "B0072ZCRLQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01909",
+    "method": "E",
+    "text": "a photo of <|replace|> , is more simple and is blue in color with text",
+    "reference_id": "B0090UWAVI",
+    "target_id": "B0099RQYTQ",
+    "top5": [
+      "B002KH8IBE",
+      "B003VAN5M6",
+      "B005NJWXTE",
+      "B00FV0FKXQ",
+      "B0072ZCRLQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01909",
+    "method": "F",
+    "text": "a photo of <|replace|> , is more simple and is blue in color with text",
+    "reference_id": "B0090UWAVI",
+    "target_id": "B0099RQYTQ",
+    "top5": [
+      "B002KH8IBE",
+      "B003VAN5M6",
+      "B005NJWXTE",
+      "B00FV0FKXQ",
+      "B0072ZCRLQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01909",
+    "method": "G",
+    "text": "a photo of <|replace|> , is more simple and is blue in color with text",
+    "reference_id": "B0090UWAVI",
+    "target_id": "B0099RQYTQ",
+    "top5": [
+      "B002KH8IBE",
+      "B003VAN5M6",
+      "B005NJWXTE",
+      "B00FV0FKXQ",
+      "B0072ZCRLQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01458",
+    "method": "A",
+    "text": "a photo of <|replace|> , is shorter and is similar but grey.",
+    "reference_id": "B0002NZ11I",
+    "target_id": "B001086JAQ",
+    "top5": [
+      "B000E9WBOK",
+      "B004L6FM0W",
+      "B0012NBP4O",
+      "B001L0ZVIE",
+      "B005TDPITQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01458",
+    "method": "D",
+    "text": "a photo of <|replace|> , is shorter and is similar but grey.",
+    "reference_id": "B0002NZ11I",
+    "target_id": "B001086JAQ",
+    "top5": [
+      "B000E9WBOK",
+      "B004L6FM0W",
+      "B0012NBP4O",
+      "B001L0ZVIE",
+      "B005TDPITQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01458",
+    "method": "E",
+    "text": "a photo of <|replace|> , is shorter and is similar but grey.",
+    "reference_id": "B0002NZ11I",
+    "target_id": "B001086JAQ",
+    "top5": [
+      "B000E9WBOK",
+      "B004L6FM0W",
+      "B0012NBP4O",
+      "B001L0ZVIE",
+      "B005TDPITQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01458",
+    "method": "F",
+    "text": "a photo of <|replace|> , is shorter and is similar but grey.",
+    "reference_id": "B0002NZ11I",
+    "target_id": "B001086JAQ",
+    "top5": [
+      "B000E9WBOK",
+      "B004L6FM0W",
+      "B0012NBP4O",
+      "B001L0ZVIE",
+      "B005TDPITQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01458",
+    "method": "G",
+    "text": "a photo of <|replace|> , is shorter and is similar but grey.",
+    "reference_id": "B0002NZ11I",
+    "target_id": "B001086JAQ",
+    "top5": [
+      "B000E9WBOK",
+      "B004L6FM0W",
+      "B0012NBP4O",
+      "B001L0ZVIE",
+      "B005TDPITQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01802",
+    "method": "A",
+    "text": "a photo of <|replace|> , Is black with Papa Smurf on front and is black with smurf logo",
+    "reference_id": "B005XIGH92",
+    "target_id": "B005XIGOL8",
+    "top5": [
+      "B005OCBLLG",
+      "B005XIGOL8",
+      "B0070O1PLC",
+      "B001WNQO68",
+      "B002V0EUJ4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01802",
+    "method": "D",
+    "text": "a photo of <|replace|> , Is black with Papa Smurf on front and is black with smurf logo",
+    "reference_id": "B005XIGH92",
+    "target_id": "B005XIGOL8",
+    "top5": [
+      "B005OCBLLG",
+      "B005XIGOL8",
+      "B001WNQO68",
+      "B0070O1PLC",
+      "B002V0EUJ4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01802",
+    "method": "E",
+    "text": "a photo of <|replace|> , Is black with Papa Smurf on front and is black with smurf logo",
+    "reference_id": "B005XIGH92",
+    "target_id": "B005XIGOL8",
+    "top5": [
+      "B005OCBLLG",
+      "B005XIGOL8",
+      "B001WNQO68",
+      "B0070O1PLC",
+      "B002V0EUJ4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01802",
+    "method": "F",
+    "text": "a photo of <|replace|> , Is black with Papa Smurf on front and is black with smurf logo",
+    "reference_id": "B005XIGH92",
+    "target_id": "B005XIGOL8",
+    "top5": [
+      "B005OCBLLG",
+      "B005XIGOL8",
+      "B001WNQO68",
+      "B0070O1PLC",
+      "B002V0EUJ4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01802",
+    "method": "G",
+    "text": "a photo of <|replace|> , Is black with Papa Smurf on front and is black with smurf logo",
+    "reference_id": "B005XIGH92",
+    "target_id": "B005XIGOL8",
+    "top5": [
+      "B005OCBLLG",
+      "B005XIGOL8",
+      "B001WNQO68",
+      "B0070O1PLC",
+      "B002V0EUJ4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00198",
+    "method": "A",
+    "text": "a photo of <|replace|> , is a solid green color and is blue in color",
+    "reference_id": "B007CBS7OG",
+    "target_id": "B004SWYOZI",
+    "top5": [
+      "B004OYVAIY",
+      "B001KLJJNM",
+      "B007VQG410",
+      "B0002NZ11I",
+      "B002GP7QNQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00198",
+    "method": "D",
+    "text": "a photo of <|replace|> , is a solid green color and is blue in color",
+    "reference_id": "B007CBS7OG",
+    "target_id": "B004SWYOZI",
+    "top5": [
+      "B004OYVAIY",
+      "B001KLJJNM",
+      "B007VQG410",
+      "B0002NZ11I",
+      "B002GP7QNQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00198",
+    "method": "E",
+    "text": "a photo of <|replace|> , is a solid green color and is blue in color",
+    "reference_id": "B007CBS7OG",
+    "target_id": "B004SWYOZI",
+    "top5": [
+      "B004OYVAIY",
+      "B001KLJJNM",
+      "B007VQG410",
+      "B0002NZ11I",
+      "B002GP7QNQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00198",
+    "method": "F",
+    "text": "a photo of <|replace|> , is a solid green color and is blue in color",
+    "reference_id": "B007CBS7OG",
+    "target_id": "B004SWYOZI",
+    "top5": [
+      "B004OYVAIY",
+      "B001KLJJNM",
+      "B007VQG410",
+      "B0002NZ11I",
+      "B002GP7QNQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00198",
+    "method": "G",
+    "text": "a photo of <|replace|> , is a solid green color and is blue in color",
+    "reference_id": "B007CBS7OG",
+    "target_id": "B004SWYOZI",
+    "top5": [
+      "B004OYVAIY",
+      "B001KLJJNM",
+      "B007VQG410",
+      "B0002NZ11I",
+      "B002GP7QNQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01414",
+    "method": "A",
+    "text": "a photo of <|replace|> , is brighter in color and has short sleeves and has shorter sleeves and is blue",
+    "reference_id": "B009W2ETIQ",
+    "target_id": "B005NH73N2",
+    "top5": [
+      "B002KH8IBE",
+      "B005FGIKHY",
+      "B008Y24H1E",
+      "B008P4ZQMU",
+      "B000VYQY0A"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01414",
+    "method": "D",
+    "text": "a photo of <|replace|> , is brighter in color and has short sleeves and has shorter sleeves and is blue",
+    "reference_id": "B009W2ETIQ",
+    "target_id": "B005NH73N2",
+    "top5": [
+      "B002KH8IBE",
+      "B005FGIKHY",
+      "B008Y24H1E",
+      "B008P4ZQMU",
+      "B000VYQY0A"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01414",
+    "method": "E",
+    "text": "a photo of <|replace|> , is brighter in color and has short sleeves and has shorter sleeves and is blue",
+    "reference_id": "B009W2ETIQ",
+    "target_id": "B005NH73N2",
+    "top5": [
+      "B002KH8IBE",
+      "B005FGIKHY",
+      "B008Y24H1E",
+      "B008P4ZQMU",
+      "B000VYQY0A"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01414",
+    "method": "F",
+    "text": "a photo of <|replace|> , is brighter in color and has short sleeves and has shorter sleeves and is blue",
+    "reference_id": "B009W2ETIQ",
+    "target_id": "B005NH73N2",
+    "top5": [
+      "B002KH8IBE",
+      "B005FGIKHY",
+      "B008Y24H1E",
+      "B008P4ZQMU",
+      "B000VYQY0A"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01414",
+    "method": "G",
+    "text": "a photo of <|replace|> , is brighter in color and has short sleeves and has shorter sleeves and is blue",
+    "reference_id": "B009W2ETIQ",
+    "target_id": "B005NH73N2",
+    "top5": [
+      "B002KH8IBE",
+      "B005FGIKHY",
+      "B008Y24H1E",
+      "B008P4ZQMU",
+      "B000VYQY0A"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00195",
+    "method": "A",
+    "text": "a photo of <|replace|> , is more black and is black and plain",
+    "reference_id": "B007WMC41C",
+    "target_id": "B00BXRE5UU",
+    "top5": [
+      "B00E084TH8",
+      "B007WI0SL4",
+      "B00BXRE5UU",
+      "B004L6PSCO",
+      "B004QOHIBA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00195",
+    "method": "D",
+    "text": "a photo of <|replace|> , is more black and is black and plain",
+    "reference_id": "B007WMC41C",
+    "target_id": "B00BXRE5UU",
+    "top5": [
+      "B00E084TH8",
+      "B007WI0SL4",
+      "B00BXRE5UU",
+      "B004L6PSCO",
+      "B004QOHIBA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00195",
+    "method": "E",
+    "text": "a photo of <|replace|> , is more black and is black and plain",
+    "reference_id": "B007WMC41C",
+    "target_id": "B00BXRE5UU",
+    "top5": [
+      "B00E084TH8",
+      "B007WI0SL4",
+      "B00BXRE5UU",
+      "B004L6PSCO",
+      "B004QOHIBA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00195",
+    "method": "F",
+    "text": "a photo of <|replace|> , is more black and is black and plain",
+    "reference_id": "B007WMC41C",
+    "target_id": "B00BXRE5UU",
+    "top5": [
+      "B00E084TH8",
+      "B007WI0SL4",
+      "B00BXRE5UU",
+      "B004L6PSCO",
+      "B004QOHIBA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00195",
+    "method": "G",
+    "text": "a photo of <|replace|> , is more black and is black and plain",
+    "reference_id": "B007WMC41C",
+    "target_id": "B00BXRE5UU",
+    "top5": [
+      "B00E084TH8",
+      "B007WI0SL4",
+      "B00BXRE5UU",
+      "B004L6PSCO",
+      "B004QOHIBA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00781",
+    "method": "A",
+    "text": "a photo of <|replace|> , is bolder and has flames that don't reach the top of the shirt",
+    "reference_id": "B005OQ0QDG",
+    "target_id": "B00A6VKWEW",
+    "top5": [
+      "B00A6VKWEW",
+      "B0017MXLL0",
+      "B000J4VW2W",
+      "B000IZTDRI",
+      "B0043FQTKS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00781",
+    "method": "D",
+    "text": "a photo of <|replace|> , is bolder and has flames that don't reach the top of the shirt",
+    "reference_id": "B005OQ0QDG",
+    "target_id": "B00A6VKWEW",
+    "top5": [
+      "B00A6VKWEW",
+      "B0017MXLL0",
+      "B000J4VW2W",
+      "B000IZTDRI",
+      "B0043FQTKS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00781",
+    "method": "E",
+    "text": "a photo of <|replace|> , is bolder and has flames that don't reach the top of the shirt",
+    "reference_id": "B005OQ0QDG",
+    "target_id": "B00A6VKWEW",
+    "top5": [
+      "B00A6VKWEW",
+      "B0017MXLL0",
+      "B000J4VW2W",
+      "B000IZTDRI",
+      "B0043FQTKS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00781",
+    "method": "F",
+    "text": "a photo of <|replace|> , is bolder and has flames that don't reach the top of the shirt",
+    "reference_id": "B005OQ0QDG",
+    "target_id": "B00A6VKWEW",
+    "top5": [
+      "B00A6VKWEW",
+      "B0017MXLL0",
+      "B000J4VW2W",
+      "B000IZTDRI",
+      "B0043FQTKS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00781",
+    "method": "G",
+    "text": "a photo of <|replace|> , is bolder and has flames that don't reach the top of the shirt",
+    "reference_id": "B005OQ0QDG",
+    "target_id": "B00A6VKWEW",
+    "top5": [
+      "B00A6VKWEW",
+      "B0017MXLL0",
+      "B000J4VW2W",
+      "B000IZTDRI",
+      "B0043FQTKS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00131",
+    "method": "A",
+    "text": "a photo of <|replace|> , has brighter colors in it and has different graphics",
+    "reference_id": "B003H3B9ZM",
+    "target_id": "B00CTSBLU4",
+    "top5": [
+      "B0012YEDJC",
+      "B001WNQO68",
+      "B00A1W3NB0",
+      "B00C2ZDU62",
+      "B000VCIX2O"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00131",
+    "method": "D",
+    "text": "a photo of <|replace|> , has brighter colors in it and has different graphics",
+    "reference_id": "B003H3B9ZM",
+    "target_id": "B00CTSBLU4",
+    "top5": [
+      "B0012YEDJC",
+      "B001WNQO68",
+      "B00A1W3NB0",
+      "B00C2ZDU62",
+      "B000VCIX2O"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00131",
+    "method": "E",
+    "text": "a photo of <|replace|> , has brighter colors in it and has different graphics",
+    "reference_id": "B003H3B9ZM",
+    "target_id": "B00CTSBLU4",
+    "top5": [
+      "B0012YEDJC",
+      "B001WNQO68",
+      "B00A1W3NB0",
+      "B00C2ZDU62",
+      "B000VCIX2O"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00131",
+    "method": "F",
+    "text": "a photo of <|replace|> , has brighter colors in it and has different graphics",
+    "reference_id": "B003H3B9ZM",
+    "target_id": "B00CTSBLU4",
+    "top5": [
+      "B0012YEDJC",
+      "B001WNQO68",
+      "B00A1W3NB0",
+      "B00C2ZDU62",
+      "B000VCIX2O"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00131",
+    "method": "G",
+    "text": "a photo of <|replace|> , has brighter colors in it and has different graphics",
+    "reference_id": "B003H3B9ZM",
+    "target_id": "B00CTSBLU4",
+    "top5": [
+      "B0012YEDJC",
+      "B001WNQO68",
+      "B00A1W3NB0",
+      "B00C2ZDU62",
+      "B000VCIX2O"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01405",
+    "method": "A",
+    "text": "a photo of <|replace|> , is blue and Is blue",
+    "reference_id": "B007DJ7XOC",
+    "target_id": "B004LK9GZ0",
+    "top5": [
+      "B002KH8IBE",
+      "B002WM7FEI",
+      "B00B0ZBOTA",
+      "B0045SVGJC",
+      "B00997MHV0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01405",
+    "method": "D",
+    "text": "a photo of <|replace|> , is blue and Is blue",
+    "reference_id": "B007DJ7XOC",
+    "target_id": "B004LK9GZ0",
+    "top5": [
+      "B002KH8IBE",
+      "B00B0ZBOTA",
+      "B002WM7FEI",
+      "B0045SVGJC",
+      "B00AKOIQDE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01405",
+    "method": "E",
+    "text": "a photo of <|replace|> , is blue and Is blue",
+    "reference_id": "B007DJ7XOC",
+    "target_id": "B004LK9GZ0",
+    "top5": [
+      "B002KH8IBE",
+      "B00B0ZBOTA",
+      "B002WM7FEI",
+      "B0045SVGJC",
+      "B00AKOIQDE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01405",
+    "method": "F",
+    "text": "a photo of <|replace|> , is blue and Is blue",
+    "reference_id": "B007DJ7XOC",
+    "target_id": "B004LK9GZ0",
+    "top5": [
+      "B002KH8IBE",
+      "B00B0ZBOTA",
+      "B002WM7FEI",
+      "B0045SVGJC",
+      "B00AKOIQDE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01405",
+    "method": "G",
+    "text": "a photo of <|replace|> , is blue and Is blue",
+    "reference_id": "B007DJ7XOC",
+    "target_id": "B004LK9GZ0",
+    "top5": [
+      "B002KH8IBE",
+      "B00B0ZBOTA",
+      "B002WM7FEI",
+      "B0045SVGJC",
+      "B00AKOIQDE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00614",
+    "method": "A",
+    "text": "a photo of <|replace|> , is darker and is darker blue",
+    "reference_id": "B002EQ9C8O",
+    "target_id": "B002KGFNS6",
+    "top5": [
+      "B00CC3WCLI",
+      "B00AKOIQDE",
+      "B000CREPIY",
+      "B00E1HXBHM",
+      "B001UFZIJ2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00614",
+    "method": "D",
+    "text": "a photo of <|replace|> , is darker and is darker blue",
+    "reference_id": "B002EQ9C8O",
+    "target_id": "B002KGFNS6",
+    "top5": [
+      "B00CC3WCLI",
+      "B00AKOIQDE",
+      "B000CREPIY",
+      "B00E1HXBHM",
+      "B001UFZIJ2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00614",
+    "method": "E",
+    "text": "a photo of <|replace|> , is darker and is darker blue",
+    "reference_id": "B002EQ9C8O",
+    "target_id": "B002KGFNS6",
+    "top5": [
+      "B00CC3WCLI",
+      "B00AKOIQDE",
+      "B000CREPIY",
+      "B00E1HXBHM",
+      "B001UFZIJ2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00614",
+    "method": "F",
+    "text": "a photo of <|replace|> , is darker and is darker blue",
+    "reference_id": "B002EQ9C8O",
+    "target_id": "B002KGFNS6",
+    "top5": [
+      "B00CC3WCLI",
+      "B00AKOIQDE",
+      "B000CREPIY",
+      "B00E1HXBHM",
+      "B001UFZIJ2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00614",
+    "method": "G",
+    "text": "a photo of <|replace|> , is darker and is darker blue",
+    "reference_id": "B002EQ9C8O",
+    "target_id": "B002KGFNS6",
+    "top5": [
+      "B00CC3WCLI",
+      "B00AKOIQDE",
+      "B000CREPIY",
+      "B00E1HXBHM",
+      "B001UFZIJ2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00401",
+    "method": "A",
+    "text": "a photo of <|replace|> , is blue with a cool logo and is more blue with a different graphic",
+    "reference_id": "B000PNTVAC",
+    "target_id": "B000VT8W7S",
+    "top5": [
+      "B00BHA7IBG",
+      "B001TB6OR2",
+      "B00GISBRL4",
+      "B0079K0YBO",
+      "B006QNB1M6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00401",
+    "method": "D",
+    "text": "a photo of <|replace|> , is blue with a cool logo and is more blue with a different graphic",
+    "reference_id": "B000PNTVAC",
+    "target_id": "B000VT8W7S",
+    "top5": [
+      "B00BHA7IBG",
+      "B001TB6OR2",
+      "B00GISBRL4",
+      "B0079K0YBO",
+      "B006QNB1M6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00401",
+    "method": "E",
+    "text": "a photo of <|replace|> , is blue with a cool logo and is more blue with a different graphic",
+    "reference_id": "B000PNTVAC",
+    "target_id": "B000VT8W7S",
+    "top5": [
+      "B00BHA7IBG",
+      "B001TB6OR2",
+      "B00GISBRL4",
+      "B0079K0YBO",
+      "B006QNB1M6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00401",
+    "method": "F",
+    "text": "a photo of <|replace|> , is blue with a cool logo and is more blue with a different graphic",
+    "reference_id": "B000PNTVAC",
+    "target_id": "B000VT8W7S",
+    "top5": [
+      "B00BHA7IBG",
+      "B001TB6OR2",
+      "B00GISBRL4",
+      "B0079K0YBO",
+      "B006QNB1M6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00401",
+    "method": "G",
+    "text": "a photo of <|replace|> , is blue with a cool logo and is more blue with a different graphic",
+    "reference_id": "B000PNTVAC",
+    "target_id": "B000VT8W7S",
+    "top5": [
+      "B00BHA7IBG",
+      "B001TB6OR2",
+      "B00GISBRL4",
+      "B0079K0YBO",
+      "B006QNB1M6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00427",
+    "method": "A",
+    "text": "a photo of <|replace|> , is black with iamge and is black with short sleeves",
+    "reference_id": "B007VHEYAM",
+    "target_id": "B009P73OCK",
+    "top5": [
+      "B0051UW60Q",
+      "B00CIZI8Y0",
+      "B00435371W",
+      "B003QD1Q3I",
+      "B004ZC7Z7A"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00427",
+    "method": "D",
+    "text": "a photo of <|replace|> , is black with iamge and is black with short sleeves",
+    "reference_id": "B007VHEYAM",
+    "target_id": "B009P73OCK",
+    "top5": [
+      "B0051UW60Q",
+      "B00CIZI8Y0",
+      "B003QD1Q3I",
+      "B00435371W",
+      "B004ZC7Z7A"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00427",
+    "method": "E",
+    "text": "a photo of <|replace|> , is black with iamge and is black with short sleeves",
+    "reference_id": "B007VHEYAM",
+    "target_id": "B009P73OCK",
+    "top5": [
+      "B0051UW60Q",
+      "B00CIZI8Y0",
+      "B003QD1Q3I",
+      "B00435371W",
+      "B004ZC7Z7A"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00427",
+    "method": "F",
+    "text": "a photo of <|replace|> , is black with iamge and is black with short sleeves",
+    "reference_id": "B007VHEYAM",
+    "target_id": "B009P73OCK",
+    "top5": [
+      "B0051UW60Q",
+      "B00CIZI8Y0",
+      "B003QD1Q3I",
+      "B00435371W",
+      "B004ZC7Z7A"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00427",
+    "method": "G",
+    "text": "a photo of <|replace|> , is black with iamge and is black with short sleeves",
+    "reference_id": "B007VHEYAM",
+    "target_id": "B009P73OCK",
+    "top5": [
+      "B0051UW60Q",
+      "B00CIZI8Y0",
+      "B003QD1Q3I",
+      "B00435371W",
+      "B004ZC7Z7A"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01570",
+    "method": "A",
+    "text": "a photo of <|replace|> , is darker in color and is shorter",
+    "reference_id": "B00BLL7CB2",
+    "target_id": "B004EDHI0Y",
+    "top5": [
+      "B005XIFIRO",
+      "B007SJE6RE",
+      "B008XFM6OW",
+      "B005XIGCYW",
+      "B000FFB8D8"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01570",
+    "method": "D",
+    "text": "a photo of <|replace|> , is darker in color and is shorter",
+    "reference_id": "B00BLL7CB2",
+    "target_id": "B004EDHI0Y",
+    "top5": [
+      "B005XIFIRO",
+      "B007SJE6RE",
+      "B008XFM6OW",
+      "B005XIGCYW",
+      "B000FFB8D8"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01570",
+    "method": "E",
+    "text": "a photo of <|replace|> , is darker in color and is shorter",
+    "reference_id": "B00BLL7CB2",
+    "target_id": "B004EDHI0Y",
+    "top5": [
+      "B005XIFIRO",
+      "B007SJE6RE",
+      "B008XFM6OW",
+      "B005XIGCYW",
+      "B000FFB8D8"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01570",
+    "method": "F",
+    "text": "a photo of <|replace|> , is darker in color and is shorter",
+    "reference_id": "B00BLL7CB2",
+    "target_id": "B004EDHI0Y",
+    "top5": [
+      "B005XIFIRO",
+      "B007SJE6RE",
+      "B008XFM6OW",
+      "B005XIGCYW",
+      "B000FFB8D8"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01570",
+    "method": "G",
+    "text": "a photo of <|replace|> , is darker in color and is shorter",
+    "reference_id": "B00BLL7CB2",
+    "target_id": "B004EDHI0Y",
+    "top5": [
+      "B005XIFIRO",
+      "B007SJE6RE",
+      "B008XFM6OW",
+      "B005XIGCYW",
+      "B000FFB8D8"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00057",
+    "method": "A",
+    "text": "a photo of <|replace|> , is gray and is grey and white printed shirt",
+    "reference_id": "B004BO6CXA",
+    "target_id": "B003I7CZ8C",
+    "top5": [
+      "B00AQFAWU2",
+      "B008JVJI00",
+      "B0072HYUT6",
+      "B008M7S6VI",
+      "B004VG7H4G"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00057",
+    "method": "D",
+    "text": "a photo of <|replace|> , is gray and is grey and white printed shirt",
+    "reference_id": "B004BO6CXA",
+    "target_id": "B003I7CZ8C",
+    "top5": [
+      "B00AQFAWU2",
+      "B008JVJI00",
+      "B0072HYUT6",
+      "B004VG7H4G",
+      "B008M7S6VI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00057",
+    "method": "E",
+    "text": "a photo of <|replace|> , is gray and is grey and white printed shirt",
+    "reference_id": "B004BO6CXA",
+    "target_id": "B003I7CZ8C",
+    "top5": [
+      "B00AQFAWU2",
+      "B008JVJI00",
+      "B0072HYUT6",
+      "B004VG7H4G",
+      "B008M7S6VI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00057",
+    "method": "F",
+    "text": "a photo of <|replace|> , is gray and is grey and white printed shirt",
+    "reference_id": "B004BO6CXA",
+    "target_id": "B003I7CZ8C",
+    "top5": [
+      "B00AQFAWU2",
+      "B008JVJI00",
+      "B0072HYUT6",
+      "B004VG7H4G",
+      "B008M7S6VI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00057",
+    "method": "G",
+    "text": "a photo of <|replace|> , is gray and is grey and white printed shirt",
+    "reference_id": "B004BO6CXA",
+    "target_id": "B003I7CZ8C",
+    "top5": [
+      "B00AQFAWU2",
+      "B008JVJI00",
+      "B0072HYUT6",
+      "B004VG7H4G",
+      "B008M7S6VI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00166",
+    "method": "A",
+    "text": "a photo of <|replace|> , is darker and Is light grey with a black pattern",
+    "reference_id": "B0048KPWFG",
+    "target_id": "B00D6KCEI2",
+    "top5": [
+      "B00AQFAWU2",
+      "B001KOUGCW",
+      "B005YUZ678",
+      "B008JVJI00",
+      "B00256FLCO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00166",
+    "method": "D",
+    "text": "a photo of <|replace|> , is darker and Is light grey with a black pattern",
+    "reference_id": "B0048KPWFG",
+    "target_id": "B00D6KCEI2",
+    "top5": [
+      "B00AQFAWU2",
+      "B005YUZ678",
+      "B001KOUGCW",
+      "B00256FLCO",
+      "B008JVJI00"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00166",
+    "method": "E",
+    "text": "a photo of <|replace|> , is darker and Is light grey with a black pattern",
+    "reference_id": "B0048KPWFG",
+    "target_id": "B00D6KCEI2",
+    "top5": [
+      "B00AQFAWU2",
+      "B005YUZ678",
+      "B001KOUGCW",
+      "B00256FLCO",
+      "B008JVJI00"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00166",
+    "method": "F",
+    "text": "a photo of <|replace|> , is darker and Is light grey with a black pattern",
+    "reference_id": "B0048KPWFG",
+    "target_id": "B00D6KCEI2",
+    "top5": [
+      "B00AQFAWU2",
+      "B005YUZ678",
+      "B001KOUGCW",
+      "B00256FLCO",
+      "B008JVJI00"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00166",
+    "method": "G",
+    "text": "a photo of <|replace|> , is darker and Is light grey with a black pattern",
+    "reference_id": "B0048KPWFG",
+    "target_id": "B00D6KCEI2",
+    "top5": [
+      "B00AQFAWU2",
+      "B005YUZ678",
+      "B001KOUGCW",
+      "B00256FLCO",
+      "B008JVJI00"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00397",
+    "method": "A",
+    "text": "a photo of <|replace|> , has palm tree patterns and more pattern and less bright",
+    "reference_id": "B00AOJG2QS",
+    "target_id": "B0014480CG",
+    "top5": [
+      "B002XRG71E",
+      "B0045SVGJC",
+      "B0052VR07I",
+      "B005AJ1Q7M",
+      "B007JCOML0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00397",
+    "method": "D",
+    "text": "a photo of <|replace|> , has palm tree patterns and more pattern and less bright",
+    "reference_id": "B00AOJG2QS",
+    "target_id": "B0014480CG",
+    "top5": [
+      "B002XRG71E",
+      "B0045SVGJC",
+      "B0052VR07I",
+      "B005AJ1Q7M",
+      "B007JCOML0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00397",
+    "method": "E",
+    "text": "a photo of <|replace|> , has palm tree patterns and more pattern and less bright",
+    "reference_id": "B00AOJG2QS",
+    "target_id": "B0014480CG",
+    "top5": [
+      "B002XRG71E",
+      "B0045SVGJC",
+      "B0052VR07I",
+      "B005AJ1Q7M",
+      "B007JCOML0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00397",
+    "method": "F",
+    "text": "a photo of <|replace|> , has palm tree patterns and more pattern and less bright",
+    "reference_id": "B00AOJG2QS",
+    "target_id": "B0014480CG",
+    "top5": [
+      "B002XRG71E",
+      "B0045SVGJC",
+      "B0052VR07I",
+      "B005AJ1Q7M",
+      "B007JCOML0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00397",
+    "method": "G",
+    "text": "a photo of <|replace|> , has palm tree patterns and more pattern and less bright",
+    "reference_id": "B00AOJG2QS",
+    "target_id": "B0014480CG",
+    "top5": [
+      "B002XRG71E",
+      "B0045SVGJC",
+      "B0052VR07I",
+      "B005AJ1Q7M",
+      "B007JCOML0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01395",
+    "method": "A",
+    "text": "a photo of <|replace|> , is more formal and has longer sleeves with plaid",
+    "reference_id": "B004I0C5XI",
+    "target_id": "B00A21JW60",
+    "top5": [
+      "B008YSFKJQ",
+      "B008ZAIEMI",
+      "B004R1RB3M",
+      "B008A5FYBW",
+      "B00A7UC02E"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01395",
+    "method": "D",
+    "text": "a photo of <|replace|> , is more formal and has longer sleeves with plaid",
+    "reference_id": "B004I0C5XI",
+    "target_id": "B00A21JW60",
+    "top5": [
+      "B008YSFKJQ",
+      "B008ZAIEMI",
+      "B004R1RB3M",
+      "B008A5FYBW",
+      "B00A7UC02E"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01395",
+    "method": "E",
+    "text": "a photo of <|replace|> , is more formal and has longer sleeves with plaid",
+    "reference_id": "B004I0C5XI",
+    "target_id": "B00A21JW60",
+    "top5": [
+      "B008YSFKJQ",
+      "B008ZAIEMI",
+      "B004R1RB3M",
+      "B008A5FYBW",
+      "B00A7UC02E"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01395",
+    "method": "F",
+    "text": "a photo of <|replace|> , is more formal and has longer sleeves with plaid",
+    "reference_id": "B004I0C5XI",
+    "target_id": "B00A21JW60",
+    "top5": [
+      "B008YSFKJQ",
+      "B008ZAIEMI",
+      "B004R1RB3M",
+      "B008A5FYBW",
+      "B00A7UC02E"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01395",
+    "method": "G",
+    "text": "a photo of <|replace|> , is more formal and has longer sleeves with plaid",
+    "reference_id": "B004I0C5XI",
+    "target_id": "B00A21JW60",
+    "top5": [
+      "B008YSFKJQ",
+      "B008ZAIEMI",
+      "B004R1RB3M",
+      "B008A5FYBW",
+      "B00A7UC02E"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00846",
+    "method": "A",
+    "text": "a photo of <|replace|> , has more red and has bigger letters",
+    "reference_id": "B00542QOFE",
+    "target_id": "B00347D72Y",
+    "top5": [
+      "B00F6BZOWM",
+      "B009KQ2S5U",
+      "B00AECKNR4",
+      "B005TVEOKW",
+      "B00ABK2LK6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00846",
+    "method": "D",
+    "text": "a photo of <|replace|> , has more red and has bigger letters",
+    "reference_id": "B00542QOFE",
+    "target_id": "B00347D72Y",
+    "top5": [
+      "B00F6BZOWM",
+      "B009KQ2S5U",
+      "B00AECKNR4",
+      "B005TVEOKW",
+      "B00ABK2LK6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00846",
+    "method": "E",
+    "text": "a photo of <|replace|> , has more red and has bigger letters",
+    "reference_id": "B00542QOFE",
+    "target_id": "B00347D72Y",
+    "top5": [
+      "B00F6BZOWM",
+      "B009KQ2S5U",
+      "B00AECKNR4",
+      "B005TVEOKW",
+      "B00ABK2LK6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00846",
+    "method": "F",
+    "text": "a photo of <|replace|> , has more red and has bigger letters",
+    "reference_id": "B00542QOFE",
+    "target_id": "B00347D72Y",
+    "top5": [
+      "B00F6BZOWM",
+      "B009KQ2S5U",
+      "B00AECKNR4",
+      "B005TVEOKW",
+      "B00ABK2LK6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00846",
+    "method": "G",
+    "text": "a photo of <|replace|> , has more red and has bigger letters",
+    "reference_id": "B00542QOFE",
+    "target_id": "B00347D72Y",
+    "top5": [
+      "B00F6BZOWM",
+      "B009KQ2S5U",
+      "B00AECKNR4",
+      "B005TVEOKW",
+      "B00ABK2LK6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01206",
+    "method": "A",
+    "text": "a photo of <|replace|> , is darker and is more casual",
+    "reference_id": "B00729P2UA",
+    "target_id": "B0036XL7ZA",
+    "top5": [
+      "B00435371W",
+      "B0059BG2SE",
+      "B008473Q20",
+      "B00BIQ1XCE",
+      "B003WEQWDU"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01206",
+    "method": "D",
+    "text": "a photo of <|replace|> , is darker and is more casual",
+    "reference_id": "B00729P2UA",
+    "target_id": "B0036XL7ZA",
+    "top5": [
+      "B00435371W",
+      "B0059BG2SE",
+      "B008473Q20",
+      "B00BIQ1XCE",
+      "B003WEQWDU"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01206",
+    "method": "E",
+    "text": "a photo of <|replace|> , is darker and is more casual",
+    "reference_id": "B00729P2UA",
+    "target_id": "B0036XL7ZA",
+    "top5": [
+      "B00435371W",
+      "B0059BG2SE",
+      "B008473Q20",
+      "B00BIQ1XCE",
+      "B003WEQWDU"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01206",
+    "method": "F",
+    "text": "a photo of <|replace|> , is darker and is more casual",
+    "reference_id": "B00729P2UA",
+    "target_id": "B0036XL7ZA",
+    "top5": [
+      "B00435371W",
+      "B0059BG2SE",
+      "B008473Q20",
+      "B00BIQ1XCE",
+      "B003WEQWDU"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01206",
+    "method": "G",
+    "text": "a photo of <|replace|> , is darker and is more casual",
+    "reference_id": "B00729P2UA",
+    "target_id": "B0036XL7ZA",
+    "top5": [
+      "B00435371W",
+      "B0059BG2SE",
+      "B008473Q20",
+      "B00BIQ1XCE",
+      "B003WEQWDU"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01709",
+    "method": "A",
+    "text": "a photo of <|replace|> , is more brightly colored and Is more colorful with sleeves.",
+    "reference_id": "B00BJ90X7Q",
+    "target_id": "B001TYLKNM",
+    "top5": [
+      "B00CA33WFU",
+      "B00BZS3HM4",
+      "B006HT2ARE",
+      "B008LT19QG",
+      "B004L6HJK8"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01709",
+    "method": "D",
+    "text": "a photo of <|replace|> , is more brightly colored and Is more colorful with sleeves.",
+    "reference_id": "B00BJ90X7Q",
+    "target_id": "B001TYLKNM",
+    "top5": [
+      "B00CA33WFU",
+      "B00BZS3HM4",
+      "B006HT2ARE",
+      "B008LT19QG",
+      "B004L6HJK8"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01709",
+    "method": "E",
+    "text": "a photo of <|replace|> , is more brightly colored and Is more colorful with sleeves.",
+    "reference_id": "B00BJ90X7Q",
+    "target_id": "B001TYLKNM",
+    "top5": [
+      "B00CA33WFU",
+      "B00BZS3HM4",
+      "B006HT2ARE",
+      "B008LT19QG",
+      "B004L6HJK8"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01709",
+    "method": "F",
+    "text": "a photo of <|replace|> , is more brightly colored and Is more colorful with sleeves.",
+    "reference_id": "B00BJ90X7Q",
+    "target_id": "B001TYLKNM",
+    "top5": [
+      "B00CA33WFU",
+      "B00BZS3HM4",
+      "B006HT2ARE",
+      "B008LT19QG",
+      "B004L6HJK8"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01709",
+    "method": "G",
+    "text": "a photo of <|replace|> , is more brightly colored and Is more colorful with sleeves.",
+    "reference_id": "B00BJ90X7Q",
+    "target_id": "B001TYLKNM",
+    "top5": [
+      "B00CA33WFU",
+      "B00BZS3HM4",
+      "B006HT2ARE",
+      "B008LT19QG",
+      "B004L6HJK8"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01179",
+    "method": "A",
+    "text": "a photo of <|replace|> , is elss formal and This is a black t-shirt with short sleeves.",
+    "reference_id": "B0045Y0YKS",
+    "target_id": "B00D3OTP5Q",
+    "top5": [
+      "B007OX4EK8",
+      "B003ZHH21A",
+      "B0084UXV86",
+      "B004ZC7Z7A",
+      "B004ZC7YKI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01179",
+    "method": "D",
+    "text": "a photo of <|replace|> , is elss formal and This is a black t-shirt with short sleeves.",
+    "reference_id": "B0045Y0YKS",
+    "target_id": "B00D3OTP5Q",
+    "top5": [
+      "B007OX4EK8",
+      "B003ZHH21A",
+      "B0084UXV86",
+      "B004ZC7Z7A",
+      "B004ZC7YKI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01179",
+    "method": "E",
+    "text": "a photo of <|replace|> , is elss formal and This is a black t-shirt with short sleeves.",
+    "reference_id": "B0045Y0YKS",
+    "target_id": "B00D3OTP5Q",
+    "top5": [
+      "B007OX4EK8",
+      "B003ZHH21A",
+      "B0084UXV86",
+      "B004ZC7Z7A",
+      "B004ZC7YKI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01179",
+    "method": "F",
+    "text": "a photo of <|replace|> , is elss formal and This is a black t-shirt with short sleeves.",
+    "reference_id": "B0045Y0YKS",
+    "target_id": "B00D3OTP5Q",
+    "top5": [
+      "B007OX4EK8",
+      "B003ZHH21A",
+      "B0084UXV86",
+      "B004ZC7Z7A",
+      "B004ZC7YKI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01179",
+    "method": "G",
+    "text": "a photo of <|replace|> , is elss formal and This is a black t-shirt with short sleeves.",
+    "reference_id": "B0045Y0YKS",
+    "target_id": "B00D3OTP5Q",
+    "top5": [
+      "B007OX4EK8",
+      "B003ZHH21A",
+      "B0084UXV86",
+      "B004ZC7Z7A",
+      "B004ZC7YKI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01938",
+    "method": "A",
+    "text": "a photo of <|replace|> , is black and grey and is black with white floral patterns",
+    "reference_id": "B00C3TELTM",
+    "target_id": "B00FOR1WUQ",
+    "top5": [
+      "B00FOR1WUQ",
+      "B00B9LZB26",
+      "B004ASDKKA",
+      "B000CEEVXG",
+      "B00398WXHI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01938",
+    "method": "D",
+    "text": "a photo of <|replace|> , is black and grey and is black with white floral patterns",
+    "reference_id": "B00C3TELTM",
+    "target_id": "B00FOR1WUQ",
+    "top5": [
+      "B00B9LZB26",
+      "B00FOR1WUQ",
+      "B004ASDKKA",
+      "B000CEEVXG",
+      "B003ZN7WRS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01938",
+    "method": "E",
+    "text": "a photo of <|replace|> , is black and grey and is black with white floral patterns",
+    "reference_id": "B00C3TELTM",
+    "target_id": "B00FOR1WUQ",
+    "top5": [
+      "B00B9LZB26",
+      "B00FOR1WUQ",
+      "B004ASDKKA",
+      "B000CEEVXG",
+      "B003ZN7WRS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01938",
+    "method": "F",
+    "text": "a photo of <|replace|> , is black and grey and is black with white floral patterns",
+    "reference_id": "B00C3TELTM",
+    "target_id": "B00FOR1WUQ",
+    "top5": [
+      "B00B9LZB26",
+      "B00FOR1WUQ",
+      "B004ASDKKA",
+      "B000CEEVXG",
+      "B003ZN7WRS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01938",
+    "method": "G",
+    "text": "a photo of <|replace|> , is black and grey and is black with white floral patterns",
+    "reference_id": "B00C3TELTM",
+    "target_id": "B00FOR1WUQ",
+    "top5": [
+      "B00B9LZB26",
+      "B00FOR1WUQ",
+      "B004ASDKKA",
+      "B000CEEVXG",
+      "B003ZN7WRS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01931",
+    "method": "A",
+    "text": "a photo of <|replace|> , is darker and Is brigher blue and has a full frontal logo.",
+    "reference_id": "B00AF3YKSA",
+    "target_id": "B007E5DGBO",
+    "top5": [
+      "B002KH8IBE",
+      "B008P4ZQMU",
+      "B00FV0FKXQ",
+      "B00AYU2QZ8",
+      "B006BZ8690"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01931",
+    "method": "D",
+    "text": "a photo of <|replace|> , is darker and Is brigher blue and has a full frontal logo.",
+    "reference_id": "B00AF3YKSA",
+    "target_id": "B007E5DGBO",
+    "top5": [
+      "B002KH8IBE",
+      "B008P4ZQMU",
+      "B00FV0FKXQ",
+      "B00AYU2QZ8",
+      "B00997MHV0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01931",
+    "method": "E",
+    "text": "a photo of <|replace|> , is darker and Is brigher blue and has a full frontal logo.",
+    "reference_id": "B00AF3YKSA",
+    "target_id": "B007E5DGBO",
+    "top5": [
+      "B002KH8IBE",
+      "B008P4ZQMU",
+      "B00FV0FKXQ",
+      "B00AYU2QZ8",
+      "B00997MHV0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01931",
+    "method": "F",
+    "text": "a photo of <|replace|> , is darker and Is brigher blue and has a full frontal logo.",
+    "reference_id": "B00AF3YKSA",
+    "target_id": "B007E5DGBO",
+    "top5": [
+      "B002KH8IBE",
+      "B008P4ZQMU",
+      "B00FV0FKXQ",
+      "B00AYU2QZ8",
+      "B00997MHV0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01931",
+    "method": "G",
+    "text": "a photo of <|replace|> , is darker and Is brigher blue and has a full frontal logo.",
+    "reference_id": "B00AF3YKSA",
+    "target_id": "B007E5DGBO",
+    "top5": [
+      "B002KH8IBE",
+      "B008P4ZQMU",
+      "B00FV0FKXQ",
+      "B00AYU2QZ8",
+      "B00997MHV0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00309",
+    "method": "A",
+    "text": "a photo of <|replace|> , has long sleeves and Is black and longer sleeves",
+    "reference_id": "B003U4T928",
+    "target_id": "B00EQ85MY6",
+    "top5": [
+      "B004XWCRKC",
+      "B007X4OJCQ",
+      "B00AEDJOLY",
+      "B0071FEZAI",
+      "B004ZITRGQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00309",
+    "method": "D",
+    "text": "a photo of <|replace|> , has long sleeves and Is black and longer sleeves",
+    "reference_id": "B003U4T928",
+    "target_id": "B00EQ85MY6",
+    "top5": [
+      "B004XWCRKC",
+      "B00AEDJOLY",
+      "B007X4OJCQ",
+      "B0071FEZAI",
+      "B004ZITRGQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00309",
+    "method": "E",
+    "text": "a photo of <|replace|> , has long sleeves and Is black and longer sleeves",
+    "reference_id": "B003U4T928",
+    "target_id": "B00EQ85MY6",
+    "top5": [
+      "B004XWCRKC",
+      "B00AEDJOLY",
+      "B007X4OJCQ",
+      "B0071FEZAI",
+      "B004ZITRGQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00309",
+    "method": "F",
+    "text": "a photo of <|replace|> , has long sleeves and Is black and longer sleeves",
+    "reference_id": "B003U4T928",
+    "target_id": "B00EQ85MY6",
+    "top5": [
+      "B004XWCRKC",
+      "B00AEDJOLY",
+      "B007X4OJCQ",
+      "B0071FEZAI",
+      "B004ZITRGQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00309",
+    "method": "G",
+    "text": "a photo of <|replace|> , has long sleeves and Is black and longer sleeves",
+    "reference_id": "B003U4T928",
+    "target_id": "B00EQ85MY6",
+    "top5": [
+      "B004XWCRKC",
+      "B00AEDJOLY",
+      "B007X4OJCQ",
+      "B0071FEZAI",
+      "B004ZITRGQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01476",
+    "method": "A",
+    "text": "a photo of <|replace|> , is more solid and has striped collar and is white with strips on collar",
+    "reference_id": "B003QCBBJI",
+    "target_id": "B003QCGEVS",
+    "top5": [
+      "B001QSG162",
+      "B00ACKW8YO",
+      "B005ESA9SG",
+      "B0029YMLIY",
+      "B004UKO7CI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01476",
+    "method": "D",
+    "text": "a photo of <|replace|> , is more solid and has striped collar and is white with strips on collar",
+    "reference_id": "B003QCBBJI",
+    "target_id": "B003QCGEVS",
+    "top5": [
+      "B001QSG162",
+      "B00ACKW8YO",
+      "B005ESA9SG",
+      "B0029YMLIY",
+      "B004UKO7CI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01476",
+    "method": "E",
+    "text": "a photo of <|replace|> , is more solid and has striped collar and is white with strips on collar",
+    "reference_id": "B003QCBBJI",
+    "target_id": "B003QCGEVS",
+    "top5": [
+      "B001QSG162",
+      "B00ACKW8YO",
+      "B005ESA9SG",
+      "B0029YMLIY",
+      "B004UKO7CI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01476",
+    "method": "F",
+    "text": "a photo of <|replace|> , is more solid and has striped collar and is white with strips on collar",
+    "reference_id": "B003QCBBJI",
+    "target_id": "B003QCGEVS",
+    "top5": [
+      "B001QSG162",
+      "B00ACKW8YO",
+      "B005ESA9SG",
+      "B0029YMLIY",
+      "B004UKO7CI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01476",
+    "method": "G",
+    "text": "a photo of <|replace|> , is more solid and has striped collar and is white with strips on collar",
+    "reference_id": "B003QCBBJI",
+    "target_id": "B003QCGEVS",
+    "top5": [
+      "B001QSG162",
+      "B00ACKW8YO",
+      "B005ESA9SG",
+      "B0029YMLIY",
+      "B004UKO7CI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00097",
+    "method": "A",
+    "text": "a photo of <|replace|> , Desired item is dark blue with sea creatures pictured and is blue with sea turtles",
+    "reference_id": "B0072D8DD4",
+    "target_id": "B004LTR2XY",
+    "top5": [
+      "B004LTR2XY",
+      "B003VW92V2",
+      "B004X7HL9O",
+      "B0007R8KCQ",
+      "B003DEBW70"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00097",
+    "method": "D",
+    "text": "a photo of <|replace|> , Desired item is dark blue with sea creatures pictured and is blue with sea turtles",
+    "reference_id": "B0072D8DD4",
+    "target_id": "B004LTR2XY",
+    "top5": [
+      "B004LTR2XY",
+      "B003VW92V2",
+      "B004X7HL9O",
+      "B0007R8KCQ",
+      "B008Y24H1E"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00097",
+    "method": "E",
+    "text": "a photo of <|replace|> , Desired item is dark blue with sea creatures pictured and is blue with sea turtles",
+    "reference_id": "B0072D8DD4",
+    "target_id": "B004LTR2XY",
+    "top5": [
+      "B004LTR2XY",
+      "B003VW92V2",
+      "B004X7HL9O",
+      "B0007R8KCQ",
+      "B008Y24H1E"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00097",
+    "method": "F",
+    "text": "a photo of <|replace|> , Desired item is dark blue with sea creatures pictured and is blue with sea turtles",
+    "reference_id": "B0072D8DD4",
+    "target_id": "B004LTR2XY",
+    "top5": [
+      "B004LTR2XY",
+      "B003VW92V2",
+      "B004X7HL9O",
+      "B0007R8KCQ",
+      "B008Y24H1E"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00097",
+    "method": "G",
+    "text": "a photo of <|replace|> , Desired item is dark blue with sea creatures pictured and is blue with sea turtles",
+    "reference_id": "B0072D8DD4",
+    "target_id": "B004LTR2XY",
+    "top5": [
+      "B004LTR2XY",
+      "B003VW92V2",
+      "B004X7HL9O",
+      "B0007R8KCQ",
+      "B008Y24H1E"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01897",
+    "method": "A",
+    "text": "a photo of <|replace|> , is darker and is black",
+    "reference_id": "B005C91FL2",
+    "target_id": "B005W8LMAC",
+    "top5": [
+      "B009L4ZBNM",
+      "B00BSY0YQC",
+      "B005C91DZA",
+      "B004GGUA9U",
+      "B00943FZTA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01897",
+    "method": "D",
+    "text": "a photo of <|replace|> , is darker and is black",
+    "reference_id": "B005C91FL2",
+    "target_id": "B005W8LMAC",
+    "top5": [
+      "B009L4ZBNM",
+      "B00BSY0YQC",
+      "B005C91DZA",
+      "B004GGUA9U",
+      "B003UBCBXA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01897",
+    "method": "E",
+    "text": "a photo of <|replace|> , is darker and is black",
+    "reference_id": "B005C91FL2",
+    "target_id": "B005W8LMAC",
+    "top5": [
+      "B009L4ZBNM",
+      "B00BSY0YQC",
+      "B005C91DZA",
+      "B004GGUA9U",
+      "B003UBCBXA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01897",
+    "method": "F",
+    "text": "a photo of <|replace|> , is darker and is black",
+    "reference_id": "B005C91FL2",
+    "target_id": "B005W8LMAC",
+    "top5": [
+      "B009L4ZBNM",
+      "B00BSY0YQC",
+      "B005C91DZA",
+      "B004GGUA9U",
+      "B003UBCBXA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01897",
+    "method": "G",
+    "text": "a photo of <|replace|> , is darker and is black",
+    "reference_id": "B005C91FL2",
+    "target_id": "B005W8LMAC",
+    "top5": [
+      "B009L4ZBNM",
+      "B00BSY0YQC",
+      "B005C91DZA",
+      "B004GGUA9U",
+      "B003UBCBXA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00110",
+    "method": "A",
+    "text": "a photo of <|replace|> , is brown and white striped and has stripes",
+    "reference_id": "B0033EFCIK",
+    "target_id": "B004FTPTR6",
+    "top5": [
+      "B004DLNRSE",
+      "B00FBGRLJG",
+      "B0028K37TG",
+      "B000TQUJUG",
+      "B00ACKW8YO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00110",
+    "method": "D",
+    "text": "a photo of <|replace|> , is brown and white striped and has stripes",
+    "reference_id": "B0033EFCIK",
+    "target_id": "B004FTPTR6",
+    "top5": [
+      "B004DLNRSE",
+      "B00FBGRLJG",
+      "B0028K37TG",
+      "B000TQUJUG",
+      "B00ACKW8YO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00110",
+    "method": "E",
+    "text": "a photo of <|replace|> , is brown and white striped and has stripes",
+    "reference_id": "B0033EFCIK",
+    "target_id": "B004FTPTR6",
+    "top5": [
+      "B004DLNRSE",
+      "B00FBGRLJG",
+      "B0028K37TG",
+      "B000TQUJUG",
+      "B00ACKW8YO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00110",
+    "method": "F",
+    "text": "a photo of <|replace|> , is brown and white striped and has stripes",
+    "reference_id": "B0033EFCIK",
+    "target_id": "B004FTPTR6",
+    "top5": [
+      "B004DLNRSE",
+      "B00FBGRLJG",
+      "B0028K37TG",
+      "B000TQUJUG",
+      "B00ACKW8YO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00110",
+    "method": "G",
+    "text": "a photo of <|replace|> , is brown and white striped and has stripes",
+    "reference_id": "B0033EFCIK",
+    "target_id": "B004FTPTR6",
+    "top5": [
+      "B004DLNRSE",
+      "B00FBGRLJG",
+      "B0028K37TG",
+      "B000TQUJUG",
+      "B00ACKW8YO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01350",
+    "method": "A",
+    "text": "a photo of <|replace|> , is darker and a light colored tee shirt with a large colorful slogan on front and back",
+    "reference_id": "B0072701PS",
+    "target_id": "B000A35AMK",
+    "top5": [
+      "B008VNAKSU",
+      "B009XCNK7G",
+      "B005ELMLO8",
+      "B000QHCNV6",
+      "B00GISBRL4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01350",
+    "method": "D",
+    "text": "a photo of <|replace|> , is darker and a light colored tee shirt with a large colorful slogan on front and back",
+    "reference_id": "B0072701PS",
+    "target_id": "B000A35AMK",
+    "top5": [
+      "B008VNAKSU",
+      "B009XCNK7G",
+      "B005ELMLO8",
+      "B000QHCNV6",
+      "B00GISBRL4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01350",
+    "method": "E",
+    "text": "a photo of <|replace|> , is darker and a light colored tee shirt with a large colorful slogan on front and back",
+    "reference_id": "B0072701PS",
+    "target_id": "B000A35AMK",
+    "top5": [
+      "B008VNAKSU",
+      "B009XCNK7G",
+      "B005ELMLO8",
+      "B000QHCNV6",
+      "B00GISBRL4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01350",
+    "method": "F",
+    "text": "a photo of <|replace|> , is darker and a light colored tee shirt with a large colorful slogan on front and back",
+    "reference_id": "B0072701PS",
+    "target_id": "B000A35AMK",
+    "top5": [
+      "B008VNAKSU",
+      "B009XCNK7G",
+      "B005ELMLO8",
+      "B000QHCNV6",
+      "B00GISBRL4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01350",
+    "method": "G",
+    "text": "a photo of <|replace|> , is darker and a light colored tee shirt with a large colorful slogan on front and back",
+    "reference_id": "B0072701PS",
+    "target_id": "B000A35AMK",
+    "top5": [
+      "B008VNAKSU",
+      "B009XCNK7G",
+      "B005ELMLO8",
+      "B000QHCNV6",
+      "B00GISBRL4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00204",
+    "method": "A",
+    "text": "a photo of <|replace|> , is light white and has a bit logo and has red",
+    "reference_id": "B00AR0ARLK",
+    "target_id": "B00AYJNE3M",
+    "top5": [
+      "B000R4LN32",
+      "B007IJPKVU",
+      "B009AW2IDG",
+      "B0064YDCWO",
+      "B004P40LX8"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00204",
+    "method": "D",
+    "text": "a photo of <|replace|> , is light white and has a bit logo and has red",
+    "reference_id": "B00AR0ARLK",
+    "target_id": "B00AYJNE3M",
+    "top5": [
+      "B000R4LN32",
+      "B007IJPKVU",
+      "B009AW2IDG",
+      "B0064YDCWO",
+      "B008F9SIZ2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00204",
+    "method": "E",
+    "text": "a photo of <|replace|> , is light white and has a bit logo and has red",
+    "reference_id": "B00AR0ARLK",
+    "target_id": "B00AYJNE3M",
+    "top5": [
+      "B000R4LN32",
+      "B007IJPKVU",
+      "B009AW2IDG",
+      "B0064YDCWO",
+      "B008F9SIZ2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00204",
+    "method": "F",
+    "text": "a photo of <|replace|> , is light white and has a bit logo and has red",
+    "reference_id": "B00AR0ARLK",
+    "target_id": "B00AYJNE3M",
+    "top5": [
+      "B000R4LN32",
+      "B007IJPKVU",
+      "B009AW2IDG",
+      "B0064YDCWO",
+      "B008F9SIZ2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00204",
+    "method": "G",
+    "text": "a photo of <|replace|> , is light white and has a bit logo and has red",
+    "reference_id": "B00AR0ARLK",
+    "target_id": "B00AYJNE3M",
+    "top5": [
+      "B000R4LN32",
+      "B007IJPKVU",
+      "B009AW2IDG",
+      "B0064YDCWO",
+      "B008F9SIZ2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01470",
+    "method": "A",
+    "text": "a photo of <|replace|> , has cartoon graphic and is more colorful and has more graphics with a cartoon robot",
+    "reference_id": "B00CJLPB9I",
+    "target_id": "B007MI4PIG",
+    "top5": [
+      "B007MI4PIG",
+      "B009ZHNKGA",
+      "B0096SKKJS",
+      "B00BPXKESE",
+      "B003NZVBWK"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01470",
+    "method": "D",
+    "text": "a photo of <|replace|> , has cartoon graphic and is more colorful and has more graphics with a cartoon robot",
+    "reference_id": "B00CJLPB9I",
+    "target_id": "B007MI4PIG",
+    "top5": [
+      "B007MI4PIG",
+      "B009ZHNKGA",
+      "B0096SKKJS",
+      "B00BPXKESE",
+      "B003NZVBWK"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01470",
+    "method": "E",
+    "text": "a photo of <|replace|> , has cartoon graphic and is more colorful and has more graphics with a cartoon robot",
+    "reference_id": "B00CJLPB9I",
+    "target_id": "B007MI4PIG",
+    "top5": [
+      "B007MI4PIG",
+      "B009ZHNKGA",
+      "B0096SKKJS",
+      "B00BPXKESE",
+      "B003NZVBWK"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01470",
+    "method": "F",
+    "text": "a photo of <|replace|> , has cartoon graphic and is more colorful and has more graphics with a cartoon robot",
+    "reference_id": "B00CJLPB9I",
+    "target_id": "B007MI4PIG",
+    "top5": [
+      "B007MI4PIG",
+      "B009ZHNKGA",
+      "B0096SKKJS",
+      "B00BPXKESE",
+      "B003NZVBWK"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01470",
+    "method": "G",
+    "text": "a photo of <|replace|> , has cartoon graphic and is more colorful and has more graphics with a cartoon robot",
+    "reference_id": "B00CJLPB9I",
+    "target_id": "B007MI4PIG",
+    "top5": [
+      "B007MI4PIG",
+      "B009ZHNKGA",
+      "B0096SKKJS",
+      "B00BPXKESE",
+      "B003NZVBWK"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01828",
+    "method": "A",
+    "text": "a photo of <|replace|> , is a white t-shirt with tropical graphic on front and has no collar or buttons",
+    "reference_id": "B00B3PNS5K",
+    "target_id": "B007JSCBD0",
+    "top5": [
+      "B006H4KOTA",
+      "B00CY3BSOI",
+      "B0007R8KA8",
+      "B009W84IN6",
+      "B002C4K6SS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01828",
+    "method": "D",
+    "text": "a photo of <|replace|> , is a white t-shirt with tropical graphic on front and has no collar or buttons",
+    "reference_id": "B00B3PNS5K",
+    "target_id": "B007JSCBD0",
+    "top5": [
+      "B006H4KOTA",
+      "B00CY3BSOI",
+      "B0007R8KA8",
+      "B009W84IN6",
+      "B002C4K6SS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01828",
+    "method": "E",
+    "text": "a photo of <|replace|> , is a white t-shirt with tropical graphic on front and has no collar or buttons",
+    "reference_id": "B00B3PNS5K",
+    "target_id": "B007JSCBD0",
+    "top5": [
+      "B006H4KOTA",
+      "B00CY3BSOI",
+      "B0007R8KA8",
+      "B009W84IN6",
+      "B002C4K6SS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01828",
+    "method": "F",
+    "text": "a photo of <|replace|> , is a white t-shirt with tropical graphic on front and has no collar or buttons",
+    "reference_id": "B00B3PNS5K",
+    "target_id": "B007JSCBD0",
+    "top5": [
+      "B006H4KOTA",
+      "B00CY3BSOI",
+      "B0007R8KA8",
+      "B009W84IN6",
+      "B002C4K6SS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01828",
+    "method": "G",
+    "text": "a photo of <|replace|> , is a white t-shirt with tropical graphic on front and has no collar or buttons",
+    "reference_id": "B00B3PNS5K",
+    "target_id": "B007JSCBD0",
+    "top5": [
+      "B006H4KOTA",
+      "B00CY3BSOI",
+      "B0007R8KA8",
+      "B009W84IN6",
+      "B002C4K6SS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00556",
+    "method": "A",
+    "text": "a photo of <|replace|> , has a flag logo and darker color and is darker gray",
+    "reference_id": "B008B8NS0C",
+    "target_id": "B00B97REHU",
+    "top5": [
+      "B00AQFAWU2",
+      "B00BN3RDDA",
+      "B000N0BX26",
+      "B002214OT8",
+      "B001G0QZ16"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00556",
+    "method": "D",
+    "text": "a photo of <|replace|> , has a flag logo and darker color and is darker gray",
+    "reference_id": "B008B8NS0C",
+    "target_id": "B00B97REHU",
+    "top5": [
+      "B00AQFAWU2",
+      "B00BN3RDDA",
+      "B000N0BX26",
+      "B002214OT8",
+      "B001G0QZ16"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00556",
+    "method": "E",
+    "text": "a photo of <|replace|> , has a flag logo and darker color and is darker gray",
+    "reference_id": "B008B8NS0C",
+    "target_id": "B00B97REHU",
+    "top5": [
+      "B00AQFAWU2",
+      "B00BN3RDDA",
+      "B000N0BX26",
+      "B002214OT8",
+      "B001G0QZ16"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00556",
+    "method": "F",
+    "text": "a photo of <|replace|> , has a flag logo and darker color and is darker gray",
+    "reference_id": "B008B8NS0C",
+    "target_id": "B00B97REHU",
+    "top5": [
+      "B00AQFAWU2",
+      "B00BN3RDDA",
+      "B000N0BX26",
+      "B002214OT8",
+      "B001G0QZ16"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00556",
+    "method": "G",
+    "text": "a photo of <|replace|> , has a flag logo and darker color and is darker gray",
+    "reference_id": "B008B8NS0C",
+    "target_id": "B00B97REHU",
+    "top5": [
+      "B00AQFAWU2",
+      "B00BN3RDDA",
+      "B000N0BX26",
+      "B002214OT8",
+      "B001G0QZ16"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01368",
+    "method": "A",
+    "text": "a photo of <|replace|> , has a 3d printed logo and has more realistic picture",
+    "reference_id": "B006IJVUYW",
+    "target_id": "B00CLIV9ZE",
+    "top5": [
+      "B00CLIV9ZE",
+      "B009G4CVHG",
+      "B00580L0YC",
+      "B0087KWLSO",
+      "B006BZ8690"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01368",
+    "method": "D",
+    "text": "a photo of <|replace|> , has a 3d printed logo and has more realistic picture",
+    "reference_id": "B006IJVUYW",
+    "target_id": "B00CLIV9ZE",
+    "top5": [
+      "B00CLIV9ZE",
+      "B009G4CVHG",
+      "B00580L0YC",
+      "B0087KWLSO",
+      "B006BZ8690"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01368",
+    "method": "E",
+    "text": "a photo of <|replace|> , has a 3d printed logo and has more realistic picture",
+    "reference_id": "B006IJVUYW",
+    "target_id": "B00CLIV9ZE",
+    "top5": [
+      "B00CLIV9ZE",
+      "B009G4CVHG",
+      "B00580L0YC",
+      "B0087KWLSO",
+      "B006BZ8690"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01368",
+    "method": "F",
+    "text": "a photo of <|replace|> , has a 3d printed logo and has more realistic picture",
+    "reference_id": "B006IJVUYW",
+    "target_id": "B00CLIV9ZE",
+    "top5": [
+      "B00CLIV9ZE",
+      "B009G4CVHG",
+      "B00580L0YC",
+      "B0087KWLSO",
+      "B006BZ8690"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01368",
+    "method": "G",
+    "text": "a photo of <|replace|> , has a 3d printed logo and has more realistic picture",
+    "reference_id": "B006IJVUYW",
+    "target_id": "B00CLIV9ZE",
+    "top5": [
+      "B00CLIV9ZE",
+      "B009G4CVHG",
+      "B00580L0YC",
+      "B0087KWLSO",
+      "B006BZ8690"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01211",
+    "method": "A",
+    "text": "a photo of <|replace|> , darker color and the stripes are purple not blue",
+    "reference_id": "B001O84MJC",
+    "target_id": "B001O869LG",
+    "top5": [
+      "B008NAGF26",
+      "B0083U0CMA",
+      "B00686R8MS",
+      "B003SX055G",
+      "B004XWMCZC"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01211",
+    "method": "D",
+    "text": "a photo of <|replace|> , darker color and the stripes are purple not blue",
+    "reference_id": "B001O84MJC",
+    "target_id": "B001O869LG",
+    "top5": [
+      "B0083U0CMA",
+      "B008NAGF26",
+      "B00686R8MS",
+      "B003SX055G",
+      "B004XWMCZC"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01211",
+    "method": "E",
+    "text": "a photo of <|replace|> , darker color and the stripes are purple not blue",
+    "reference_id": "B001O84MJC",
+    "target_id": "B001O869LG",
+    "top5": [
+      "B0083U0CMA",
+      "B008NAGF26",
+      "B00686R8MS",
+      "B003SX055G",
+      "B004XWMCZC"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01211",
+    "method": "F",
+    "text": "a photo of <|replace|> , darker color and the stripes are purple not blue",
+    "reference_id": "B001O84MJC",
+    "target_id": "B001O869LG",
+    "top5": [
+      "B0083U0CMA",
+      "B008NAGF26",
+      "B00686R8MS",
+      "B003SX055G",
+      "B004XWMCZC"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01211",
+    "method": "G",
+    "text": "a photo of <|replace|> , darker color and the stripes are purple not blue",
+    "reference_id": "B001O84MJC",
+    "target_id": "B001O869LG",
+    "top5": [
+      "B0083U0CMA",
+      "B008NAGF26",
+      "B00686R8MS",
+      "B003SX055G",
+      "B004XWMCZC"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00183",
+    "method": "A",
+    "text": "a photo of <|replace|> , It is more black and has lighter lettering",
+    "reference_id": "B004FN2OYI",
+    "target_id": "B005XIFIRO",
+    "top5": [
+      "B00F6S5GUK",
+      "B002PV3A7C",
+      "B004RRB10U",
+      "B0093SSCS2",
+      "B002W8LPOI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00183",
+    "method": "D",
+    "text": "a photo of <|replace|> , It is more black and has lighter lettering",
+    "reference_id": "B004FN2OYI",
+    "target_id": "B005XIFIRO",
+    "top5": [
+      "B00F6S5GUK",
+      "B002PV3A7C",
+      "B004RRB10U",
+      "B0093SSCS2",
+      "B002W8LPOI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00183",
+    "method": "E",
+    "text": "a photo of <|replace|> , It is more black and has lighter lettering",
+    "reference_id": "B004FN2OYI",
+    "target_id": "B005XIFIRO",
+    "top5": [
+      "B00F6S5GUK",
+      "B002PV3A7C",
+      "B004RRB10U",
+      "B0093SSCS2",
+      "B002W8LPOI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00183",
+    "method": "F",
+    "text": "a photo of <|replace|> , It is more black and has lighter lettering",
+    "reference_id": "B004FN2OYI",
+    "target_id": "B005XIFIRO",
+    "top5": [
+      "B00F6S5GUK",
+      "B002PV3A7C",
+      "B004RRB10U",
+      "B0093SSCS2",
+      "B002W8LPOI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00183",
+    "method": "G",
+    "text": "a photo of <|replace|> , It is more black and has lighter lettering",
+    "reference_id": "B004FN2OYI",
+    "target_id": "B005XIFIRO",
+    "top5": [
+      "B00F6S5GUK",
+      "B002PV3A7C",
+      "B004RRB10U",
+      "B0093SSCS2",
+      "B002W8LPOI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00906",
+    "method": "A",
+    "text": "a photo of <|replace|> , white with newspaper black lettering and is lighter and more trendy",
+    "reference_id": "B00BAXTUN4",
+    "target_id": "B001COZVCU",
+    "top5": [
+      "B0066CUI6W",
+      "B00CH4SWLQ",
+      "B009W96ANG",
+      "B001J7LLOC",
+      "B005XS00E0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00906",
+    "method": "D",
+    "text": "a photo of <|replace|> , white with newspaper black lettering and is lighter and more trendy",
+    "reference_id": "B00BAXTUN4",
+    "target_id": "B001COZVCU",
+    "top5": [
+      "B0066CUI6W",
+      "B00CH4SWLQ",
+      "B009W96ANG",
+      "B001J7LLOC",
+      "B005XS00E0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00906",
+    "method": "E",
+    "text": "a photo of <|replace|> , white with newspaper black lettering and is lighter and more trendy",
+    "reference_id": "B00BAXTUN4",
+    "target_id": "B001COZVCU",
+    "top5": [
+      "B0066CUI6W",
+      "B00CH4SWLQ",
+      "B009W96ANG",
+      "B001J7LLOC",
+      "B005XS00E0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00906",
+    "method": "F",
+    "text": "a photo of <|replace|> , white with newspaper black lettering and is lighter and more trendy",
+    "reference_id": "B00BAXTUN4",
+    "target_id": "B001COZVCU",
+    "top5": [
+      "B0066CUI6W",
+      "B00CH4SWLQ",
+      "B009W96ANG",
+      "B001J7LLOC",
+      "B005XS00E0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00906",
+    "method": "G",
+    "text": "a photo of <|replace|> , white with newspaper black lettering and is lighter and more trendy",
+    "reference_id": "B00BAXTUN4",
+    "target_id": "B001COZVCU",
+    "top5": [
+      "B0066CUI6W",
+      "B00CH4SWLQ",
+      "B009W96ANG",
+      "B001J7LLOC",
+      "B005XS00E0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01110",
+    "method": "A",
+    "text": "a photo of <|replace|> , is purple and less formal. and is purple",
+    "reference_id": "B000JIPI5U",
+    "target_id": "B002N8P7MI",
+    "top5": [
+      "B00AXOZ1XO",
+      "B007V2SBHO",
+      "B0011SUKKK",
+      "B007PIYT8O",
+      "B003SX055G"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01110",
+    "method": "D",
+    "text": "a photo of <|replace|> , is purple and less formal. and is purple",
+    "reference_id": "B000JIPI5U",
+    "target_id": "B002N8P7MI",
+    "top5": [
+      "B00AXOZ1XO",
+      "B007V2SBHO",
+      "B0011SUKKK",
+      "B007PIYT8O",
+      "B00BJO34NG"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01110",
+    "method": "E",
+    "text": "a photo of <|replace|> , is purple and less formal. and is purple",
+    "reference_id": "B000JIPI5U",
+    "target_id": "B002N8P7MI",
+    "top5": [
+      "B00AXOZ1XO",
+      "B007V2SBHO",
+      "B0011SUKKK",
+      "B007PIYT8O",
+      "B00BJO34NG"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01110",
+    "method": "F",
+    "text": "a photo of <|replace|> , is purple and less formal. and is purple",
+    "reference_id": "B000JIPI5U",
+    "target_id": "B002N8P7MI",
+    "top5": [
+      "B00AXOZ1XO",
+      "B007V2SBHO",
+      "B0011SUKKK",
+      "B007PIYT8O",
+      "B00BJO34NG"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01110",
+    "method": "G",
+    "text": "a photo of <|replace|> , is purple and less formal. and is purple",
+    "reference_id": "B000JIPI5U",
+    "target_id": "B002N8P7MI",
+    "top5": [
+      "B00AXOZ1XO",
+      "B007V2SBHO",
+      "B0011SUKKK",
+      "B007PIYT8O",
+      "B00BJO34NG"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01261",
+    "method": "A",
+    "text": "a photo of <|replace|> , is a graphic tee and is loose blue t-shirt with fishing print",
+    "reference_id": "B005V4B9NM",
+    "target_id": "B003FL7SME",
+    "top5": [
+      "B0007LRKMS",
+      "B00BEZ7YU4",
+      "B008Y24H1E",
+      "B002KH8IBE",
+      "B009IUQ4R6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01261",
+    "method": "D",
+    "text": "a photo of <|replace|> , is a graphic tee and is loose blue t-shirt with fishing print",
+    "reference_id": "B005V4B9NM",
+    "target_id": "B003FL7SME",
+    "top5": [
+      "B008Y24H1E",
+      "B0007LRKMS",
+      "B00BEZ7YU4",
+      "B002KH8IBE",
+      "B009IUQ4R6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01261",
+    "method": "E",
+    "text": "a photo of <|replace|> , is a graphic tee and is loose blue t-shirt with fishing print",
+    "reference_id": "B005V4B9NM",
+    "target_id": "B003FL7SME",
+    "top5": [
+      "B008Y24H1E",
+      "B0007LRKMS",
+      "B00BEZ7YU4",
+      "B002KH8IBE",
+      "B009IUQ4R6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01261",
+    "method": "F",
+    "text": "a photo of <|replace|> , is a graphic tee and is loose blue t-shirt with fishing print",
+    "reference_id": "B005V4B9NM",
+    "target_id": "B003FL7SME",
+    "top5": [
+      "B008Y24H1E",
+      "B0007LRKMS",
+      "B00BEZ7YU4",
+      "B002KH8IBE",
+      "B009IUQ4R6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01261",
+    "method": "G",
+    "text": "a photo of <|replace|> , is a graphic tee and is loose blue t-shirt with fishing print",
+    "reference_id": "B005V4B9NM",
+    "target_id": "B003FL7SME",
+    "top5": [
+      "B008Y24H1E",
+      "B0007LRKMS",
+      "B00BEZ7YU4",
+      "B002KH8IBE",
+      "B009IUQ4R6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01602",
+    "method": "A",
+    "text": "a photo of <|replace|> , is more colorful and has a darker color with a print tie",
+    "reference_id": "B00008JPSN",
+    "target_id": "B00AZLY7QM",
+    "top5": [
+      "B0002V9WKQ",
+      "B00A28UVWW",
+      "B000VIMKXG",
+      "B009MB8Q7C",
+      "B009MECX5U"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01602",
+    "method": "D",
+    "text": "a photo of <|replace|> , is more colorful and has a darker color with a print tie",
+    "reference_id": "B00008JPSN",
+    "target_id": "B00AZLY7QM",
+    "top5": [
+      "B0002V9WKQ",
+      "B00A28UVWW",
+      "B000VIMKXG",
+      "B009MB8Q7C",
+      "B009MECX5U"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01602",
+    "method": "E",
+    "text": "a photo of <|replace|> , is more colorful and has a darker color with a print tie",
+    "reference_id": "B00008JPSN",
+    "target_id": "B00AZLY7QM",
+    "top5": [
+      "B0002V9WKQ",
+      "B00A28UVWW",
+      "B000VIMKXG",
+      "B009MB8Q7C",
+      "B009MECX5U"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01602",
+    "method": "F",
+    "text": "a photo of <|replace|> , is more colorful and has a darker color with a print tie",
+    "reference_id": "B00008JPSN",
+    "target_id": "B00AZLY7QM",
+    "top5": [
+      "B0002V9WKQ",
+      "B00A28UVWW",
+      "B000VIMKXG",
+      "B009MB8Q7C",
+      "B009MECX5U"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01602",
+    "method": "G",
+    "text": "a photo of <|replace|> , is more colorful and has a darker color with a print tie",
+    "reference_id": "B00008JPSN",
+    "target_id": "B00AZLY7QM",
+    "top5": [
+      "B0002V9WKQ",
+      "B00A28UVWW",
+      "B000VIMKXG",
+      "B009MB8Q7C",
+      "B009MECX5U"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01064",
+    "method": "A",
+    "text": "a photo of <|replace|> , has a different graphic and has slightly lighter and has less letters",
+    "reference_id": "B001CFA16A",
+    "target_id": "B001XWTNGQ",
+    "top5": [
+      "B005NJWXTE",
+      "B00FV0FKXQ",
+      "B0045KCG7Q",
+      "B000S3P946",
+      "B000UQFBBW"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01064",
+    "method": "D",
+    "text": "a photo of <|replace|> , has a different graphic and has slightly lighter and has less letters",
+    "reference_id": "B001CFA16A",
+    "target_id": "B001XWTNGQ",
+    "top5": [
+      "B005NJWXTE",
+      "B00FV0FKXQ",
+      "B0045KCG7Q",
+      "B000S3P946",
+      "B000UQFBBW"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01064",
+    "method": "E",
+    "text": "a photo of <|replace|> , has a different graphic and has slightly lighter and has less letters",
+    "reference_id": "B001CFA16A",
+    "target_id": "B001XWTNGQ",
+    "top5": [
+      "B005NJWXTE",
+      "B00FV0FKXQ",
+      "B0045KCG7Q",
+      "B000S3P946",
+      "B000UQFBBW"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01064",
+    "method": "F",
+    "text": "a photo of <|replace|> , has a different graphic and has slightly lighter and has less letters",
+    "reference_id": "B001CFA16A",
+    "target_id": "B001XWTNGQ",
+    "top5": [
+      "B005NJWXTE",
+      "B00FV0FKXQ",
+      "B0045KCG7Q",
+      "B000S3P946",
+      "B000UQFBBW"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01064",
+    "method": "G",
+    "text": "a photo of <|replace|> , has a different graphic and has slightly lighter and has less letters",
+    "reference_id": "B001CFA16A",
+    "target_id": "B001XWTNGQ",
+    "top5": [
+      "B005NJWXTE",
+      "B00FV0FKXQ",
+      "B0045KCG7Q",
+      "B000S3P946",
+      "B000UQFBBW"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01900",
+    "method": "A",
+    "text": "a photo of <|replace|> , tee shirt with v neck and is dark blue in color with shorter sleeves",
+    "reference_id": "B008H1MLOW",
+    "target_id": "B008P4ZQMU",
+    "top5": [
+      "B004KJFGBK",
+      "B003BSOA0Y",
+      "B00B7E2L8W",
+      "B002WOSLVM",
+      "B007JGF2YM"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01900",
+    "method": "D",
+    "text": "a photo of <|replace|> , tee shirt with v neck and is dark blue in color with shorter sleeves",
+    "reference_id": "B008H1MLOW",
+    "target_id": "B008P4ZQMU",
+    "top5": [
+      "B004KJFGBK",
+      "B003BSOA0Y",
+      "B007JGF2YM",
+      "B00B7E2L8W",
+      "B002WOSLVM"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01900",
+    "method": "E",
+    "text": "a photo of <|replace|> , tee shirt with v neck and is dark blue in color with shorter sleeves",
+    "reference_id": "B008H1MLOW",
+    "target_id": "B008P4ZQMU",
+    "top5": [
+      "B004KJFGBK",
+      "B003BSOA0Y",
+      "B007JGF2YM",
+      "B00B7E2L8W",
+      "B002WOSLVM"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01900",
+    "method": "F",
+    "text": "a photo of <|replace|> , tee shirt with v neck and is dark blue in color with shorter sleeves",
+    "reference_id": "B008H1MLOW",
+    "target_id": "B008P4ZQMU",
+    "top5": [
+      "B004KJFGBK",
+      "B003BSOA0Y",
+      "B007JGF2YM",
+      "B00B7E2L8W",
+      "B002WOSLVM"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01900",
+    "method": "G",
+    "text": "a photo of <|replace|> , tee shirt with v neck and is dark blue in color with shorter sleeves",
+    "reference_id": "B008H1MLOW",
+    "target_id": "B008P4ZQMU",
+    "top5": [
+      "B004KJFGBK",
+      "B003BSOA0Y",
+      "B007JGF2YM",
+      "B00B7E2L8W",
+      "B002WOSLVM"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00419",
+    "method": "A",
+    "text": "a photo of <|replace|> , is lighter and is more lighter",
+    "reference_id": "B003XMOFP8",
+    "target_id": "B001GQZNQS",
+    "top5": [
+      "B0038PZMTI",
+      "B00BCLMPQS",
+      "B009M9PACI",
+      "B0001X6CNA",
+      "B000W6WB6I"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00419",
+    "method": "D",
+    "text": "a photo of <|replace|> , is lighter and is more lighter",
+    "reference_id": "B003XMOFP8",
+    "target_id": "B001GQZNQS",
+    "top5": [
+      "B0038PZMTI",
+      "B00BCLMPQS",
+      "B009M9PACI",
+      "B0001X6CNA",
+      "B000W6WB6I"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00419",
+    "method": "E",
+    "text": "a photo of <|replace|> , is lighter and is more lighter",
+    "reference_id": "B003XMOFP8",
+    "target_id": "B001GQZNQS",
+    "top5": [
+      "B0038PZMTI",
+      "B00BCLMPQS",
+      "B009M9PACI",
+      "B0001X6CNA",
+      "B000W6WB6I"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00419",
+    "method": "F",
+    "text": "a photo of <|replace|> , is lighter and is more lighter",
+    "reference_id": "B003XMOFP8",
+    "target_id": "B001GQZNQS",
+    "top5": [
+      "B0038PZMTI",
+      "B00BCLMPQS",
+      "B009M9PACI",
+      "B0001X6CNA",
+      "B000W6WB6I"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00419",
+    "method": "G",
+    "text": "a photo of <|replace|> , is lighter and is more lighter",
+    "reference_id": "B003XMOFP8",
+    "target_id": "B001GQZNQS",
+    "top5": [
+      "B0038PZMTI",
+      "B00BCLMPQS",
+      "B009M9PACI",
+      "B0001X6CNA",
+      "B000W6WB6I"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01274",
+    "method": "A",
+    "text": "a photo of <|replace|> , has a lighter logo and is black with a logo of american flag",
+    "reference_id": "B0071BYF0M",
+    "target_id": "B001F8IK0S",
+    "top5": [
+      "B0051SN0LC",
+      "B00AAJ687U",
+      "B009CG74DO",
+      "B00B80RFOA",
+      "B004T3K0FE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01274",
+    "method": "D",
+    "text": "a photo of <|replace|> , has a lighter logo and is black with a logo of american flag",
+    "reference_id": "B0071BYF0M",
+    "target_id": "B001F8IK0S",
+    "top5": [
+      "B0051SN0LC",
+      "B00AAJ687U",
+      "B009CG74DO",
+      "B004T3K0FE",
+      "B00B80RFOA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01274",
+    "method": "E",
+    "text": "a photo of <|replace|> , has a lighter logo and is black with a logo of american flag",
+    "reference_id": "B0071BYF0M",
+    "target_id": "B001F8IK0S",
+    "top5": [
+      "B0051SN0LC",
+      "B00AAJ687U",
+      "B009CG74DO",
+      "B004T3K0FE",
+      "B00B80RFOA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01274",
+    "method": "F",
+    "text": "a photo of <|replace|> , has a lighter logo and is black with a logo of american flag",
+    "reference_id": "B0071BYF0M",
+    "target_id": "B001F8IK0S",
+    "top5": [
+      "B0051SN0LC",
+      "B00AAJ687U",
+      "B009CG74DO",
+      "B004T3K0FE",
+      "B00B80RFOA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01274",
+    "method": "G",
+    "text": "a photo of <|replace|> , has a lighter logo and is black with a logo of american flag",
+    "reference_id": "B0071BYF0M",
+    "target_id": "B001F8IK0S",
+    "top5": [
+      "B0051SN0LC",
+      "B00AAJ687U",
+      "B009CG74DO",
+      "B004T3K0FE",
+      "B00B80RFOA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01223",
+    "method": "A",
+    "text": "a photo of <|replace|> , has long sleeves and is not a t-shirt and is more lighter and plain",
+    "reference_id": "B001AYANYI",
+    "target_id": "B002X115DK",
+    "top5": [
+      "B000GHTGHK",
+      "B000GDGQFY",
+      "B00BXQTGGY",
+      "B003UXCTG2",
+      "B000EMLDNC"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01223",
+    "method": "D",
+    "text": "a photo of <|replace|> , has long sleeves and is not a t-shirt and is more lighter and plain",
+    "reference_id": "B001AYANYI",
+    "target_id": "B002X115DK",
+    "top5": [
+      "B000GHTGHK",
+      "B000GDGQFY",
+      "B00BXQTGGY",
+      "B000EMLDNC",
+      "B008Y2EUNE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01223",
+    "method": "E",
+    "text": "a photo of <|replace|> , has long sleeves and is not a t-shirt and is more lighter and plain",
+    "reference_id": "B001AYANYI",
+    "target_id": "B002X115DK",
+    "top5": [
+      "B000GHTGHK",
+      "B000GDGQFY",
+      "B00BXQTGGY",
+      "B000EMLDNC",
+      "B008Y2EUNE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01223",
+    "method": "F",
+    "text": "a photo of <|replace|> , has long sleeves and is not a t-shirt and is more lighter and plain",
+    "reference_id": "B001AYANYI",
+    "target_id": "B002X115DK",
+    "top5": [
+      "B000GHTGHK",
+      "B000GDGQFY",
+      "B00BXQTGGY",
+      "B000EMLDNC",
+      "B008Y2EUNE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01223",
+    "method": "G",
+    "text": "a photo of <|replace|> , has long sleeves and is not a t-shirt and is more lighter and plain",
+    "reference_id": "B001AYANYI",
+    "target_id": "B002X115DK",
+    "top5": [
+      "B000GHTGHK",
+      "B000GDGQFY",
+      "B00BXQTGGY",
+      "B000EMLDNC",
+      "B008Y2EUNE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01854",
+    "method": "A",
+    "text": "a photo of <|replace|> , is white with cartoon graphic and is white with cartoon print",
+    "reference_id": "B004M45KQ4",
+    "target_id": "B00A8RGFO0",
+    "top5": [
+      "B000R4LN32",
+      "B000RWX7RY",
+      "B0029F2QAQ",
+      "B0098ZHIGW",
+      "B00AF66GQG"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01854",
+    "method": "D",
+    "text": "a photo of <|replace|> , is white with cartoon graphic and is white with cartoon print",
+    "reference_id": "B004M45KQ4",
+    "target_id": "B00A8RGFO0",
+    "top5": [
+      "B000R4LN32",
+      "B000RWX7RY",
+      "B0029F2QAQ",
+      "B0098ZHIGW",
+      "B004UKOWMS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01854",
+    "method": "E",
+    "text": "a photo of <|replace|> , is white with cartoon graphic and is white with cartoon print",
+    "reference_id": "B004M45KQ4",
+    "target_id": "B00A8RGFO0",
+    "top5": [
+      "B000R4LN32",
+      "B000RWX7RY",
+      "B0029F2QAQ",
+      "B0098ZHIGW",
+      "B004UKOWMS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01854",
+    "method": "F",
+    "text": "a photo of <|replace|> , is white with cartoon graphic and is white with cartoon print",
+    "reference_id": "B004M45KQ4",
+    "target_id": "B00A8RGFO0",
+    "top5": [
+      "B000R4LN32",
+      "B000RWX7RY",
+      "B0029F2QAQ",
+      "B0098ZHIGW",
+      "B004UKOWMS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01854",
+    "method": "G",
+    "text": "a photo of <|replace|> , is white with cartoon graphic and is white with cartoon print",
+    "reference_id": "B004M45KQ4",
+    "target_id": "B00A8RGFO0",
+    "top5": [
+      "B000R4LN32",
+      "B000RWX7RY",
+      "B0029F2QAQ",
+      "B0098ZHIGW",
+      "B004UKOWMS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00719",
+    "method": "A",
+    "text": "a photo of <|replace|> , has a different graphic. and is vacation themed",
+    "reference_id": "B003IBGLN8",
+    "target_id": "B003BGKDA2",
+    "top5": [
+      "B0034DOMZ4",
+      "B004P8CIT4",
+      "B003OBAWTG",
+      "B003G8MLWS",
+      "B004WP8E3O"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00719",
+    "method": "D",
+    "text": "a photo of <|replace|> , has a different graphic. and is vacation themed",
+    "reference_id": "B003IBGLN8",
+    "target_id": "B003BGKDA2",
+    "top5": [
+      "B0034DOMZ4",
+      "B004P8CIT4",
+      "B003OBAWTG",
+      "B003G8MLWS",
+      "B004WP8E3O"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00719",
+    "method": "E",
+    "text": "a photo of <|replace|> , has a different graphic. and is vacation themed",
+    "reference_id": "B003IBGLN8",
+    "target_id": "B003BGKDA2",
+    "top5": [
+      "B0034DOMZ4",
+      "B004P8CIT4",
+      "B003OBAWTG",
+      "B003G8MLWS",
+      "B004WP8E3O"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00719",
+    "method": "F",
+    "text": "a photo of <|replace|> , has a different graphic. and is vacation themed",
+    "reference_id": "B003IBGLN8",
+    "target_id": "B003BGKDA2",
+    "top5": [
+      "B0034DOMZ4",
+      "B004P8CIT4",
+      "B003OBAWTG",
+      "B003G8MLWS",
+      "B004WP8E3O"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00719",
+    "method": "G",
+    "text": "a photo of <|replace|> , has a different graphic. and is vacation themed",
+    "reference_id": "B003IBGLN8",
+    "target_id": "B003BGKDA2",
+    "top5": [
+      "B0034DOMZ4",
+      "B004P8CIT4",
+      "B003OBAWTG",
+      "B003G8MLWS",
+      "B004WP8E3O"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00462",
+    "method": "A",
+    "text": "a photo of <|replace|> , is darker and has a pocket and is a black shirt",
+    "reference_id": "B00F6FD5UG",
+    "target_id": "B000TUTVXS",
+    "top5": [
+      "B007QQVE7E",
+      "B00CACXSU0",
+      "B003S72EHY",
+      "B009CG74DO",
+      "B00CZYHRM8"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00462",
+    "method": "D",
+    "text": "a photo of <|replace|> , is darker and has a pocket and is a black shirt",
+    "reference_id": "B00F6FD5UG",
+    "target_id": "B000TUTVXS",
+    "top5": [
+      "B007QQVE7E",
+      "B00CACXSU0",
+      "B003S72EHY",
+      "B008TSM9CW",
+      "B004VN5X72"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00462",
+    "method": "E",
+    "text": "a photo of <|replace|> , is darker and has a pocket and is a black shirt",
+    "reference_id": "B00F6FD5UG",
+    "target_id": "B000TUTVXS",
+    "top5": [
+      "B007QQVE7E",
+      "B00CACXSU0",
+      "B003S72EHY",
+      "B008TSM9CW",
+      "B004VN5X72"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00462",
+    "method": "F",
+    "text": "a photo of <|replace|> , is darker and has a pocket and is a black shirt",
+    "reference_id": "B00F6FD5UG",
+    "target_id": "B000TUTVXS",
+    "top5": [
+      "B007QQVE7E",
+      "B00CACXSU0",
+      "B003S72EHY",
+      "B008TSM9CW",
+      "B004VN5X72"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00462",
+    "method": "G",
+    "text": "a photo of <|replace|> , is darker and has a pocket and is a black shirt",
+    "reference_id": "B00F6FD5UG",
+    "target_id": "B000TUTVXS",
+    "top5": [
+      "B007QQVE7E",
+      "B00CACXSU0",
+      "B003S72EHY",
+      "B008TSM9CW",
+      "B004VN5X72"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01410",
+    "method": "A",
+    "text": "a photo of <|replace|> , is colorful with longer sleeves and The shirt is gray",
+    "reference_id": "B000MX1M98",
+    "target_id": "B00A78V6NU",
+    "top5": [
+      "B002U0K0XA",
+      "B005BW2RE4",
+      "B0037KIXK4",
+      "B007RAIWHE",
+      "B004OEF4IQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01410",
+    "method": "D",
+    "text": "a photo of <|replace|> , is colorful with longer sleeves and The shirt is gray",
+    "reference_id": "B000MX1M98",
+    "target_id": "B00A78V6NU",
+    "top5": [
+      "B002U0K0XA",
+      "B005BW2RE4",
+      "B0037KIXK4",
+      "B007RAIWHE",
+      "B004OEF4IQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01410",
+    "method": "E",
+    "text": "a photo of <|replace|> , is colorful with longer sleeves and The shirt is gray",
+    "reference_id": "B000MX1M98",
+    "target_id": "B00A78V6NU",
+    "top5": [
+      "B002U0K0XA",
+      "B005BW2RE4",
+      "B0037KIXK4",
+      "B007RAIWHE",
+      "B004OEF4IQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01410",
+    "method": "F",
+    "text": "a photo of <|replace|> , is colorful with longer sleeves and The shirt is gray",
+    "reference_id": "B000MX1M98",
+    "target_id": "B00A78V6NU",
+    "top5": [
+      "B002U0K0XA",
+      "B005BW2RE4",
+      "B0037KIXK4",
+      "B007RAIWHE",
+      "B004OEF4IQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01410",
+    "method": "G",
+    "text": "a photo of <|replace|> , is colorful with longer sleeves and The shirt is gray",
+    "reference_id": "B000MX1M98",
+    "target_id": "B00A78V6NU",
+    "top5": [
+      "B002U0K0XA",
+      "B005BW2RE4",
+      "B0037KIXK4",
+      "B007RAIWHE",
+      "B004OEF4IQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00639",
+    "method": "A",
+    "text": "a photo of <|replace|> , is green with a yellow motif and is green",
+    "reference_id": "B008JVJI00",
+    "target_id": "B009G81G82",
+    "top5": [
+      "B004M3ZH3G",
+      "B007SH1S36",
+      "B00AWYU432",
+      "B005JQ22DI",
+      "B009XE5M0C"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00639",
+    "method": "D",
+    "text": "a photo of <|replace|> , is green with a yellow motif and is green",
+    "reference_id": "B008JVJI00",
+    "target_id": "B009G81G82",
+    "top5": [
+      "B007SH1S36",
+      "B004M3ZH3G",
+      "B005JQ22DI",
+      "B00AWYU432",
+      "B009XE5M0C"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00639",
+    "method": "E",
+    "text": "a photo of <|replace|> , is green with a yellow motif and is green",
+    "reference_id": "B008JVJI00",
+    "target_id": "B009G81G82",
+    "top5": [
+      "B007SH1S36",
+      "B004M3ZH3G",
+      "B005JQ22DI",
+      "B00AWYU432",
+      "B009XE5M0C"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00639",
+    "method": "F",
+    "text": "a photo of <|replace|> , is green with a yellow motif and is green",
+    "reference_id": "B008JVJI00",
+    "target_id": "B009G81G82",
+    "top5": [
+      "B004M3ZH3G",
+      "B007SH1S36",
+      "B005JQ22DI",
+      "B00AWYU432",
+      "B009XE5M0C"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00639",
+    "method": "G",
+    "text": "a photo of <|replace|> , is green with a yellow motif and is green",
+    "reference_id": "B008JVJI00",
+    "target_id": "B009G81G82",
+    "top5": [
+      "B007SH1S36",
+      "B004M3ZH3G",
+      "B005JQ22DI",
+      "B00AWYU432",
+      "B009XE5M0C"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00073",
+    "method": "A",
+    "text": "a photo of <|replace|> , is white and more pop culture and is white",
+    "reference_id": "B003T70M3G",
+    "target_id": "B00AOCAELE",
+    "top5": [
+      "B00CFSTNNA",
+      "B00573QL44",
+      "B00C865IWY",
+      "B0098ZHIGW",
+      "B005XS00E0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00073",
+    "method": "D",
+    "text": "a photo of <|replace|> , is white and more pop culture and is white",
+    "reference_id": "B003T70M3G",
+    "target_id": "B00AOCAELE",
+    "top5": [
+      "B00CFSTNNA",
+      "B00573QL44",
+      "B00920Y8YI",
+      "B0098ZHIGW",
+      "B005XS00E0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00073",
+    "method": "E",
+    "text": "a photo of <|replace|> , is white and more pop culture and is white",
+    "reference_id": "B003T70M3G",
+    "target_id": "B00AOCAELE",
+    "top5": [
+      "B00CFSTNNA",
+      "B00573QL44",
+      "B00920Y8YI",
+      "B0098ZHIGW",
+      "B005XS00E0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00073",
+    "method": "F",
+    "text": "a photo of <|replace|> , is white and more pop culture and is white",
+    "reference_id": "B003T70M3G",
+    "target_id": "B00AOCAELE",
+    "top5": [
+      "B00CFSTNNA",
+      "B00573QL44",
+      "B00920Y8YI",
+      "B0098ZHIGW",
+      "B005XS00E0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00073",
+    "method": "G",
+    "text": "a photo of <|replace|> , is white and more pop culture and is white",
+    "reference_id": "B003T70M3G",
+    "target_id": "B00AOCAELE",
+    "top5": [
+      "B00CFSTNNA",
+      "B00573QL44",
+      "B00920Y8YI",
+      "B0098ZHIGW",
+      "B005XS00E0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01734",
+    "method": "A",
+    "text": "a photo of <|replace|> , is more beige and is darker",
+    "reference_id": "B009ADCOP2",
+    "target_id": "B006ZP60QC",
+    "top5": [
+      "B005TL7L5W",
+      "B008VNAKSU",
+      "B008Y24H1E",
+      "B0041FOBCI",
+      "B002KH8IBE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01734",
+    "method": "D",
+    "text": "a photo of <|replace|> , is more beige and is darker",
+    "reference_id": "B009ADCOP2",
+    "target_id": "B006ZP60QC",
+    "top5": [
+      "B005TL7L5W",
+      "B008VNAKSU",
+      "B008Y24H1E",
+      "B0041FOBCI",
+      "B002KH8IBE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01734",
+    "method": "E",
+    "text": "a photo of <|replace|> , is more beige and is darker",
+    "reference_id": "B009ADCOP2",
+    "target_id": "B006ZP60QC",
+    "top5": [
+      "B005TL7L5W",
+      "B008VNAKSU",
+      "B008Y24H1E",
+      "B0041FOBCI",
+      "B002KH8IBE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01734",
+    "method": "F",
+    "text": "a photo of <|replace|> , is more beige and is darker",
+    "reference_id": "B009ADCOP2",
+    "target_id": "B006ZP60QC",
+    "top5": [
+      "B005TL7L5W",
+      "B008VNAKSU",
+      "B008Y24H1E",
+      "B0041FOBCI",
+      "B002KH8IBE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01734",
+    "method": "G",
+    "text": "a photo of <|replace|> , is more beige and is darker",
+    "reference_id": "B009ADCOP2",
+    "target_id": "B006ZP60QC",
+    "top5": [
+      "B005TL7L5W",
+      "B008VNAKSU",
+      "B008Y24H1E",
+      "B0041FOBCI",
+      "B002KH8IBE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01710",
+    "method": "A",
+    "text": "a photo of <|replace|> , A black long sleeved with green design on front and is less formal",
+    "reference_id": "B009JJG3JA",
+    "target_id": "B00D2CXAOG",
+    "top5": [
+      "B00817551I",
+      "B00AZS35GS",
+      "B00435371W",
+      "B00A2NMCV0",
+      "B000IAWW12"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01710",
+    "method": "D",
+    "text": "a photo of <|replace|> , A black long sleeved with green design on front and is less formal",
+    "reference_id": "B009JJG3JA",
+    "target_id": "B00D2CXAOG",
+    "top5": [
+      "B00817551I",
+      "B00AZS35GS",
+      "B00435371W",
+      "B000IAWW12",
+      "B00A2NMCV0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01710",
+    "method": "E",
+    "text": "a photo of <|replace|> , A black long sleeved with green design on front and is less formal",
+    "reference_id": "B009JJG3JA",
+    "target_id": "B00D2CXAOG",
+    "top5": [
+      "B00817551I",
+      "B00AZS35GS",
+      "B00435371W",
+      "B000IAWW12",
+      "B00A2NMCV0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01710",
+    "method": "F",
+    "text": "a photo of <|replace|> , A black long sleeved with green design on front and is less formal",
+    "reference_id": "B009JJG3JA",
+    "target_id": "B00D2CXAOG",
+    "top5": [
+      "B00817551I",
+      "B00AZS35GS",
+      "B00435371W",
+      "B000IAWW12",
+      "B00A2NMCV0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01710",
+    "method": "G",
+    "text": "a photo of <|replace|> , A black long sleeved with green design on front and is less formal",
+    "reference_id": "B009JJG3JA",
+    "target_id": "B00D2CXAOG",
+    "top5": [
+      "B00817551I",
+      "B00AZS35GS",
+      "B00435371W",
+      "B000IAWW12",
+      "B00A2NMCV0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01749",
+    "method": "A",
+    "text": "a photo of <|replace|> , It is more satin and less casual and is professional and high quality",
+    "reference_id": "B000BQ09GS",
+    "target_id": "B0068UBR1W",
+    "top5": [
+      "B0045F8PTO",
+      "B0085PJDJG",
+      "B008XMD3BA",
+      "B001GU03DC",
+      "B003CZUYGU"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01749",
+    "method": "D",
+    "text": "a photo of <|replace|> , It is more satin and less casual and is professional and high quality",
+    "reference_id": "B000BQ09GS",
+    "target_id": "B0068UBR1W",
+    "top5": [
+      "B0045F8PTO",
+      "B0085PJDJG",
+      "B008XMD3BA",
+      "B001GU03DC",
+      "B003CZUYGU"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01749",
+    "method": "E",
+    "text": "a photo of <|replace|> , It is more satin and less casual and is professional and high quality",
+    "reference_id": "B000BQ09GS",
+    "target_id": "B0068UBR1W",
+    "top5": [
+      "B0045F8PTO",
+      "B0085PJDJG",
+      "B008XMD3BA",
+      "B001GU03DC",
+      "B003CZUYGU"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01749",
+    "method": "F",
+    "text": "a photo of <|replace|> , It is more satin and less casual and is professional and high quality",
+    "reference_id": "B000BQ09GS",
+    "target_id": "B0068UBR1W",
+    "top5": [
+      "B0045F8PTO",
+      "B0085PJDJG",
+      "B008XMD3BA",
+      "B001GU03DC",
+      "B003CZUYGU"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01749",
+    "method": "G",
+    "text": "a photo of <|replace|> , It is more satin and less casual and is professional and high quality",
+    "reference_id": "B000BQ09GS",
+    "target_id": "B0068UBR1W",
+    "top5": [
+      "B0045F8PTO",
+      "B0085PJDJG",
+      "B008XMD3BA",
+      "B001GU03DC",
+      "B003CZUYGU"
+    ],
+    "human_satisfied": null
+  }
+]

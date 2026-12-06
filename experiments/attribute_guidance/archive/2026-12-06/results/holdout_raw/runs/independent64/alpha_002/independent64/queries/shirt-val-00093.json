@@ -1,0 +1,162 @@
+{
+  "query_id": "shirt-val-00093",
+  "semantics": [
+    {
+      "attribute": "sleeve_length",
+      "operation": "relative",
+      "source_value": null,
+      "target_value": "Sleeveless",
+      "excluded_values": [],
+      "explicit": true,
+      "confidence": null,
+      "status": "unknown",
+      "parser": "rules",
+      "text": "is sleeveless",
+      "effective_target": "Sleeveless",
+      "source_known": false,
+      "valid": false,
+      "semantic_approximation": "frozen CLIP text direction; not validated linear edit"
+    }
+  ],
+  "operations": [
+    {
+      "attribute": "sleeve_length",
+      "operation": "relative",
+      "source_value": null,
+      "target_value": "Sleeveless",
+      "excluded_values": [],
+      "explicit": true,
+      "confidence": null,
+      "status": "unknown",
+      "parser": "rules",
+      "text": "is sleeveless"
+    }
+  ],
+  "diagnostics": {
+    "E": {
+      "status": "skipped",
+      "steps": [],
+      "parameters": [
+        "operation_gain",
+        "local_gain",
+        "global_gain",
+        "semantic_projection.weight"
+      ],
+      "optimizer": "AdamW",
+      "config": {
+        "steps": 3,
+        "lr": 0.0001,
+        "weight_decay": 0.0,
+        "grad_clip": 0.1,
+        "temperature": 0.07,
+        "feedback_strength": 2.0,
+        "min_candidates": 5,
+        "operation_weight": 0.1,
+        "feedback_weight": 1.0,
+        "anchor_weight": 10.0,
+        "max_drift": 0.15
+      },
+      "optimizer_groups": [
+        {
+          "parameter_names": [
+            "operation_gain",
+            "local_gain",
+            "global_gain",
+            "semantic_projection.weight"
+          ],
+          "lr": 0.0001,
+          "weight_decay": 0.0
+        }
+      ],
+      "restored": true,
+      "drift": 0.0
+    },
+    "F": {
+      "status": "skipped",
+      "steps": [],
+      "parameters": [
+        "operation_gain",
+        "local_gain",
+        "global_gain",
+        "semantic_projection.weight"
+      ],
+      "optimizer": "AdamW",
+      "config": {
+        "steps": 3,
+        "lr": 0.0001,
+        "weight_decay": 0.0,
+        "grad_clip": 0.1,
+        "temperature": 0.07,
+        "feedback_strength": 2.0,
+        "min_candidates": 5,
+        "operation_weight": 0.1,
+        "feedback_weight": 1.0,
+        "anchor_weight": 10.0,
+        "max_drift": 0.15
+      },
+      "optimizer_groups": [
+        {
+          "parameter_names": [
+            "operation_gain",
+            "local_gain",
+            "global_gain",
+            "semantic_projection.weight"
+          ],
+          "lr": 0.0001,
+          "weight_decay": 0.0
+        }
+      ],
+      "restored": true,
+      "drift": 0.0
+    },
+    "G": {
+      "status": "skipped",
+      "steps": [],
+      "parameters": [
+        "operation_gain",
+        "local_gain",
+        "global_gain",
+        "semantic_projection.weight"
+      ],
+      "optimizer": "AdamW",
+      "config": {
+        "steps": 3,
+        "lr": 0.0001,
+        "weight_decay": 0.0,
+        "grad_clip": 0.1,
+        "temperature": 0.07,
+        "feedback_strength": 2.0,
+        "min_candidates": 5,
+        "operation_weight": 0.1,
+        "feedback_weight": 1.0,
+        "anchor_weight": 10.0,
+        "max_drift": 0.15
+      },
+      "optimizer_groups": [
+        {
+          "parameter_names": [
+            "operation_gain",
+            "local_gain",
+            "global_gain",
+            "semantic_projection.weight"
+          ],
+          "lr": 0.0001,
+          "weight_decay": 0.0
+        }
+      ],
+      "restored": true,
+      "drift": 0.0
+    },
+    "A": {
+      "drift": 0.0
+    },
+    "D": {
+      "drift": 0.0
+    }
+  },
+  "seconds": 0.033359723999637936,
+  "base_parameters_unchanged": true,
+  "feedback_coverage": 0.0,
+  "parser": "rules",
+  "source_signature": "35e76e062479038e40d038b12c798d5f7fb11e52f4efd148b9657ed697ed910e"
+}

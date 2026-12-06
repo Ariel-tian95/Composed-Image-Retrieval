@@ -1,0 +1,52 @@
+{
+  "A": {
+    "queries": 2,
+    "R@10": 50.0,
+    "R@50": 50.0,
+    "R@100": 50.0,
+    "MRR100": 0.5,
+    "improved": 0,
+    "degraded": 0,
+    "unchanged": 2
+  },
+  "D": {
+    "queries": 2,
+    "R@10": 50.0,
+    "R@50": 50.0,
+    "R@100": 50.0,
+    "MRR100": 0.5,
+    "improved": 0,
+    "degraded": 1,
+    "unchanged": 1
+  },
+  "E": {
+    "queries": 2,
+    "R@10": 50.0,
+    "R@50": 50.0,
+    "R@100": 50.0,
+    "MRR100": 0.5,
+    "improved": 0,
+    "degraded": 1,
+    "unchanged": 1
+  },
+  "F": {
+    "queries": 2,
+    "R@10": 50.0,
+    "R@50": 50.0,
+    "R@100": 50.0,
+    "MRR100": 0.5,
+    "improved": 0,
+    "degraded": 1,
+    "unchanged": 1
+  },
+  "G": {
+    "queries": 2,
+    "R@10": 50.0,
+    "R@50": 50.0,
+    "R@100": 50.0,
+    "MRR100": 0.5,
+    "improved": 0,
+    "degraded": 1,
+    "unchanged": 1
+  }
+}

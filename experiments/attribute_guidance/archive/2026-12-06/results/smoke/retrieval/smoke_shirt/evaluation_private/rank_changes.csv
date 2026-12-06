@@ -1,0 +1,11 @@
+﻿query_id,reference_id,method,target_rank,baseline_rank,delta
+shirt-val-01895,B001G0D1TA,A,2269,2269,0
+shirt-val-00863,B0077UO9PS,A,1,1,0
+shirt-val-01895,B001G0D1TA,D,2377,2269,-108
+shirt-val-00863,B0077UO9PS,D,1,1,0
+shirt-val-01895,B001G0D1TA,E,2377,2269,-108
+shirt-val-00863,B0077UO9PS,E,1,1,0
+shirt-val-01895,B001G0D1TA,F,2370,2269,-101
+shirt-val-00863,B0077UO9PS,F,1,1,0
+shirt-val-01895,B001G0D1TA,G,2377,2269,-108
+shirt-val-00863,B0077UO9PS,G,1,1,0

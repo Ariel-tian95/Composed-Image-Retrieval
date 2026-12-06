@@ -1,0 +1,20 @@
+{
+  "DiffComp": {
+    "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_Self-guided_Semantic_Inspection_for_Zero-Shot_Composed_Image_Retrieval_CVPR_2026_paper.pdf",
+    "error": "initial excerpt terminal encoding only; PDF extraction/read succeeded",
+    "read": true,
+    "pages": 10,
+    "extracted_text_available": true,
+    "extraction_note": "Text extracted successfully; terminal encoding failed during initial excerpt display"
+  },
+  "TT-RLDR": {
+    "url": "https://raw.githubusercontent.com/HaoliangZhou/TT-RLDR/05df233fc98735a0175f1c53b3b8940d8cdaa0a0/TT-RLDR_paper.pdf",
+    "sha256": "41d13cac5c75db91cb9ea9368185dec35d3428042d6d8ccf70fb5e80732299d7",
+    "pages": 9,
+    "read": true
+  },
+  "ConceptTransformer": {
+    "url": "https://openreview.net/pdf?id=kAa9eDS0RdO",
+    "error": "HTTP Error 403: Forbidden"
+  }
+}

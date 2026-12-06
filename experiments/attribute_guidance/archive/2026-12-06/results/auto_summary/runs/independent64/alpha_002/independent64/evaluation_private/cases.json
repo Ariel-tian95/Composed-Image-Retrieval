@@ -1,0 +1,4802 @@
+[
+  {
+    "query_id": "shirt-val-00212",
+    "method": "A",
+    "text": "a photo of <|replace|> , is all white and t-shirt style and is a plain white t-shirt with short sleeves",
+    "reference_id": "B0002X4OES",
+    "target_id": "B0050OFMB8",
+    "top5": [
+      "B005AD7WZI",
+      "B006X0AKYM",
+      "B009CP822W",
+      "B0050OFMB8",
+      "B005X2NZ9S"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00212",
+    "method": "D",
+    "text": "a photo of <|replace|> , is all white and t-shirt style and is a plain white t-shirt with short sleeves",
+    "reference_id": "B0002X4OES",
+    "target_id": "B0050OFMB8",
+    "top5": [
+      "B005AD7WZI",
+      "B006X0AKYM",
+      "B009CP822W",
+      "B0050OFMB8",
+      "B005X2NZ9S"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00212",
+    "method": "E",
+    "text": "a photo of <|replace|> , is all white and t-shirt style and is a plain white t-shirt with short sleeves",
+    "reference_id": "B0002X4OES",
+    "target_id": "B0050OFMB8",
+    "top5": [
+      "B005AD7WZI",
+      "B006X0AKYM",
+      "B009CP822W",
+      "B0050OFMB8",
+      "B005X2NZ9S"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00212",
+    "method": "F",
+    "text": "a photo of <|replace|> , is all white and t-shirt style and is a plain white t-shirt with short sleeves",
+    "reference_id": "B0002X4OES",
+    "target_id": "B0050OFMB8",
+    "top5": [
+      "B005AD7WZI",
+      "B006X0AKYM",
+      "B009CP822W",
+      "B0050OFMB8",
+      "B005X2NZ9S"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00212",
+    "method": "G",
+    "text": "a photo of <|replace|> , is all white and t-shirt style and is a plain white t-shirt with short sleeves",
+    "reference_id": "B0002X4OES",
+    "target_id": "B0050OFMB8",
+    "top5": [
+      "B005AD7WZI",
+      "B006X0AKYM",
+      "B009CP822W",
+      "B0050OFMB8",
+      "B005X2NZ9S"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01364",
+    "method": "A",
+    "text": "a photo of <|replace|> , is short sleeved and pink and is bright pink",
+    "reference_id": "B00BV2QEV0",
+    "target_id": "B00BV2QNUM",
+    "top5": [
+      "B00BV2QNUM",
+      "B001FQIYO2",
+      "B004L1YYD8",
+      "B00DOYXAVA",
+      "B00743YLR4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01364",
+    "method": "D",
+    "text": "a photo of <|replace|> , is short sleeved and pink and is bright pink",
+    "reference_id": "B00BV2QEV0",
+    "target_id": "B00BV2QNUM",
+    "top5": [
+      "B00BV2QNUM",
+      "B001FQIYO2",
+      "B004L1YYD8",
+      "B00DOYXAVA",
+      "B00743YLR4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01364",
+    "method": "E",
+    "text": "a photo of <|replace|> , is short sleeved and pink and is bright pink",
+    "reference_id": "B00BV2QEV0",
+    "target_id": "B00BV2QNUM",
+    "top5": [
+      "B00BV2QNUM",
+      "B001FQIYO2",
+      "B004L1YYD8",
+      "B00DOYXAVA",
+      "B00743YLR4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01364",
+    "method": "F",
+    "text": "a photo of <|replace|> , is short sleeved and pink and is bright pink",
+    "reference_id": "B00BV2QEV0",
+    "target_id": "B00BV2QNUM",
+    "top5": [
+      "B00BV2QNUM",
+      "B001FQIYO2",
+      "B004L1YYD8",
+      "B00DOYXAVA",
+      "B00743YLR4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01364",
+    "method": "G",
+    "text": "a photo of <|replace|> , is short sleeved and pink and is bright pink",
+    "reference_id": "B00BV2QEV0",
+    "target_id": "B00BV2QNUM",
+    "top5": [
+      "B00BV2QNUM",
+      "B001FQIYO2",
+      "B004L1YYD8",
+      "B00DOYXAVA",
+      "B00743YLR4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00336",
+    "method": "A",
+    "text": "a photo of <|replace|> , is sleeveless and white and is sleeveless and plain white",
+    "reference_id": "B0013FJWT6",
+    "target_id": "B002C6FOII",
+    "top5": [
+      "B0025LU2OG",
+      "B0006LKS6O",
+      "B008AVN2AQ",
+      "B00BF7VCKO",
+      "B00009ETTU"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00336",
+    "method": "D",
+    "text": "a photo of <|replace|> , is sleeveless and white and is sleeveless and plain white",
+    "reference_id": "B0013FJWT6",
+    "target_id": "B002C6FOII",
+    "top5": [
+      "B0025LU2OG",
+      "B0006LKS6O",
+      "B008AVN2AQ",
+      "B00009ETTU",
+      "B002C6FOII"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00336",
+    "method": "E",
+    "text": "a photo of <|replace|> , is sleeveless and white and is sleeveless and plain white",
+    "reference_id": "B0013FJWT6",
+    "target_id": "B002C6FOII",
+    "top5": [
+      "B0025LU2OG",
+      "B0006LKS6O",
+      "B008AVN2AQ",
+      "B00009ETTU",
+      "B002C6FOII"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00336",
+    "method": "F",
+    "text": "a photo of <|replace|> , is sleeveless and white and is sleeveless and plain white",
+    "reference_id": "B0013FJWT6",
+    "target_id": "B002C6FOII",
+    "top5": [
+      "B0025LU2OG",
+      "B0006LKS6O",
+      "B008AVN2AQ",
+      "B00009ETTU",
+      "B002C6FOII"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00336",
+    "method": "G",
+    "text": "a photo of <|replace|> , is sleeveless and white and is sleeveless and plain white",
+    "reference_id": "B0013FJWT6",
+    "target_id": "B002C6FOII",
+    "top5": [
+      "B0025LU2OG",
+      "B0006LKS6O",
+      "B008AVN2AQ",
+      "B00009ETTU",
+      "B002C6FOII"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00768",
+    "method": "A",
+    "text": "a photo of <|replace|> , is orange and has no logo and The shirt is short sleeve and is orange in color.",
+    "reference_id": "B008CLE0RI",
+    "target_id": "B003SE6GY4",
+    "top5": [
+      "B009ZZ7PYU",
+      "B002964R34",
+      "B008IHM2V2",
+      "B009ZW10P8",
+      "B00AO1TBKK"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00768",
+    "method": "D",
+    "text": "a photo of <|replace|> , is orange and has no logo and The shirt is short sleeve and is orange in color.",
+    "reference_id": "B008CLE0RI",
+    "target_id": "B003SE6GY4",
+    "top5": [
+      "B009ZZ7PYU",
+      "B002964R34",
+      "B008IHM2V2",
+      "B009ZW10P8",
+      "B00AO1TBKK"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00768",
+    "method": "E",
+    "text": "a photo of <|replace|> , is orange and has no logo and The shirt is short sleeve and is orange in color.",
+    "reference_id": "B008CLE0RI",
+    "target_id": "B003SE6GY4",
+    "top5": [
+      "B009ZZ7PYU",
+      "B002964R34",
+      "B008IHM2V2",
+      "B009ZW10P8",
+      "B00AO1TBKK"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00768",
+    "method": "F",
+    "text": "a photo of <|replace|> , is orange and has no logo and The shirt is short sleeve and is orange in color.",
+    "reference_id": "B008CLE0RI",
+    "target_id": "B003SE6GY4",
+    "top5": [
+      "B009ZZ7PYU",
+      "B002964R34",
+      "B008IHM2V2",
+      "B009ZW10P8",
+      "B00AO1TBKK"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00768",
+    "method": "G",
+    "text": "a photo of <|replace|> , is orange and has no logo and The shirt is short sleeve and is orange in color.",
+    "reference_id": "B008CLE0RI",
+    "target_id": "B003SE6GY4",
+    "top5": [
+      "B009ZZ7PYU",
+      "B002964R34",
+      "B008IHM2V2",
+      "B009ZW10P8",
+      "B00AO1TBKK"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00775",
+    "method": "A",
+    "text": "a photo of <|replace|> , is grey and The shirt is long sleeve and white.",
+    "reference_id": "B003HNA8WW",
+    "target_id": "B0000ANEC9",
+    "top5": [
+      "B009ALA21M",
+      "B00AWA4RF2",
+      "B005588YAA",
+      "B0009G8PN4",
+      "B003H8KK0M"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00775",
+    "method": "D",
+    "text": "a photo of <|replace|> , is grey and The shirt is long sleeve and white.",
+    "reference_id": "B003HNA8WW",
+    "target_id": "B0000ANEC9",
+    "top5": [
+      "B009ALA21M",
+      "B00AWA4RF2",
+      "B005588YAA",
+      "B0009G8PN4",
+      "B003H8KK0M"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00775",
+    "method": "E",
+    "text": "a photo of <|replace|> , is grey and The shirt is long sleeve and white.",
+    "reference_id": "B003HNA8WW",
+    "target_id": "B0000ANEC9",
+    "top5": [
+      "B009ALA21M",
+      "B00AWA4RF2",
+      "B005588YAA",
+      "B0009G8PN4",
+      "B003H8KK0M"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00775",
+    "method": "F",
+    "text": "a photo of <|replace|> , is grey and The shirt is long sleeve and white.",
+    "reference_id": "B003HNA8WW",
+    "target_id": "B0000ANEC9",
+    "top5": [
+      "B009ALA21M",
+      "B00AWA4RF2",
+      "B005588YAA",
+      "B0009G8PN4",
+      "B003H8KK0M"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00775",
+    "method": "G",
+    "text": "a photo of <|replace|> , is grey and The shirt is long sleeve and white.",
+    "reference_id": "B003HNA8WW",
+    "target_id": "B0000ANEC9",
+    "top5": [
+      "B009ALA21M",
+      "B00AWA4RF2",
+      "B005588YAA",
+      "B0009G8PN4",
+      "B003H8KK0M"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01670",
+    "method": "A",
+    "text": "a photo of <|replace|> , it has a short sleeve and has no collar and is a striped shirt with short sleeves",
+    "reference_id": "B005NK3GCG",
+    "target_id": "B003IT740Y",
+    "top5": [
+      "B00CWRLCV0",
+      "B00B80T0R0",
+      "B004LZFT42",
+      "B0091VI6GE",
+      "B00CQJIS98"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01670",
+    "method": "D",
+    "text": "a photo of <|replace|> , it has a short sleeve and has no collar and is a striped shirt with short sleeves",
+    "reference_id": "B005NK3GCG",
+    "target_id": "B003IT740Y",
+    "top5": [
+      "B00CWRLCV0",
+      "B00B80T0R0",
+      "B0091VI6GE",
+      "B004LZFT42",
+      "B00CQJIS98"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01670",
+    "method": "E",
+    "text": "a photo of <|replace|> , it has a short sleeve and has no collar and is a striped shirt with short sleeves",
+    "reference_id": "B005NK3GCG",
+    "target_id": "B003IT740Y",
+    "top5": [
+      "B00CWRLCV0",
+      "B00B80T0R0",
+      "B0091VI6GE",
+      "B004LZFT42",
+      "B00CQJIS98"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01670",
+    "method": "F",
+    "text": "a photo of <|replace|> , it has a short sleeve and has no collar and is a striped shirt with short sleeves",
+    "reference_id": "B005NK3GCG",
+    "target_id": "B003IT740Y",
+    "top5": [
+      "B00CWRLCV0",
+      "B00B80T0R0",
+      "B0091VI6GE",
+      "B004LZFT42",
+      "B00CQJIS98"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01670",
+    "method": "G",
+    "text": "a photo of <|replace|> , it has a short sleeve and has no collar and is a striped shirt with short sleeves",
+    "reference_id": "B005NK3GCG",
+    "target_id": "B003IT740Y",
+    "top5": [
+      "B00CWRLCV0",
+      "B00B80T0R0",
+      "B0091VI6GE",
+      "B004LZFT42",
+      "B00CQJIS98"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01367",
+    "method": "A",
+    "text": "a photo of <|replace|> , White with black and is a plaid shirt and has long sleeves",
+    "reference_id": "B007X6BEF4",
+    "target_id": "B005CVKLWE",
+    "top5": [
+      "B004U9F624",
+      "B006TXXE46",
+      "B008YSFKJQ",
+      "B0042ZB3PA",
+      "B006WFFTTO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01367",
+    "method": "D",
+    "text": "a photo of <|replace|> , White with black and is a plaid shirt and has long sleeves",
+    "reference_id": "B007X6BEF4",
+    "target_id": "B005CVKLWE",
+    "top5": [
+      "B004U9F624",
+      "B006TXXE46",
+      "B008YSFKJQ",
+      "B0042ZB3PA",
+      "B006WFFTTO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01367",
+    "method": "E",
+    "text": "a photo of <|replace|> , White with black and is a plaid shirt and has long sleeves",
+    "reference_id": "B007X6BEF4",
+    "target_id": "B005CVKLWE",
+    "top5": [
+      "B004U9F624",
+      "B006TXXE46",
+      "B008YSFKJQ",
+      "B0042ZB3PA",
+      "B006WFFTTO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01367",
+    "method": "F",
+    "text": "a photo of <|replace|> , White with black and is a plaid shirt and has long sleeves",
+    "reference_id": "B007X6BEF4",
+    "target_id": "B005CVKLWE",
+    "top5": [
+      "B004U9F624",
+      "B006TXXE46",
+      "B008YSFKJQ",
+      "B0042ZB3PA",
+      "B006WFFTTO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01367",
+    "method": "G",
+    "text": "a photo of <|replace|> , White with black and is a plaid shirt and has long sleeves",
+    "reference_id": "B007X6BEF4",
+    "target_id": "B005CVKLWE",
+    "top5": [
+      "B004U9F624",
+      "B006TXXE46",
+      "B008YSFKJQ",
+      "B0042ZB3PA",
+      "B006WFFTTO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00396",
+    "method": "A",
+    "text": "a photo of <|replace|> , has no leggings and has short sleeves and some writings",
+    "reference_id": "B00BW5K82C",
+    "target_id": "B007VDLVSE",
+    "top5": [
+      "B001J7LLOC",
+      "B002V4QF9S",
+      "B0067ECBDM",
+      "B005B4MD0K",
+      "B001CK7TGA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00396",
+    "method": "D",
+    "text": "a photo of <|replace|> , has no leggings and has short sleeves and some writings",
+    "reference_id": "B00BW5K82C",
+    "target_id": "B007VDLVSE",
+    "top5": [
+      "B001J7LLOC",
+      "B002V4QF9S",
+      "B0067ECBDM",
+      "B005B4MD0K",
+      "B001CK7TGA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00396",
+    "method": "E",
+    "text": "a photo of <|replace|> , has no leggings and has short sleeves and some writings",
+    "reference_id": "B00BW5K82C",
+    "target_id": "B007VDLVSE",
+    "top5": [
+      "B001J7LLOC",
+      "B002V4QF9S",
+      "B0067ECBDM",
+      "B005B4MD0K",
+      "B001CK7TGA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00396",
+    "method": "F",
+    "text": "a photo of <|replace|> , has no leggings and has short sleeves and some writings",
+    "reference_id": "B00BW5K82C",
+    "target_id": "B007VDLVSE",
+    "top5": [
+      "B001J7LLOC",
+      "B002V4QF9S",
+      "B0067ECBDM",
+      "B005B4MD0K",
+      "B001CK7TGA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00396",
+    "method": "G",
+    "text": "a photo of <|replace|> , has no leggings and has short sleeves and some writings",
+    "reference_id": "B00BW5K82C",
+    "target_id": "B007VDLVSE",
+    "top5": [
+      "B001J7LLOC",
+      "B002V4QF9S",
+      "B0067ECBDM",
+      "B005B4MD0K",
+      "B001CK7TGA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00934",
+    "method": "A",
+    "text": "a photo of <|replace|> , is short sleeved and white and is very tight and sporty",
+    "reference_id": "B008MWJ5PO",
+    "target_id": "B004ISKVRW",
+    "top5": [
+      "B00009ETTU",
+      "B000783T2Q",
+      "B000783TCQ",
+      "B0058YVHSW",
+      "B00DDPTNS4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00934",
+    "method": "D",
+    "text": "a photo of <|replace|> , is short sleeved and white and is very tight and sporty",
+    "reference_id": "B008MWJ5PO",
+    "target_id": "B004ISKVRW",
+    "top5": [
+      "B00009ETTU",
+      "B000783T2Q",
+      "B000783TCQ",
+      "B0058YVHSW",
+      "B00DDPTNS4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00934",
+    "method": "E",
+    "text": "a photo of <|replace|> , is short sleeved and white and is very tight and sporty",
+    "reference_id": "B008MWJ5PO",
+    "target_id": "B004ISKVRW",
+    "top5": [
+      "B00009ETTU",
+      "B000783T2Q",
+      "B000783TCQ",
+      "B0058YVHSW",
+      "B00DDPTNS4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00934",
+    "method": "F",
+    "text": "a photo of <|replace|> , is short sleeved and white and is very tight and sporty",
+    "reference_id": "B008MWJ5PO",
+    "target_id": "B004ISKVRW",
+    "top5": [
+      "B00009ETTU",
+      "B000783T2Q",
+      "B000783TCQ",
+      "B0058YVHSW",
+      "B00DDPTNS4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00934",
+    "method": "G",
+    "text": "a photo of <|replace|> , is short sleeved and white and is very tight and sporty",
+    "reference_id": "B008MWJ5PO",
+    "target_id": "B004ISKVRW",
+    "top5": [
+      "B00009ETTU",
+      "B000783T2Q",
+      "B000783TCQ",
+      "B0058YVHSW",
+      "B00DDPTNS4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00658",
+    "method": "A",
+    "text": "a photo of <|replace|> , is orange and has a zipper and is a long sleeve red shirt with zipper",
+    "reference_id": "B0040B640K",
+    "target_id": "B0059D0Q9I",
+    "top5": [
+      "B005URJTK0",
+      "B0040EJW6K",
+      "B0007UBWPK",
+      "B008BT8HRU",
+      "B009ZZ7PYU"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00658",
+    "method": "D",
+    "text": "a photo of <|replace|> , is orange and has a zipper and is a long sleeve red shirt with zipper",
+    "reference_id": "B0040B640K",
+    "target_id": "B0059D0Q9I",
+    "top5": [
+      "B005URJTK0",
+      "B0040EJW6K",
+      "B0007UBWPK",
+      "B008BT8HRU",
+      "B002DYJC3M"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00658",
+    "method": "E",
+    "text": "a photo of <|replace|> , is orange and has a zipper and is a long sleeve red shirt with zipper",
+    "reference_id": "B0040B640K",
+    "target_id": "B0059D0Q9I",
+    "top5": [
+      "B005URJTK0",
+      "B0040EJW6K",
+      "B0007UBWPK",
+      "B008BT8HRU",
+      "B002DYJC3M"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00658",
+    "method": "F",
+    "text": "a photo of <|replace|> , is orange and has a zipper and is a long sleeve red shirt with zipper",
+    "reference_id": "B0040B640K",
+    "target_id": "B0059D0Q9I",
+    "top5": [
+      "B005URJTK0",
+      "B0040EJW6K",
+      "B0007UBWPK",
+      "B008BT8HRU",
+      "B002DYJC3M"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00658",
+    "method": "G",
+    "text": "a photo of <|replace|> , is orange and has a zipper and is a long sleeve red shirt with zipper",
+    "reference_id": "B0040B640K",
+    "target_id": "B0059D0Q9I",
+    "top5": [
+      "B005URJTK0",
+      "B0040EJW6K",
+      "B0007UBWPK",
+      "B008BT8HRU",
+      "B002DYJC3M"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01444",
+    "method": "A",
+    "text": "a photo of <|replace|> , is a dark T with a graphic. and is black with short sleeves",
+    "reference_id": "B007R78YK2",
+    "target_id": "B008AOKHCE",
+    "top5": [
+      "B001T3UBVA",
+      "B002PV3A7C",
+      "B0019IT79C",
+      "B003BWWH8M",
+      "B001SN7PY2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01444",
+    "method": "D",
+    "text": "a photo of <|replace|> , is a dark T with a graphic. and is black with short sleeves",
+    "reference_id": "B007R78YK2",
+    "target_id": "B008AOKHCE",
+    "top5": [
+      "B001T3UBVA",
+      "B002PV3A7C",
+      "B0019IT79C",
+      "B003BWWH8M",
+      "B001SN7PY2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01444",
+    "method": "E",
+    "text": "a photo of <|replace|> , is a dark T with a graphic. and is black with short sleeves",
+    "reference_id": "B007R78YK2",
+    "target_id": "B008AOKHCE",
+    "top5": [
+      "B001T3UBVA",
+      "B002PV3A7C",
+      "B0019IT79C",
+      "B003BWWH8M",
+      "B001SN7PY2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01444",
+    "method": "F",
+    "text": "a photo of <|replace|> , is a dark T with a graphic. and is black with short sleeves",
+    "reference_id": "B007R78YK2",
+    "target_id": "B008AOKHCE",
+    "top5": [
+      "B001T3UBVA",
+      "B002PV3A7C",
+      "B0019IT79C",
+      "B003BWWH8M",
+      "B001SN7PY2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01444",
+    "method": "G",
+    "text": "a photo of <|replace|> , is a dark T with a graphic. and is black with short sleeves",
+    "reference_id": "B007R78YK2",
+    "target_id": "B008AOKHCE",
+    "top5": [
+      "B001T3UBVA",
+      "B002PV3A7C",
+      "B0019IT79C",
+      "B003BWWH8M",
+      "B001SN7PY2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00093",
+    "method": "A",
+    "text": "a photo of <|replace|> , is sleeveless and buttons up and has buttons",
+    "reference_id": "B000TYT49U",
+    "target_id": "B007IRLCPU",
+    "top5": [
+      "B00BIQ1XCE",
+      "B007VVUWY0",
+      "B001CB9854",
+      "B004ZC7Z7A",
+      "B004ZC7YKI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00093",
+    "method": "D",
+    "text": "a photo of <|replace|> , is sleeveless and buttons up and has buttons",
+    "reference_id": "B000TYT49U",
+    "target_id": "B007IRLCPU",
+    "top5": [
+      "B00BIQ1XCE",
+      "B007VVUWY0",
+      "B001CB9854",
+      "B004ZC7Z7A",
+      "B004ZC7YKI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00093",
+    "method": "E",
+    "text": "a photo of <|replace|> , is sleeveless and buttons up and has buttons",
+    "reference_id": "B000TYT49U",
+    "target_id": "B007IRLCPU",
+    "top5": [
+      "B00BIQ1XCE",
+      "B007VVUWY0",
+      "B001CB9854",
+      "B004ZC7Z7A",
+      "B004ZC7YKI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00093",
+    "method": "F",
+    "text": "a photo of <|replace|> , is sleeveless and buttons up and has buttons",
+    "reference_id": "B000TYT49U",
+    "target_id": "B007IRLCPU",
+    "top5": [
+      "B00BIQ1XCE",
+      "B007VVUWY0",
+      "B001CB9854",
+      "B004ZC7Z7A",
+      "B004ZC7YKI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00093",
+    "method": "G",
+    "text": "a photo of <|replace|> , is sleeveless and buttons up and has buttons",
+    "reference_id": "B000TYT49U",
+    "target_id": "B007IRLCPU",
+    "top5": [
+      "B00BIQ1XCE",
+      "B007VVUWY0",
+      "B001CB9854",
+      "B004ZC7Z7A",
+      "B004ZC7YKI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00468",
+    "method": "A",
+    "text": "a photo of <|replace|> , has long sleeves and no buttons and has horizontal striped pattern",
+    "reference_id": "B004YO7CFY",
+    "target_id": "B0094IVR2E",
+    "top5": [
+      "B0084YXY9S",
+      "B00B2ZMJOM",
+      "B009C7TNLY",
+      "B0091VI6GE",
+      "B004IK83WU"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00468",
+    "method": "D",
+    "text": "a photo of <|replace|> , has long sleeves and no buttons and has horizontal striped pattern",
+    "reference_id": "B004YO7CFY",
+    "target_id": "B0094IVR2E",
+    "top5": [
+      "B0084YXY9S",
+      "B00B2ZMJOM",
+      "B009C7TNLY",
+      "B0091VI6GE",
+      "B004IK83WU"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00468",
+    "method": "E",
+    "text": "a photo of <|replace|> , has long sleeves and no buttons and has horizontal striped pattern",
+    "reference_id": "B004YO7CFY",
+    "target_id": "B0094IVR2E",
+    "top5": [
+      "B0084YXY9S",
+      "B00B2ZMJOM",
+      "B009C7TNLY",
+      "B0091VI6GE",
+      "B004IK83WU"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00468",
+    "method": "F",
+    "text": "a photo of <|replace|> , has long sleeves and no buttons and has horizontal striped pattern",
+    "reference_id": "B004YO7CFY",
+    "target_id": "B0094IVR2E",
+    "top5": [
+      "B0084YXY9S",
+      "B00B2ZMJOM",
+      "B009C7TNLY",
+      "B0091VI6GE",
+      "B004IK83WU"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00468",
+    "method": "G",
+    "text": "a photo of <|replace|> , has long sleeves and no buttons and has horizontal striped pattern",
+    "reference_id": "B004YO7CFY",
+    "target_id": "B0094IVR2E",
+    "top5": [
+      "B0084YXY9S",
+      "B00B2ZMJOM",
+      "B009C7TNLY",
+      "B0091VI6GE",
+      "B004IK83WU"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00648",
+    "method": "A",
+    "text": "a photo of <|replace|> , is striped with short sleeves and is short sleeve and plaid",
+    "reference_id": "B00AZIB77W",
+    "target_id": "B003INE18S",
+    "top5": [
+      "B0091VI6GE",
+      "B001QSG162",
+      "B004UKO7CI",
+      "B005432I44",
+      "B0084NYJ5C"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00648",
+    "method": "D",
+    "text": "a photo of <|replace|> , is striped with short sleeves and is short sleeve and plaid",
+    "reference_id": "B00AZIB77W",
+    "target_id": "B003INE18S",
+    "top5": [
+      "B0091VI6GE",
+      "B001QSG162",
+      "B004UKO7CI",
+      "B005432I44",
+      "B0084NYJ5C"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00648",
+    "method": "E",
+    "text": "a photo of <|replace|> , is striped with short sleeves and is short sleeve and plaid",
+    "reference_id": "B00AZIB77W",
+    "target_id": "B003INE18S",
+    "top5": [
+      "B0091VI6GE",
+      "B001QSG162",
+      "B004UKO7CI",
+      "B005432I44",
+      "B0084NYJ5C"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00648",
+    "method": "F",
+    "text": "a photo of <|replace|> , is striped with short sleeves and is short sleeve and plaid",
+    "reference_id": "B00AZIB77W",
+    "target_id": "B003INE18S",
+    "top5": [
+      "B0091VI6GE",
+      "B001QSG162",
+      "B004UKO7CI",
+      "B005432I44",
+      "B0084NYJ5C"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00648",
+    "method": "G",
+    "text": "a photo of <|replace|> , is striped with short sleeves and is short sleeve and plaid",
+    "reference_id": "B00AZIB77W",
+    "target_id": "B003INE18S",
+    "top5": [
+      "B0091VI6GE",
+      "B001QSG162",
+      "B004UKO7CI",
+      "B005432I44",
+      "B0084NYJ5C"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00272",
+    "method": "A",
+    "text": "a photo of <|replace|> , It has no pocket and has long sleeves and is a gray long sleeved shirt",
+    "reference_id": "B0015GIECO",
+    "target_id": "B005XXYY2O",
+    "top5": [
+      "B00AQFAWU2",
+      "B005TDPITQ",
+      "B00AWA4RF2",
+      "B000E9WBOK",
+      "B0099694TE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00272",
+    "method": "D",
+    "text": "a photo of <|replace|> , It has no pocket and has long sleeves and is a gray long sleeved shirt",
+    "reference_id": "B0015GIECO",
+    "target_id": "B005XXYY2O",
+    "top5": [
+      "B00AQFAWU2",
+      "B005TDPITQ",
+      "B00AWA4RF2",
+      "B000E9WBOK",
+      "B0099694TE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00272",
+    "method": "E",
+    "text": "a photo of <|replace|> , It has no pocket and has long sleeves and is a gray long sleeved shirt",
+    "reference_id": "B0015GIECO",
+    "target_id": "B005XXYY2O",
+    "top5": [
+      "B00AQFAWU2",
+      "B005TDPITQ",
+      "B00AWA4RF2",
+      "B000E9WBOK",
+      "B0099694TE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00272",
+    "method": "F",
+    "text": "a photo of <|replace|> , It has no pocket and has long sleeves and is a gray long sleeved shirt",
+    "reference_id": "B0015GIECO",
+    "target_id": "B005XXYY2O",
+    "top5": [
+      "B00AQFAWU2",
+      "B005TDPITQ",
+      "B00AWA4RF2",
+      "B000E9WBOK",
+      "B0099694TE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00272",
+    "method": "G",
+    "text": "a photo of <|replace|> , It has no pocket and has long sleeves and is a gray long sleeved shirt",
+    "reference_id": "B0015GIECO",
+    "target_id": "B005XXYY2O",
+    "top5": [
+      "B00AQFAWU2",
+      "B005TDPITQ",
+      "B00AWA4RF2",
+      "B000E9WBOK",
+      "B0099694TE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00566",
+    "method": "A",
+    "text": "a photo of <|replace|> , Desired item is light brownish-orange in color and The short sleeve shirt is orange in color.",
+    "reference_id": "B0036XODB0",
+    "target_id": "B0036XMY5M",
+    "top5": [
+      "B003WEPEAC",
+      "B004HCCER4",
+      "B0036XMY5M",
+      "B000E457BY",
+      "B004TB5VQO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00566",
+    "method": "D",
+    "text": "a photo of <|replace|> , Desired item is light brownish-orange in color and The short sleeve shirt is orange in color.",
+    "reference_id": "B0036XODB0",
+    "target_id": "B0036XMY5M",
+    "top5": [
+      "B003WEPEAC",
+      "B004HCCER4",
+      "B0036XMY5M",
+      "B000E457BY",
+      "B004TB5VQO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00566",
+    "method": "E",
+    "text": "a photo of <|replace|> , Desired item is light brownish-orange in color and The short sleeve shirt is orange in color.",
+    "reference_id": "B0036XODB0",
+    "target_id": "B0036XMY5M",
+    "top5": [
+      "B003WEPEAC",
+      "B004HCCER4",
+      "B0036XMY5M",
+      "B000E457BY",
+      "B004TB5VQO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00566",
+    "method": "F",
+    "text": "a photo of <|replace|> , Desired item is light brownish-orange in color and The short sleeve shirt is orange in color.",
+    "reference_id": "B0036XODB0",
+    "target_id": "B0036XMY5M",
+    "top5": [
+      "B003WEPEAC",
+      "B004HCCER4",
+      "B0036XMY5M",
+      "B000E457BY",
+      "B004TB5VQO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00566",
+    "method": "G",
+    "text": "a photo of <|replace|> , Desired item is light brownish-orange in color and The short sleeve shirt is orange in color.",
+    "reference_id": "B0036XODB0",
+    "target_id": "B0036XMY5M",
+    "top5": [
+      "B003WEPEAC",
+      "B004HCCER4",
+      "B0036XMY5M",
+      "B000E457BY",
+      "B004TB5VQO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01737",
+    "method": "A",
+    "text": "a photo of <|replace|> , A brown long sleeved shirt and is black",
+    "reference_id": "B00C51HF46",
+    "target_id": "B007P885ZC",
+    "top5": [
+      "B001LGEQ9I",
+      "B0059BG2SE",
+      "B003IBNHAS",
+      "B003WER4FK",
+      "B005KT4EGC"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01737",
+    "method": "D",
+    "text": "a photo of <|replace|> , A brown long sleeved shirt and is black",
+    "reference_id": "B00C51HF46",
+    "target_id": "B007P885ZC",
+    "top5": [
+      "B001LGEQ9I",
+      "B0059BG2SE",
+      "B003IBNHAS",
+      "B003WER4FK",
+      "B001TSAF2U"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01737",
+    "method": "E",
+    "text": "a photo of <|replace|> , A brown long sleeved shirt and is black",
+    "reference_id": "B00C51HF46",
+    "target_id": "B007P885ZC",
+    "top5": [
+      "B001LGEQ9I",
+      "B0059BG2SE",
+      "B003IBNHAS",
+      "B003WER4FK",
+      "B001TSAF2U"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01737",
+    "method": "F",
+    "text": "a photo of <|replace|> , A brown long sleeved shirt and is black",
+    "reference_id": "B00C51HF46",
+    "target_id": "B007P885ZC",
+    "top5": [
+      "B001LGEQ9I",
+      "B0059BG2SE",
+      "B003IBNHAS",
+      "B003WER4FK",
+      "B001TSAF2U"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01737",
+    "method": "G",
+    "text": "a photo of <|replace|> , A brown long sleeved shirt and is black",
+    "reference_id": "B00C51HF46",
+    "target_id": "B007P885ZC",
+    "top5": [
+      "B001LGEQ9I",
+      "B0059BG2SE",
+      "B003IBNHAS",
+      "B003WER4FK",
+      "B001TSAF2U"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01461",
+    "method": "A",
+    "text": "a photo of <|replace|> , it is checked and has a short sleeve and has buttons and is short sleeved.",
+    "reference_id": "B0085IGAU8",
+    "target_id": "B00AOLMMLK",
+    "top5": [
+      "B008P4ZQMU",
+      "B000J0M6BC",
+      "B003TW4V2Y",
+      "B000VPQY22",
+      "B0094KCP96"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01461",
+    "method": "D",
+    "text": "a photo of <|replace|> , it is checked and has a short sleeve and has buttons and is short sleeved.",
+    "reference_id": "B0085IGAU8",
+    "target_id": "B00AOLMMLK",
+    "top5": [
+      "B008P4ZQMU",
+      "B000J0M6BC",
+      "B003TW4V2Y",
+      "B000VPQY22",
+      "B0094KCP96"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01461",
+    "method": "E",
+    "text": "a photo of <|replace|> , it is checked and has a short sleeve and has buttons and is short sleeved.",
+    "reference_id": "B0085IGAU8",
+    "target_id": "B00AOLMMLK",
+    "top5": [
+      "B008P4ZQMU",
+      "B000J0M6BC",
+      "B003TW4V2Y",
+      "B000VPQY22",
+      "B0094KCP96"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01461",
+    "method": "F",
+    "text": "a photo of <|replace|> , it is checked and has a short sleeve and has buttons and is short sleeved.",
+    "reference_id": "B0085IGAU8",
+    "target_id": "B00AOLMMLK",
+    "top5": [
+      "B008P4ZQMU",
+      "B000J0M6BC",
+      "B003TW4V2Y",
+      "B000VPQY22",
+      "B0094KCP96"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01461",
+    "method": "G",
+    "text": "a photo of <|replace|> , it is checked and has a short sleeve and has buttons and is short sleeved.",
+    "reference_id": "B0085IGAU8",
+    "target_id": "B00AOLMMLK",
+    "top5": [
+      "B008P4ZQMU",
+      "B000J0M6BC",
+      "B003TW4V2Y",
+      "B000VPQY22",
+      "B0094KCP96"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01245",
+    "method": "A",
+    "text": "a photo of <|replace|> , has short sleeves and is a blue tee shirt",
+    "reference_id": "B00APU4KE2",
+    "target_id": "B00EINT7N6",
+    "top5": [
+      "B004J28Q1A",
+      "B0002NZ11I",
+      "B003ZHH2MY",
+      "B00BYIUQXS",
+      "B004OYVAIY"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01245",
+    "method": "D",
+    "text": "a photo of <|replace|> , has short sleeves and is a blue tee shirt",
+    "reference_id": "B00APU4KE2",
+    "target_id": "B00EINT7N6",
+    "top5": [
+      "B004J28Q1A",
+      "B0002NZ11I",
+      "B00BYIUQXS",
+      "B003ZHH2MY",
+      "B0032VYCUI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01245",
+    "method": "E",
+    "text": "a photo of <|replace|> , has short sleeves and is a blue tee shirt",
+    "reference_id": "B00APU4KE2",
+    "target_id": "B00EINT7N6",
+    "top5": [
+      "B004J28Q1A",
+      "B0002NZ11I",
+      "B00BYIUQXS",
+      "B003ZHH2MY",
+      "B0032VYCUI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01245",
+    "method": "F",
+    "text": "a photo of <|replace|> , has short sleeves and is a blue tee shirt",
+    "reference_id": "B00APU4KE2",
+    "target_id": "B00EINT7N6",
+    "top5": [
+      "B004J28Q1A",
+      "B0002NZ11I",
+      "B003ZHH2MY",
+      "B00BYIUQXS",
+      "B0032VYCUI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01245",
+    "method": "G",
+    "text": "a photo of <|replace|> , has short sleeves and is a blue tee shirt",
+    "reference_id": "B00APU4KE2",
+    "target_id": "B00EINT7N6",
+    "top5": [
+      "B004J28Q1A",
+      "B0002NZ11I",
+      "B00BYIUQXS",
+      "B003ZHH2MY",
+      "B0032VYCUI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01117",
+    "method": "A",
+    "text": "a photo of <|replace|> , has no sleeves and is sleeveless and has text on it",
+    "reference_id": "B000KOU8E4",
+    "target_id": "B00FDLENDQ",
+    "top5": [
+      "B007VVUWY0",
+      "B00CFZQIUE",
+      "B0081JANLI",
+      "B00COKA2CA",
+      "B00C4HFDU4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01117",
+    "method": "D",
+    "text": "a photo of <|replace|> , has no sleeves and is sleeveless and has text on it",
+    "reference_id": "B000KOU8E4",
+    "target_id": "B00FDLENDQ",
+    "top5": [
+      "B007VVUWY0",
+      "B00CFZQIUE",
+      "B0081JANLI",
+      "B00COKA2CA",
+      "B00C4HFDU4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01117",
+    "method": "E",
+    "text": "a photo of <|replace|> , has no sleeves and is sleeveless and has text on it",
+    "reference_id": "B000KOU8E4",
+    "target_id": "B00FDLENDQ",
+    "top5": [
+      "B007VVUWY0",
+      "B00CFZQIUE",
+      "B0081JANLI",
+      "B00COKA2CA",
+      "B00C4HFDU4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01117",
+    "method": "F",
+    "text": "a photo of <|replace|> , has no sleeves and is sleeveless and has text on it",
+    "reference_id": "B000KOU8E4",
+    "target_id": "B00FDLENDQ",
+    "top5": [
+      "B007VVUWY0",
+      "B00CFZQIUE",
+      "B0081JANLI",
+      "B00COKA2CA",
+      "B00C4HFDU4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01117",
+    "method": "G",
+    "text": "a photo of <|replace|> , has no sleeves and is sleeveless and has text on it",
+    "reference_id": "B000KOU8E4",
+    "target_id": "B00FDLENDQ",
+    "top5": [
+      "B007VVUWY0",
+      "B00CFZQIUE",
+      "B0081JANLI",
+      "B00COKA2CA",
+      "B00C4HFDU4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01948",
+    "method": "A",
+    "text": "a photo of <|replace|> , has a large graphic on it and has a short sleeve gray shirt with cartoon art",
+    "reference_id": "B0089MUPWO",
+    "target_id": "B00CS97P2C",
+    "top5": [
+      "B005XS00E0",
+      "B004VG7H4G",
+      "B005PZA8F2",
+      "B006ZP60QC",
+      "B004VZIML4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01948",
+    "method": "D",
+    "text": "a photo of <|replace|> , has a large graphic on it and has a short sleeve gray shirt with cartoon art",
+    "reference_id": "B0089MUPWO",
+    "target_id": "B00CS97P2C",
+    "top5": [
+      "B005XS00E0",
+      "B004VG7H4G",
+      "B005PZA8F2",
+      "B006ZP60QC",
+      "B004VZIML4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01948",
+    "method": "E",
+    "text": "a photo of <|replace|> , has a large graphic on it and has a short sleeve gray shirt with cartoon art",
+    "reference_id": "B0089MUPWO",
+    "target_id": "B00CS97P2C",
+    "top5": [
+      "B005XS00E0",
+      "B004VG7H4G",
+      "B005PZA8F2",
+      "B006ZP60QC",
+      "B004VZIML4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01948",
+    "method": "F",
+    "text": "a photo of <|replace|> , has a large graphic on it and has a short sleeve gray shirt with cartoon art",
+    "reference_id": "B0089MUPWO",
+    "target_id": "B00CS97P2C",
+    "top5": [
+      "B005XS00E0",
+      "B004VG7H4G",
+      "B005PZA8F2",
+      "B006ZP60QC",
+      "B004VZIML4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01948",
+    "method": "G",
+    "text": "a photo of <|replace|> , has a large graphic on it and has a short sleeve gray shirt with cartoon art",
+    "reference_id": "B0089MUPWO",
+    "target_id": "B00CS97P2C",
+    "top5": [
+      "B005XS00E0",
+      "B004VG7H4G",
+      "B005PZA8F2",
+      "B006ZP60QC",
+      "B004VZIML4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00045",
+    "method": "A",
+    "text": "a photo of <|replace|> , has long sleeves and buttons with pink stripes and has long sleeves and is dressier",
+    "reference_id": "B008HO2HZ2",
+    "target_id": "B0099S89HA",
+    "top5": [
+      "B00DOYXAVA",
+      "B00CBQ9V0G",
+      "B009P9OF9O",
+      "B0027HJRNA",
+      "B00093G99E"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00045",
+    "method": "D",
+    "text": "a photo of <|replace|> , has long sleeves and buttons with pink stripes and has long sleeves and is dressier",
+    "reference_id": "B008HO2HZ2",
+    "target_id": "B0099S89HA",
+    "top5": [
+      "B00DOYXAVA",
+      "B00CBQ9V0G",
+      "B009P9OF9O",
+      "B0027HJRNA",
+      "B00093G99E"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00045",
+    "method": "E",
+    "text": "a photo of <|replace|> , has long sleeves and buttons with pink stripes and has long sleeves and is dressier",
+    "reference_id": "B008HO2HZ2",
+    "target_id": "B0099S89HA",
+    "top5": [
+      "B00DOYXAVA",
+      "B00CBQ9V0G",
+      "B009P9OF9O",
+      "B0027HJRNA",
+      "B00093G99E"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00045",
+    "method": "F",
+    "text": "a photo of <|replace|> , has long sleeves and buttons with pink stripes and has long sleeves and is dressier",
+    "reference_id": "B008HO2HZ2",
+    "target_id": "B0099S89HA",
+    "top5": [
+      "B00DOYXAVA",
+      "B00CBQ9V0G",
+      "B009P9OF9O",
+      "B0027HJRNA",
+      "B00093G99E"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00045",
+    "method": "G",
+    "text": "a photo of <|replace|> , has long sleeves and buttons with pink stripes and has long sleeves and is dressier",
+    "reference_id": "B008HO2HZ2",
+    "target_id": "B0099S89HA",
+    "top5": [
+      "B00DOYXAVA",
+      "B00CBQ9V0G",
+      "B009P9OF9O",
+      "B0027HJRNA",
+      "B00093G99E"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01777",
+    "method": "A",
+    "text": "a photo of <|replace|> , is sleeveless and black with crewneck and is solid black in color",
+    "reference_id": "B000GA5YPK",
+    "target_id": "B000MN87D2",
+    "top5": [
+      "B00075ZWR4",
+      "B000FEC8QU",
+      "B0010EBF9K",
+      "B003ZHH21A",
+      "B00804T1HQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01777",
+    "method": "D",
+    "text": "a photo of <|replace|> , is sleeveless and black with crewneck and is solid black in color",
+    "reference_id": "B000GA5YPK",
+    "target_id": "B000MN87D2",
+    "top5": [
+      "B00075ZWR4",
+      "B000FEC8QU",
+      "B003ZHH21A",
+      "B0010EBF9K",
+      "B00804T1HQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01777",
+    "method": "E",
+    "text": "a photo of <|replace|> , is sleeveless and black with crewneck and is solid black in color",
+    "reference_id": "B000GA5YPK",
+    "target_id": "B000MN87D2",
+    "top5": [
+      "B00075ZWR4",
+      "B000FEC8QU",
+      "B003ZHH21A",
+      "B0010EBF9K",
+      "B00804T1HQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01777",
+    "method": "F",
+    "text": "a photo of <|replace|> , is sleeveless and black with crewneck and is solid black in color",
+    "reference_id": "B000GA5YPK",
+    "target_id": "B000MN87D2",
+    "top5": [
+      "B00075ZWR4",
+      "B000FEC8QU",
+      "B003ZHH21A",
+      "B0010EBF9K",
+      "B00804T1HQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01777",
+    "method": "G",
+    "text": "a photo of <|replace|> , is sleeveless and black with crewneck and is solid black in color",
+    "reference_id": "B000GA5YPK",
+    "target_id": "B000MN87D2",
+    "top5": [
+      "B00075ZWR4",
+      "B000FEC8QU",
+      "B003ZHH21A",
+      "B0010EBF9K",
+      "B00804T1HQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01990",
+    "method": "A",
+    "text": "a photo of <|replace|> , It has short sleeve and has no pocket and has short sleeves without collar",
+    "reference_id": "B0030DG7TC",
+    "target_id": "B00C2O3K72",
+    "top5": [
+      "B00BIQ1XCE",
+      "B003ZHH21A",
+      "B005TDPITQ",
+      "B007VQG410",
+      "B000M9JHW6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01990",
+    "method": "D",
+    "text": "a photo of <|replace|> , It has short sleeve and has no pocket and has short sleeves without collar",
+    "reference_id": "B0030DG7TC",
+    "target_id": "B00C2O3K72",
+    "top5": [
+      "B00BIQ1XCE",
+      "B003ZHH21A",
+      "B007VQG410",
+      "B005TDPITQ",
+      "B000M9JHW6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01990",
+    "method": "E",
+    "text": "a photo of <|replace|> , It has short sleeve and has no pocket and has short sleeves without collar",
+    "reference_id": "B0030DG7TC",
+    "target_id": "B00C2O3K72",
+    "top5": [
+      "B00BIQ1XCE",
+      "B003ZHH21A",
+      "B007VQG410",
+      "B005TDPITQ",
+      "B000M9JHW6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01990",
+    "method": "F",
+    "text": "a photo of <|replace|> , It has short sleeve and has no pocket and has short sleeves without collar",
+    "reference_id": "B0030DG7TC",
+    "target_id": "B00C2O3K72",
+    "top5": [
+      "B00BIQ1XCE",
+      "B003ZHH21A",
+      "B007VQG410",
+      "B005TDPITQ",
+      "B000M9JHW6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01990",
+    "method": "G",
+    "text": "a photo of <|replace|> , It has short sleeve and has no pocket and has short sleeves without collar",
+    "reference_id": "B0030DG7TC",
+    "target_id": "B00C2O3K72",
+    "top5": [
+      "B00BIQ1XCE",
+      "B003ZHH21A",
+      "B007VQG410",
+      "B005TDPITQ",
+      "B000M9JHW6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01059",
+    "method": "A",
+    "text": "a photo of <|replace|> , has short sleeve and is stripe shirt and is a short sleeved checked shirt",
+    "reference_id": "B004L627X2",
+    "target_id": "B00BF9Z6HC",
+    "top5": [
+      "B001QSG162",
+      "B003JZCDFS",
+      "B004UKO7CI",
+      "B00CWRLCV0",
+      "B006042IYG"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01059",
+    "method": "D",
+    "text": "a photo of <|replace|> , has short sleeve and is stripe shirt and is a short sleeved checked shirt",
+    "reference_id": "B004L627X2",
+    "target_id": "B00BF9Z6HC",
+    "top5": [
+      "B001QSG162",
+      "B003JZCDFS",
+      "B004UKO7CI",
+      "B00CWRLCV0",
+      "B006042IYG"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01059",
+    "method": "E",
+    "text": "a photo of <|replace|> , has short sleeve and is stripe shirt and is a short sleeved checked shirt",
+    "reference_id": "B004L627X2",
+    "target_id": "B00BF9Z6HC",
+    "top5": [
+      "B001QSG162",
+      "B003JZCDFS",
+      "B004UKO7CI",
+      "B00CWRLCV0",
+      "B006042IYG"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01059",
+    "method": "F",
+    "text": "a photo of <|replace|> , has short sleeve and is stripe shirt and is a short sleeved checked shirt",
+    "reference_id": "B004L627X2",
+    "target_id": "B00BF9Z6HC",
+    "top5": [
+      "B001QSG162",
+      "B003JZCDFS",
+      "B004UKO7CI",
+      "B00CWRLCV0",
+      "B006042IYG"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01059",
+    "method": "G",
+    "text": "a photo of <|replace|> , has short sleeve and is stripe shirt and is a short sleeved checked shirt",
+    "reference_id": "B004L627X2",
+    "target_id": "B00BF9Z6HC",
+    "top5": [
+      "B001QSG162",
+      "B003JZCDFS",
+      "B004UKO7CI",
+      "B00CWRLCV0",
+      "B006042IYG"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01409",
+    "method": "A",
+    "text": "a photo of <|replace|> , A solid red shirt and is burgundy and short sleeved",
+    "reference_id": "B003IWGZQA",
+    "target_id": "B004VMHQ8M",
+    "top5": [
+      "B004VMHQ8M",
+      "B00028I7R8",
+      "B008LK7CAW",
+      "B002ZDTKFG",
+      "B003P2WGGQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01409",
+    "method": "D",
+    "text": "a photo of <|replace|> , A solid red shirt and is burgundy and short sleeved",
+    "reference_id": "B003IWGZQA",
+    "target_id": "B004VMHQ8M",
+    "top5": [
+      "B004VMHQ8M",
+      "B00028I7R8",
+      "B008LK7CAW",
+      "B002ZDTKFG",
+      "B003P2WGGQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01409",
+    "method": "E",
+    "text": "a photo of <|replace|> , A solid red shirt and is burgundy and short sleeved",
+    "reference_id": "B003IWGZQA",
+    "target_id": "B004VMHQ8M",
+    "top5": [
+      "B004VMHQ8M",
+      "B00028I7R8",
+      "B008LK7CAW",
+      "B002ZDTKFG",
+      "B003P2WGGQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01409",
+    "method": "F",
+    "text": "a photo of <|replace|> , A solid red shirt and is burgundy and short sleeved",
+    "reference_id": "B003IWGZQA",
+    "target_id": "B004VMHQ8M",
+    "top5": [
+      "B004VMHQ8M",
+      "B00028I7R8",
+      "B008LK7CAW",
+      "B002ZDTKFG",
+      "B003P2WGGQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01409",
+    "method": "G",
+    "text": "a photo of <|replace|> , A solid red shirt and is burgundy and short sleeved",
+    "reference_id": "B003IWGZQA",
+    "target_id": "B004VMHQ8M",
+    "top5": [
+      "B004VMHQ8M",
+      "B00028I7R8",
+      "B008LK7CAW",
+      "B002ZDTKFG",
+      "B003P2WGGQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00464",
+    "method": "A",
+    "text": "a photo of <|replace|> , has buttons and is a striped shirt with long sleeves",
+    "reference_id": "B00AKOIQDE",
+    "target_id": "B00BBFV80E",
+    "top5": [
+      "B000KW4LIA",
+      "B0027HJRNA",
+      "B001QSG162",
+      "B008JBP5L6",
+      "B0029YMLIY"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00464",
+    "method": "D",
+    "text": "a photo of <|replace|> , has buttons and is a striped shirt with long sleeves",
+    "reference_id": "B00AKOIQDE",
+    "target_id": "B00BBFV80E",
+    "top5": [
+      "B000KW4LIA",
+      "B0027HJRNA",
+      "B001QSG162",
+      "B008JBP5L6",
+      "B0029YMLIY"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00464",
+    "method": "E",
+    "text": "a photo of <|replace|> , has buttons and is a striped shirt with long sleeves",
+    "reference_id": "B00AKOIQDE",
+    "target_id": "B00BBFV80E",
+    "top5": [
+      "B000KW4LIA",
+      "B0027HJRNA",
+      "B001QSG162",
+      "B008JBP5L6",
+      "B0029YMLIY"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00464",
+    "method": "F",
+    "text": "a photo of <|replace|> , has buttons and is a striped shirt with long sleeves",
+    "reference_id": "B00AKOIQDE",
+    "target_id": "B00BBFV80E",
+    "top5": [
+      "B000KW4LIA",
+      "B0027HJRNA",
+      "B001QSG162",
+      "B008JBP5L6",
+      "B0029YMLIY"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00464",
+    "method": "G",
+    "text": "a photo of <|replace|> , has buttons and is a striped shirt with long sleeves",
+    "reference_id": "B00AKOIQDE",
+    "target_id": "B00BBFV80E",
+    "top5": [
+      "B000KW4LIA",
+      "B0027HJRNA",
+      "B001QSG162",
+      "B008JBP5L6",
+      "B0029YMLIY"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01987",
+    "method": "A",
+    "text": "a photo of <|replace|> , is plain colored and is blue and has short sleeves",
+    "reference_id": "B00974VG2G",
+    "target_id": "B009DEHF2K",
+    "top5": [
+      "B00BYIUQXS",
+      "B00997MHV0",
+      "B00CJLMHKO",
+      "B00AKOIQDE",
+      "B00C6D6ZSU"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01987",
+    "method": "D",
+    "text": "a photo of <|replace|> , is plain colored and is blue and has short sleeves",
+    "reference_id": "B00974VG2G",
+    "target_id": "B009DEHF2K",
+    "top5": [
+      "B00BYIUQXS",
+      "B00997MHV0",
+      "B00CJLMHKO",
+      "B00AKOIQDE",
+      "B0002NZ11I"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01987",
+    "method": "E",
+    "text": "a photo of <|replace|> , is plain colored and is blue and has short sleeves",
+    "reference_id": "B00974VG2G",
+    "target_id": "B009DEHF2K",
+    "top5": [
+      "B00BYIUQXS",
+      "B00997MHV0",
+      "B00CJLMHKO",
+      "B00AKOIQDE",
+      "B0002NZ11I"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01987",
+    "method": "F",
+    "text": "a photo of <|replace|> , is plain colored and is blue and has short sleeves",
+    "reference_id": "B00974VG2G",
+    "target_id": "B009DEHF2K",
+    "top5": [
+      "B00BYIUQXS",
+      "B00997MHV0",
+      "B00CJLMHKO",
+      "B00AKOIQDE",
+      "B0002NZ11I"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01987",
+    "method": "G",
+    "text": "a photo of <|replace|> , is plain colored and is blue and has short sleeves",
+    "reference_id": "B00974VG2G",
+    "target_id": "B009DEHF2K",
+    "top5": [
+      "B00BYIUQXS",
+      "B00997MHV0",
+      "B00CJLMHKO",
+      "B00AKOIQDE",
+      "B0002NZ11I"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01085",
+    "method": "A",
+    "text": "a photo of <|replace|> , Desired item is short-sleeved and black with floral print and is a floral green shirt with short sleeves",
+    "reference_id": "B0079085BA",
+    "target_id": "B00CO5FLLW",
+    "top5": [
+      "B00AK47K0E",
+      "B00GQWTJ6C",
+      "B006HAHZ7I",
+      "B00398WXHI",
+      "B004KPAMHW"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01085",
+    "method": "D",
+    "text": "a photo of <|replace|> , Desired item is short-sleeved and black with floral print and is a floral green shirt with short sleeves",
+    "reference_id": "B0079085BA",
+    "target_id": "B00CO5FLLW",
+    "top5": [
+      "B00AK47K0E",
+      "B00GQWTJ6C",
+      "B006HAHZ7I",
+      "B00398WXHI",
+      "B004KPAMHW"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01085",
+    "method": "E",
+    "text": "a photo of <|replace|> , Desired item is short-sleeved and black with floral print and is a floral green shirt with short sleeves",
+    "reference_id": "B0079085BA",
+    "target_id": "B00CO5FLLW",
+    "top5": [
+      "B00AK47K0E",
+      "B00GQWTJ6C",
+      "B006HAHZ7I",
+      "B00398WXHI",
+      "B004KPAMHW"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01085",
+    "method": "F",
+    "text": "a photo of <|replace|> , Desired item is short-sleeved and black with floral print and is a floral green shirt with short sleeves",
+    "reference_id": "B0079085BA",
+    "target_id": "B00CO5FLLW",
+    "top5": [
+      "B00AK47K0E",
+      "B00GQWTJ6C",
+      "B006HAHZ7I",
+      "B00398WXHI",
+      "B004KPAMHW"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01085",
+    "method": "G",
+    "text": "a photo of <|replace|> , Desired item is short-sleeved and black with floral print and is a floral green shirt with short sleeves",
+    "reference_id": "B0079085BA",
+    "target_id": "B00CO5FLLW",
+    "top5": [
+      "B00AK47K0E",
+      "B00GQWTJ6C",
+      "B006HAHZ7I",
+      "B00398WXHI",
+      "B004KPAMHW"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00269",
+    "method": "A",
+    "text": "a photo of <|replace|> , is long sleeved and has a colored graphic and has long sleeves",
+    "reference_id": "B00ANR1M8Y",
+    "target_id": "B006MHJB1O",
+    "top5": [
+      "B006MHJB1O",
+      "B007X4OJCQ",
+      "B004XWCRKC",
+      "B009B6ONF2",
+      "B0027HFLY4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00269",
+    "method": "D",
+    "text": "a photo of <|replace|> , is long sleeved and has a colored graphic and has long sleeves",
+    "reference_id": "B00ANR1M8Y",
+    "target_id": "B006MHJB1O",
+    "top5": [
+      "B006MHJB1O",
+      "B007X4OJCQ",
+      "B004XWCRKC",
+      "B009B6ONF2",
+      "B0027HFLY4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00269",
+    "method": "E",
+    "text": "a photo of <|replace|> , is long sleeved and has a colored graphic and has long sleeves",
+    "reference_id": "B00ANR1M8Y",
+    "target_id": "B006MHJB1O",
+    "top5": [
+      "B006MHJB1O",
+      "B007X4OJCQ",
+      "B004XWCRKC",
+      "B009B6ONF2",
+      "B0027HFLY4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00269",
+    "method": "F",
+    "text": "a photo of <|replace|> , is long sleeved and has a colored graphic and has long sleeves",
+    "reference_id": "B00ANR1M8Y",
+    "target_id": "B006MHJB1O",
+    "top5": [
+      "B006MHJB1O",
+      "B007X4OJCQ",
+      "B004XWCRKC",
+      "B009B6ONF2",
+      "B0027HFLY4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00269",
+    "method": "G",
+    "text": "a photo of <|replace|> , is long sleeved and has a colored graphic and has long sleeves",
+    "reference_id": "B00ANR1M8Y",
+    "target_id": "B006MHJB1O",
+    "top5": [
+      "B006MHJB1O",
+      "B007X4OJCQ",
+      "B004XWCRKC",
+      "B009B6ONF2",
+      "B0027HFLY4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00797",
+    "method": "A",
+    "text": "a photo of <|replace|> , Solid black shirt with white pattern on chest and is a black short sleeved shirt with minimal art",
+    "reference_id": "B004Q3PSU4",
+    "target_id": "B004EHYK5G",
+    "top5": [
+      "B0076F7NF2",
+      "B007771Y5O",
+      "B006VG21A4",
+      "B00468PEQC",
+      "B00D8UCM00"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00797",
+    "method": "D",
+    "text": "a photo of <|replace|> , Solid black shirt with white pattern on chest and is a black short sleeved shirt with minimal art",
+    "reference_id": "B004Q3PSU4",
+    "target_id": "B004EHYK5G",
+    "top5": [
+      "B0076F7NF2",
+      "B007771Y5O",
+      "B006VG21A4",
+      "B00468PEQC",
+      "B004JF5VJW"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00797",
+    "method": "E",
+    "text": "a photo of <|replace|> , Solid black shirt with white pattern on chest and is a black short sleeved shirt with minimal art",
+    "reference_id": "B004Q3PSU4",
+    "target_id": "B004EHYK5G",
+    "top5": [
+      "B0076F7NF2",
+      "B007771Y5O",
+      "B006VG21A4",
+      "B00468PEQC",
+      "B004JF5VJW"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00797",
+    "method": "F",
+    "text": "a photo of <|replace|> , Solid black shirt with white pattern on chest and is a black short sleeved shirt with minimal art",
+    "reference_id": "B004Q3PSU4",
+    "target_id": "B004EHYK5G",
+    "top5": [
+      "B0076F7NF2",
+      "B007771Y5O",
+      "B006VG21A4",
+      "B00468PEQC",
+      "B004JF5VJW"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00797",
+    "method": "G",
+    "text": "a photo of <|replace|> , Solid black shirt with white pattern on chest and is a black short sleeved shirt with minimal art",
+    "reference_id": "B004Q3PSU4",
+    "target_id": "B004EHYK5G",
+    "top5": [
+      "B0076F7NF2",
+      "B007771Y5O",
+      "B006VG21A4",
+      "B00468PEQC",
+      "B004JF5VJW"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00606",
+    "method": "A",
+    "text": "a photo of <|replace|> , is brown with pockets and is olive green with short sleeves",
+    "reference_id": "B007T4JJ5W",
+    "target_id": "B00A0UW5HG",
+    "top5": [
+      "B00700XVVS",
+      "B003JSIR46",
+      "B0096F6D6U",
+      "B009G0SO62",
+      "B000EJM6X6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00606",
+    "method": "D",
+    "text": "a photo of <|replace|> , is brown with pockets and is olive green with short sleeves",
+    "reference_id": "B007T4JJ5W",
+    "target_id": "B00A0UW5HG",
+    "top5": [
+      "B00700XVVS",
+      "B003JSIR46",
+      "B0096F6D6U",
+      "B009G0SO62",
+      "B000EJM6X6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00606",
+    "method": "E",
+    "text": "a photo of <|replace|> , is brown with pockets and is olive green with short sleeves",
+    "reference_id": "B007T4JJ5W",
+    "target_id": "B00A0UW5HG",
+    "top5": [
+      "B00700XVVS",
+      "B003JSIR46",
+      "B0096F6D6U",
+      "B009G0SO62",
+      "B000EJM6X6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00606",
+    "method": "F",
+    "text": "a photo of <|replace|> , is brown with pockets and is olive green with short sleeves",
+    "reference_id": "B007T4JJ5W",
+    "target_id": "B00A0UW5HG",
+    "top5": [
+      "B00700XVVS",
+      "B003JSIR46",
+      "B0096F6D6U",
+      "B009G0SO62",
+      "B000EJM6X6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00606",
+    "method": "G",
+    "text": "a photo of <|replace|> , is brown with pockets and is olive green with short sleeves",
+    "reference_id": "B007T4JJ5W",
+    "target_id": "B00A0UW5HG",
+    "top5": [
+      "B00700XVVS",
+      "B003JSIR46",
+      "B0096F6D6U",
+      "B009G0SO62",
+      "B000EJM6X6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01230",
+    "method": "A",
+    "text": "a photo of <|replace|> , is light blue and a short sleeved polo and is blue with short sleeves",
+    "reference_id": "B000LJASMK",
+    "target_id": "B0029L3104",
+    "top5": [
+      "B0009MIGVO",
+      "B00CC3WCLI",
+      "B00DNI5GI2",
+      "B006XD31RC",
+      "B005ESA9SG"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01230",
+    "method": "D",
+    "text": "a photo of <|replace|> , is light blue and a short sleeved polo and is blue with short sleeves",
+    "reference_id": "B000LJASMK",
+    "target_id": "B0029L3104",
+    "top5": [
+      "B0009MIGVO",
+      "B00CC3WCLI",
+      "B00DNI5GI2",
+      "B006XD31RC",
+      "B005ESA9SG"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01230",
+    "method": "E",
+    "text": "a photo of <|replace|> , is light blue and a short sleeved polo and is blue with short sleeves",
+    "reference_id": "B000LJASMK",
+    "target_id": "B0029L3104",
+    "top5": [
+      "B0009MIGVO",
+      "B00CC3WCLI",
+      "B00DNI5GI2",
+      "B006XD31RC",
+      "B005ESA9SG"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01230",
+    "method": "F",
+    "text": "a photo of <|replace|> , is light blue and a short sleeved polo and is blue with short sleeves",
+    "reference_id": "B000LJASMK",
+    "target_id": "B0029L3104",
+    "top5": [
+      "B0009MIGVO",
+      "B00CC3WCLI",
+      "B00DNI5GI2",
+      "B006XD31RC",
+      "B005ESA9SG"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01230",
+    "method": "G",
+    "text": "a photo of <|replace|> , is light blue and a short sleeved polo and is blue with short sleeves",
+    "reference_id": "B000LJASMK",
+    "target_id": "B0029L3104",
+    "top5": [
+      "B0009MIGVO",
+      "B00CC3WCLI",
+      "B00DNI5GI2",
+      "B006XD31RC",
+      "B005ESA9SG"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00381",
+    "method": "A",
+    "text": "a photo of <|replace|> , has a V neck and is pale blue/green and is a blue v shaped neck short sleeve t-shirt",
+    "reference_id": "B00AQR2JM4",
+    "target_id": "B004J8I4VQ",
+    "top5": [
+      "B00BC1281K",
+      "B000U7CJJS",
+      "B004J8I4VQ",
+      "B004OYVAIY",
+      "B004RMP7P0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00381",
+    "method": "D",
+    "text": "a photo of <|replace|> , has a V neck and is pale blue/green and is a blue v shaped neck short sleeve t-shirt",
+    "reference_id": "B00AQR2JM4",
+    "target_id": "B004J8I4VQ",
+    "top5": [
+      "B00BC1281K",
+      "B000U7CJJS",
+      "B004OYVAIY",
+      "B004J8I4VQ",
+      "B004RMP7P0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00381",
+    "method": "E",
+    "text": "a photo of <|replace|> , has a V neck and is pale blue/green and is a blue v shaped neck short sleeve t-shirt",
+    "reference_id": "B00AQR2JM4",
+    "target_id": "B004J8I4VQ",
+    "top5": [
+      "B00BC1281K",
+      "B000U7CJJS",
+      "B004OYVAIY",
+      "B004J8I4VQ",
+      "B004RMP7P0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00381",
+    "method": "F",
+    "text": "a photo of <|replace|> , has a V neck and is pale blue/green and is a blue v shaped neck short sleeve t-shirt",
+    "reference_id": "B00AQR2JM4",
+    "target_id": "B004J8I4VQ",
+    "top5": [
+      "B00BC1281K",
+      "B000U7CJJS",
+      "B004OYVAIY",
+      "B004J8I4VQ",
+      "B004RMP7P0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00381",
+    "method": "G",
+    "text": "a photo of <|replace|> , has a V neck and is pale blue/green and is a blue v shaped neck short sleeve t-shirt",
+    "reference_id": "B00AQR2JM4",
+    "target_id": "B004J8I4VQ",
+    "top5": [
+      "B00BC1281K",
+      "B000U7CJJS",
+      "B004OYVAIY",
+      "B004J8I4VQ",
+      "B004RMP7P0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00737",
+    "method": "A",
+    "text": "a photo of <|replace|> , Desired item is solid navy blue and The shirt is long sleeve and blue in color.",
+    "reference_id": "B00CDL2BX8",
+    "target_id": "B00CP1XSRO",
+    "top5": [
+      "B0086WETGU",
+      "B00BFZ0UYK",
+      "B005QCQTOI",
+      "B001E1ZYNC",
+      "B004R1NSL6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00737",
+    "method": "D",
+    "text": "a photo of <|replace|> , Desired item is solid navy blue and The shirt is long sleeve and blue in color.",
+    "reference_id": "B00CDL2BX8",
+    "target_id": "B00CP1XSRO",
+    "top5": [
+      "B0086WETGU",
+      "B00BFZ0UYK",
+      "B005QCQTOI",
+      "B001E1ZYNC",
+      "B004R1NSL6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00737",
+    "method": "E",
+    "text": "a photo of <|replace|> , Desired item is solid navy blue and The shirt is long sleeve and blue in color.",
+    "reference_id": "B00CDL2BX8",
+    "target_id": "B00CP1XSRO",
+    "top5": [
+      "B0086WETGU",
+      "B00BFZ0UYK",
+      "B005QCQTOI",
+      "B001E1ZYNC",
+      "B004R1NSL6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00737",
+    "method": "F",
+    "text": "a photo of <|replace|> , Desired item is solid navy blue and The shirt is long sleeve and blue in color.",
+    "reference_id": "B00CDL2BX8",
+    "target_id": "B00CP1XSRO",
+    "top5": [
+      "B0086WETGU",
+      "B00BFZ0UYK",
+      "B005QCQTOI",
+      "B001E1ZYNC",
+      "B004R1NSL6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00737",
+    "method": "G",
+    "text": "a photo of <|replace|> , Desired item is solid navy blue and The shirt is long sleeve and blue in color.",
+    "reference_id": "B00CDL2BX8",
+    "target_id": "B00CP1XSRO",
+    "top5": [
+      "B0086WETGU",
+      "B00BFZ0UYK",
+      "B005QCQTOI",
+      "B001E1ZYNC",
+      "B004R1NSL6"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01063",
+    "method": "A",
+    "text": "a photo of <|replace|> , is grey and has short sleeves and Is solid in color and has short sleeves.",
+    "reference_id": "B00BU12D0I",
+    "target_id": "B005LA7TKI",
+    "top5": [
+      "B000E9WBOK",
+      "B00B0JXIQI",
+      "B005TDPITQ",
+      "B004L6FM0W",
+      "B00AQFAWU2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01063",
+    "method": "D",
+    "text": "a photo of <|replace|> , is grey and has short sleeves and Is solid in color and has short sleeves.",
+    "reference_id": "B00BU12D0I",
+    "target_id": "B005LA7TKI",
+    "top5": [
+      "B000E9WBOK",
+      "B00B0JXIQI",
+      "B005TDPITQ",
+      "B004L6FM0W",
+      "B00AQFAWU2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01063",
+    "method": "E",
+    "text": "a photo of <|replace|> , is grey and has short sleeves and Is solid in color and has short sleeves.",
+    "reference_id": "B00BU12D0I",
+    "target_id": "B005LA7TKI",
+    "top5": [
+      "B000E9WBOK",
+      "B00B0JXIQI",
+      "B005TDPITQ",
+      "B004L6FM0W",
+      "B00AQFAWU2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01063",
+    "method": "F",
+    "text": "a photo of <|replace|> , is grey and has short sleeves and Is solid in color and has short sleeves.",
+    "reference_id": "B00BU12D0I",
+    "target_id": "B005LA7TKI",
+    "top5": [
+      "B000E9WBOK",
+      "B00B0JXIQI",
+      "B005TDPITQ",
+      "B004L6FM0W",
+      "B00AQFAWU2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01063",
+    "method": "G",
+    "text": "a photo of <|replace|> , is grey and has short sleeves and Is solid in color and has short sleeves.",
+    "reference_id": "B00BU12D0I",
+    "target_id": "B005LA7TKI",
+    "top5": [
+      "B000E9WBOK",
+      "B00B0JXIQI",
+      "B005TDPITQ",
+      "B004L6FM0W",
+      "B00AQFAWU2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00801",
+    "method": "A",
+    "text": "a photo of <|replace|> , is a long sleeved green tee and is a sleeved sports wear",
+    "reference_id": "B000JI5NY6",
+    "target_id": "B00A8YTGJE",
+    "top5": [
+      "B007JQKAFI",
+      "B00478SFSA",
+      "B001KLJJNM",
+      "B00GNE8XME",
+      "B0027W297Q"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00801",
+    "method": "D",
+    "text": "a photo of <|replace|> , is a long sleeved green tee and is a sleeved sports wear",
+    "reference_id": "B000JI5NY6",
+    "target_id": "B00A8YTGJE",
+    "top5": [
+      "B007JQKAFI",
+      "B001KLJJNM",
+      "B00478SFSA",
+      "B00GNE8XME",
+      "B0027W297Q"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00801",
+    "method": "E",
+    "text": "a photo of <|replace|> , is a long sleeved green tee and is a sleeved sports wear",
+    "reference_id": "B000JI5NY6",
+    "target_id": "B00A8YTGJE",
+    "top5": [
+      "B007JQKAFI",
+      "B001KLJJNM",
+      "B00478SFSA",
+      "B00GNE8XME",
+      "B0027W297Q"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00801",
+    "method": "F",
+    "text": "a photo of <|replace|> , is a long sleeved green tee and is a sleeved sports wear",
+    "reference_id": "B000JI5NY6",
+    "target_id": "B00A8YTGJE",
+    "top5": [
+      "B007JQKAFI",
+      "B001KLJJNM",
+      "B00478SFSA",
+      "B00GNE8XME",
+      "B0027W297Q"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00801",
+    "method": "G",
+    "text": "a photo of <|replace|> , is a long sleeved green tee and is a sleeved sports wear",
+    "reference_id": "B000JI5NY6",
+    "target_id": "B00A8YTGJE",
+    "top5": [
+      "B007JQKAFI",
+      "B001KLJJNM",
+      "B00478SFSA",
+      "B00GNE8XME",
+      "B0027W297Q"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-02027",
+    "method": "A",
+    "text": "a photo of <|replace|> , is a black tshirt with a white design covering it and is a black short sleeve tshirt full white logo",
+    "reference_id": "B008MATC54",
+    "target_id": "B0096A1FVS",
+    "top5": [
+      "B0010EBF9K",
+      "B005MR068W",
+      "B0026GVH8A",
+      "B0077S3YP6",
+      "B003ZHH21A"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-02027",
+    "method": "D",
+    "text": "a photo of <|replace|> , is a black tshirt with a white design covering it and is a black short sleeve tshirt full white logo",
+    "reference_id": "B008MATC54",
+    "target_id": "B0096A1FVS",
+    "top5": [
+      "B0010EBF9K",
+      "B0077S3YP6",
+      "B0026GVH8A",
+      "B005MR068W",
+      "B003ZHH21A"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-02027",
+    "method": "E",
+    "text": "a photo of <|replace|> , is a black tshirt with a white design covering it and is a black short sleeve tshirt full white logo",
+    "reference_id": "B008MATC54",
+    "target_id": "B0096A1FVS",
+    "top5": [
+      "B0010EBF9K",
+      "B0077S3YP6",
+      "B0026GVH8A",
+      "B005MR068W",
+      "B003ZHH21A"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-02027",
+    "method": "F",
+    "text": "a photo of <|replace|> , is a black tshirt with a white design covering it and is a black short sleeve tshirt full white logo",
+    "reference_id": "B008MATC54",
+    "target_id": "B0096A1FVS",
+    "top5": [
+      "B0010EBF9K",
+      "B0077S3YP6",
+      "B0026GVH8A",
+      "B005MR068W",
+      "B003ZHH21A"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-02027",
+    "method": "G",
+    "text": "a photo of <|replace|> , is a black tshirt with a white design covering it and is a black short sleeve tshirt full white logo",
+    "reference_id": "B008MATC54",
+    "target_id": "B0096A1FVS",
+    "top5": [
+      "B0010EBF9K",
+      "B0077S3YP6",
+      "B0026GVH8A",
+      "B005MR068W",
+      "B003ZHH21A"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01349",
+    "method": "A",
+    "text": "a photo of <|replace|> , A solid black shirt with short sleeves and has short sleeves and is solid black",
+    "reference_id": "B004Q3PSU4",
+    "target_id": "B0057V76WM",
+    "top5": [
+      "B0000C2R6P",
+      "B00BLEOHYY",
+      "B007OX4EK8",
+      "B0077KPIV2",
+      "B0056EJG8M"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01349",
+    "method": "D",
+    "text": "a photo of <|replace|> , A solid black shirt with short sleeves and has short sleeves and is solid black",
+    "reference_id": "B004Q3PSU4",
+    "target_id": "B0057V76WM",
+    "top5": [
+      "B0000C2R6P",
+      "B007OX4EK8",
+      "B00BLEOHYY",
+      "B0077KPIV2",
+      "B004ZC7Z7A"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01349",
+    "method": "E",
+    "text": "a photo of <|replace|> , A solid black shirt with short sleeves and has short sleeves and is solid black",
+    "reference_id": "B004Q3PSU4",
+    "target_id": "B0057V76WM",
+    "top5": [
+      "B0000C2R6P",
+      "B007OX4EK8",
+      "B00BLEOHYY",
+      "B0077KPIV2",
+      "B0056EJG8M"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01349",
+    "method": "F",
+    "text": "a photo of <|replace|> , A solid black shirt with short sleeves and has short sleeves and is solid black",
+    "reference_id": "B004Q3PSU4",
+    "target_id": "B0057V76WM",
+    "top5": [
+      "B0000C2R6P",
+      "B007OX4EK8",
+      "B00BLEOHYY",
+      "B0077KPIV2",
+      "B0056EJG8M"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01349",
+    "method": "G",
+    "text": "a photo of <|replace|> , A solid black shirt with short sleeves and has short sleeves and is solid black",
+    "reference_id": "B004Q3PSU4",
+    "target_id": "B0057V76WM",
+    "top5": [
+      "B0000C2R6P",
+      "B007OX4EK8",
+      "B00BLEOHYY",
+      "B0077KPIV2",
+      "B0056EJG8M"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00707",
+    "method": "A",
+    "text": "a photo of <|replace|> , is long sleeves and leather and The shirt is black in color with long sleeves.",
+    "reference_id": "B002TUTMCG",
+    "target_id": "B0015IP9XO",
+    "top5": [
+      "B007X4OJCQ",
+      "B0071FEZAI",
+      "B004XWCRKC",
+      "B005XLNYL8",
+      "B005C8CIGE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00707",
+    "method": "D",
+    "text": "a photo of <|replace|> , is long sleeves and leather and The shirt is black in color with long sleeves.",
+    "reference_id": "B002TUTMCG",
+    "target_id": "B0015IP9XO",
+    "top5": [
+      "B007X4OJCQ",
+      "B0071FEZAI",
+      "B004XWCRKC",
+      "B005XLNYL8",
+      "B005C8CIGE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00707",
+    "method": "E",
+    "text": "a photo of <|replace|> , is long sleeves and leather and The shirt is black in color with long sleeves.",
+    "reference_id": "B002TUTMCG",
+    "target_id": "B0015IP9XO",
+    "top5": [
+      "B007X4OJCQ",
+      "B0071FEZAI",
+      "B004XWCRKC",
+      "B005XLNYL8",
+      "B005C8CIGE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00707",
+    "method": "F",
+    "text": "a photo of <|replace|> , is long sleeves and leather and The shirt is black in color with long sleeves.",
+    "reference_id": "B002TUTMCG",
+    "target_id": "B0015IP9XO",
+    "top5": [
+      "B007X4OJCQ",
+      "B0071FEZAI",
+      "B004XWCRKC",
+      "B005XLNYL8",
+      "B005C8CIGE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00707",
+    "method": "G",
+    "text": "a photo of <|replace|> , is long sleeves and leather and The shirt is black in color with long sleeves.",
+    "reference_id": "B002TUTMCG",
+    "target_id": "B0015IP9XO",
+    "top5": [
+      "B007X4OJCQ",
+      "B0071FEZAI",
+      "B004XWCRKC",
+      "B005XLNYL8",
+      "B005C8CIGE"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01477",
+    "method": "A",
+    "text": "a photo of <|replace|> , has short sleeves and no hood and The shirt is black in color with white and black symbols.",
+    "reference_id": "B0067K5MNC",
+    "target_id": "B00AAJ687U",
+    "top5": [
+      "B0070O1PLC",
+      "B008XI7NZ6",
+      "B0038N83ZK",
+      "B005MR068W",
+      "B004DTCFCA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01477",
+    "method": "D",
+    "text": "a photo of <|replace|> , has short sleeves and no hood and The shirt is black in color with white and black symbols.",
+    "reference_id": "B0067K5MNC",
+    "target_id": "B00AAJ687U",
+    "top5": [
+      "B0070O1PLC",
+      "B008XI7NZ6",
+      "B0038N83ZK",
+      "B005MR068W",
+      "B004DTCFCA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01477",
+    "method": "E",
+    "text": "a photo of <|replace|> , has short sleeves and no hood and The shirt is black in color with white and black symbols.",
+    "reference_id": "B0067K5MNC",
+    "target_id": "B00AAJ687U",
+    "top5": [
+      "B0070O1PLC",
+      "B008XI7NZ6",
+      "B0038N83ZK",
+      "B005MR068W",
+      "B004DTCFCA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01477",
+    "method": "F",
+    "text": "a photo of <|replace|> , has short sleeves and no hood and The shirt is black in color with white and black symbols.",
+    "reference_id": "B0067K5MNC",
+    "target_id": "B00AAJ687U",
+    "top5": [
+      "B0070O1PLC",
+      "B008XI7NZ6",
+      "B0038N83ZK",
+      "B005MR068W",
+      "B004DTCFCA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01477",
+    "method": "G",
+    "text": "a photo of <|replace|> , has short sleeves and no hood and The shirt is black in color with white and black symbols.",
+    "reference_id": "B0067K5MNC",
+    "target_id": "B00AAJ687U",
+    "top5": [
+      "B0070O1PLC",
+      "B008XI7NZ6",
+      "B0038N83ZK",
+      "B005MR068W",
+      "B004DTCFCA"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01381",
+    "method": "A",
+    "text": "a photo of <|replace|> , is long-sleeved and dark blue in color and is long sleeved and dark",
+    "reference_id": "B00066ZKS0",
+    "target_id": "B008ZBQYLU",
+    "top5": [
+      "B0002FHIMQ",
+      "B004R1NSL6",
+      "B0009G3YQW",
+      "B000RN76GG",
+      "B0086WETGU"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01381",
+    "method": "D",
+    "text": "a photo of <|replace|> , is long-sleeved and dark blue in color and is long sleeved and dark",
+    "reference_id": "B00066ZKS0",
+    "target_id": "B008ZBQYLU",
+    "top5": [
+      "B0002FHIMQ",
+      "B004R1NSL6",
+      "B0009G3YQW",
+      "B000RN76GG",
+      "B00DDXR4QO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01381",
+    "method": "E",
+    "text": "a photo of <|replace|> , is long-sleeved and dark blue in color and is long sleeved and dark",
+    "reference_id": "B00066ZKS0",
+    "target_id": "B008ZBQYLU",
+    "top5": [
+      "B0002FHIMQ",
+      "B004R1NSL6",
+      "B0009G3YQW",
+      "B000RN76GG",
+      "B00DDXR4QO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01381",
+    "method": "F",
+    "text": "a photo of <|replace|> , is long-sleeved and dark blue in color and is long sleeved and dark",
+    "reference_id": "B00066ZKS0",
+    "target_id": "B008ZBQYLU",
+    "top5": [
+      "B0002FHIMQ",
+      "B004R1NSL6",
+      "B0009G3YQW",
+      "B000RN76GG",
+      "B0086WETGU"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01381",
+    "method": "G",
+    "text": "a photo of <|replace|> , is long-sleeved and dark blue in color and is long sleeved and dark",
+    "reference_id": "B00066ZKS0",
+    "target_id": "B008ZBQYLU",
+    "top5": [
+      "B0002FHIMQ",
+      "B004R1NSL6",
+      "B0009G3YQW",
+      "B000RN76GG",
+      "B00DDXR4QO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01157",
+    "method": "A",
+    "text": "a photo of <|replace|> , has buttons and The shirt is tan and long sleeve.",
+    "reference_id": "B00383INJQ",
+    "target_id": "B002PA0BWK",
+    "top5": [
+      "B0038A79GC",
+      "B002PZHYQ6",
+      "B005KT4EGC",
+      "B009ZOJL1Q",
+      "B006N1KCB2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01157",
+    "method": "D",
+    "text": "a photo of <|replace|> , has buttons and The shirt is tan and long sleeve.",
+    "reference_id": "B00383INJQ",
+    "target_id": "B002PA0BWK",
+    "top5": [
+      "B0038A79GC",
+      "B002PZHYQ6",
+      "B005KT4EGC",
+      "B009ZOJL1Q",
+      "B006N1KCB2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01157",
+    "method": "E",
+    "text": "a photo of <|replace|> , has buttons and The shirt is tan and long sleeve.",
+    "reference_id": "B00383INJQ",
+    "target_id": "B002PA0BWK",
+    "top5": [
+      "B0038A79GC",
+      "B002PZHYQ6",
+      "B005KT4EGC",
+      "B009ZOJL1Q",
+      "B006N1KCB2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01157",
+    "method": "F",
+    "text": "a photo of <|replace|> , has buttons and The shirt is tan and long sleeve.",
+    "reference_id": "B00383INJQ",
+    "target_id": "B002PA0BWK",
+    "top5": [
+      "B0038A79GC",
+      "B002PZHYQ6",
+      "B005KT4EGC",
+      "B009ZOJL1Q",
+      "B006N1KCB2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01157",
+    "method": "G",
+    "text": "a photo of <|replace|> , has buttons and The shirt is tan and long sleeve.",
+    "reference_id": "B00383INJQ",
+    "target_id": "B002PA0BWK",
+    "top5": [
+      "B0038A79GC",
+      "B002PZHYQ6",
+      "B005KT4EGC",
+      "B009ZOJL1Q",
+      "B006N1KCB2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00109",
+    "method": "A",
+    "text": "a photo of <|replace|> , is grey with long sleeves and Is white with long sleeves.",
+    "reference_id": "B000VSHLSK",
+    "target_id": "B005588YAA",
+    "top5": [
+      "B0009G8PN4",
+      "B005JQ2IFK",
+      "B001L0ZVIE",
+      "B005588YAA",
+      "B004ZBM5OY"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00109",
+    "method": "D",
+    "text": "a photo of <|replace|> , is grey with long sleeves and Is white with long sleeves.",
+    "reference_id": "B000VSHLSK",
+    "target_id": "B005588YAA",
+    "top5": [
+      "B0009G8PN4",
+      "B005JQ2IFK",
+      "B001L0ZVIE",
+      "B005588YAA",
+      "B004ZBM5OY"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00109",
+    "method": "E",
+    "text": "a photo of <|replace|> , is grey with long sleeves and Is white with long sleeves.",
+    "reference_id": "B000VSHLSK",
+    "target_id": "B005588YAA",
+    "top5": [
+      "B0009G8PN4",
+      "B005JQ2IFK",
+      "B001L0ZVIE",
+      "B005588YAA",
+      "B004ZBM5OY"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00109",
+    "method": "F",
+    "text": "a photo of <|replace|> , is grey with long sleeves and Is white with long sleeves.",
+    "reference_id": "B000VSHLSK",
+    "target_id": "B005588YAA",
+    "top5": [
+      "B0009G8PN4",
+      "B005JQ2IFK",
+      "B001L0ZVIE",
+      "B005588YAA",
+      "B004ZBM5OY"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00109",
+    "method": "G",
+    "text": "a photo of <|replace|> , is grey with long sleeves and Is white with long sleeves.",
+    "reference_id": "B000VSHLSK",
+    "target_id": "B005588YAA",
+    "top5": [
+      "B0009G8PN4",
+      "B005JQ2IFK",
+      "B001L0ZVIE",
+      "B005588YAA",
+      "B004ZBM5OY"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01297",
+    "method": "A",
+    "text": "a photo of <|replace|> , is purple and has long sleeve and and gray print lower half",
+    "reference_id": "B00BR2B6W6",
+    "target_id": "B002FYW6HE",
+    "top5": [
+      "B00B8NODFG",
+      "B0083J2RAG",
+      "B008VD5WE2",
+      "B001LNGY1E",
+      "B008NAGF26"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01297",
+    "method": "D",
+    "text": "a photo of <|replace|> , is purple and has long sleeve and and gray print lower half",
+    "reference_id": "B00BR2B6W6",
+    "target_id": "B002FYW6HE",
+    "top5": [
+      "B00B8NODFG",
+      "B0083J2RAG",
+      "B008VD5WE2",
+      "B001LNGY1E",
+      "B008NAGF26"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01297",
+    "method": "E",
+    "text": "a photo of <|replace|> , is purple and has long sleeve and and gray print lower half",
+    "reference_id": "B00BR2B6W6",
+    "target_id": "B002FYW6HE",
+    "top5": [
+      "B00B8NODFG",
+      "B0083J2RAG",
+      "B008VD5WE2",
+      "B001LNGY1E",
+      "B008NAGF26"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01297",
+    "method": "F",
+    "text": "a photo of <|replace|> , is purple and has long sleeve and and gray print lower half",
+    "reference_id": "B00BR2B6W6",
+    "target_id": "B002FYW6HE",
+    "top5": [
+      "B00B8NODFG",
+      "B0083J2RAG",
+      "B008VD5WE2",
+      "B001LNGY1E",
+      "B008NAGF26"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01297",
+    "method": "G",
+    "text": "a photo of <|replace|> , is purple and has long sleeve and and gray print lower half",
+    "reference_id": "B00BR2B6W6",
+    "target_id": "B002FYW6HE",
+    "top5": [
+      "B00B8NODFG",
+      "B0083J2RAG",
+      "B008VD5WE2",
+      "B001LNGY1E",
+      "B008NAGF26"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01497",
+    "method": "A",
+    "text": "a photo of <|replace|> , is black and has a different graphic and is a sleeveless black t-shirt",
+    "reference_id": "B003OPUWH4",
+    "target_id": "B00F6886DY",
+    "top5": [
+      "B00CC0TY1W",
+      "B00075ZWR4",
+      "B00C4HFDU4",
+      "B0087KO9TS",
+      "B004ZITRGQ"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01497",
+    "method": "D",
+    "text": "a photo of <|replace|> , is black and has a different graphic and is a sleeveless black t-shirt",
+    "reference_id": "B003OPUWH4",
+    "target_id": "B00F6886DY",
+    "top5": [
+      "B00CC0TY1W",
+      "B00075ZWR4",
+      "B00C4HFDU4",
+      "B004ZITRGQ",
+      "B0087KO9TS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01497",
+    "method": "E",
+    "text": "a photo of <|replace|> , is black and has a different graphic and is a sleeveless black t-shirt",
+    "reference_id": "B003OPUWH4",
+    "target_id": "B00F6886DY",
+    "top5": [
+      "B00CC0TY1W",
+      "B00075ZWR4",
+      "B00C4HFDU4",
+      "B004ZITRGQ",
+      "B0087KO9TS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01497",
+    "method": "F",
+    "text": "a photo of <|replace|> , is black and has a different graphic and is a sleeveless black t-shirt",
+    "reference_id": "B003OPUWH4",
+    "target_id": "B00F6886DY",
+    "top5": [
+      "B00CC0TY1W",
+      "B00075ZWR4",
+      "B00C4HFDU4",
+      "B004ZITRGQ",
+      "B0087KO9TS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01497",
+    "method": "G",
+    "text": "a photo of <|replace|> , is black and has a different graphic and is a sleeveless black t-shirt",
+    "reference_id": "B003OPUWH4",
+    "target_id": "B00F6886DY",
+    "top5": [
+      "B00CC0TY1W",
+      "B00075ZWR4",
+      "B00C4HFDU4",
+      "B004ZITRGQ",
+      "B0087KO9TS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00032",
+    "method": "A",
+    "text": "a photo of <|replace|> , is red with sleeves and is short sleeve and burgundy colored",
+    "reference_id": "B006TTQX6G",
+    "target_id": "B009JOTMXY",
+    "top5": [
+      "B007VYNS4S",
+      "B009Y6ZDRG",
+      "B005LU36LY",
+      "B000LUSGD2",
+      "B008AOZ2B0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00032",
+    "method": "D",
+    "text": "a photo of <|replace|> , is red with sleeves and is short sleeve and burgundy colored",
+    "reference_id": "B006TTQX6G",
+    "target_id": "B009JOTMXY",
+    "top5": [
+      "B007VYNS4S",
+      "B009Y6ZDRG",
+      "B005LU36LY",
+      "B000LUSGD2",
+      "B008AOZ2B0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00032",
+    "method": "E",
+    "text": "a photo of <|replace|> , is red with sleeves and is short sleeve and burgundy colored",
+    "reference_id": "B006TTQX6G",
+    "target_id": "B009JOTMXY",
+    "top5": [
+      "B007VYNS4S",
+      "B009Y6ZDRG",
+      "B005LU36LY",
+      "B000LUSGD2",
+      "B008AOZ2B0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00032",
+    "method": "F",
+    "text": "a photo of <|replace|> , is red with sleeves and is short sleeve and burgundy colored",
+    "reference_id": "B006TTQX6G",
+    "target_id": "B009JOTMXY",
+    "top5": [
+      "B007VYNS4S",
+      "B009Y6ZDRG",
+      "B005LU36LY",
+      "B000LUSGD2",
+      "B008AOZ2B0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00032",
+    "method": "G",
+    "text": "a photo of <|replace|> , is red with sleeves and is short sleeve and burgundy colored",
+    "reference_id": "B006TTQX6G",
+    "target_id": "B009JOTMXY",
+    "top5": [
+      "B007VYNS4S",
+      "B009Y6ZDRG",
+      "B005LU36LY",
+      "B000LUSGD2",
+      "B008AOZ2B0"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00669",
+    "method": "A",
+    "text": "a photo of <|replace|> , is dark red with long sleeves and is red and long sleeves",
+    "reference_id": "B000GA5YPK",
+    "target_id": "B0002VN7CA",
+    "top5": [
+      "B0002VN7CA",
+      "B008LK7CAW",
+      "B008LOYY9K",
+      "B003ZHBS0Q",
+      "B00372LE30"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00669",
+    "method": "D",
+    "text": "a photo of <|replace|> , is dark red with long sleeves and is red and long sleeves",
+    "reference_id": "B000GA5YPK",
+    "target_id": "B0002VN7CA",
+    "top5": [
+      "B0002VN7CA",
+      "B008LOYY9K",
+      "B008LK7CAW",
+      "B003ZHBS0Q",
+      "B00372LE30"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00669",
+    "method": "E",
+    "text": "a photo of <|replace|> , is dark red with long sleeves and is red and long sleeves",
+    "reference_id": "B000GA5YPK",
+    "target_id": "B0002VN7CA",
+    "top5": [
+      "B0002VN7CA",
+      "B008LOYY9K",
+      "B008LK7CAW",
+      "B003ZHBS0Q",
+      "B00372LE30"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00669",
+    "method": "F",
+    "text": "a photo of <|replace|> , is dark red with long sleeves and is red and long sleeves",
+    "reference_id": "B000GA5YPK",
+    "target_id": "B0002VN7CA",
+    "top5": [
+      "B0002VN7CA",
+      "B008LOYY9K",
+      "B008LK7CAW",
+      "B003ZHBS0Q",
+      "B00372LE30"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00669",
+    "method": "G",
+    "text": "a photo of <|replace|> , is dark red with long sleeves and is red and long sleeves",
+    "reference_id": "B000GA5YPK",
+    "target_id": "B0002VN7CA",
+    "top5": [
+      "B0002VN7CA",
+      "B008LOYY9K",
+      "B008LK7CAW",
+      "B003ZHBS0Q",
+      "B00372LE30"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01305",
+    "method": "A",
+    "text": "a photo of <|replace|> , A solid black short sleeved shirt and is blue and doesn't have a collar",
+    "reference_id": "B004DZAWJM",
+    "target_id": "B00E3I72W4",
+    "top5": [
+      "B00B9JJY76",
+      "B006X23XXK",
+      "B003QD1Q3I",
+      "B0045SVGJC",
+      "B003HLWPOI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01305",
+    "method": "D",
+    "text": "a photo of <|replace|> , A solid black short sleeved shirt and is blue and doesn't have a collar",
+    "reference_id": "B004DZAWJM",
+    "target_id": "B00E3I72W4",
+    "top5": [
+      "B00B9JJY76",
+      "B006X23XXK",
+      "B003QD1Q3I",
+      "B0045SVGJC",
+      "B003HLWPOI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01305",
+    "method": "E",
+    "text": "a photo of <|replace|> , A solid black short sleeved shirt and is blue and doesn't have a collar",
+    "reference_id": "B004DZAWJM",
+    "target_id": "B00E3I72W4",
+    "top5": [
+      "B00B9JJY76",
+      "B006X23XXK",
+      "B003QD1Q3I",
+      "B0045SVGJC",
+      "B003HLWPOI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01305",
+    "method": "F",
+    "text": "a photo of <|replace|> , A solid black short sleeved shirt and is blue and doesn't have a collar",
+    "reference_id": "B004DZAWJM",
+    "target_id": "B00E3I72W4",
+    "top5": [
+      "B00B9JJY76",
+      "B006X23XXK",
+      "B003QD1Q3I",
+      "B0045SVGJC",
+      "B003HLWPOI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01305",
+    "method": "G",
+    "text": "a photo of <|replace|> , A solid black short sleeved shirt and is blue and doesn't have a collar",
+    "reference_id": "B004DZAWJM",
+    "target_id": "B00E3I72W4",
+    "top5": [
+      "B00B9JJY76",
+      "B006X23XXK",
+      "B003QD1Q3I",
+      "B0045SVGJC",
+      "B003HLWPOI"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01718",
+    "method": "A",
+    "text": "a photo of <|replace|> , is white and collared and is a white button down long sleeved shirt with collar",
+    "reference_id": "B004TNLWVA",
+    "target_id": "B00AAHPHQA",
+    "top5": [
+      "B004WU17MY",
+      "B00B3PNS5K",
+      "B004SK95TA",
+      "B0088OPFH8",
+      "B007AEUC98"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01718",
+    "method": "D",
+    "text": "a photo of <|replace|> , is white and collared and is a white button down long sleeved shirt with collar",
+    "reference_id": "B004TNLWVA",
+    "target_id": "B00AAHPHQA",
+    "top5": [
+      "B004WU17MY",
+      "B00B3PNS5K",
+      "B0088OPFH8",
+      "B004SK95TA",
+      "B007AEUC98"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01718",
+    "method": "E",
+    "text": "a photo of <|replace|> , is white and collared and is a white button down long sleeved shirt with collar",
+    "reference_id": "B004TNLWVA",
+    "target_id": "B00AAHPHQA",
+    "top5": [
+      "B004WU17MY",
+      "B00B3PNS5K",
+      "B0088OPFH8",
+      "B004SK95TA",
+      "B007AEUC98"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01718",
+    "method": "F",
+    "text": "a photo of <|replace|> , is white and collared and is a white button down long sleeved shirt with collar",
+    "reference_id": "B004TNLWVA",
+    "target_id": "B00AAHPHQA",
+    "top5": [
+      "B004WU17MY",
+      "B00B3PNS5K",
+      "B0088OPFH8",
+      "B004SK95TA",
+      "B007AEUC98"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01718",
+    "method": "G",
+    "text": "a photo of <|replace|> , is white and collared and is a white button down long sleeved shirt with collar",
+    "reference_id": "B004TNLWVA",
+    "target_id": "B00AAHPHQA",
+    "top5": [
+      "B004WU17MY",
+      "B00B3PNS5K",
+      "B0088OPFH8",
+      "B004SK95TA",
+      "B007AEUC98"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01851",
+    "method": "A",
+    "text": "a photo of <|replace|> , is solid brown and is a long sleeve tan brown shrit with buttons",
+    "reference_id": "B006QSYMFO",
+    "target_id": "B009E9J5HC",
+    "top5": [
+      "B004E06DTE",
+      "B00EW46JWS",
+      "B00BR2B6W6",
+      "B000EJM6X6",
+      "B006N1KCB2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01851",
+    "method": "D",
+    "text": "a photo of <|replace|> , is solid brown and is a long sleeve tan brown shrit with buttons",
+    "reference_id": "B006QSYMFO",
+    "target_id": "B009E9J5HC",
+    "top5": [
+      "B004E06DTE",
+      "B00EW46JWS",
+      "B00BR2B6W6",
+      "B000EJM6X6",
+      "B006N1KCB2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01851",
+    "method": "E",
+    "text": "a photo of <|replace|> , is solid brown and is a long sleeve tan brown shrit with buttons",
+    "reference_id": "B006QSYMFO",
+    "target_id": "B009E9J5HC",
+    "top5": [
+      "B004E06DTE",
+      "B00EW46JWS",
+      "B00BR2B6W6",
+      "B000EJM6X6",
+      "B006N1KCB2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01851",
+    "method": "F",
+    "text": "a photo of <|replace|> , is solid brown and is a long sleeve tan brown shrit with buttons",
+    "reference_id": "B006QSYMFO",
+    "target_id": "B009E9J5HC",
+    "top5": [
+      "B004E06DTE",
+      "B00EW46JWS",
+      "B00BR2B6W6",
+      "B000EJM6X6",
+      "B006N1KCB2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01851",
+    "method": "G",
+    "text": "a photo of <|replace|> , is solid brown and is a long sleeve tan brown shrit with buttons",
+    "reference_id": "B006QSYMFO",
+    "target_id": "B009E9J5HC",
+    "top5": [
+      "B004E06DTE",
+      "B00EW46JWS",
+      "B00BR2B6W6",
+      "B000EJM6X6",
+      "B006N1KCB2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00706",
+    "method": "A",
+    "text": "a photo of <|replace|> , has a larger design on it and is short sleeved",
+    "reference_id": "B00B92J932",
+    "target_id": "B0041I3CNO",
+    "top5": [
+      "B001AYANYI",
+      "B007RAIWHE",
+      "B00CXV7REG",
+      "B000NZW3JI",
+      "B00CBS9QMM"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00706",
+    "method": "D",
+    "text": "a photo of <|replace|> , has a larger design on it and is short sleeved",
+    "reference_id": "B00B92J932",
+    "target_id": "B0041I3CNO",
+    "top5": [
+      "B001AYANYI",
+      "B007RAIWHE",
+      "B00CXV7REG",
+      "B000NZW3JI",
+      "B00CBS9QMM"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00706",
+    "method": "E",
+    "text": "a photo of <|replace|> , has a larger design on it and is short sleeved",
+    "reference_id": "B00B92J932",
+    "target_id": "B0041I3CNO",
+    "top5": [
+      "B001AYANYI",
+      "B007RAIWHE",
+      "B00CXV7REG",
+      "B000NZW3JI",
+      "B00CBS9QMM"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00706",
+    "method": "F",
+    "text": "a photo of <|replace|> , has a larger design on it and is short sleeved",
+    "reference_id": "B00B92J932",
+    "target_id": "B0041I3CNO",
+    "top5": [
+      "B001AYANYI",
+      "B007RAIWHE",
+      "B00CXV7REG",
+      "B000NZW3JI",
+      "B00CBS9QMM"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00706",
+    "method": "G",
+    "text": "a photo of <|replace|> , has a larger design on it and is short sleeved",
+    "reference_id": "B00B92J932",
+    "target_id": "B0041I3CNO",
+    "top5": [
+      "B001AYANYI",
+      "B007RAIWHE",
+      "B00CXV7REG",
+      "B000NZW3JI",
+      "B00CBS9QMM"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01967",
+    "method": "A",
+    "text": "a photo of <|replace|> , is light grey and sleeved and has short sleeves",
+    "reference_id": "B0084YZBAI",
+    "target_id": "B005BSLCWQ",
+    "top5": [
+      "B00AQFAWU2",
+      "B005BSLCWQ",
+      "B0056B0LFC",
+      "B004L6FM0W",
+      "B000KK0O8S"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01967",
+    "method": "D",
+    "text": "a photo of <|replace|> , is light grey and sleeved and has short sleeves",
+    "reference_id": "B0084YZBAI",
+    "target_id": "B005BSLCWQ",
+    "top5": [
+      "B00AQFAWU2",
+      "B005BSLCWQ",
+      "B004L6FM0W",
+      "B0056B0LFC",
+      "B000KK0O8S"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01967",
+    "method": "E",
+    "text": "a photo of <|replace|> , is light grey and sleeved and has short sleeves",
+    "reference_id": "B0084YZBAI",
+    "target_id": "B005BSLCWQ",
+    "top5": [
+      "B00AQFAWU2",
+      "B005BSLCWQ",
+      "B004L6FM0W",
+      "B0056B0LFC",
+      "B000KK0O8S"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01967",
+    "method": "F",
+    "text": "a photo of <|replace|> , is light grey and sleeved and has short sleeves",
+    "reference_id": "B0084YZBAI",
+    "target_id": "B005BSLCWQ",
+    "top5": [
+      "B00AQFAWU2",
+      "B005BSLCWQ",
+      "B004L6FM0W",
+      "B0056B0LFC",
+      "B000KK0O8S"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01967",
+    "method": "G",
+    "text": "a photo of <|replace|> , is light grey and sleeved and has short sleeves",
+    "reference_id": "B0084YZBAI",
+    "target_id": "B005BSLCWQ",
+    "top5": [
+      "B00AQFAWU2",
+      "B005BSLCWQ",
+      "B004L6FM0W",
+      "B0056B0LFC",
+      "B000KK0O8S"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01097",
+    "method": "A",
+    "text": "a photo of <|replace|> , has a collar and is light colored plaid shirt with collar and short sleeves",
+    "reference_id": "B0085428H6",
+    "target_id": "B00BCXNBA0",
+    "top5": [
+      "B0064DPOAS",
+      "B006IE7JLA",
+      "B0085OX8LQ",
+      "B007R0J9UI",
+      "B004S7ERQ4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01097",
+    "method": "D",
+    "text": "a photo of <|replace|> , has a collar and is light colored plaid shirt with collar and short sleeves",
+    "reference_id": "B0085428H6",
+    "target_id": "B00BCXNBA0",
+    "top5": [
+      "B0064DPOAS",
+      "B006IE7JLA",
+      "B0085OX8LQ",
+      "B007R0J9UI",
+      "B004S7ERQ4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01097",
+    "method": "E",
+    "text": "a photo of <|replace|> , has a collar and is light colored plaid shirt with collar and short sleeves",
+    "reference_id": "B0085428H6",
+    "target_id": "B00BCXNBA0",
+    "top5": [
+      "B0064DPOAS",
+      "B006IE7JLA",
+      "B0085OX8LQ",
+      "B007R0J9UI",
+      "B004S7ERQ4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01097",
+    "method": "F",
+    "text": "a photo of <|replace|> , has a collar and is light colored plaid shirt with collar and short sleeves",
+    "reference_id": "B0085428H6",
+    "target_id": "B00BCXNBA0",
+    "top5": [
+      "B0064DPOAS",
+      "B006IE7JLA",
+      "B0085OX8LQ",
+      "B007R0J9UI",
+      "B004S7ERQ4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01097",
+    "method": "G",
+    "text": "a photo of <|replace|> , has a collar and is light colored plaid shirt with collar and short sleeves",
+    "reference_id": "B0085428H6",
+    "target_id": "B00BCXNBA0",
+    "top5": [
+      "B0064DPOAS",
+      "B006IE7JLA",
+      "B0085OX8LQ",
+      "B007R0J9UI",
+      "B004S7ERQ4"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01707",
+    "method": "A",
+    "text": "a photo of <|replace|> , A white/red checkered long sleeved shirt and is plaid",
+    "reference_id": "B00166XERS",
+    "target_id": "B00579E6JK",
+    "top5": [
+      "B00974VG2G",
+      "B004S7ERQ4",
+      "B008RBF0Z4",
+      "B0091VI6GE",
+      "B00DGLZD7A"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01707",
+    "method": "D",
+    "text": "a photo of <|replace|> , A white/red checkered long sleeved shirt and is plaid",
+    "reference_id": "B00166XERS",
+    "target_id": "B00579E6JK",
+    "top5": [
+      "B00974VG2G",
+      "B004S7ERQ4",
+      "B008RBF0Z4",
+      "B0091VI6GE",
+      "B008XZILNW"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01707",
+    "method": "E",
+    "text": "a photo of <|replace|> , A white/red checkered long sleeved shirt and is plaid",
+    "reference_id": "B00166XERS",
+    "target_id": "B00579E6JK",
+    "top5": [
+      "B00974VG2G",
+      "B004S7ERQ4",
+      "B008RBF0Z4",
+      "B0091VI6GE",
+      "B008XZILNW"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01707",
+    "method": "F",
+    "text": "a photo of <|replace|> , A white/red checkered long sleeved shirt and is plaid",
+    "reference_id": "B00166XERS",
+    "target_id": "B00579E6JK",
+    "top5": [
+      "B00974VG2G",
+      "B004S7ERQ4",
+      "B008RBF0Z4",
+      "B0091VI6GE",
+      "B00DGLZD7A"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01707",
+    "method": "G",
+    "text": "a photo of <|replace|> , A white/red checkered long sleeved shirt and is plaid",
+    "reference_id": "B00166XERS",
+    "target_id": "B00579E6JK",
+    "top5": [
+      "B00974VG2G",
+      "B004S7ERQ4",
+      "B008RBF0Z4",
+      "B0091VI6GE",
+      "B008XZILNW"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01066",
+    "method": "A",
+    "text": "a photo of <|replace|> , has short sleeves and is blue colored and a logo",
+    "reference_id": "B000LUIBH8",
+    "target_id": "B007RJG5BU",
+    "top5": [
+      "B000KUOMZO",
+      "B001GHIUDK",
+      "B00BYIUQXS",
+      "B001TB6OR2",
+      "B0002NZ11I"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01066",
+    "method": "D",
+    "text": "a photo of <|replace|> , has short sleeves and is blue colored and a logo",
+    "reference_id": "B000LUIBH8",
+    "target_id": "B007RJG5BU",
+    "top5": [
+      "B000KUOMZO",
+      "B001GHIUDK",
+      "B00BYIUQXS",
+      "B0002NZ11I",
+      "B001TB6OR2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01066",
+    "method": "E",
+    "text": "a photo of <|replace|> , has short sleeves and is blue colored and a logo",
+    "reference_id": "B000LUIBH8",
+    "target_id": "B007RJG5BU",
+    "top5": [
+      "B000KUOMZO",
+      "B001GHIUDK",
+      "B00BYIUQXS",
+      "B0002NZ11I",
+      "B001TB6OR2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01066",
+    "method": "F",
+    "text": "a photo of <|replace|> , has short sleeves and is blue colored and a logo",
+    "reference_id": "B000LUIBH8",
+    "target_id": "B007RJG5BU",
+    "top5": [
+      "B000KUOMZO",
+      "B001GHIUDK",
+      "B00BYIUQXS",
+      "B0002NZ11I",
+      "B001TB6OR2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01066",
+    "method": "G",
+    "text": "a photo of <|replace|> , has short sleeves and is blue colored and a logo",
+    "reference_id": "B000LUIBH8",
+    "target_id": "B007RJG5BU",
+    "top5": [
+      "B000KUOMZO",
+      "B001GHIUDK",
+      "B00BYIUQXS",
+      "B0002NZ11I",
+      "B001TB6OR2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00182",
+    "method": "A",
+    "text": "a photo of <|replace|> , is sleeveless and is black and is sleeveless and black in color",
+    "reference_id": "B000GA5YPK",
+    "target_id": "B00075ZVH0",
+    "top5": [
+      "B00075ZVH0",
+      "B000FEC8QU",
+      "B00075ZWR4",
+      "B00CC0TY1W",
+      "B000VSHLSK"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00182",
+    "method": "D",
+    "text": "a photo of <|replace|> , is sleeveless and is black and is sleeveless and black in color",
+    "reference_id": "B000GA5YPK",
+    "target_id": "B00075ZVH0",
+    "top5": [
+      "B00075ZVH0",
+      "B000FEC8QU",
+      "B00075ZWR4",
+      "B00CC0TY1W",
+      "B000VSHLSK"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00182",
+    "method": "E",
+    "text": "a photo of <|replace|> , is sleeveless and is black and is sleeveless and black in color",
+    "reference_id": "B000GA5YPK",
+    "target_id": "B00075ZVH0",
+    "top5": [
+      "B00075ZVH0",
+      "B000FEC8QU",
+      "B00075ZWR4",
+      "B00CC0TY1W",
+      "B000VSHLSK"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00182",
+    "method": "F",
+    "text": "a photo of <|replace|> , is sleeveless and is black and is sleeveless and black in color",
+    "reference_id": "B000GA5YPK",
+    "target_id": "B00075ZVH0",
+    "top5": [
+      "B00075ZVH0",
+      "B000FEC8QU",
+      "B00075ZWR4",
+      "B00CC0TY1W",
+      "B000VSHLSK"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00182",
+    "method": "G",
+    "text": "a photo of <|replace|> , is sleeveless and is black and is sleeveless and black in color",
+    "reference_id": "B000GA5YPK",
+    "target_id": "B00075ZVH0",
+    "top5": [
+      "B00075ZVH0",
+      "B000FEC8QU",
+      "B00075ZWR4",
+      "B00CC0TY1W",
+      "B000VSHLSK"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00376",
+    "method": "A",
+    "text": "a photo of <|replace|> , is black and has short sleeves and is a dark tee shirt with a dragon graphic",
+    "reference_id": "B004XQF8FE",
+    "target_id": "B004QY6QKY",
+    "top5": [
+      "B000CDP3Q6",
+      "B000BTFW9E",
+      "B006YC3EYC",
+      "B004D2VIGQ",
+      "B000EMUCTS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00376",
+    "method": "D",
+    "text": "a photo of <|replace|> , is black and has short sleeves and is a dark tee shirt with a dragon graphic",
+    "reference_id": "B004XQF8FE",
+    "target_id": "B004QY6QKY",
+    "top5": [
+      "B000CDP3Q6",
+      "B000BTFW9E",
+      "B006YC3EYC",
+      "B004D2VIGQ",
+      "B000EMUCTS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00376",
+    "method": "E",
+    "text": "a photo of <|replace|> , is black and has short sleeves and is a dark tee shirt with a dragon graphic",
+    "reference_id": "B004XQF8FE",
+    "target_id": "B004QY6QKY",
+    "top5": [
+      "B000CDP3Q6",
+      "B000BTFW9E",
+      "B006YC3EYC",
+      "B004D2VIGQ",
+      "B000EMUCTS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00376",
+    "method": "F",
+    "text": "a photo of <|replace|> , is black and has short sleeves and is a dark tee shirt with a dragon graphic",
+    "reference_id": "B004XQF8FE",
+    "target_id": "B004QY6QKY",
+    "top5": [
+      "B000CDP3Q6",
+      "B000BTFW9E",
+      "B006YC3EYC",
+      "B004D2VIGQ",
+      "B000EMUCTS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00376",
+    "method": "G",
+    "text": "a photo of <|replace|> , is black and has short sleeves and is a dark tee shirt with a dragon graphic",
+    "reference_id": "B004XQF8FE",
+    "target_id": "B004QY6QKY",
+    "top5": [
+      "B000CDP3Q6",
+      "B000BTFW9E",
+      "B006YC3EYC",
+      "B004D2VIGQ",
+      "B000EMUCTS"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01475",
+    "method": "A",
+    "text": "a photo of <|replace|> , is dark purple and has long sleeve and has long sleeves",
+    "reference_id": "B0085OZ8HS",
+    "target_id": "B0085O4Q7Q",
+    "top5": [
+      "B005P7J0B8",
+      "B0083J2RAG",
+      "B00E80PTRC",
+      "B00791QBIS",
+      "B004CO39EO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01475",
+    "method": "D",
+    "text": "a photo of <|replace|> , is dark purple and has long sleeve and has long sleeves",
+    "reference_id": "B0085OZ8HS",
+    "target_id": "B0085O4Q7Q",
+    "top5": [
+      "B005P7J0B8",
+      "B0083J2RAG",
+      "B00E80PTRC",
+      "B00791QBIS",
+      "B004CO39EO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01475",
+    "method": "E",
+    "text": "a photo of <|replace|> , is dark purple and has long sleeve and has long sleeves",
+    "reference_id": "B0085OZ8HS",
+    "target_id": "B0085O4Q7Q",
+    "top5": [
+      "B005P7J0B8",
+      "B0083J2RAG",
+      "B00E80PTRC",
+      "B00791QBIS",
+      "B004CO39EO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01475",
+    "method": "F",
+    "text": "a photo of <|replace|> , is dark purple and has long sleeve and has long sleeves",
+    "reference_id": "B0085OZ8HS",
+    "target_id": "B0085O4Q7Q",
+    "top5": [
+      "B005P7J0B8",
+      "B0083J2RAG",
+      "B00E80PTRC",
+      "B00791QBIS",
+      "B004CO39EO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01475",
+    "method": "G",
+    "text": "a photo of <|replace|> , is dark purple and has long sleeve and has long sleeves",
+    "reference_id": "B0085OZ8HS",
+    "target_id": "B0085O4Q7Q",
+    "top5": [
+      "B005P7J0B8",
+      "B0083J2RAG",
+      "B00E80PTRC",
+      "B00791QBIS",
+      "B004CO39EO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00389",
+    "method": "A",
+    "text": "a photo of <|replace|> , it has hood and it is long sleeved and is warmer and has a hood",
+    "reference_id": "B002EEP43I",
+    "target_id": "B001E2PNT6",
+    "top5": [
+      "B007X4OJCQ",
+      "B000IAWW12",
+      "B008P77U8K",
+      "B004E0AR78",
+      "B002H13C00"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00389",
+    "method": "D",
+    "text": "a photo of <|replace|> , it has hood and it is long sleeved and is warmer and has a hood",
+    "reference_id": "B002EEP43I",
+    "target_id": "B001E2PNT6",
+    "top5": [
+      "B007X4OJCQ",
+      "B000IAWW12",
+      "B008P77U8K",
+      "B004E0AR78",
+      "B002H13C00"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00389",
+    "method": "E",
+    "text": "a photo of <|replace|> , it has hood and it is long sleeved and is warmer and has a hood",
+    "reference_id": "B002EEP43I",
+    "target_id": "B001E2PNT6",
+    "top5": [
+      "B007X4OJCQ",
+      "B000IAWW12",
+      "B008P77U8K",
+      "B004E0AR78",
+      "B002H13C00"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00389",
+    "method": "F",
+    "text": "a photo of <|replace|> , it has hood and it is long sleeved and is warmer and has a hood",
+    "reference_id": "B002EEP43I",
+    "target_id": "B001E2PNT6",
+    "top5": [
+      "B007X4OJCQ",
+      "B000IAWW12",
+      "B008P77U8K",
+      "B004E0AR78",
+      "B002H13C00"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00389",
+    "method": "G",
+    "text": "a photo of <|replace|> , it has hood and it is long sleeved and is warmer and has a hood",
+    "reference_id": "B002EEP43I",
+    "target_id": "B001E2PNT6",
+    "top5": [
+      "B007X4OJCQ",
+      "B000IAWW12",
+      "B008P77U8K",
+      "B004E0AR78",
+      "B002H13C00"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00146",
+    "method": "A",
+    "text": "a photo of <|replace|> , buttons and This is a solid color and short sleeves.",
+    "reference_id": "B003INE0Q6",
+    "target_id": "B00BQ4IATW",
+    "top5": [
+      "B002INKDGI",
+      "B000PHI5L4",
+      "B006WY71OQ",
+      "B007POLS3M",
+      "B000E457BY"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00146",
+    "method": "D",
+    "text": "a photo of <|replace|> , buttons and This is a solid color and short sleeves.",
+    "reference_id": "B003INE0Q6",
+    "target_id": "B00BQ4IATW",
+    "top5": [
+      "B002INKDGI",
+      "B000PHI5L4",
+      "B006WY71OQ",
+      "B007POLS3M",
+      "B000E457BY"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00146",
+    "method": "E",
+    "text": "a photo of <|replace|> , buttons and This is a solid color and short sleeves.",
+    "reference_id": "B003INE0Q6",
+    "target_id": "B00BQ4IATW",
+    "top5": [
+      "B002INKDGI",
+      "B000PHI5L4",
+      "B006WY71OQ",
+      "B007POLS3M",
+      "B000E457BY"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00146",
+    "method": "F",
+    "text": "a photo of <|replace|> , buttons and This is a solid color and short sleeves.",
+    "reference_id": "B003INE0Q6",
+    "target_id": "B00BQ4IATW",
+    "top5": [
+      "B002INKDGI",
+      "B000PHI5L4",
+      "B006WY71OQ",
+      "B007POLS3M",
+      "B000E457BY"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00146",
+    "method": "G",
+    "text": "a photo of <|replace|> , buttons and This is a solid color and short sleeves.",
+    "reference_id": "B003INE0Q6",
+    "target_id": "B00BQ4IATW",
+    "top5": [
+      "B002INKDGI",
+      "B000PHI5L4",
+      "B006WY71OQ",
+      "B007POLS3M",
+      "B000E457BY"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00704",
+    "method": "A",
+    "text": "a photo of <|replace|> , is a white button down and The shirt is white with long sleeves.",
+    "reference_id": "B009ZYQ8RQ",
+    "target_id": "B0037OBZT6",
+    "top5": [
+      "B0088OPFH8",
+      "B00B3PNS5K",
+      "B00AW6NSXS",
+      "B004SK95TA",
+      "B00E45CCJO"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00704",
+    "method": "D",
+    "text": "a photo of <|replace|> , is a white button down and The shirt is white with long sleeves.",
+    "reference_id": "B009ZYQ8RQ",
+    "target_id": "B0037OBZT6",
+    "top5": [
+      "B0088OPFH8",
+      "B00B3PNS5K",
+      "B00AW6NSXS",
+      "B004SK95TA",
+      "B000RZ3L68"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00704",
+    "method": "E",
+    "text": "a photo of <|replace|> , is a white button down and The shirt is white with long sleeves.",
+    "reference_id": "B009ZYQ8RQ",
+    "target_id": "B0037OBZT6",
+    "top5": [
+      "B0088OPFH8",
+      "B00B3PNS5K",
+      "B00AW6NSXS",
+      "B004SK95TA",
+      "B000RZ3L68"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00704",
+    "method": "F",
+    "text": "a photo of <|replace|> , is a white button down and The shirt is white with long sleeves.",
+    "reference_id": "B009ZYQ8RQ",
+    "target_id": "B0037OBZT6",
+    "top5": [
+      "B0088OPFH8",
+      "B00B3PNS5K",
+      "B00AW6NSXS",
+      "B004SK95TA",
+      "B000RZ3L68"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00704",
+    "method": "G",
+    "text": "a photo of <|replace|> , is a white button down and The shirt is white with long sleeves.",
+    "reference_id": "B009ZYQ8RQ",
+    "target_id": "B0037OBZT6",
+    "top5": [
+      "B0088OPFH8",
+      "B00B3PNS5K",
+      "B00AW6NSXS",
+      "B004SK95TA",
+      "B000RZ3L68"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00025",
+    "method": "A",
+    "text": "a photo of <|replace|> , has long sleeve and is grey color and is a long sleeved shirt",
+    "reference_id": "B00AYU2QZ8",
+    "target_id": "B00E3QGVFU",
+    "top5": [
+      "B0096U4GBY",
+      "B00CQ49NLU",
+      "B007K9HI5O",
+      "B004IYZSWY",
+      "B00AQFAWU2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00025",
+    "method": "D",
+    "text": "a photo of <|replace|> , has long sleeve and is grey color and is a long sleeved shirt",
+    "reference_id": "B00AYU2QZ8",
+    "target_id": "B00E3QGVFU",
+    "top5": [
+      "B0096U4GBY",
+      "B00CQ49NLU",
+      "B004IYZSWY",
+      "B007K9HI5O",
+      "B00AQFAWU2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00025",
+    "method": "E",
+    "text": "a photo of <|replace|> , has long sleeve and is grey color and is a long sleeved shirt",
+    "reference_id": "B00AYU2QZ8",
+    "target_id": "B00E3QGVFU",
+    "top5": [
+      "B0096U4GBY",
+      "B00CQ49NLU",
+      "B004IYZSWY",
+      "B007K9HI5O",
+      "B00AQFAWU2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00025",
+    "method": "F",
+    "text": "a photo of <|replace|> , has long sleeve and is grey color and is a long sleeved shirt",
+    "reference_id": "B00AYU2QZ8",
+    "target_id": "B00E3QGVFU",
+    "top5": [
+      "B0096U4GBY",
+      "B00CQ49NLU",
+      "B004IYZSWY",
+      "B007K9HI5O",
+      "B00AQFAWU2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-00025",
+    "method": "G",
+    "text": "a photo of <|replace|> , has long sleeve and is grey color and is a long sleeved shirt",
+    "reference_id": "B00AYU2QZ8",
+    "target_id": "B00E3QGVFU",
+    "top5": [
+      "B0096U4GBY",
+      "B00CQ49NLU",
+      "B004IYZSWY",
+      "B007K9HI5O",
+      "B00AQFAWU2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01992",
+    "method": "A",
+    "text": "a photo of <|replace|> , is solid gray with rolled sleeves and is a gray long sleeved shirt",
+    "reference_id": "B00680K0D8",
+    "target_id": "B0050TB14K",
+    "top5": [
+      "B00AWA4RF2",
+      "B0042VK7GA",
+      "B00DIXML76",
+      "B0099694TE",
+      "B00AQFAWU2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01992",
+    "method": "D",
+    "text": "a photo of <|replace|> , is solid gray with rolled sleeves and is a gray long sleeved shirt",
+    "reference_id": "B00680K0D8",
+    "target_id": "B0050TB14K",
+    "top5": [
+      "B00AWA4RF2",
+      "B0042VK7GA",
+      "B00DIXML76",
+      "B0099694TE",
+      "B00AQFAWU2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01992",
+    "method": "E",
+    "text": "a photo of <|replace|> , is solid gray with rolled sleeves and is a gray long sleeved shirt",
+    "reference_id": "B00680K0D8",
+    "target_id": "B0050TB14K",
+    "top5": [
+      "B00AWA4RF2",
+      "B0042VK7GA",
+      "B00DIXML76",
+      "B0099694TE",
+      "B00AQFAWU2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01992",
+    "method": "F",
+    "text": "a photo of <|replace|> , is solid gray with rolled sleeves and is a gray long sleeved shirt",
+    "reference_id": "B00680K0D8",
+    "target_id": "B0050TB14K",
+    "top5": [
+      "B00AWA4RF2",
+      "B0042VK7GA",
+      "B00DIXML76",
+      "B0099694TE",
+      "B00AQFAWU2"
+    ],
+    "human_satisfied": null
+  },
+  {
+    "query_id": "shirt-val-01992",
+    "method": "G",
+    "text": "a photo of <|replace|> , is solid gray with rolled sleeves and is a gray long sleeved shirt",
+    "reference_id": "B00680K0D8",
+    "target_id": "B0050TB14K",
+    "top5": [
+      "B00AWA4RF2",
+      "B0042VK7GA",
+      "B00DIXML76",
+      "B0099694TE",
+      "B00AQFAWU2"
+    ],
+    "human_satisfied": null
+  }
+]

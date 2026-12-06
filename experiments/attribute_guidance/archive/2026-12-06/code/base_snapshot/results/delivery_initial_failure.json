@@ -1,0 +1,7 @@
+{
+  "stage": "first cold protocol preflight",
+  "status": "failed",
+  "reason": "shirt-only sleeve resource annotations did not cover inherited dress/toptee protocol; StopIteration in annotations()",
+  "correction": "Use existing three-category local_assets/fashion-iq from attribute-transition worktree; builder now verifies protocol before packaging",
+  "synthetic_unit_tests_passed": 20
+}
