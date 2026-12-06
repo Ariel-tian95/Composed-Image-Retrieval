@@ -1,0 +1,302 @@
+[
+  {
+    "path": "$USERPROFILE\\Downloads\\pilot_E1_E2_results\\asset_audit.json",
+    "bytes": 930
+  },
+  {
+    "path": "$USERPROFILE\\Downloads\\pilot_E1_E2_results\\environment_audit.json",
+    "bytes": 4629
+  },
+  {
+    "path": "$USERPROFILE\\Downloads\\pilot_E1_E2_results\\manual_review_summary.json",
+    "bytes": 438
+  },
+  {
+    "path": "$USERPROFILE\\Downloads\\pilot_E1_E2_results\\sample_manifest.json",
+    "bytes": 701
+  },
+  {
+    "path": "$USERPROFILE\\Downloads\\pilot_E1_E2_results\\cache\\gallery_features_shirt_155bb110234b.pt",
+    "bytes": 19623149
+  },
+  {
+    "path": "$USERPROFILE\\Downloads\\pilot_E1_E2_results\\sampled\\baseline_metrics.json",
+    "bytes": 1344
+  },
+  {
+    "path": "$USERPROFILE\\Downloads\\pilot_E3_E4_results\\asset_audit.json",
+    "bytes": 930
+  },
+  {
+    "path": "$USERPROFILE\\Downloads\\pilot_E3_E4_results\\attribute_proxy_summary.json",
+    "bytes": 504
+  },
+  {
+    "path": "$USERPROFILE\\Downloads\\pilot_E3_E4_results\\attribute_validation_summary.json",
+    "bytes": 1306
+  },
+  {
+    "path": "$USERPROFILE\\Downloads\\pilot_E3_E4_results\\baseline_metrics.json",
+    "bytes": 1344
+  },
+  {
+    "path": "$USERPROFILE\\Downloads\\pilot_E3_E4_results\\experiment_protocol.json",
+    "bytes": 741
+  },
+  {
+    "path": "$USERPROFILE\\Downloads\\pilot_E3_E4_results\\pilot_e3_e4_config.json",
+    "bytes": 630
+  },
+  {
+    "path": "$USERPROFILE\\Downloads\\pilot_E3_E4_results\\sample_manifest.json",
+    "bytes": 701
+  },
+  {
+    "path": "$USERPROFILE\\Downloads\\pilot_E3_E4_results\\score_attributes_cached.py",
+    "bytes": 11237
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\sleeve_suite_resource_manifest.json",
+    "bytes": 8584
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\attribute_recognition\\config.example.json",
+    "bytes": 113
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\attribute_recognition\\example_usage.py",
+    "bytes": 624
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\attribute_recognition\\frozen_heads.json",
+    "bytes": 1389
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\attribute_recognition\\interface_schema.json",
+    "bytes": 37255
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\attribute_recognition\\manifest.json",
+    "bytes": 1985
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\attribute_recognition\\predict.py",
+    "bytes": 12624
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\attribute_recognition\\thresholds.json",
+    "bytes": 36336
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\attribute_recognition\\verify_delivery.py",
+    "bytes": 4028
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\attribute_recognition\\vocabulary.json",
+    "bytes": 12056
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\attribute_recognition\\heads\\category_head.pt",
+    "bytes": 256917
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\attribute_recognition\\heads\\color_weak_0p3_pilot.pt",
+    "bytes": 65165
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\attribute_recognition\\heads\\material_texture_weak_0p1_pilot.pt",
+    "bytes": 108645
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\attribute_recognition\\heads\\neckline_head.pt",
+    "bytes": 27733
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\attribute_recognition\\heads\\pattern_weak_0p1_pilot.pt",
+    "bytes": 65309
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\attribute_recognition\\heads\\sleeve_head.pt",
+    "bytes": 12293
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\experiments\\pilot_study\\configs\\sleeve_suite_frozen.json",
+    "bytes": 71001
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\experiments\\pilot_study\\scripts\\common.py",
+    "bytes": 6606
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\experiments\\pilot_study\\scripts\\feature_cache.py",
+    "bytes": 4200
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\experiments\\pilot_study\\scripts\\memberb_adapter.py",
+    "bytes": 6296
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\experiments\\pilot_study\\scripts\\parse_attributes.py",
+    "bytes": 9108
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\experiments\\pilot_study\\scripts\\run_sleeve_suite.py",
+    "bytes": 12462
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\experiments\\pilot_study\\scripts\\sleeve_pilot.py",
+    "bytes": 10086
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\experiments\\pilot_study\\scripts\\suite_evaluation.py",
+    "bytes": 5190
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\experiments\\pilot_study\\scripts\\suite_protocol.py",
+    "bytes": 7450
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\experiments\\pilot_study\\scripts\\suite_runtime.py",
+    "bytes": 14675
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\model\\clip.py",
+    "bytes": 11105
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\model\\model.py",
+    "bytes": 36171
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\third_party\\open_clip\\clip.py",
+    "bytes": 9784
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\third_party\\open_clip\\model.py",
+    "bytes": 17808
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\third_party\\open_clip\\scheduler.py",
+    "bytes": 675
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\third_party\\open_clip\\simple_tokenizer.py",
+    "bytes": 5301
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\third_party\\open_clip\\simple_tokenizer_origin.py",
+    "bytes": 4762
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\third_party\\open_clip\\model_configs\\RN101.json",
+    "bytes": 337
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\third_party\\open_clip\\model_configs\\RN50.json",
+    "bytes": 337
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\third_party\\open_clip\\model_configs\\RN50x16.json",
+    "bytes": 338
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\third_party\\open_clip\\model_configs\\RN50x4.json",
+    "bytes": 338
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\third_party\\open_clip\\model_configs\\RN50_a2.json",
+    "bytes": 411
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\third_party\\open_clip\\model_configs\\RN50_a2s.json",
+    "bytes": 410
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\third_party\\open_clip\\model_configs\\ViT-B-16.json",
+    "bytes": 282
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\third_party\\open_clip\\model_configs\\ViT-B-32.json",
+    "bytes": 282
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\install_receipt.json",
+    "bytes": 2234
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\manifest.json",
+    "bytes": 6338
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\verify_delivery.py",
+    "bytes": 4052
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\config.json",
+    "bytes": 118
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\example.py",
+    "bytes": 624
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\frozen_heads.json",
+    "bytes": 1427
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\interface_schema.json",
+    "bytes": 38768
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\predict.py",
+    "bytes": 11715
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\thresholds.json",
+    "bytes": 37490
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\vocabulary.json",
+    "bytes": 12567
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\context_i2w\\model\\clip.py",
+    "bytes": 11105
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\context_i2w\\model\\model.py",
+    "bytes": 36171
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\context_i2w\\third_party\\open_clip\\simple_tokenizer.py",
+    "bytes": 5301
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\heads\\category_head.pt",
+    "bytes": 256917
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\heads\\color_weak_0p3_pilot.pt",
+    "bytes": 65165
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\heads\\material_texture_weak_0p1_pilot.pt",
+    "bytes": 108645
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\heads\\neckline_head.pt",
+    "bytes": 27733
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\heads\\pattern_weak_0p1_pilot.pt",
+    "bytes": 65309
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\heads\\sleeve_head.pt",
+    "bytes": 12293
+  },
+  {
+    "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\suite-local-preflight\\analysis\\protocol.json",
+    "bytes": 71001
+  }
+]

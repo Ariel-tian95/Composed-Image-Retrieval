@@ -1,0 +1,28 @@
+test_alpha_zero (test_guidance.GuidanceTests.test_alpha_zero) ... ok
+test_chinese (test_guidance.GuidanceTests.test_chinese) ... ok
+test_constant_feedback_abstains (test_guidance.GuidanceTests.test_constant_feedback_abstains) ... ok
+test_drift_reverts_and_uniform_ablation (test_guidance.GuidanceTests.test_drift_reverts_and_uniform_ablation) ... ok
+test_freeze_restore_gradients (test_guidance.GuidanceTests.test_freeze_restore_gradients) ... ok
+test_json_reject (test_guidance.GuidanceTests.test_json_reject) ... ok
+test_keep_only (test_guidance.GuidanceTests.test_keep_only) ... ok
+test_mask_and_attention (test_guidance.GuidanceTests.test_mask_and_attention) ... D:\Projects\CourseProjects\Context-I2W\context-i2w-guidance\experiments\attribute_guidance\tests\test_guidance.py:48: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:839.)
+  self.assertEqual(i['attention'].shape,(1,3,4));self.assertEqual(float(i['attention'][:,:,1].sum()),0)
+ok
+test_nan_fallback (test_guidance.GuidanceTests.test_nan_fallback) ... ok
+test_no_feedback (test_guidance.GuidanceTests.test_no_feedback) ... ok
+test_operations (test_guidance.GuidanceTests.test_operations) ... ok
+test_relative_conflict (test_guidance.GuidanceTests.test_relative_conflict) ... ok
+test_semantic_directions (test_guidance.GuidanceTests.test_semantic_directions) ... ok
+test_source (test_guidance.GuidanceTests.test_source) ... ok
+test_strict_fallback (test_guidance.GuidanceTests.test_strict_fallback) ... ok
+test_unknown_source_no_subtract (test_guidance.GuidanceTests.test_unknown_source_no_subtract) ... ok
+test_untrained (test_guidance.GuidanceTests.test_untrained) ... ok
+test_no_real_patches_in_global_fixture (test_runtime.RuntimeTests.test_no_real_patches_in_global_fixture) ... ok
+test_runtime_import (test_runtime.RuntimeTests.test_runtime_import) ... ok
+test_text_cache_provenance_and_patch_contract (test_runtime.RuntimeTests.test_text_cache_provenance_and_patch_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 4.383s
+
+OK

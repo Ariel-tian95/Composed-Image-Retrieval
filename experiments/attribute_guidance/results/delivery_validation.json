@@ -1,0 +1,13 @@
+{
+  "notebook_sha256": "f195839cb4e319e9f8c894985ab90b1ecdc8e0f1b89d312e3b2035b225956629",
+  "archive_sha256": "1f17466708ffa480b088cd825ed755d453647861e33876c1df3c4f5321b14d63",
+  "manifest_sha256": "8bef6464f79e20bc8f05a916e64e4f58b0a31898404373d1fe7ef32c662169e5",
+  "files": 127,
+  "code_cells": 5,
+  "status": "built_and_static_validated_not_GPU_executed",
+  "cold_unpack_paths_and_hashes": true,
+  "cold_unit_tests_passed": true,
+  "cold_protocol_preflight": true,
+  "gpu_notebook_executed": false,
+  "notebook_visual_review": false
+}

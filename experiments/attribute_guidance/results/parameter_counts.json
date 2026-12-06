@@ -1,0 +1,10 @@
+{
+  "clip": 427616513,
+  "context_adapter": 68471297,
+  "amgm": 49158,
+  "six_heads": 128423,
+  "frozen_total": 496216233,
+  "trainable_total": 49158,
+  "method": "meta architecture parameter count validated against checkpoint shapes; no full model allocation",
+  "all_total": 496265391
+}

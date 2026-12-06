@@ -1,3 +1,5 @@
+> AMGM独立属性引导研究：新增模块、实际测试与边界见 [实验报告](experiments/attribute_guidance/EXPERIMENT_REPORT.md) 和 [运行说明](experiments/attribute_guidance/README.md)。原模型全部冻结，本分支没有新的FashionIQ检索成绩。
+
 > 当前研究状态与源码审查入口（2026-12-06）：[RESEARCH_STATUS](experiments/attribute_transition/RESEARCH_STATUS.md)。历史描述保留原日期，执行状态以该入口及证据文件为准。
 
 <div align="center">

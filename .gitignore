@@ -44,3 +44,9 @@ access_token
 local_assets/
 delivery/
 attribute_recognition/heads/
+
+# AMGM local derived tensors and execution outputs
+experiments/attribute_guidance/results/cache_local/
+experiments/attribute_guidance/runs/
+experiments/attribute_guidance/**/*.tmp
+experiments/attribute_guidance/**/*.rejected

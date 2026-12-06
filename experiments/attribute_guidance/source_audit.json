@@ -1,0 +1,213 @@
+{
+  "FTI4CIR": {
+    "repo": "iLearn-Lab/SIGIR24-FTI4CIR",
+    "files": {
+      "src/i2t_model.py": {
+        "sha256": "dd5fa0fa3eeec5a7a761bc9984b366071a42c1414fb660add1fd41782c1dab29",
+        "bytes": 9334
+      },
+      "src/MHTransformer.py": {
+        "sha256": "39057c9271b12d552c1e7f46cb52409dde49b4176b7657246c6a1f06c6df4324",
+        "bytes": 5088
+      },
+      "src/train.py": {
+        "sha256": "3afc441985b05a2f1a15021243176edae341700d3d6898b89db7c83f56ac91d0",
+        "bytes": 6999
+      },
+      "README.md": {
+        "sha256": "4232fc9e668714eee58e90041076c4677a317c40c3ff36ae4e9abba6934c34e3",
+        "bytes": 9941
+      },
+      "LICENSE": {
+        "error": "HTTP Error 404: Not Found"
+      }
+    },
+    "commit": "70159e6ee1fa7e84256f365f4e93a93d4942a4ce",
+    "license": null,
+    "tree_paths": [
+      "README.md",
+      "data/CIRCO/annotations/test.json",
+      "data/CIRCO/annotations/val.json",
+      "data/CIRR/cirr/captions/cap.rc2.test1.json",
+      "data/CIRR/cirr/captions/cap.rc2.train.json",
+      "data/CIRR/cirr/captions/cap.rc2.val.json",
+      "data/CIRR/cirr/image_splits/split.rc2.test1.json",
+      "data/CIRR/cirr/image_splits/split.rc2.train.json",
+      "data/CIRR/cirr/image_splits/split.rc2.val.json",
+      "data/FashionIQ/captions/cap.dress.test.json",
+      "data/FashionIQ/captions/cap.dress.train.json",
+      "data/FashionIQ/captions/cap.dress.val.json",
+      "data/FashionIQ/captions/cap.shirt.test.json",
+      "data/FashionIQ/captions/cap.shirt.train.json",
+      "data/FashionIQ/captions/cap.shirt.val.json",
+      "data/FashionIQ/captions/cap.toptee.test.json",
+      "data/FashionIQ/captions/cap.toptee.train.json",
+      "data/FashionIQ/captions/cap.toptee.val.json",
+      "data/FashionIQ/image_splits/split.dress.test.json",
+      "data/FashionIQ/image_splits/split.dress.train.json",
+      "data/FashionIQ/image_splits/split.dress.val.json",
+      "data/FashionIQ/image_splits/split.shirt.test.json",
+      "data/FashionIQ/image_splits/split.shirt.train.json",
+      "data/FashionIQ/image_splits/split.shirt.val.json",
+      "data/FashionIQ/image_splits/split.toptee.test.json",
+      "data/FashionIQ/image_splits/split.toptee.train.json",
+      "data/FashionIQ/image_splits/split.toptee.val.json",
+      "data/README.md",
+      "src/MHTransformer.py",
+      "src/blip_caption.py",
+      "src/blip_pairs.json",
+      "src/dataset.py",
+      "src/evaluate.py",
+      "src/generate_test_json.py",
+      "src/i2t_model.py",
+      "src/test.py",
+      "src/train.py",
+      "src/utils.py"
+    ]
+  },
+  "ConceptTransformer": {
+    "repo": "IBM/concept_transformer",
+    "files": {
+      "ctc/ctc.py": {
+        "sha256": "65305b1d75c1303274ade04c311c63a43c81478b4d27e0092b76bec738e5aa37",
+        "bytes": 23739
+      },
+      "ctc/ctc_model.py": {
+        "sha256": "f4e8d48e89af9b79a505a3556795a8eddcdbea9ab573c4d33642207baef5f021",
+        "bytes": 9437
+      },
+      "cvit_cub.py": {
+        "sha256": "1d985811b49dadd0cda75985105af155b5b0c3892aa71e7e2ed857581a953f56",
+        "bytes": 2209
+      },
+      "README.md": {
+        "sha256": "5e3991e8534c12e686d56d8dc5653325bc705b9cd4de32f22503200d9845e1d7",
+        "bytes": 4438
+      },
+      "LICENSE": {
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "bytes": 11357
+      }
+    },
+    "commit": "84c9c30108a6249e017d580c4120ea54af0064f7",
+    "license": {
+      "key": "apache-2.0",
+      "name": "Apache License 2.0",
+      "spdx_id": "Apache-2.0",
+      "url": "https://api.github.com/licenses/apache-2.0",
+      "node_id": "MDc6TGljZW5zZTI="
+    },
+    "error": "HTTP Error 403: rate limit exceeded"
+  },
+  "TT-RLDR": {
+    "repo": "HaoliangZhou/TT-RLDR",
+    "files": {
+      "methods/reward.py": {
+        "sha256": "8b62d94597251be482666fe9093f67db11f11b147dae07d0cd5217e2c06f6731",
+        "bytes": 16575
+      },
+      "methods/base.py": {
+        "sha256": "2e24e2cc0136488e66dc7aefb24953045f6f2ef98257d1e72f2cdd2c46127097",
+        "bytes": 23328
+      },
+      "test_time.py": {
+        "sha256": "ec4127e06ddfe9146c21f0a82ed4d3b429c6e1cf6d85dfd062306eea25eec338",
+        "bytes": 5993
+      },
+      "README.md": {
+        "sha256": "a73ef8c57f26a740451398cab60400166910f9252bd023c8784c2c3adf78dcc6",
+        "bytes": 5038
+      },
+      "LICENSE": {
+        "error": "HTTP Error 404: Not Found"
+      },
+      "cfgs/fashioniq.yaml": {
+        "error": "HTTP Error 404: Not Found"
+      },
+      "cfgs/fashioniq/reward.yaml": {
+        "error": "HTTP Error 404: Not Found"
+      },
+      "cfgs/fashioniq/fashioniq.yaml": {
+        "error": "HTTP Error 404: Not Found"
+      },
+      "cfgs/coir/reward.yaml": {
+        "bytes": 1092,
+        "sha256": "e16bf9a12a379ab94a0a8442202ad2762df3d3d1c4bce19cef36ef9952f1e4b0"
+      }
+    },
+    "commit": "05df233fc98735a0175f1c53b3b8940d8cdaa0a0",
+    "license": null,
+    "error": "HTTP Error 403: rate limit exceeded"
+  },
+  "SoFT": {
+    "repo": "jjungyujin/SoFT",
+    "files": {
+      "src/prompt.py": {
+        "sha256": "cde052bd66714c9760f955c0cdb09cc9b5747b336a6fec4fd9359fd8780e754e",
+        "bytes": 2766
+      },
+      "src/compute_results.py": {
+        "sha256": "e249d38aa97ced1b006ba634d73d5c6f467c78bdf1b19c91e9b21b7b1e3e91a5",
+        "bytes": 7790
+      },
+      "README.md": {
+        "sha256": "da61f8fface3234500b4d56efa3213c589e5907494ca49b2efb66a54f3839b77",
+        "bytes": 5369
+      },
+      "LICENSE": {
+        "error": "HTTP Error 404: Not Found"
+      }
+    },
+    "commit": "3db620a6741c722f6dd32a1fa0a904731d1dfd46",
+    "license": null,
+    "error": "HTTP Error 403: rate limit exceeded"
+  },
+  "DiffComp": {
+    "repo": "Orange1999/DiffComp",
+    "files": {
+      "README.md": {
+        "sha256": "0aa97ae83034493b1d6d074bcac932260dba0c8b3109087ac5e61aa01b4277cd",
+        "bytes": 115
+      },
+      "LICENSE": {
+        "sha256": "da373d8981126a5362d28d9125270043f2db176b7b024bcd8ed3930ea78f77ae",
+        "bytes": 1071
+      }
+    },
+    "commit": "080ce3f57af852d01ab9b89b993858ab154622ec",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "error": "HTTP Error 403: rate limit exceeded"
+  },
+  "RTD": {
+    "repo": "jaeseokbyun/RTD",
+    "files": {
+      "README.md": {
+        "sha256": "47f8371c56bacd493401f5cbecfac465454d942c065742593b7b293af4bd1675",
+        "bytes": 3543
+      },
+      "LICENSE": {
+        "sha256": "edbe3bf4f665f3b5ea0177f55fa65bf66da19bf77e115b3190a7b4e0c94a4685",
+        "bytes": 1068
+      },
+      "train_text_encoder.py": {
+        "bytes": 16712,
+        "sha256": "40c163462b155cb0b51d0ca63b555d0fec22d51eadf15baf09165459b9aab6de"
+      }
+    },
+    "commit": "5ed1ee7e9519efb0604a0b1327b34c8f1abb7e69",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "error": "HTTP Error 403: rate limit exceeded"
+  }
+}

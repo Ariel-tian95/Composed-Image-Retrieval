@@ -1,0 +1,36 @@
+{
+  "manual_example_not_real_llm_call": [
+    {
+      "attribute": "sleeve_length",
+      "operation": "modify",
+      "source_value": "Long Sleeved",
+      "target_value": "Short Sleeves",
+      "excluded_values": [],
+      "explicit": true,
+      "confidence": null,
+      "status": "parsed"
+    },
+    {
+      "attribute": "pattern",
+      "operation": "remove",
+      "source_value": null,
+      "target_value": null,
+      "excluded_values": [
+        "Stripes"
+      ],
+      "explicit": true,
+      "confidence": null,
+      "status": "parsed"
+    },
+    {
+      "attribute": "color",
+      "operation": "keep",
+      "source_value": null,
+      "target_value": "Red",
+      "excluded_values": [],
+      "explicit": true,
+      "confidence": null,
+      "status": "parsed"
+    }
+  ]
+}

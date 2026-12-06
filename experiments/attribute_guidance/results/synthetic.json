@@ -1,0 +1,214 @@
+{
+  "kind": "synthetic_known_axes_only",
+  "seed": 20261206,
+  "parameters": {
+    "total": 262,
+    "trainable": 262,
+    "names": {
+      "operation_gain": 4,
+      "local_gain": 1,
+      "global_gain": 1,
+      "semantic_projection.weight": 256
+    }
+  },
+  "baseline": [
+    0.0,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "fixed": [
+    0.046902887523174286,
+    0.4754473865032196,
+    0.4754473865032196,
+    0.5223502516746521,
+    0.5223502516746521,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "updated": [
+    0.046892471611499786,
+    0.47545313835144043,
+    0.47545313835144043,
+    0.5223456025123596,
+    0.5223456025123596,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "short_gain": 0.046902887523174286,
+  "long_change": -0.024552613496780396,
+  "stripes_change": -0.024552613496780396,
+  "red_change": 0.0223502516746521,
+  "attention": [
+    [
+      0.9479150772094727,
+      0.01736167073249817,
+      0.01736167073249817,
+      0.01736167073249817
+    ],
+    [
+      0.01736167073249817,
+      0.9479150772094727,
+      0.01736167073249817,
+      0.01736167073249817
+    ],
+    [
+      0.01736166886985302,
+      0.01736166886985302,
+      0.9479150176048279,
+      0.01736166886985302
+    ]
+  ],
+  "interventions": {
+    "delete_high": 0.006878315005451441,
+    "delete_low": 1.2173665027148672e-06,
+    "reverse_short_delta": -0.04476087912917137,
+    "drop_operation_shift": 0.07538451254367828,
+    "modify_to_keep_shift": 0.07538451254367828,
+    "shuffled_meaning_shift": 0.007381914183497429,
+    "patch_permutation_shift": 0.0
+  },
+  "optimization": {
+    "status": "updated",
+    "steps": [
+      {
+        "losses": {
+          "feedback": 0.168514683842659,
+          "operation": 0.0,
+          "preservation": 0.004904143512248993
+        },
+        "loss_gradient_norms": {
+          "feedback": 0.06225230544805527,
+          "operation": 0.0,
+          "preservation": 0.0044560120441019535
+        },
+        "parameter_gradient_norms": {
+          "operation_gain": 0.0944739282131195,
+          "local_gain": 0.0414237380027771,
+          "global_gain": 0.0,
+          "semantic_projection.weight": 6.596635648747906e-05
+        }
+      },
+      {
+        "losses": {
+          "feedback": 0.16850779950618744,
+          "operation": 0.0,
+          "preservation": 0.004903423134237528
+        },
+        "loss_gradient_norms": {
+          "feedback": 0.06224828213453293,
+          "operation": 0.0,
+          "preservation": 0.004455563612282276
+        },
+        "parameter_gradient_norms": {
+          "operation_gain": 0.09446656703948975,
+          "local_gain": 0.0414201021194458,
+          "global_gain": 0.0,
+          "semantic_projection.weight": 6.60580990370363e-05
+        }
+      },
+      {
+        "losses": {
+          "feedback": 0.16850097477436066,
+          "operation": 0.0,
+          "preservation": 0.004902701359242201
+        },
+        "loss_gradient_norms": {
+          "feedback": 0.062244314700365067,
+          "operation": 0.0,
+          "preservation": 0.004455115646123886
+        },
+        "parameter_gradient_norms": {
+          "operation_gain": 0.09445928782224655,
+          "local_gain": 0.04141650348901749,
+          "global_gain": 0.0,
+          "semantic_projection.weight": 6.615096936002374e-05
+        }
+      }
+    ],
+    "parameters": [
+      "operation_gain",
+      "local_gain",
+      "global_gain",
+      "semantic_projection.weight"
+    ],
+    "optimizer": "AdamW",
+    "config": {
+      "steps": 3,
+      "lr": 0.0001,
+      "weight_decay": 0.0,
+      "grad_clip": 0.1,
+      "temperature": 0.07,
+      "feedback_strength": 2.0,
+      "min_candidates": 5,
+      "operation_weight": 0.1,
+      "feedback_weight": 1.0,
+      "anchor_weight": 10.0,
+      "max_drift": 0.15
+    },
+    "learned_attention": [
+      [
+        [
+          0.9477963447570801,
+          0.017401210963726044,
+          0.017401201650500298,
+          0.017401201650500298
+        ],
+        [
+          0.01740122213959694,
+          0.9477970004081726,
+          0.01740090362727642,
+          0.01740090362727642
+        ],
+        [
+          0.01740185357630253,
+          0.017401542514562607,
+          0.9478318095207214,
+          0.017364785075187683
+        ]
+      ]
+    ],
+    "learned_contribution_norms": [
+      [
+        1.5869754552841187,
+        1.1221611499786377,
+        0.0
+      ]
+    ],
+    "drift": 0.0663524866104126,
+    "parameter_delta": 0.0010836846195161343,
+    "score_shift": 0.04863755777478218,
+    "restored": true
+  },
+  "interpretation": "Permutation of patch order should be invariant. Meaning shuffling may be weak; no visual localization claim."
+}

@@ -1,0 +1,16 @@
+{
+  "A": {
+    "heads": 12,
+    "outputs": 258,
+    "trained": 206,
+    "reliable_without_new_cutoffs": 0,
+    "kind": "real_frozen_heads_real_legacy_features_no_accuracy"
+  },
+  "B": {
+    "heads": 12,
+    "outputs": 258,
+    "trained": 256,
+    "reliable_without_new_cutoffs": 0,
+    "kind": "real_frozen_heads_real_legacy_features_no_accuracy"
+  }
+}
