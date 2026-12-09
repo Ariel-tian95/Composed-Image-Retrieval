@@ -1,0 +1,118 @@
+﻿attribute,surface_form,target_class,status,caption_hits,note
+color,black,Black,mapped,1808,
+color,white,White,mapped,1360,
+color,blue,Blue,mapped,1076,
+color,red,Red,mapped,623,
+color,pink,Pink,mapped,407,
+color,green,Green,mapped,355,
+color,grey,Gray,mapped,305,英式拼写
+color,gray,Gray,mapped,267,
+color,yellow,Yellow,mapped,242,
+color,dark,,modifier,236,是修饰词不是颜色，需与后面的颜色词组合解析
+color,colorful,ANY_MULTI,mapped,232,颜色头为多标签，≥2 个颜色类过阈值即视为多彩
+color,purple,Purple,mapped,223,
+color,light,,modifier,215,是修饰词不是颜色，需与后面的颜色词组合解析
+color,brown,Brown,mapped,159,
+color,orange,Orange,mapped,147,
+color,bright,,modifier,89,是修饰词不是颜色，需与后面的颜色词组合解析
+color,tan,Tan,mapped,55,
+color,navy,Blue,mapped,53,藏青
+color,beige,Beige,mapped,43,
+color,cream,Beige,mapped,30,
+color,gold,Gold,mapped,25,
+color,maroon,Maroon,mapped,21,
+color,silver,Silver,mapped,19,
+color,teal,Teal,mapped,18,
+color,multicolor,,unsupported,15,模型 20 类中没有多色类
+color,pale,,modifier,15,是修饰词不是颜色，需与后面的颜色词组合解析
+color,peach,Peach,mapped,13,
+color,coral,Orange,mapped,11,珊瑚色
+color,turquoise,Teal,mapped,10,绿松石
+color,colourful,ANY_MULTI,mapped,10,同上
+color,burgundy,Maroon,mapped,9,酒红
+color,olive,Green,mapped,9,橄榄绿
+color,mint,Green,mapped,9,薄荷绿
+color,lavender,Purple,mapped,8,
+color,aqua,Teal,mapped,6,水蓝
+color,neon,,modifier,6,是修饰词不是颜色，需与后面的颜色词组合解析
+color,metallic,Silver,mapped,5,金属色
+color,charcoal,Gray,mapped,4,深灰
+color,wine,Maroon,mapped,3,酒红
+color,rose,Pink,mapped,3,
+color,violet,Purple,mapped,3,
+color,camel,Tan,mapped,3,驼色
+color,mustard,Yellow,mapped,2,芥末黄
+color,khaki,Tan,mapped,2,卡其
+color,nude,Beige,mapped,2,
+color,ivory,Beige,mapped,1,
+color,blush,Pink,mapped,0,
+neckline,collar,Collared,mapped,198,
+neckline,v neck,V-Necks,mapped,69,
+neckline,v-neck,V-Necks,mapped,57,
+neckline,halter,,unsupported,29,模型 8 类中没有 halter
+neckline,round neck,Round Neck,mapped,21,
+neckline,collared,Collared,mapped,21,
+neckline,scoop,,unsupported,18,模型 8 类中没有 scoop
+neckline,crew,Round Neck,mapped,15,
+neckline,off the shoulder,Off The Shoulder,mapped,14,
+neckline,off shoulder,Off The Shoulder,mapped,10,
+neckline,sweetheart,Sweetheart Neckline,mapped,9,
+neckline,vneck,V-Necks,mapped,5,
+neckline,turtleneck,Turtlenecks,mapped,3,
+neckline,backless,,unsupported,3,属于背部设计，不是领口
+neckline,square neck,Square Necked,mapped,1,
+neckline,boat,,unsupported,1,模型 8 类中没有 boat neck
+neckline,u-neck,U-Necks,mapped,0,
+pattern,pattern,ANY_PATTERN,mapped,430,泛称：同上
+pattern,graphic,ANY_PATTERN,mapped,395,泛称：只要任一 pattern 类过阈值即视为符合
+pattern,solid,PLAIN,plain,348,纯色=没有任何图案类应触发
+pattern,print,ANY_PATTERN,mapped,307,泛称：同上
+pattern,logo,ANY_PATTERN,mapped,293,泛称：同上
+pattern,stripes,Stripes,mapped,230,
+pattern,striped,Stripes,mapped,162,
+pattern,floral,Floral,mapped,161,
+pattern,plain,PLAIN,plain,126,同上
+pattern,plaid,Plaid,mapped,77,
+pattern,lace,,unsupported,65,属于工艺或材质，不是图案；不应映射到 pattern
+pattern,printed,ANY_PATTERN,mapped,59,泛称：同上
+pattern,flowers,Floral,mapped,28,
+pattern,ruffled,,unsupported,27,属于工艺或材质，不是图案；不应映射到 pattern
+pattern,checked,Checkered,mapped,26,
+pattern,stripe,Stripes,mapped,25,
+pattern,flower,Floral,mapped,21,
+pattern,checkered,Checkered,mapped,19,
+pattern,leopard,Leopard And Cheetah,mapped,13,
+pattern,chevron,Chevron,mapped,10,
+pattern,geometric,Geometric,mapped,9,
+pattern,cheetah,Leopard And Cheetah,mapped,8,
+pattern,dotted,Polka Dot,mapped,7,
+pattern,zebra,Zebra,mapped,7,
+pattern,tie dye,Tie Dye,mapped,6,
+pattern,paisley,Paisley,mapped,6,
+pattern,polka dot,Polka Dot,mapped,5,
+pattern,ruched,,unsupported,4,属于工艺或材质，不是图案；不应映射到 pattern
+pattern,camo,Camouflage,mapped,3,
+pattern,hearts,Hearts,mapped,3,
+pattern,sequins,,unsupported,3,属于工艺或材质，不是图案；不应映射到 pattern
+pattern,mesh,,unsupported,2,属于工艺或材质，不是图案；不应映射到 pattern
+pattern,crochet,,unsupported,2,属于工艺或材质，不是图案；不应映射到 pattern
+pattern,camouflage,Camouflage,mapped,1,
+pattern,galaxy,Galaxy,mapped,1,
+pattern,gingham,Checkered,mapped,0,
+pattern,snakeskin,Snakeskin,mapped,0,
+pattern,argyle,Argyle,mapped,0,
+pattern,herringbone,Herringbone,mapped,0,
+pattern,houndstooth,Houndstooth,mapped,0,
+pattern,marbled,Marbled,mapped,0,
+sleeve_length,long sleeves,Long Sleeved,mapped,267,
+sleeve_length,short sleeves,Short Sleeves,mapped,251,
+sleeve_length,sleeveless,Sleeveless,mapped,226,
+sleeve_length,long sleeve,Long Sleeved,mapped,101,
+sleeve_length,strapless,Sleeveless,mapped,89,露肩，等效于无袖
+sleeve_length,short sleeve,Short Sleeves,mapped,73,
+sleeve_length,three quarter,ANY_SLEEVE,mapped,9,只判有袖/无袖：七分袖、肘长袖均按“有袖”处理，无法与长袖/短袖区分
+sleeve_length,3/4 sleeve,ANY_SLEEVE,mapped,9,只判有袖/无袖：七分袖、肘长袖均按“有袖”处理，无法与长袖/短袖区分
+sleeve_length,spaghetti strap,Sleeveless,mapped,6,细肩带，等效于无袖
+sleeve_length,elbow,ANY_SLEEVE,mapped,2,只判有袖/无袖：七分袖、肘长袖均按“有袖”处理，无法与长袖/短袖区分
+sleeve_length,puff sleeve,,unsupported,0,是袖型不是袖长
+sleeve_length,elbow-length,ANY_SLEEVE,mapped,0,同上

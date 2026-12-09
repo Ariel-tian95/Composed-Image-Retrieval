@@ -1,0 +1,153 @@
+{
+  "version": "step5b-delivery-v1",
+  "seed": 20261127,
+  "files": [
+    {
+      "path": "README.md",
+      "source": "Step 5B handoff and invocation instructions",
+      "bytes": 3210,
+      "sha256": "61ef6afebe9ecf32d0cd07b316bcac362d363bd3480bda8b9bb72f95f0279d2b"
+    },
+    {
+      "path": "deliverable/config.json",
+      "source": "Step 5B portable default paths",
+      "bytes": 118,
+      "sha256": "3c66e3daa2a2df48028b3c0be2b9b10e6732065bde783b31f041657ad68ba62f"
+    },
+    {
+      "path": "deliverable/context_i2w/LICENSE",
+      "source": "Context-I2W c524d5b9f1551ef14e26791b2bb21654319d0493: LICENSE (verified local copy)",
+      "bytes": 11560,
+      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5"
+    },
+    {
+      "path": "deliverable/context_i2w/model/clip.py",
+      "source": "Context-I2W c524d5b9f1551ef14e26791b2bb21654319d0493: model/clip.py (verified local copy)",
+      "bytes": 11105,
+      "sha256": "b01d7d36dfd70d504fb373aa5a8f06a619c70852c97bfaa39389283c7b20a179"
+    },
+    {
+      "path": "deliverable/context_i2w/model/model.py",
+      "source": "Context-I2W c524d5b9f1551ef14e26791b2bb21654319d0493: model/model.py (verified local copy)",
+      "bytes": 36171,
+      "sha256": "b17de590109b12be742ff1b5ab8620e765dea7814a59ef3961bd483533f8e007"
+    },
+    {
+      "path": "deliverable/context_i2w/third_party/open_clip/LICENSE",
+      "source": "Context-I2W c524d5b9f1551ef14e26791b2bb21654319d0493: third_party/open_clip/LICENSE (verified local copy)",
+      "bytes": 1252,
+      "sha256": "af2a12ff9c61e68b4c880bd1d781b5843434c76adf78eba693461a8657318209"
+    },
+    {
+      "path": "deliverable/context_i2w/third_party/open_clip/bpe_simple_vocab_16e6.txt.gz",
+      "source": "Context-I2W c524d5b9f1551ef14e26791b2bb21654319d0493: third_party/open_clip/bpe_simple_vocab_16e6.txt.gz (verified local copy)",
+      "bytes": 1356917,
+      "sha256": "924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a"
+    },
+    {
+      "path": "deliverable/context_i2w/third_party/open_clip/simple_tokenizer.py",
+      "source": "Context-I2W c524d5b9f1551ef14e26791b2bb21654319d0493: third_party/open_clip/simple_tokenizer.py (verified local copy)",
+      "bytes": 5301,
+      "sha256": "a72093eb165b87ab5151afbdee22e8c987df597159c841782fe3ca44fd9d7d77"
+    },
+    {
+      "path": "deliverable/example.py",
+      "source": "Step 5B example for initializing and predicting several images",
+      "bytes": 624,
+      "sha256": "0dfcc39d8d7af19219babfb2c37831701eae72a569de824cfa8521296a380291"
+    },
+    {
+      "path": "deliverable/frozen_heads.json",
+      "source": "Slim hash and model metadata from step3d/selected_models.json and step4/test_metrics.json",
+      "bytes": 1427,
+      "sha256": "014c85fbee7c7af28978e14a87fd62ab6c843151352d3f9bec6697c5e6c5eae7"
+    },
+    {
+      "path": "deliverable/heads/category_head.pt",
+      "source": "step3b/category_head.pt",
+      "bytes": 256917,
+      "sha256": "ad98c5220949ba0597b3be0001f3f8b3c1482000f35471c7a9a7ed4cd35b6518"
+    },
+    {
+      "path": "deliverable/heads/color_weak_0p3_pilot.pt",
+      "source": "step3c_pilot/color_weak_0p3_pilot.pt",
+      "bytes": 65165,
+      "sha256": "74cfa3b50c82e2eadb5b88ec7d1b1b30f585295415816717141269b4633931a5"
+    },
+    {
+      "path": "deliverable/heads/material_texture_weak_0p1_pilot.pt",
+      "source": "step3c_pilot/material_texture_weak_0p1_pilot.pt",
+      "bytes": 108645,
+      "sha256": "1cd0b921302e339e79deb4d27b4ca3defe1abd703a38ad37c89728a0cc3fcf47"
+    },
+    {
+      "path": "deliverable/heads/neckline_head.pt",
+      "source": "step3b/neckline_head.pt",
+      "bytes": 27733,
+      "sha256": "b0d585bfac0883cd3d0db9641cf51fb2a6f3d5fa73610c8e4f3497bbbe371fba"
+    },
+    {
+      "path": "deliverable/heads/pattern_weak_0p1_pilot.pt",
+      "source": "step3c_pilot/pattern_weak_0p1_pilot.pt",
+      "bytes": 65309,
+      "sha256": "98b3740aaef66a99ed9618bf475fe3b3ab7be5f0b1536f52fa1e7f1c930909e7"
+    },
+    {
+      "path": "deliverable/heads/sleeve_head.pt",
+      "source": "step3b/sleeve_head.pt",
+      "bytes": 12293,
+      "sha256": "edce1799202d01271862e3afb365200c5a0be89aa8423c58e247fb5948b05a2b"
+    },
+    {
+      "path": "deliverable/interface_schema.json",
+      "source": "step5a/interface_schema.json",
+      "bytes": 38768,
+      "sha256": "3c398f30179c673a3b5c1fa0e32d927cec1af1ed66a0416c475d0ba518291c30"
+    },
+    {
+      "path": "deliverable/predict.py",
+      "source": "step5a/predict.py adapted to packaged resources and portable configuration",
+      "bytes": 11715,
+      "sha256": "1ed62852998ae385e61abc60b1a457a1ce2dc35d7fd0dddde0bc9802e9c6a337"
+    },
+    {
+      "path": "deliverable/requirements.txt",
+      "source": "step5a/requirements.txt",
+      "bytes": 290,
+      "sha256": "a30536d16222a3de07674a4c9195bce2b166942c05c3bedee4512b42c4ea91f1"
+    },
+    {
+      "path": "deliverable/thresholds.json",
+      "source": "step3d/thresholds.json",
+      "bytes": 37490,
+      "sha256": "a9f4737d06d407f1502d4130c9291ea1669328d49b4840b451e40c70078f404b"
+    },
+    {
+      "path": "deliverable/vocabulary.json",
+      "source": "step1/vocabulary.json",
+      "bytes": 12567,
+      "sha256": "74c9397e0ee6205356b6a0c2c0e23e024ff4637ba8c4fcaa7bc36d302d01f61f"
+    },
+    {
+      "path": "delivery_report.md",
+      "source": "Step 5B relocated CPU inference and missing-checkpoint verification",
+      "bytes": 2255,
+      "sha256": "24c6004260d7430e99eb61fd6992ac7f83b5ec099803d123831e43063cc34bb7"
+    },
+    {
+      "path": "verify_delivery.py",
+      "source": "Step 5B delivery verifier",
+      "bytes": 4052,
+      "sha256": "ae8b9b6570827d44c8239620f6e2b92c2722b5e252afef1c966bbe94faf61f88"
+    }
+  ],
+  "checksum_policy": "Manifest lists all delivered files except itself",
+  "external_checkpoint": {
+    "path": "deliverable/weights/official_checkpoint.pt",
+    "source": "Context-I2W official release, local verified epoch-30 candidate",
+    "url": "https://drive.google.com/file/d/1yHv9SgY1-2KrAvd2MmFqH40x4P3gLotQ/view",
+    "sha256": "155bb110234bc6aaba60045173eb6bfce402928ad288ba5188dbe13c46676eb4",
+    "bytes": 2532409369,
+    "included": false
+  }
+}

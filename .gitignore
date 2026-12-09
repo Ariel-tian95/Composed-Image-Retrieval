@@ -60,3 +60,4 @@ checkpoints/
 # 预提取特征
 features/**/*.npy
 features/**/*.npz
+/data/imat
