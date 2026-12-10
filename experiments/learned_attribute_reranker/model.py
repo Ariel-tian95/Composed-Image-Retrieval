@@ -1,4 +1,4 @@
-"""轻量文本解析与属性状态转移重排序网络。"""
+"""12 头文本操作解析与属性状态转移重排序模型。"""
 
 from __future__ import annotations
 
@@ -6,17 +6,17 @@ from typing import Iterable
 
 import torch
 from torch import nn
-from torch.nn import functional as F
 
 from .schema import AttributeSchema
 
 
 OPERATION_NAMES = ("modify", "add", "remove", "keep", "unspecified")
 UNSPECIFIED_INDEX = OPERATION_NAMES.index("unspecified")
+KEEP_INDEX = OPERATION_NAMES.index("keep")
 
 
 class TextOperationParser(nn.Module):
-    """从冻结 CLIP 向量软预测操作类型及每个属性头的目标值。"""
+    """从冻结 CLIP 文本特征预测每头单一操作及全局 258 类目标值。"""
 
     def __init__(self, text_dim: int, hidden_dim: int, schema: AttributeSchema, dropout: float):
         super().__init__()
@@ -30,37 +30,30 @@ class TextOperationParser(nn.Module):
             nn.GELU(),
         )
         self.operation_head = nn.Linear(hidden_dim, schema.num_heads * len(OPERATION_NAMES))
-        self.value_head = nn.Linear(hidden_dim, schema.num_heads * schema.max_classes_per_head)
+        # 直接预测全局有序类别，避免按 12 个头的最大宽度补齐无效参数。
+        self.value_head = nn.Linear(hidden_dim, schema.num_classes)
         with torch.no_grad():
             self.operation_head.bias.zero_()
-            self.operation_head.bias.view(schema.num_heads, -1)[:, UNSPECIFIED_INDEX] = 1.5
+            self.operation_head.bias.view(schema.num_heads, -1)[:, UNSPECIFIED_INDEX] = 3.0
 
     def forward(self, text_features: torch.Tensor) -> dict[str, torch.Tensor]:
         batch = text_features.shape[0]
         hidden = self.trunk(text_features)
-        operation_logits = self.operation_head(hidden).view(batch, self.schema.num_heads, -1)
-        value_logits = self.value_head(hidden).view(
-            batch, self.schema.num_heads, self.schema.max_classes_per_head
+        operation_logits = self.operation_head(hidden).view(
+            batch, self.schema.num_heads, len(OPERATION_NAMES)
         )
-        operation_probs = operation_logits.softmax(dim=-1)
-        value_probs = torch.zeros_like(value_logits)
-        for index, head in enumerate(self.schema.heads):
-            count = len(head.classes)
-            logits = value_logits[:, index, :count]
-            if head.kind == "single":
-                value_probs[:, index, :count] = logits.softmax(dim=-1)
-            else:
-                value_probs[:, index, :count] = logits.sigmoid()
+        value_logits = self.value_head(hidden)
         return {
             "operation_logits": operation_logits,
-            "operation_probs": operation_probs,
+            "operation_probs": operation_logits.softmax(dim=-1),
             "value_logits": value_logits,
-            "value_probs": value_probs,
+            # 12 个输出头的值均为可共存标签，不对属性类别做 softmax。
+            "value_probs": value_logits.sigmoid(),
         }
 
 
 class AttributeTransitionReranker(nn.Module):
-    """对初始检索分数施加有界属性级残差；真实标签只交给损失函数。"""
+    """基于未校准属性分数进行操作相关比较，并输出有界残差。"""
 
     def __init__(
         self,
@@ -71,30 +64,33 @@ class AttributeTransitionReranker(nn.Module):
         dropout: float = 0.1,
         enabled_heads: Iterable[str] | None = None,
         operation_threshold: float = 0.45,
+        target_threshold: float = 0.5,
     ) -> None:
         super().__init__()
-        if not 0.0 <= operation_threshold <= 1.0:
-            raise ValueError("operation_threshold 必须位于 [0, 1]")
+        if not 0.0 <= operation_threshold <= 1.0 or not 0.0 <= target_threshold <= 1.0:
+            raise ValueError("操作和目标类别置信阈值必须位于 [0,1]")
         self.schema = schema
         self.text_dim = text_dim
         self.alpha = float(alpha)
         self.operation_threshold = float(operation_threshold)
-        enabled = set(enabled_heads) if enabled_heads is not None else {head.name for head in schema.heads}
-        unknown = enabled - {head.name for head in schema.heads}
+        self.target_threshold = float(target_threshold)
+        enabled = set(enabled_heads) if enabled_heads is not None else set(schema.dimensions)
+        unknown = enabled - set(schema.dimensions)
         if unknown:
             raise ValueError(f"启用了词表中不存在的属性头：{sorted(unknown)}")
         self.register_buffer(
             "enabled_head_mask",
-            torch.tensor([head.name in enabled for head in schema.heads], dtype=torch.bool),
+            torch.tensor([name in enabled for name in schema.dimensions], dtype=torch.bool),
         )
+        trained = schema.trained_class_mask or tuple(True for _ in range(schema.num_classes))
+        self.register_buffer("trained_class_mask", torch.tensor(trained, dtype=torch.bool))
         self.text_parser = TextOperationParser(text_dim, hidden_dim, schema, dropout)
-        # 输入包含参考/候选目标分数、目标相对间隔、状态变化、保持相似度和操作 one-hot。
-        self.transition_scorer = nn.Sequential(
-            nn.Linear(10, hidden_dim // 2),
-            nn.GELU(),
-            nn.Linear(hidden_dim // 2, 1),
+        # 操作专属缩放/偏置保留简单可解释状态特征，同时可以从排序监督中学习校正幅度。
+        self.operation_scales = nn.Parameter(torch.ones(4))
+        self.operation_biases = nn.Parameter(torch.zeros(4))
+        self._head_index_tensors = tuple(
+            torch.tensor(indices, dtype=torch.long) for indices in schema.head_indices
         )
-        self.register_buffer("operation_one_hot", torch.eye(len(OPERATION_NAMES)))
 
     @property
     def num_trainable_parameters(self) -> int:
@@ -104,22 +100,14 @@ class AttributeTransitionReranker(nn.Module):
         if mask.shape == (batch, self.schema.num_classes):
             flat = mask.bool()
         elif mask.shape == (batch, self.schema.num_heads):
-            pieces = [
-                mask[:, index : index + 1].bool().expand(-1, len(head.classes))
-                for index, head in enumerate(self.schema.heads)
-            ]
-            flat = torch.cat(pieces, dim=-1)
-        else:
-            raise ValueError(
-                "attribute_valid_mask 形状必须是 [B,类别总数] 或 [B,属性头数]"
+            flat = torch.zeros(
+                batch, self.schema.num_classes, dtype=torch.bool, device=mask.device
             )
-        enabled = torch.cat(
-            [
-                self.enabled_head_mask[index].expand(len(head.classes))
-                for index, head in enumerate(self.schema.heads)
-            ]
-        ).to(device=flat.device)
-        return flat & enabled.unsqueeze(0)
+            for index, class_indices in enumerate(self._head_index_tensors):
+                flat[:, class_indices.to(mask.device)] = mask[:, index : index + 1].bool()
+        else:
+            raise ValueError("attribute_valid_mask 应为 [B,258] 或 [B,12]")
+        return flat & self.trained_class_mask.to(flat.device).unsqueeze(0)
 
     def forward(
         self,
@@ -131,16 +119,16 @@ class AttributeTransitionReranker(nn.Module):
         candidate_valid_mask: torch.Tensor | None = None,
         alpha: float | None = None,
     ) -> dict[str, torch.Tensor]:
-        """只接收推理特征；不接收任何真实标签或候选监督。"""
+        """仅接收推理特征；真实属性/操作/候选标签只交给损失函数。"""
         if text_features.ndim != 2 or text_features.shape[-1] != self.text_dim:
             raise ValueError(f"text_features 应为 [B,{self.text_dim}]")
         batch = text_features.shape[0]
         if reference_attributes.shape != (batch, self.schema.num_classes):
-            raise ValueError("reference_attributes 与词表类别总数不匹配")
+            raise ValueError("reference_attributes 与 258 类词表不匹配")
         if candidate_attributes.ndim != 3 or candidate_attributes.shape[0] != batch:
-            raise ValueError("candidate_attributes 应为 [B,K,C]")
+            raise ValueError("candidate_attributes 应为 [B,K,258]")
         if candidate_attributes.shape[-1] != self.schema.num_classes:
-            raise ValueError("candidate_attributes 与词表类别总数不匹配")
+            raise ValueError("candidate_attributes 与 258 类词表不匹配")
         if original_scores.shape != candidate_attributes.shape[:2]:
             raise ValueError("original_scores 应为 [B,K]")
         if candidate_valid_mask is None:
@@ -150,95 +138,106 @@ class AttributeTransitionReranker(nn.Module):
 
         class_valid = self._expand_attribute_mask(attribute_valid_mask, batch)
         parsed = self.text_parser(text_features)
-        batch_index, candidate_count = original_scores.shape
+        batch_size, candidate_count = original_scores.shape
         reference = reference_attributes[:, None, :].expand(-1, candidate_count, -1)
-        class_mask = class_valid[:, None, :].expand(-1, candidate_count, -1)
-        enabled = self.enabled_head_mask.to(device=text_features.device)
-        op_probs = parsed["operation_probs"]
-
-        if self.training:
-            # 训练时保留软路径，让排序梯度回传到文本解析器。
-            effective_op_probs = op_probs
-            support_gate = torch.ones(
-                (batch_index, self.schema.num_heads), dtype=op_probs.dtype, device=op_probs.device
-            )
-        else:
-            confidence, predicted = op_probs.max(dim=-1)
-            supported = (predicted != UNSPECIFIED_INDEX) & (confidence >= self.operation_threshold)
-            support_gate = supported.to(op_probs.dtype)
-            effective_op_probs = op_probs
+        operation_probs = parsed["operation_probs"]
+        confidence, predicted_operation = operation_probs.max(dim=-1)
+        operation_confident = (
+            (predicted_operation != UNSPECIFIED_INDEX)
+            & (confidence >= self.operation_threshold)
+        )
+        enabled = self.enabled_head_mask.to(text_features.device)
 
         per_head_logits = []
         per_head_valid = []
-        for index, (head, class_slice) in enumerate(zip(self.schema.heads, self.schema.head_slices)):
-            valid = class_mask[..., class_slice]
-            ref = reference[..., class_slice]
-            cand = candidate_attributes[..., class_slice]
-            value = parsed["value_probs"][:, index, : len(head.classes)][:, None, :].expand(
-                -1, candidate_count, -1
-            )
-            weighted_target = value * valid.to(value.dtype)
-            target_mass = weighted_target.sum(dim=-1, keepdim=True)
-            target_weights = weighted_target / target_mass.clamp_min(1e-8)
-            non_target = (1.0 - value).clamp_min(0.0) * valid.to(value.dtype)
-            non_target_mass = non_target.sum(dim=-1, keepdim=True)
-            non_target_weights = non_target / non_target_mass.clamp_min(1e-8)
-            valid_float = valid.to(ref.dtype)
-            valid_count = valid_float.sum(dim=-1).clamp_min(1.0)
+        for head_index, (head, class_indices) in enumerate(
+            zip(self.schema.heads, self._head_index_tensors)
+        ):
+            class_indices = class_indices.to(text_features.device)
+            valid = class_valid.index_select(1, class_indices)
+            ref = reference.index_select(2, class_indices)
+            cand = candidate_attributes.index_select(2, class_indices)
+            target_probs = parsed["value_probs"].index_select(1, class_indices)
 
-            ref_target = (ref * target_weights).sum(dim=-1)
-            cand_target = (cand * target_weights).sum(dim=-1)
-            cand_non_target = (cand * non_target_weights).sum(dim=-1)
-            target_margin = cand_target - cand_non_target
+            # 推理时只选达到阈值且有效/已训练的目标类；不会把被屏蔽目标的权重转给其他类。
+            selected_targets = (target_probs >= self.target_threshold) & valid
+            target_weights = target_probs * selected_targets.to(target_probs.dtype)
+            target_mass = target_weights.sum(dim=-1, keepdim=True)
+            normalized_target = target_weights / target_mass.clamp_min(1e-8)
+            target_confidence = target_weights.max(dim=-1).values
+            ref_target = (ref * normalized_target[:, None, :]).sum(dim=-1)
+            cand_target = (cand * normalized_target[:, None, :]).sum(dim=-1)
             target_change = cand_target - ref_target
-            preserve = -((cand - ref).abs() * valid_float).sum(dim=-1) / valid_count
-            features = torch.stack(
-                [ref_target, cand_target, target_margin, target_change, preserve], dim=-1
+
+            # 四类操作使用不同的状态量。Add/Modify/Remove 只读取目标类，
+            # 不比较颜色/图案头中未指定的其他类，避免把合法共现误作负例。
+            modify_state = (0.65 * cand_target + 0.35 * target_change.abs()) * target_confidence[:, None]
+            add_state = target_change.clamp_min(0.0) * target_confidence[:, None]
+            remove_state = (-target_change).clamp_min(0.0) * target_confidence[:, None]
+            valid_float = valid[:, None, :].to(cand.dtype)
+            valid_count = valid_float.sum(dim=-1).clamp_min(1.0)
+            keep_similarity = 1.0 - (
+                (cand - ref).abs() * valid_float
+            ).sum(dim=-1) / valid_count
+            operation_states = torch.stack(
+                [modify_state, add_state, remove_state, keep_similarity], dim=-1
             )
-            op_eye = self.operation_one_hot.to(device=features.device, dtype=features.dtype)
-            features = torch.cat(
-                [
-                    features.unsqueeze(-2).expand(-1, -1, len(OPERATION_NAMES), -1),
-                    op_eye.view(1, 1, len(OPERATION_NAMES), len(OPERATION_NAMES)).expand(
-                        batch_index, candidate_count, -1, -1
-                    ),
-                ],
-                dim=-1,
+            operation_states = (
+                operation_states * self.operation_scales
+                + self.operation_biases
             )
-            op_state_logits = self.transition_scorer(features).squeeze(-1)
-            op_weights = effective_op_probs[:, index, :].to(features.dtype)
-            if not self.training:
-                op_weights = op_weights * support_gate[:, index : index + 1]
-            # Unspecified 明确贡献零约束，不默认沿用参考图属性。
-            specified_mask = torch.ones_like(op_weights)
-            specified_mask[:, UNSPECIFIED_INDEX] = 0.0
-            op_weights = op_weights * specified_mask
-            state_logits = (op_weights[:, None, :] * op_state_logits).sum(dim=-1)
-            has_target = target_mass.squeeze(-1) > 1e-8
-            head_is_valid = valid.any(dim=-1) & has_target & enabled[index]
-            state_logits = state_logits * head_is_valid.to(state_logits.dtype)
+            operation_states = torch.tanh(operation_states)
+
+            has_target = selected_targets.any(dim=-1)
+            predicted_keep = predicted_operation[:, head_index] == KEEP_INDEX
+            target_required = ~predicted_keep
+            head_supported = (
+                valid.any(dim=-1)
+                & enabled[head_index]
+                & operation_confident[:, head_index]
+                & (~target_required | has_target)
+            )
+            # Keep 的分数不依赖显式目标值；其他操作需要至少一个受支持目标类。
+            operation_available = torch.stack(
+                [has_target, has_target, has_target, torch.ones_like(has_target)], dim=-1
+            )
+            effective_operation_probs = (
+                operation_probs[:, head_index, :4]
+                * operation_available.to(operation_probs.dtype)
+            )
+            state_logits = (
+                operation_states
+                * effective_operation_probs[:, None, :]
+            ).sum(dim=-1)
+            # 置信度保留在分子；未指定头不计入分母，低置信度不会因归一化被放大。
+            state_logits = state_logits * confidence[:, head_index, None]
+            state_logits = state_logits * head_supported[:, None].to(state_logits.dtype)
             per_head_logits.append(state_logits)
-            per_head_valid.append(head_is_valid)
+            per_head_valid.append(head_supported[:, None].expand(-1, candidate_count))
 
         attribute_state_logits = torch.stack(per_head_logits, dim=-1)
         head_valid_mask = torch.stack(per_head_valid, dim=-1)
-        active_mass = (op_probs[..., :UNSPECIFIED_INDEX].sum(dim=-1) * support_gate).to(
-            attribute_state_logits.dtype
-        )
-        head_weights = head_valid_mask.to(attribute_state_logits.dtype) * active_mass[:, None, :]
-        denominator = head_valid_mask.to(attribute_state_logits.dtype).sum(dim=-1).clamp_min(1.0)
+        active = head_valid_mask & candidate_valid_mask.bool().unsqueeze(-1)
+        denominator = active.to(attribute_state_logits.dtype).sum(dim=-1).clamp_min(1.0)
         delta = torch.tanh(
-            (torch.tanh(attribute_state_logits) * head_weights).sum(dim=-1) / denominator
+            (attribute_state_logits * active.to(attribute_state_logits.dtype)).sum(dim=-1)
+            / denominator
         )
-        delta = delta * candidate_valid_mask.to(delta.dtype)
         scale = self.alpha if alpha is None else float(alpha)
-        final_scores = original_scores + scale * delta
         return {
-            "scores": final_scores,
+            "scores": original_scores + scale * delta,
             "delta_scores": delta,
             "attribute_state_logits": attribute_state_logits,
-            "attribute_satisfaction": torch.tanh(attribute_state_logits),
+            "attribute_satisfaction": torch.sigmoid(attribute_state_logits),
             "head_valid_mask": head_valid_mask,
             "enabled_head_mask": enabled,
+            "trained_head_mask": torch.tensor(
+                [bool(self.trained_class_mask[list(indices)].any()) for indices in self.schema.head_indices],
+                dtype=torch.bool,
+                device=text_features.device,
+            ),
+            "effective_attribute_mask": class_valid,
+            "trained_class_mask": self.trained_class_mask.to(text_features.device),
+            "candidate_valid_mask": candidate_valid_mask.bool(),
             **parsed,
         }
