@@ -1,0 +1,15 @@
+{
+  "text_dim": 768,
+  "hidden_dim": 128,
+  "alpha": 0.2,
+  "dropout": 0.1,
+  "operation_threshold": 0.45,
+  "expected_num_heads": 12,
+  "expected_num_classes": 258,
+  "enabled_heads": null,
+  "lambda_text": 1.0,
+  "lambda_attr": 1.0,
+  "rank_margin": 0.2,
+  "vocabulary_path": "<现有12头分类器的vocabulary.json>",
+  "frozen_heads_path": "<现有冻结头配置；若词表已含头类型可设为null>"
+}
