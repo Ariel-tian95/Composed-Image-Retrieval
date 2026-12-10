@@ -1,41 +1,64 @@
 # 数据接口
 
-## 冻结分类器适配
+所有资源路径从 JSON 配置或环境变量读取。样例来源为 Kaggle `monica123444/imaterialist-features`、`monica123444/cir-model-weights` 和独立官方 epoch 30 检查点数据集。代码不假定任何 Kaggle 挂载路径。
 
-外部资源路径来自 `memberb` 分支：
+## 输入文件
 
-- `classification head/vocabulary/image_attribute_vocabulary.json`
-- `classification head/checkpoints/attribute_heads_A.pt` 或 `attribute_heads_B.pt`
-- `classification head/inference/inference_12_heads.py`
+`data.row_manifest` 是 CSV，至少包含：
 
-用词表和所选 A/B 检查点构造 `MemberBAttributeAdapter`。它会严格核验 12 个 dimension、258 个有序 `attribute_id`、`keys`、逐头 `head_indices`、`trained_class_mask` 和线性层参数形状。推理侧调用官方 `Predictor.predict_from_features()`，再将结果传给 `adapter.flatten_prediction()`。
+| 列 | 含义 |
+| --- | --- |
+| `idx` | 数据源原始行索引，保留原值 |
+| `item_ID` | 稳定图像 ID，唯一 |
+| `feature_row` | 特征矩阵中的原始行号，保留原值 |
+| `shard_id` | 来源分片 ID，用于成对排除配置分片 `00012` |
+| `image_path` | 可选参考图路径；未配置 token 缓存时必需，相对路径相对于 `image_root` |
 
-分类器特征输入为归一化 CLIP ViT-L/14 `[N,768]`。每个头返回 `attribute_names`、`attribute_ids`、`scores [N,头类别数]`、`trained_class_mask` 和未校准标记。所有类别是独立 sigmoid 分数，可共存；不进行头内 softmax。B 的 258 类中有 256 类受过训练，静态 mask 必须广播到参考图和所有候选图。
+特征文件支持 `.npy`、`.npz`（默认键 `features`）和 `.pt`，形状为 `[N,768]`。该矩阵必须由与 Context-I2W 配置一致的 ViT-L/14 编码器生成；代码检查维度和有限值，来源版本记入缓存 metadata。通过原始 `feature_row` 取数，再按保留行次序生成连续 `cache_row`。
 
-`head_indices` 将分头输出映射回全局词表位置。例如 dimension 顺序是 category、color、sleeve_length、sleeve_style、strap_style、neckline、pattern、material、texture、decorative_details、fit、garment_length；全局词表顺序则不是这个头顺序。缓存时保存 adapter 输出的 `[N,258]`，不要自行按头拼接。
+标签 NPZ 必须含 `item_ID [M]`、`targets [M,258]`、`known_mask [M,258]` 和 `attribute_ids [258]`。`attribute_ids` 必须逐项等于 memberb 真实词表顺序。`known_mask=true` 的标签只能是 0/1；缺失 ID、缺失值或不确定标注都保持未知，不自动填负例。标签按 `item_ID` 对齐，不依赖标签数组与特征数组的偶然行序。
 
-## 重排序器推理输入
+参考图可直接从 `image_path` 读取，或配置 `reference_token_features` 加载官方 Context-I2W `encode_image_tokens` 生成的 `[N,L,vision_width]` `.npy`、`.npz`/`.pt` 特征（`.npz` 默认键 `image_tokens`）。token 行号使用相同原始 `feature_row`。二者都缺失时不允许用全局 768 维特征伪造 VTE 输入。
 
-| 字段 | 形状 | 说明 |
-| --- | --- | --- |
-| `text_features` | `[B,768]` | 冻结 CLIP 的修改文本特征。 |
-| `reference_attributes` | `[B,258]` | adapter 展平的参考图分数。 |
-| `candidate_attributes` | `[B,K,258]` | 同词表顺序的 Top-K 候选分数，K 可变。 |
-| `original_scores` | `[B,K]` | Context-I2W 原始相似度。 |
-| `attribute_valid_mask` | `[B,258]` 或 `[B,12]` | 样本有效性 mask；模型再与所选 A/B 检查点的训练类别 mask 相交。 |
-| `candidate_valid_mask` | `[B,K]` | 候选有效 mask。 |
+分片排除先作用于行清单，随后特征和标签都按保留的 `item_ID` 映射。因此来自 `00012` 的图像不会进入连续缓存索引，即使标签源仍包含它。默认要求排除后恰为 37,952 行；不同值会终止并要求核对数据分片。
 
-memberb 分类分数不校准为真实概率；本模块直接将其作为未校准相对状态特征。`alpha=0` 时原样恢复初始分数。训练缓存建议同时记录词表版本/哈希、A 或 B 检查点标识、Top-K 候选 ID、冻结文本/属性分数和有效掩码。
+`original_split` 必须指向已有的 12 头原始数据划分 JSON 或 CSV。文件缺失时入口停止，不生成随机划分。缓存 metadata 保存该文件的 SHA-256，并原样复制源文件；样例不会伪造其内部结构。query 标注应沿用数据源的真实划分。
 
-## 仅供损失函数使用的监督
+## Query 标注 CSV
 
-监督由外部 iMaterialist 适配器提供，只传给 `compute_reranker_losses()`，不可放入前向输入或特征缓存：
+一行表示一个 query 的一个属性头。必需列：
 
-- `candidate_satisfied [B,K]` 与 `candidate_supervision_mask [B,K]`：明确满足/违反标注；未知位置 mask 为 false。
-- 可选 `candidate_pair_mask [B,K,K]`：只允许比较的有序正候选/负候选对。
-- `operation_targets [B,12]`、`operation_mask [B,12]`：每头一个操作标签和掩码，顺序为 Modify、Add、Remove、Keep、Unspecified。
-- `value_targets [B,258]`、`value_mask [B,258]`：逐类多标签 0/1 目标及掩码；训练和推理都会屏蔽未训练类。
-- `attribute_satisfaction_targets [B,K,12]`、`attribute_satisfaction_mask [B,K,12]`：只有可由外部真实标签判定的候选状态参与 Attribute Loss。
-- 可选 `candidate_valid_mask [B,K]`：与前向候选 mask 对齐。
+| 列 | 含义 |
+| --- | --- |
+| `query_id` | query 稳定 ID；多头操作可重复出现 |
+| `reference_item_ID` | 清单中的参考图 ID |
+| `caption1` | 原始修改文本；单段文本采用官方 `a photo of <|replace|> , {caption}` 模板 |
+| `caption2` | 可选第二段文本；提供时采用官方 FashionIQ `{caption2} and {caption1}` 模板 |
+| `dimension` | 真实 12 头之一 |
+| `operation` | `modify`、`add`、`remove`、`keep` 或显式 `unspecified` |
+| `target_attribute_ids` | Modify/Add/Remove 对应的真实 `attribute_id` JSON 数组或分号列表 |
+| `keep_attribute_ids` | 可选的 Keep 属性 ID 列表；省略时按该头全部有明确标签的状态比较 |
 
-真实属性来源的缺失值、非穷尽标签和无法可靠判定状态必须 mask 掉，不按负例处理。当前真实词表没有声明互斥类别组，因此属性值损失使用逐类 BCE；只有未来监督源明确给出互斥子集时，才能另加单标签 CE。
+可选 `split` 列随 query ID 写入 mapping 缓存，需沿用原数据划分名。未提及的头不自动标为 Unspecified。一个 query 的同一头有多个不同操作时入口停止，避免错误压成单标签。首轮可在 `reranker.enabled_heads` 中启用 `sleeve_length`、`neckline`、`color`、`pattern`；图库和缓存仍保留完整 12 头输出。
+
+## 冻结模型与检索
+
+Context-I2W 从配置加载官方源码、`cir-model-weights` 中的 CLIP 初始权重文件和独立 epoch 30 检查点。查询路径依次调用 CLIP 文本编码、参考图 token 编码、图像到文本 token 映射，以及 `encode_text_img_retrieval` 伪词回填。图库特征来自配置指定的官方特征矩阵。归一化组合查询与归一化图库特征计算 cosine Top-K（默认 K=100），保存原始索引和相似度。代码不执行参考图/文本向量相加替代组合查询。
+
+memberb 的官方 `inference/inference_12_heads.py` 从 A/B 检查点预测；现有适配器校验 12 头、258 类、`attribute_ids`、`head_indices` 和 `trained_class_mask`，将预测映射回真实全局词表顺序。图库缓存分别保存 A/B 属性分数。重排序输入默认选配置的一个实验；静态有效 mask 只由分类头训练类别 mask 得到，不由标签、query 候选真值或候选筛选得出。
+
+## 缓存分组与监督隔离
+
+缓存目录分组：
+
+- `gallery/part-*.pt`：连续 `cache_row`、原始 `idx`、`item_ID`、原始 `feature_row`、冻结图库特征及 A/B `[N,258]` 分数和训练类别 mask。
+- `model_inputs/part-*.pt`：`text_features [B,768]`、`reference_attributes [B,258]`、`candidate_attributes [B,K,258]`、`original_scores [B,K]`、`topk_indices [B,K]` 及仅来自模型的有效 mask。
+- `supervision/part-*.pt`：操作和值目标、候选属性状态、候选满足值、各监督 mask 和正负候选 pair mask，仅由 query 标注、图像标签和显式 `known_mask` 生成。
+- `mapping/part-*.pt` 与 `row_mapping.json`：query/gallery ID 对应关系、缓存行号、保留及排除行的原始 `idx`/`item_ID`/`feature_row`。
+- `metadata.json`：模型/检查点哈希、词表顺序及哈希、数据、划分、标注哈希、排除分片和有效行数。
+
+Top-K 和 `model_inputs` 先独立于图像标签生成；标签只在后续构造分开的 `supervision` 文件时读取。缺失的候选属性标签不参与排序或属性状态损失；Remove 只有在参考图与候选图的目标属性都明确标注时才可判断。满足/违反 pair mask 只允许同一 query 中明确可比的正负候选配对。
+
+## 未验证项
+
+当前仓库环境没有配置好的 Kaggle 特征/清洗标签/原始 12 头划分/query 标注路径，故尚未实际读取 37,952 行或生成真实缓存。接口测试用模拟特征验证索引与监督隔离；memberb A/B 接口测试读取真实分支检查点。真实 Context-I2W epoch 30 端到端加载、图库特征来源校验、实际 query 标注覆盖和缓存续跑仍需在 Kaggle 配置这些外部文件后验证。本阶段不启动重排序正式训练或 FashionIQ 评价。

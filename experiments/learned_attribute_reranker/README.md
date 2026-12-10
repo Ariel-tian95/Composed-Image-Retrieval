@@ -1,30 +1,38 @@
 # 可学习属性状态转移重排序器
 
-本实验在 Context-I2W Top-K 初始结果后增加轻量 PyTorch 重排序模块。Context-I2W、CLIP 和 memberb 的 12 头分类器均保持冻结；此目录不复制分类器检查点，也不包含真实训练入口。
+阶段二交付可复用的冻结模型特征接口与训练缓存生成器；本目录不训练重排序器、不搜索超参数，也不运行 FashionIQ 评价。
 
-## 真实分类器接口
+## 结构与约束
 
-模型适配 `memberb` 分支 `classification head/` 中的 12 头资源。真实词表快照位于 `tests/fixtures/memberb_image_attribute_vocabulary.json`，来源 commit `55509218fa665979e2fe6e378e1b44c1325f884c`。`MemberBAttributeAdapter` 还可直接读取外部 `image_attribute_vocabulary.json` 和 A/B 检查点，核验头顺序、258 个 `attribute_id`、`head_indices`、训练掩码和每层张量形状。
+- `model.py`：轻量文本解析器输出 `[B,12,5]` 操作 logits 和按真实词表顺序排列的 `[B,258]` 多标签值 logits。训练使用可微的操作/目标软门控；推理使用操作和目标置信阈值。Modify 只奖励目标状态及朝目标方向的正向变化；Add、Remove、Keep 分别使用增加、消失、一致性特征。
+- `frozen_runtime.py`：从配置指定的官方 Context-I2W checkout 调用 `encode_image_tokens`、VTE 映射和 `encode_text_img_retrieval` 伪词回填；调用 memberb 官方 A/B `Predictor` 和现有有序适配器。原模型固定 `eval()`、关闭梯度，运行后检查冻结状态。
+- `data_interface.py`：读入原始行映射、特征、显式属性 `known_mask` 和原始划分；构造分片缓存，并将推理输入、监督和 ID 映射写入不同目录。
+- `kaggle_cache.py`：Kaggle 可执行缓存入口，只做特征/标签接口适配和缓存生成。
 
-A/B 检查点共享词表及模型结构；A 有 206 个训练类别，B 有 256 个。默认使用 B 时，`category::Maternity` 和 `color::Clear` 必须保持屏蔽。推理 API 的每头分数为独立 sigmoid 输出，`scores_are_calibrated_probabilities` 为 false。不得对同一头做 softmax，也不得把未训练类别当作负例。
+12 头词表快照来源于 `memberb` commit `55509218fa665979e2fe6e378e1b44c1325f884c`；A/B 测试从该分支读取官方检查点和推理实现。训练参数量为 157,510。
 
-扁平 `[B,258]` 顺序严格跟随词表 `attributes` / 检查点 `keys` 的全局顺序。各头的 `head_indices` 在这个全局顺序中并非简单按 dimension 拼接，因此必须使用适配器映射，不能手工拼接 12 个分头数组。
+重排序输入维度为文本 `[B,768]`、参考属性 `[B,258]`、Top-K 候选属性 `[B,K,258]`、Context-I2W 相似度 `[B,K]`、静态分类头有效 mask `[B,258]` 和候选 mask `[B,K]`。K 可配置。`alpha=0` 原样返回初始得分。未校准 sigmoid 分数仅作为相对状态特征。
 
-## 模型与限制
+同一属性头每个查询目前只监督一个主操作；一个头内同时要求多个不同操作时缓存生成会报错，数据准备端应先标未知/排除。颜色、图案等共存属性不做非目标类别竞争。Keep 使用明确标注的 `keep_attribute_ids`，不需要目标值。
 
-- 文本解析器将冻结的 `[B,768]` CLIP 特征映射到 `[B,12,5]` 操作 logits 和 `[B,258]` 类别值 logits。类别目标使用独立 sigmoid，不填充到最大头宽度。
-- Modify、Add、Remove 使用目标类的候选分数、参考分数和变化量；Keep 使用有效类别上的参考/候选一致性，不要求目标值。未指定或低置信度操作不激活修正。
-- 当前每个查询的每个属性头只输出一个主操作。相同属性头内同时要求多个不同操作的文本暂不支持；适配器/监督端应标为未知或排除此样本，不应把操作压成单一错误标签。
-- 分类头词表声明的是层级、多标签属性，没有给出通用互斥类组。本实现的属性值 Text Loss 使用逐类 BCE；不使用未指定的“其他类竞争”。操作类型用交叉熵。
-- 排序修正为 `S_final = S_original + alpha * delta_S`，`delta_S ∈ [-1,1]`。默认 `alpha=0.2`、隐藏层 128、dropout 0.1。`alpha` 和两个支持阈值需由后续验证集选择。
-- 默认 768 维文本输入下，真实词表配置共有 157,510 个可训练参数。
+## Kaggle 配置与运行
 
-## 运行测试
+把 [config.example.json](config.example.json) 中的 `${...}` 环境变量指向 Kaggle 输入挂载、`cir-model-weights` 中的 CLIP 初始权重、独立官方 epoch 30 检查点、`memberb` checkout 和可写缓存目录。配置记录的来源为 `monica123444/imaterialist-features`、`monica123444/cir-model-weights` 和独立 epoch 30 数据集；本地路径不写入代码。
 
-在 `context-i2w/` 根目录、PyTorch 环境中运行：
+```shell
+python -m experiments.learned_attribute_reranker.kaggle_cache --config /path/to/config.json
+```
+
+入口要求原始 12 头划分文件和显式 query 操作标注。缺任一文件时停止，不生成随机或替代正式划分；原始划分 JSON 原样复制到缓存，query 的可选 `split` 也保存在 mapping 中。缓存可按 batch 续跑；模型、检查点、词表、数据、划分或 query 标注哈希不匹配时拒绝复用。
+
+## 测试
+
+在仓库根目录运行：
 
 ```shell
 python -m unittest discover -s experiments/learned_attribute_reranker/tests -v
 ```
 
-测试使用真实词表、从本地 `origin/memberb` 读取 A/B 检查点和官方推理代码，并用固定随机特征验证接口及逻辑，不计算真实图像准确率。未获取 `origin/memberb` 时，该 A/B 检查点集成项会跳过；真实词表测试仍执行。缓存 schema 不需要将 A/B 大体积权重复制到本分支。
+测试覆盖真实 memberb A/B 检查点接口、真实词表顺序、软门控梯度、官方 Context-I2W 方法调用约定、冻结状态、标签未知掩码和缓存行映射。模拟特征只验证接口及代码逻辑，不代表真实图像准确率或检索性能。
+
+详细文件格式和隔离规则见 [DATA_INTERFACE.md](DATA_INTERFACE.md)。

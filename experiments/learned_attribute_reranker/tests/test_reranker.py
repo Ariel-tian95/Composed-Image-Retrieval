@@ -11,7 +11,10 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
+import numpy as np
 import torch
 
 from experiments.learned_attribute_reranker.losses import (
@@ -21,6 +24,18 @@ from experiments.learned_attribute_reranker.losses import (
 from experiments.learned_attribute_reranker.memberb_adapter import MemberBAttributeAdapter
 from experiments.learned_attribute_reranker.model import AttributeTransitionReranker, OPERATION_NAMES
 from experiments.learned_attribute_reranker.schema import AttributeSchema
+from experiments.learned_attribute_reranker.data_interface import (
+    ResumableCache,
+    build_constraint_supervision,
+    build_model_input_shard,
+    load_imaterialist_bundle,
+)
+from experiments.learned_attribute_reranker.frozen_runtime import (
+    FrozenContextI2W,
+    FrozenMemberB12Heads,
+    _freeze_eval,
+    assert_frozen_eval,
+)
 
 
 SEED = 20261210
@@ -168,6 +183,17 @@ class AttributeTransitionRerankerTests(unittest.TestCase):
                     tag, checkpoint_blobs[tag], Path(directory)
                 )
                 try:
+                    _freeze_eval(predictor.model)
+                    memberb_runtime = FrozenMemberB12Heads(
+                        predictor,
+                        MemberBAttributeAdapter.from_predictor(vocab_copy, predictor),
+                        torch.device("cpu"),
+                        sys.modules[module_name],
+                    )
+                    before = {
+                        key: value.detach().clone()
+                        for key, value in predictor.model.state_dict().items()
+                    }
                     raw = predictor.predict_from_features(features)
                     flat = adapter.flatten_prediction(raw)
                     from_predictor = MemberBAttributeAdapter.from_predictor(vocab_copy, predictor)
@@ -177,6 +203,18 @@ class AttributeTransitionRerankerTests(unittest.TestCase):
                     self.assertEqual(int(flat["trained_class_mask"].sum()), expected_trained)
                     self.assertFalse(bool(flat["scores_are_calibrated_probabilities"]))
                     self.assertTrue(torch.isfinite(flat["scores"]).all())
+                    runtime_scores = memberb_runtime.predict(features)
+                    self.assertEqual(runtime_scores["scores"].shape, (4, 258))
+                    memberb_runtime.assert_frozen()
+                    self.assertTrue(
+                        all(
+                            torch.equal(value, predictor.model.state_dict()[key])
+                            for key, value in before.items()
+                        )
+                    )
+                    self.assertTrue(
+                        all(parameter.grad is None for parameter in predictor.model.parameters())
+                    )
                     for head in adapter.schema.heads:
                         self.assertTrue(
                             torch.equal(
@@ -401,7 +439,10 @@ class AttributeTransitionRerankerTests(unittest.TestCase):
         focused = AttributeTransitionReranker(SCHEMA, dropout=0.0, enabled_heads=["color"]).eval()
         complete = AttributeTransitionReranker(SCHEMA, dropout=0.0).eval()
         configure_operation(focused, "color", "add", ("color::Red",))
-        complete.load_state_dict(focused.state_dict())
+        shared_state = {
+            key: value for key, value in focused.state_dict().items() if key != "enabled_head_mask"
+        }
+        complete.load_state_dict(shared_state, strict=False)
         batch = make_batch(1, 2)
         red = class_index(SCHEMA, "color::Red")
         batch["reference_attributes"].zero_()
@@ -411,6 +452,14 @@ class AttributeTransitionRerankerTests(unittest.TestCase):
         batch["original_scores"].zero_()
         focused_outputs, complete_outputs = focused(**batch), complete(**batch)
         self.assertTrue(torch.allclose(focused_outputs["delta_scores"], complete_outputs["delta_scores"]))
+        focused.train()
+        complete.train()
+        focused_train, complete_train = focused(**batch), complete(**batch)
+        self.assertTrue(
+            torch.allclose(
+                focused_train["delta_scores"], complete_train["delta_scores"], atol=1e-7
+            )
+        )
 
     def test_candidate_pair_mask_limits_comparable_positive_negative_pairs(self):
         scores = torch.tensor([[0.8, 0.2, 0.5]])
@@ -456,6 +505,276 @@ class AttributeTransitionRerankerTests(unittest.TestCase):
         outputs["scores"].sum().backward()
         self.assertIsNotNone(model.text_parser.value_head.weight.grad)
         self.assertIsNotNone(model.operation_scales.grad)
+
+    def test_default_initialization_pairwise_loss_reaches_both_parser_heads(self):
+        model = AttributeTransitionReranker(SCHEMA, dropout=0.0).train()
+        inputs = make_batch(1, 3)
+        outputs = model(**inputs)
+        labels = torch.tensor([[1.0, 0.0, 0.0]])
+        loss, _ = pairwise_ranking_loss(
+            outputs["scores"], labels, torch.ones_like(labels, dtype=torch.bool)
+        )
+        loss.backward()
+        for gradient in (
+            model.text_parser.operation_head.weight.grad,
+            model.text_parser.value_head.weight.grad,
+        ):
+            self.assertIsNotNone(gradient)
+            self.assertTrue(torch.isfinite(gradient).all())
+            self.assertGreater(gradient.abs().sum().item(), 0.0)
+
+    def test_training_soft_gate_and_inference_confidence_gate_differ(self):
+        model = AttributeTransitionReranker(SCHEMA, dropout=0.0)
+        with torch.no_grad():
+            logits = model.text_parser.operation_head.bias.view(12, 5)
+            logits.zero_()
+            logits[:, 4] = 2.0
+        inputs = make_batch(1, 3)
+        model.train()
+        train_outputs = model(**inputs)
+        train_outputs["scores"].sum().backward()
+        self.assertGreater(train_outputs["delta_scores"].abs().max().item(), 0.0)
+        self.assertIsNotNone(model.text_parser.operation_head.bias.grad)
+        self.assertGreater(model.text_parser.operation_head.bias.grad.abs().sum().item(), 0.0)
+        model.eval()
+        eval_outputs = model(**inputs)
+        self.assertTrue(torch.equal(eval_outputs["delta_scores"], torch.zeros_like(eval_outputs["delta_scores"])))
+
+    def test_modify_rewards_direction_toward_target_not_absolute_change(self):
+        model = AttributeTransitionReranker(SCHEMA, dropout=0.0).eval()
+        configure_operation(model, "sleeve_length", "modify", ("sleeve_length::Long Sleeved",))
+        batch = make_batch(1, 2)
+        target = class_index(SCHEMA, "sleeve_length::Long Sleeved")
+        batch["reference_attributes"].zero_()
+        batch["reference_attributes"][0, target] = 0.9
+        batch["candidate_attributes"].zero_()
+        batch["candidate_attributes"][0, 0, target] = 0.1
+        batch["candidate_attributes"][0, 1, target] = 0.9
+        batch["original_scores"].zero_()
+        outputs = model(**batch)
+        self.assertGreater(outputs["delta_scores"][0, 1], outputs["delta_scores"][0, 0])
+
+    def test_context_runtime_uses_official_compose_methods_and_freezes_weights(self):
+        class FakeContext(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.projection = torch.nn.Linear(3, 768, bias=False)
+                self.calls = []
+                self.embed_dim = 768
+
+            def encode_image(self, images):
+                return self.projection(images)
+
+            def encode_text(self, tokens):
+                self.calls.append("encode_text")
+                return torch.ones(tokens.shape[0], 768)
+
+            def encode_image_tokens(self, images):
+                self.calls.append("encode_image_tokens")
+                return torch.ones(images.shape[0], 3)
+
+            def encode_text_img_retrieval(self, tokens, pseudo, split_ind, repeat):
+                self.calls.append(("encode_text_img_retrieval", split_ind, repeat))
+                return torch.full((tokens.shape[0], 768), 2.0)
+
+        class FakeMapper(torch.nn.Module):
+            def forward(self, text, image_tokens):
+                self.seen = (text.shape, image_tokens.shape)
+                return torch.ones(text.shape[0], 3)
+
+        def fake_tokenize(texts):
+            return torch.tensor([[10, 99, 11, 12] for _ in texts])
+
+        model = FakeContext()
+        mapper = FakeMapper()
+        _freeze_eval(model)
+        _freeze_eval(mapper)
+        before = {key: value.clone() for key, value in model.state_dict().items()}
+        runtime = FrozenContextI2W(model, mapper, None, fake_tokenize, torch.device("cpu"))
+        result = runtime.compose_queries(torch.ones(2, 3), ["a", "b"], ["c", "d"])
+        self.assertEqual(result["text_features"].shape, (2, 768))
+        self.assertEqual(result["composed_features"].shape, (2, 768))
+        self.assertIn("encode_text", model.calls)
+        self.assertIn("encode_image_tokens", model.calls)
+        self.assertIn(("encode_text_img_retrieval", 99, False), model.calls)
+        self.assertEqual(mapper.seen[0], (2, 768))
+        gallery = runtime.encode_gallery(torch.ones(3, 3))
+        self.assertEqual(gallery.shape, (3, 768))
+        runtime.assert_frozen_eval()
+        self.assertTrue(all(parameter.grad is None for parameter in model.parameters()))
+        self.assertTrue(all(torch.equal(value, model.state_dict()[key]) for key, value in before.items()))
+        token_result = runtime.compose_queries(
+            None,
+            ["single caption one", "single caption two"],
+            ["", ""],
+            reference_image_tokens=torch.ones(2, 5, 3),
+        )
+        self.assertEqual(token_result["composed_features"].shape, (2, 768))
+        self.assertEqual(model.calls.count("encode_image_tokens"), 1)
+        values, indices = runtime.topk(result["composed_features"], gallery, 2)
+        self.assertEqual(values.shape, (2, 2))
+        self.assertEqual(indices.shape, (2, 2))
+
+    def test_context_loader_uses_configured_cir_and_epoch30_weights(self):
+        class TinyModule(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.weight = torch.nn.Parameter(torch.ones(1))
+                self.embed_dim = 768
+
+        with tempfile.TemporaryDirectory(prefix="context-runtime-load-") as directory:
+            root = Path(directory)
+            checkpoint = root / "epoch_30.pt"
+            clip_weights = root / "cir_clip.pt"
+            checkpoint.write_bytes(b"checkpoint")
+            clip_weights.write_bytes(b"clip")
+            model, mapper = TinyModule(), TinyModule()
+            captured = {}
+
+            def clip_load(name, device, jit):
+                captured["clip"] = (name, device, jit)
+                return model, None, lambda image: image
+
+            def official_load_model(args):
+                # 官方 load_model 先用 args.model 建立 CLIP，再加载 resume epoch 检查点。
+                module.load(args.model, jit=False)
+                captured["resume"] = args.resume
+                return model, mapper, lambda image: image
+
+            module = SimpleNamespace(load=clip_load, load_model=official_load_model)
+            with patch(
+                "experiments.learned_attribute_reranker.frozen_runtime._official_context_module",
+                return_value=module,
+            ):
+                runtime = FrozenContextI2W.load(
+                    root,
+                    checkpoint,
+                    clip_model_path=clip_weights,
+                    device="cpu",
+                )
+            self.assertEqual(captured["clip"], (str(clip_weights), "cpu", False))
+            self.assertEqual(captured["resume"], str(checkpoint.resolve()))
+            runtime.assert_frozen_eval()
+
+    def test_imaterialist_mapping_excludes_shard_in_pairs_and_keeps_unknown_unknown(self):
+        with tempfile.TemporaryDirectory(prefix="imaterialist-interface-") as directory:
+            root = Path(directory)
+            np.save(root / "features.npy", np.arange(1536, dtype=np.float32).reshape(2, 768))
+            (root / "manifest.csv").write_text(
+                "idx,item_ID,feature_row,shard_id,image_path\n"
+                "17,item-a,1,00011,a.jpg\n"
+                "18,item-b,0,00012,b.jpg\n",
+                encoding="utf-8",
+            )
+            np.savez(
+                root / "labels.npz",
+                item_ID=np.array(["item-a", "item-b"]),
+                targets=np.zeros((2, 258), dtype=np.float32),
+                known_mask=np.zeros((2, 258), dtype=bool),
+                attribute_ids=np.array(SCHEMA.attribute_ids),
+            )
+            (root / "split.json").write_text('{"train":["item-a"]}', encoding="utf-8")
+            config = {
+                "data": {
+                    "row_manifest": str(root / "manifest.csv"),
+                    "features": str(root / "features.npy"),
+                    "labels": str(root / "labels.npz"),
+                    "original_split": str(root / "split.json"),
+                    "excluded_shard_ids": ["00012"],
+                    "expected_effective_rows": 1,
+                }
+            }
+            bundle = load_imaterialist_bundle(config, SCHEMA)
+            self.assertEqual(bundle.item_ids, ("item-a",))
+            self.assertEqual(bundle.excluded_item_ids, ("item-b",))
+            self.assertEqual(bundle.excluded_row_manifest[0]["idx"], "18")
+            self.assertEqual(bundle.excluded_row_manifest[0]["feature_row"], "0")
+            self.assertEqual(bundle.row_manifest[0]["idx"], "17")
+            self.assertEqual(bundle.row_manifest[0]["feature_row"], "1")
+            self.assertEqual(bundle.row_manifest[0]["cache_row"], "0")
+            self.assertTrue(torch.equal(bundle.features[0], torch.from_numpy(np.load(root / "features.npy")[1])))
+            self.assertFalse(bundle.label_known_mask.any())
+            self.assertEqual(bundle.original_split["train"], ["item-a"])
+            config["data"]["labels"] = str(root / "not-loaded-yet.npz")
+            features_only = load_imaterialist_bundle(config, SCHEMA, include_labels=False)
+            self.assertIsNone(features_only.labels)
+            self.assertIsNone(features_only.label_known_mask)
+            config["data"]["original_split"] = str(root / "missing.json")
+            with self.assertRaises(FileNotFoundError):
+                load_imaterialist_bundle(config, SCHEMA)
+
+    def test_cache_shards_resume_only_with_matching_metadata(self):
+        with tempfile.TemporaryDirectory(prefix="reranker-cache-") as directory:
+            cache = ResumableCache(directory, {"schema": "v1", "rows": 3})
+            path = cache.save("gallery", 0, {"rows": torch.arange(3)})
+            self.assertTrue(cache.is_complete("gallery", 0))
+            resumed = ResumableCache(directory, {"schema": "v1", "rows": 3}, reuse=True)
+            self.assertTrue(resumed.is_complete("gallery", 0))
+            self.assertTrue(torch.equal(torch.load(path, weights_only=True)["rows"], torch.arange(3)))
+            with self.assertRaises(ValueError):
+                ResumableCache(directory, {"schema": "v2", "rows": 3}, reuse=True)
+
+    def test_unknown_candidate_attributes_remain_unlabeled_not_negative(self):
+        stripe = class_index(SCHEMA, "pattern::Stripes")
+        labels = {"ref": torch.zeros(258), "cand": torch.zeros(258)}
+        known = {"ref": torch.zeros(258, dtype=torch.bool), "cand": torch.zeros(258, dtype=torch.bool)}
+        labels["ref"][stripe] = 1.0
+        known["ref"][stripe] = True
+        rows = [{
+            "query_id": "q",
+            "reference_item_ID": "ref",
+            "dimension": "pattern",
+            "operation": "remove",
+            "target_attribute_ids": '["pattern::Stripes"]',
+            "keep_attribute_ids": "",
+        }]
+        supervision = build_constraint_supervision(rows, ["q"], [["cand"]], labels, known, SCHEMA)
+        self.assertFalse(supervision["candidate_supervision_mask"].any())
+        self.assertFalse(supervision["attribute_satisfaction_mask"].any())
+        self.assertTrue(supervision["operation_mask"].any())
+
+    def test_keep_supervision_can_use_state_consistency_without_target_values(self):
+        head_index = dimension_index(SCHEMA, "sleeve_length")
+        indices = list(SCHEMA.head_indices[head_index])
+        labels = {"ref": torch.zeros(258), "cand": torch.zeros(258)}
+        known = {
+            item_id: torch.zeros(258, dtype=torch.bool)
+            for item_id in labels
+        }
+        for item_id in labels:
+            known[item_id][indices] = True
+        rows = [{
+            "query_id": "keep-q",
+            "reference_item_ID": "ref",
+            "dimension": "sleeve_length",
+            "operation": "keep",
+            "target_attribute_ids": "",
+            "keep_attribute_ids": "",
+        }]
+        supervision = build_constraint_supervision(
+            rows, ["keep-q"], [["cand"]], labels, known, SCHEMA
+        )
+        self.assertEqual(supervision["operation_targets"][0, head_index].item(), 3)
+        self.assertFalse(supervision["value_mask"].any())
+        self.assertTrue(supervision["candidate_supervision_mask"][0, 0])
+        self.assertEqual(supervision["candidate_satisfied"][0, 0].item(), 1.0)
+
+    def test_inference_input_builder_has_no_label_channel_and_uses_static_model_mask(self):
+        signature = inspect.signature(build_model_input_shard)
+        self.assertNotIn("labels", signature.parameters)
+        self.assertNotIn("label_known_mask", signature.parameters)
+        scores = torch.rand(4, 258)
+        text = torch.rand(1, 768)
+        indices = torch.tensor([[1, 3]])
+        mask = torch.ones(258, dtype=torch.bool)
+        mask[0] = False
+        inputs, mapping = build_model_input_shard(
+            ["q"], text, scores[[0]], indices, torch.tensor([[0.7, 0.6]]), scores, mask,
+            ["a", "b", "c", "d"],
+        )
+        self.assertEqual(inputs["candidate_attributes"].shape, (1, 2, 258))
+        self.assertFalse(inputs["attribute_valid_mask"][0, 0])
+        self.assertEqual(mapping["candidate_item_ids"], (("b", "d"),))
 
 
 if __name__ == "__main__":

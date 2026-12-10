@@ -1,15 +1,53 @@
 {
-  "text_dim": 768,
-  "hidden_dim": 128,
-  "alpha": 0.2,
-  "dropout": 0.1,
-  "operation_threshold": 0.45,
-  "target_threshold": 0.5,
-  "checkpoint_experiment": "B",
-  "enabled_heads": null,
-  "lambda_text": 1.0,
-  "lambda_attr": 1.0,
-  "rank_margin": 0.2,
-  "vocabulary_path": "<memberb branch>/classification head/vocabulary/image_attribute_vocabulary.json",
-  "checkpoint_path": "<memberb branch>/classification head/checkpoints/attribute_heads_B.pt"
+  "dataset_sources": {
+    "features_and_labels": "monica123444/imaterialist-features",
+    "context_i2w_weights": "monica123444/cir-model-weights",
+    "official_epoch_30_weights": "独立的官方 epoch_30 检查点数据集"
+  },
+  "device": "cuda:0",
+  "cache_dir": "${RERANKER_CACHE_DIR}",
+  "reuse_cache": true,
+  "top_k": 100,
+  "gallery_batch_size": 256,
+  "query_batch_size": 16,
+  "context_i2w": {
+    "root": "${CONTEXT_I2W_SOURCE_ROOT}",
+    "clip_model_path": "${CIR_MODEL_WEIGHTS_PATH}",
+    "checkpoint_path": "${CONTEXT_I2W_EPOCH30_CHECKPOINT}",
+    "model_name": "ViT-L/14",
+    "middle_dim": 512,
+    "n_layer": 2
+  },
+  "memberb": {
+    "root": "${MEMBERB_CHECKOUT_ROOT}",
+    "experiment": "B",
+    "experiments": ["A", "B"]
+  },
+  "data": {
+    "row_manifest": "${IMATERIALIST_ROW_MANIFEST}",
+    "features": "${IMATERIALIST_FEATURE_MATRIX}",
+    "feature_key": "features",
+    "feature_encoder": "Context-I2W ViT-L/14 normalized image features; source/version must match official checkpoint",
+    "labels": "${IMATERIALIST_CLEAN_LABELS_NPZ}",
+    "original_split": "${IMATERIALIST_ORIGINAL_12HEAD_SPLIT}",
+    "query_annotations": "${IMATERIALIST_QUERY_ANNOTATIONS}",
+    "image_root": "${IMATERIALIST_IMAGE_ROOT}",
+    "image_path_column": "image_path",
+    "shard_column": "shard_id",
+    "excluded_shard_ids": ["00012"],
+    "expected_effective_rows": 37952
+  },
+  "reranker": {
+    "text_dim": 768,
+    "hidden_dim": 128,
+    "alpha": 0.2,
+    "dropout": 0.1,
+    "operation_threshold": 0.45,
+    "target_threshold": 0.5,
+    "soft_gate_temperature": 0.1,
+    "enabled_heads": ["sleeve_length", "neckline", "color", "pattern"],
+    "lambda_text": 1.0,
+    "lambda_attr": 1.0,
+    "rank_margin": 0.2
+  }
 }
