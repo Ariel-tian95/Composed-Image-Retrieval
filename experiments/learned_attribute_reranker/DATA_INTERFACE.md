@@ -103,11 +103,13 @@ Context-I2W 的官方 epoch_30 文件按 `src/eval_retrieval.py::load_model` 的
 
 ## 5. 模拟组合查询
 
-`simulate_queries.py` 从同一正式集合内的图像对以及可靠已知标签构造 `Modify/Add/Remove/Keep` 文本和操作监督，优先处理袖长、领口、颜色与图案。通用标签路径只有已知两侧同类状态时能构造 Keep；属性状态没有可靠比较时排除该操作，不把未知当负例。颜色、图案等可共存属性不做互斥竞争。一个查询每个头只描述一个操作；未提及头不生成 Keep。对 30k 图像按固定随机种子抽样有向图像对，不构造全部 O(N²) 配对。
+`simulate_queries.py` 保留由可靠标签构造 `Modify/Add/Remove/Keep` 的通用接口，并使用固定随机种子和有界采样。首轮配置使用 `conditional_contrast_only=true` 与 `simulated_dimensions=["sleeve_length"]`，只生成条件袖长 `Modify`；按目标状态轮转，使各 split 限额内的三个目标状态计数之差不超过 1。该配置不会移除 neckline、color、pattern 的通用接口，后续可改配置扩展。
 
-交接包另有 `derived_contrast_supervision.parquet`，字段为 `feature_index,item_ID,source_positive,reliable_contrast_classes,scope,source_weight,loss,safe_split`。它含 18,976 行，全部 `safe_split=train`，每行给出一个袖长正类和另外两个可靠对照类；范围明确限定为 `Sleeveless/Short Sleeves/Long Sleeved`，不表示其他袖长状态、颜色、图案或领口为负类。导入器会核验 `feature_index`/`item_ID`/正式划分/真实词表和源标签，另存 `conditional_contrast_supervision.json`。每个参考状态可构造两个目标态 `Modify` 标注，即最多 37,952 条训练查询文本监督；候选正负对数量需等 Context-I2W 的 Top-K 缓存生成后才能计算。
+生成器输出的 `query_statistics.json` 包含每集合条件记录数、来源袖长状态数、实际生成的 Modify 数与目标袖长状态分布。本地真实查询产物保存在 `results/conditional_sleeve_modify_20261211/`，其中 CSV 查询不含目标图或分类器预测作为真值。
 
-在该交接包里，Modify/Add/Remove 的通用完整标签状态数为 0。确定袖长状态的条件监督仅在训练集出现；val/test 的 observed-positive-only 标签可用于正例 Keep 文本或候选覆盖，但不能提供可靠的属性负候选对。因此目前不能用它们选择正式训练的 early stopping checkpoint。
+交接包另有 `derived_contrast_supervision.parquet`，字段为 `feature_index,item_ID,source_positive,reliable_contrast_classes,scope,source_weight,loss,safe_split`，原始 18,976 行全部属于 train。原 `train_12_heads.py::core_targets(y, core)` 在 `core=[Sleeveless, Short Sleeves, Long Sleeved]` 上仅保留 `sum(y[:, core]) == 1` 的行，零个或多个正类返回 `-1`；`gt_train/gt_val` 由真实/确定性派生正例组成。准备阶段根据这个规则重建 train 记录，并逐项比较其 `feature_index/item_ID/source_positive/对照类/scope/split` 与 parquet，必须得到 18,976 条完全相同的记录。随后在原 `training_arrays.val` 和 `safe_split_indices.test` 中独立应用同一唯一正类条件；test 正类只从 `attribute_labels.npz` 的真实/确定性派生来源读取。结果为 train 18,976、validation 2,333、test 2,347 条条件监督记录。任何记录都只覆盖三个声明袖长状态，不表示袖长其他状态、颜色、图案或领口为负类；未跨集合借记录、未重分集合、未使用分类器预测。每个合格参考状态可构造两个目标态 `Modify`，原训练集合计最多 37,952 条。
+
+交接包原始逐图标签中的已知状态仍只有正例，普通标签路径不能因此把未知项当作负例。验证和测试袖长条件记录由三类范围内的唯一可信正类独立构造；这些局部对照只为同一 split 的袖长 `Modify` 监督使用。查询生成的实际记录与分布见 `query_statistics.json`，候选池里的有效满足/违反状态及排序对数量需等 Context-I2W Top-K 缓存生成后再统计。
 
 输出 CSV 每个 query 一行，至少含：
 
@@ -117,7 +119,7 @@ Context-I2W 的官方 epoch_30 文件按 `src/eval_retrieval.py::load_model` 的
 
 查询构造使用按 split、attribute_id 及可靠状态分组的有界采样，不生成 `N×N` 全量有序图片对。配置支持每个 split 独立的 `max_queries_by_split` 和 `max_pair_samples_by_split`，并使用固定种子；配对时优先要求两侧都已观察到类别时类别相同，再按其他已观察支持属性的 Jaccard 重合度排序。查询参考图与 `target_item_ID_for_audit_only` 必须在同一正式 split，反向图像对校验不会跨集合。审计目标图仅辅助构造/复核，任何目标图均不被缓存逻辑当成唯一正确检索结果。
 
-在当前真实标签中 `known_mask=true` 的全部位置都是正例，已知负例数为 0。因而 Add 和 Remove 查询必须等具体属性出现可依赖的已知 0 后才能生成；图片没有该属性标注仍为未知。普通 Modify 仅接受该属性头全部类别都可靠已知、且仅一个状态为正的图像对。当前只有训练集的三类袖长条件监督提供可靠对照，不扩展到另外三个袖长类别、颜色、图案或领口。
+在当前真实标签中 `known_mask=true` 的全部位置都是正例，已知负例数为 0。因而通用 Add/Remove 必须等具体属性出现可依赖的已知 0 后才能生成；图片没有该属性标注仍为未知。通用 Modify 仍要求该头完整可靠已知、且仅一个状态为正。袖长三类条件监督走独立路径，只对自身记录内的三个类别添加局部状态，不将这种互斥关系推广到另外三个袖长类别、颜色、图案或领口。
 
 `reference_manifest_output` 可选地写出去重参考图清单：
 
@@ -138,9 +140,9 @@ python -m experiments.learned_attribute_reranker.audit_training_resources \
   --output /path/to/resource_audit.json
 ```
 
-该入口只读核验 `file_inventory.csv` 的每项大小和 SHA256、`verification_summary.json` 汇总、`training_arrays.npz` 与安全划分、AB 原始正例与 B CLIP 伪正例 Parquet、类别顺序和特征映射。提供 A/B 权重时还会逐项核对模型哈希。它不会把伪正例合并进真实监督，也不会重新划分数据。交付的 [kaggle_stage3.ipynb](kaggle_stage3.ipynb) 与 [kaggle_stage3.example.json](kaggle_stage3.example.json) 展示完整的 Kaggle 输入挂载、审计、准备、query/图片恢复、缓存和条件训练顺序。默认不启动训练。
+该入口只读核验 `file_inventory.csv` 的每项大小和 SHA256、`verification_summary.json` 汇总、`training_arrays.npz` 与安全划分、AB 原始正例与 B CLIP 伪正例 Parquet、类别顺序和特征映射。提供 A/B 权重时还会逐项核对模型哈希。它不会把伪正例合并进真实监督，也不会重新划分数据。交付的 [kaggle_stage3.ipynb](kaggle_stage3.ipynb) 与 [kaggle_stage3.example.json](kaggle_stage3.example.json) 展示 Kaggle 输入挂载、原始袖长规则核验、三集合 query/图片恢复、候选缓存和训练前排序检查。每个代码单元开头有 Cell 编号及中文用途注释；默认不启动训练。
 
-训练前会默认要求 train 和 validation 均有非零、由真实标签构造的比较排序对。当前资源的条件负类只在 train，validation/test 只有已知正例和未知项，因此在取得可靠验证负类之前，训练入口会拒绝启动；不得只用操作解析或文本损失选择重排序模型。
+训练前会默认要求 train 和 validation 均有非零、由可靠真值构造的比较排序对。validation/test 的袖长条件记录在各自原集合内生成，候选监督也只使用同 split 的记录。是否形成有效排序对仍以 Top-K 缓存的 `supervision_coverage.json` 为准；任一必需集合为零时训练入口会拒绝启动。test 不参与该检查、早停或参数选择，只在完成选择后评估一次；不得只用操作解析或文本损失选择重排序模型。
 
 ## 6. 冻结特征缓存分组
 
@@ -149,7 +151,7 @@ python -m experiments.learned_attribute_reranker.audit_training_resources \
 - `gallery/`：连续 `cache_row`、`idx`、`item_ID`、特征、A/B 属性分数和训练类 mask。
 - `model_inputs/`：`text_features [B,768]`、`reference_attributes [B,258]`、`candidate_attributes [B,K,258]`、`original_scores [B,K]`、属性有效 mask、候选有效 mask 和全局 `topk_indices [B,K]`。不含真实标签、操作目标或候选满足标签。
 - `mapping/`：query/ref/candidate IDs、query split；用于校验候选索引映射。
-- `supervision/`：真实标签构造的操作和值监督、候选属性状态、候选满足状态与可比候选对 mask。
+- `supervision/`：真实标签及同 split 袖长条件记录构造的操作和值监督、候选属性状态、候选满足状态与可比候选对 mask。条件 overlay 只作用于独立监督目录，不进入 `model_inputs`、查询检索或 Top-K 筛选。
 - `row_mapping.json`：连续 `cache_row`、原始 `idx`、item_ID、连续和来源 feature row、正式 split 映射。
 - `metadata.json`：模型/词表/代码/特征/标签/划分/query 版本哈希、类别顺序和检索配置。
 

@@ -5,7 +5,7 @@
     "official_context_i2w_checkpoint": "monica123444/epoch-30"
   },
   "device": "cuda:0",
-  "cache_dir": "/kaggle/working/learned_attribute_reranker/cache",
+  "cache_dir": "/kaggle/working/learned_attribute_reranker/cache_sleeve_modify_v1",
   "reuse_cache": true,
   "top_k": 100,
   "gallery_batch_size": 256,
@@ -36,10 +36,11 @@
     "labels": "/kaggle/working/learned_attribute_reranker/prepared/attribute_labels.npz",
     "original_split": "/kaggle/working/learned_attribute_reranker/prepared/split_assignments.json",
     "conditional_contrast_supervision": "/kaggle/working/learned_attribute_reranker/prepared/conditional_contrast_supervision.json",
-    "query_annotations": "/kaggle/working/learned_attribute_reranker/queries.csv",
-    "reference_manifest_output": "/kaggle/working/learned_attribute_reranker/reference_images.csv",
-    "query_statistics_output": "/kaggle/working/learned_attribute_reranker/query_statistics.json",
-    "image_root": "/kaggle/working/learned_attribute_reranker/reference_images",
+    "query_annotations": "/kaggle/working/learned_attribute_reranker/queries_sleeve_modify_v1.csv",
+    "query_annotations_output": "/kaggle/working/learned_attribute_reranker/queries_sleeve_modify_v1.csv",
+    "reference_manifest_output": "/kaggle/working/learned_attribute_reranker/reference_images_sleeve_modify_v1.csv",
+    "query_statistics_output": "/kaggle/working/learned_attribute_reranker/query_statistics_sleeve_modify_v1.json",
+    "image_root": "/kaggle/working/learned_attribute_reranker/reference_images_sleeve_modify_v1",
     "image_path_column": "image_path",
     "image_filename_template": "{item_ID}.jpg",
     "shard_column": "shard_id",
@@ -47,7 +48,8 @@
     "expected_effective_rows": 37952,
     "split_index_field": "item_ID",
     "reject_cross_split_duplicate_features": true,
-    "simulated_dimensions": ["sleeve_length", "neckline", "color", "pattern"],
+    "simulated_dimensions": ["sleeve_length"],
+    "conditional_contrast_only": true,
     "max_queries_by_split": {"train": 500, "validation": 100, "test": 100},
     "max_pair_samples_by_split": {"train": 10000, "validation": 4000, "test": 4000},
     "simulation_seed": 20261211
@@ -60,7 +62,7 @@
     "operation_threshold": 0.45,
     "target_threshold": 0.5,
     "soft_gate_temperature": 0.1,
-    "enabled_heads": ["sleeve_length", "neckline", "color", "pattern"],
+    "enabled_heads": ["sleeve_length"],
     "lambda_text": 1.0,
     "lambda_attr": 1.0,
     "rank_margin": 0.2
@@ -84,6 +86,6 @@
     "lambda_attr": 1.0,
     "require_ranking_supervision": true
   },
-  "training_cache_dir": "/kaggle/working/learned_attribute_reranker/cache",
-  "training_output_dir": "/kaggle/working/learned_attribute_reranker/training"
+  "training_cache_dir": "/kaggle/working/learned_attribute_reranker/cache_sleeve_modify_v1",
+  "training_output_dir": "/kaggle/working/learned_attribute_reranker/training_sleeve_modify_v1"
 }

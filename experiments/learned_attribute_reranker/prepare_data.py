@@ -12,6 +12,8 @@ from typing import Any, Mapping, Sequence
 import numpy as np
 
 from .data_interface import (
+    CONDITIONAL_SLEEVE_ATTRIBUTE_IDS,
+    CONDITIONAL_SLEEVE_SCOPE,
     _load_feature_array,
     _identifier_text,
     load_split_assignments,
@@ -23,6 +25,7 @@ from .schema import AttributeSchema
 
 
 LABEL_SOURCE_CODES = {"unknown": 0, "real": 1, "deterministic_derived": 2, "clip_pseudo": 3}
+EXPECTED_TRAIN_CONDITIONAL_SLEEVE_RECORDS = 18_976
 
 
 def _write_csv(path: Path, rows: Sequence[Mapping[str, Any]], fieldnames: Sequence[str]) -> None:
@@ -540,6 +543,59 @@ def import_prepared_handoff_bundle(
     }
 
 
+def construct_unique_sleeve_contrast_records(
+    feature_rows: Sequence[int],
+    item_ids: Sequence[str],
+    positive_targets: np.ndarray,
+    schema: AttributeSchema,
+    split: str,
+    *,
+    source_weight: float = 1.0,
+    loss: str = "",
+    record_origin: str = "",
+) -> list[dict[str, Any]]:
+    """Apply train_12_heads.core_targets: exactly one source positive in the fixed three-class core."""
+    if len(feature_rows) != len(item_ids):
+        raise ValueError("feature_rows/item_ids 数量不一致")
+    matrix = np.asarray(positive_targets)
+    if matrix.shape != (len(item_ids), schema.num_classes):
+        raise ValueError("袖长条件构造数组必须按本集合行为 [N,258]")
+    if not np.isin(matrix, [0, 1, False, True]).all():
+        raise ValueError("袖长条件构造数组必须为显式 0/1 正例 mask")
+    if not np.isfinite(source_weight) or source_weight < 0:
+        raise ValueError("袖长条件 source_weight 必须有限且非负")
+    core_indices = [schema.attribute_ids.index(value) for value in CONDITIONAL_SLEEVE_ATTRIBUTE_IDS]
+    if any(schema.attribute_dimensions[index] != "sleeve_length" for index in core_indices):
+        raise ValueError("条件袖长三类与真实词表的袖长头映射不一致")
+    split_name = "validation" if str(split).lower() in {"val", "valid", "dev"} else str(split).lower()
+    if split_name not in {"train", "validation", "test"}:
+        raise ValueError(f"不支持的条件袖长 split：{split}")
+    records: list[dict[str, Any]] = []
+    for local_row, feature_row in enumerate(feature_rows):
+        positive_positions = np.flatnonzero(matrix[local_row, core_indices])
+        # 与 train_12_heads.py 的 core_targets 一致：sum(a)==1，否则输出 -1。
+        if len(positive_positions) != 1:
+            continue
+        source_positive = CONDITIONAL_SLEEVE_ATTRIBUTE_IDS[int(positive_positions[0])]
+        record = {
+            "feature_row": int(feature_row),
+            "item_ID": _identifier_text(item_ids[local_row]),
+            "source_positive": source_positive,
+            "reliable_contrast_classes": [
+                attribute_id for attribute_id in CONDITIONAL_SLEEVE_ATTRIBUTE_IDS
+                if attribute_id != source_positive
+            ],
+            "scope": CONDITIONAL_SLEEVE_SCOPE,
+            "source_weight": float(source_weight),
+            "loss": str(loss),
+            "safe_split": split_name,
+        }
+        if record_origin:
+            record["record_origin"] = record_origin
+        records.append(record)
+    return records
+
+
 def convert_derived_contrast_supervision(
     parquet_path: str | Path,
     row_manifest_path: str | Path,
@@ -547,8 +603,13 @@ def convert_derived_contrast_supervision(
     labels_path: str | Path,
     schema: AttributeSchema,
     output_path: str | Path,
+    *,
+    training_arrays_path: str | Path,
+    safe_split_indices_path: str | Path,
+    training_script_path: str | Path,
+    expected_train_record_count: int = EXPECTED_TRAIN_CONDITIONAL_SLEEVE_RECORDS,
 ) -> Path:
-    """验证袖长条件三分类监督并导出独立 JSON，不混入普通逐图标签。"""
+    """核对原训练规则和 parquet，再按原 split 为三集合构造袖长条件状态。"""
     try:
         import pyarrow.parquet as parquet
     except ImportError as exc:
@@ -567,11 +628,14 @@ def convert_derived_contrast_supervision(
     if not manifest:
         raise ValueError("row_manifest 为空")
     by_feature_row = {int(row["feature_row"]): row for row in manifest}
-    if len(by_feature_row) != len(manifest):
-        raise ValueError("row_manifest 的 feature_row 不唯一")
-    assignments_payload = json.loads(
-        resolve_config_path(split_assignments_path).read_text(encoding="utf-8")
-    )
+    id_by_feature_row = {
+        int(row["feature_row"]): _identifier_text(row["item_ID"]) for row in manifest
+    }
+    feature_row_by_id = {item_id: feature_row for feature_row, item_id in id_by_feature_row.items()}
+    if len(by_feature_row) != len(manifest) or len(feature_row_by_id) != len(manifest):
+        raise ValueError("row_manifest 的 feature_row/item_ID 不唯一")
+    split_assignment_file = resolve_config_path(split_assignments_path)
+    assignments_payload = json.loads(split_assignment_file.read_text(encoding="utf-8"))
     assignments = assignments_payload.get("assignments")
     if not isinstance(assignments, Mapping):
         raise ValueError("split_assignments 必须是 canonical item_ID JSON")
@@ -585,6 +649,73 @@ def convert_derived_contrast_supervision(
     if label_ids != list(schema.attribute_ids):
         raise ValueError("对照监督标签顺序与真实 12 头词表不一致")
     labels_by_id = {item_id: row for row, item_id in enumerate(ids)}
+    if len(labels_by_id) != len(ids) or set(labels_by_id) != set(feature_row_by_id):
+        raise ValueError("attribute_labels.item_ID 与 row_manifest 不一致")
+    training_arrays_file = resolve_config_path(training_arrays_path)
+    safe_split_file = resolve_config_path(safe_split_indices_path)
+    training_script_file = resolve_config_path(training_script_path)
+    for required_path, description in (
+        (training_arrays_file, "training_arrays.npz"),
+        (safe_split_file, "safe_split_indices.npz"),
+        (training_script_file, "train_12_heads.py"),
+    ):
+        if not required_path.is_file():
+            raise FileNotFoundError(f"缺少袖长条件规则来源 {description}：{required_path}")
+    script_text = training_script_file.read_text(encoding="utf-8")
+    if "def core_targets(y,core):" not in script_text or "a.sum(1)==1" not in script_text:
+        raise ValueError("train_12_heads.py 的 core_targets 规则与已核验的唯一三类正例规则不一致")
+    core_indices = [schema.attribute_ids.index(value) for value in CONDITIONAL_SLEEVE_ATTRIBUTE_IDS]
+    trusted_positive = (
+        np.isin(label_source, [LABEL_SOURCE_CODES["real"], LABEL_SOURCE_CODES["deterministic_derived"]])
+        & label_known
+        & (label_targets >= 0.5)
+    )
+    label_row_by_feature = {
+        feature_row: labels_by_id[item_id]
+        for feature_row, item_id in id_by_feature_row.items()
+    }
+
+    def trusted_rows_for(feature_rows: Sequence[int]) -> np.ndarray:
+        label_rows = [label_row_by_feature[int(feature_row)] for feature_row in feature_rows]
+        return trusted_positive[label_rows]
+
+    with np.load(training_arrays_file, allow_pickle=False) as arrays, np.load(
+        safe_split_file, allow_pickle=False
+    ) as safe:
+        train_rows = np.asarray(arrays["train"], dtype=np.int64)
+        validation_rows = np.asarray(arrays["val"], dtype=np.int64)
+        if not np.array_equal(train_rows, np.asarray(safe["train"], dtype=np.int64)):
+            raise ValueError("training_arrays.train 顺序与 safe_split_indices.train 不一致")
+        if not np.array_equal(validation_rows, np.asarray(safe["val"], dtype=np.int64)):
+            raise ValueError("training_arrays.val 顺序与 safe_split_indices.val 不一致")
+        gt_train = np.asarray(arrays["gt_train"], dtype=bool)
+        gt_validation = np.asarray(arrays["gt_val"], dtype=bool)
+        if gt_train.shape != (len(train_rows), schema.num_classes):
+            raise ValueError("training_arrays.gt_train 维度与 12 头词表不一致")
+        if gt_validation.shape != (len(validation_rows), schema.num_classes):
+            raise ValueError("training_arrays.gt_val 维度与 12 头词表不一致")
+        test_rows = np.asarray(safe["test"], dtype=np.int64)
+    if not np.array_equal(gt_train[:, core_indices], trusted_rows_for(train_rows)[:, core_indices]):
+        raise ValueError("training_arrays.gt_train 袖长三类与可信逐图真值不一致")
+    if not np.array_equal(
+        gt_validation[:, core_indices], trusted_rows_for(validation_rows)[:, core_indices]
+    ):
+        raise ValueError("training_arrays.gt_val 袖长三类与可信逐图真值不一致")
+    if len(set(test_rows.tolist())) != len(test_rows) or any(
+        int(feature_row) not in id_by_feature_row for feature_row in test_rows
+    ):
+        raise ValueError("safe_split_indices.test 含重复或无映射 feature_row")
+    for feature_rows, split_name in (
+        (train_rows, "train"),
+        (validation_rows, "validation"),
+        (test_rows, "test"),
+    ):
+        for feature_row in feature_rows.tolist():
+            item_id = id_by_feature_row[int(feature_row)]
+            assigned = str(assignments.get(item_id, "")).strip().lower()
+            assigned = "validation" if assigned in {"val", "valid", "dev"} else assigned
+            if assigned != split_name:
+                raise ValueError(f"safe split 与正式 item_ID 划分不一致：{item_id}")
     records: list[dict[str, Any]] = []
     seen_feature_rows: set[int] = set()
     for raw in table.to_pylist():
@@ -608,8 +739,13 @@ def convert_derived_contrast_supervision(
         contrasts = json.loads(raw["reliable_contrast_classes"])
         if not isinstance(contrasts, list) or len(contrasts) != 2:
             raise ValueError("袖长条件对照必须列出两个 reliable_contrast_classes")
-        if positive_id in contrasts or len(set(contrasts)) != 2:
+        if (
+            positive_id not in CONDITIONAL_SLEEVE_ATTRIBUTE_IDS
+            or set(contrasts) != set(CONDITIONAL_SLEEVE_ATTRIBUTE_IDS) - {positive_id}
+        ):
             raise ValueError("袖长对照类必须与 source_positive 不同且彼此唯一")
+        if str(raw["scope"]) != CONDITIONAL_SLEEVE_SCOPE:
+            raise ValueError("parquet scope 与已核验的三类袖长条件规则不一致")
         contrast_indices: list[int] = []
         for attribute_id in contrasts:
             if attribute_id not in schema.attribute_ids:
@@ -643,13 +779,103 @@ def convert_derived_contrast_supervision(
                 "safe_split": split,
             }
         )
+    if any(record["safe_split"] != "train" for record in records):
+        raise ValueError("原 derived_contrast_supervision.parquet 必须全部属于 train")
+    train_item_ids = [id_by_feature_row[int(row)] for row in train_rows]
+    source_weights = {float(record["source_weight"]) for record in records}
+    source_losses = {str(record["loss"]) for record in records}
+    if len(source_weights) != 1 or len(source_losses) != 1:
+        raise ValueError("原训练 parquet 的 source_weight/loss 不统一，不能为新 split 推定该元数据")
+    train_expected = construct_unique_sleeve_contrast_records(
+        train_rows,
+        train_item_ids,
+        gt_train,
+        schema,
+        "train",
+        source_weight=next(iter(source_weights)),
+        loss=next(iter(source_losses)),
+        record_origin="training_arrays.gt_train",
+    )
+
+    def record_signature(record: Mapping[str, Any]) -> tuple[Any, ...]:
+        alternatives = record["reliable_contrast_classes"]
+        if isinstance(alternatives, str):
+            alternatives = json.loads(alternatives)
+        return (
+            int(record.get("feature_row", record.get("feature_index"))),
+            _identifier_text(record["item_ID"]),
+            str(record["source_positive"]),
+            frozenset(_identifier_text(value) for value in alternatives),
+            str(record["scope"]),
+            str(record["safe_split"]).lower(),
+        )
+
+    actual_train_signatures = {record_signature(record) for record in records}
+    expected_train_signatures = {record_signature(record) for record in train_expected}
+    if (
+        len(records) != expected_train_record_count
+        or len(train_expected) != expected_train_record_count
+        or actual_train_signatures != expected_train_signatures
+    ):
+        missing = expected_train_signatures - actual_train_signatures
+        extra = actual_train_signatures - expected_train_signatures
+        raise ValueError(
+            "原训练集条件对照与 train_12_heads.py/training_arrays 不一致："
+            f"parquet={len(records)}, rule={len(train_expected)}, "
+            f"missing={len(missing)}, extra={len(extra)}, "
+            f"expected={expected_train_record_count}"
+        )
+
+    validation_item_ids = [id_by_feature_row[int(row)] for row in validation_rows]
+    test_item_ids = [id_by_feature_row[int(row)] for row in test_rows]
+    validation_records = construct_unique_sleeve_contrast_records(
+        validation_rows,
+        validation_item_ids,
+        gt_validation,
+        schema,
+        "validation",
+        source_weight=next(iter(source_weights)),
+        loss=next(iter(source_losses)),
+        record_origin="training_arrays.gt_val",
+    )
+    test_records = construct_unique_sleeve_contrast_records(
+        test_rows,
+        test_item_ids,
+        trusted_rows_for(test_rows),
+        schema,
+        "test",
+        source_weight=next(iter(source_weights)),
+        loss=next(iter(source_losses)),
+        record_origin="attribute_labels.trusted_positive",
+    )
+    all_records = records + validation_records + test_records
+    if len({record["item_ID"] for record in all_records}) != len(all_records):
+        raise ValueError("条件袖长 train/validation/test 记录存在重复 item_ID")
     payload = {
         "format": "conditional_attribute_contrast_v1",
         "source_path": str(source_path),
         "source_sha256": sha256_file(source_path),
-        "record_count": len(records),
+        "training_script_path": str(training_script_file),
+        "training_script_sha256": sha256_file(training_script_file),
+        "training_arrays_sha256": sha256_file(training_arrays_file),
+        "safe_split_indices_sha256": sha256_file(safe_split_file),
+        "attribute_labels_sha256": sha256_file(labels_path),
+        "split_assignments_sha256": sha256_file(split_assignment_file),
+        "record_count": len(all_records),
+        "record_count_by_split": {
+            "train": len(records),
+            "validation": len(validation_records),
+            "test": len(test_records),
+        },
+        "train_rule_verification": {
+            "rule": "train_12_heads.py::core_targets keeps rows with exactly one positive in the three-class sleeve core",
+            "expected_record_count": expected_train_record_count,
+            "parquet_record_count": len(records),
+            "training_array_record_count": len(train_expected),
+            "exact_parquet_match": True,
+        },
         "scope": "仅 sleeve_length 的 Sleeveless/Short Sleeves/Long Sleeved 三类条件对照",
-        "records": records,
+        "records": all_records,
     }
     destination = resolve_config_path(output_path)
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -668,7 +894,7 @@ def prepare_from_config(config_path: str | Path) -> dict[str, str]:
     if resource_bundle:
         for field in (
             "features", "original_split", "safe_split_indices", "attribute_labels",
-            "derived_contrast_supervision"
+            "training_arrays", "training_script", "derived_contrast_supervision"
         ):
             if not resource_bundle.get(field):
                 raise FileNotFoundError(f"真实交接包配置缺少 data.resource_bundle.{field}")
@@ -701,6 +927,9 @@ def prepare_from_config(config_path: str | Path) -> dict[str, str]:
             schema,
             resolve_config_path(data["prepared_output_dir"])
             / "conditional_contrast_supervision.json",
+            training_arrays_path=resource_bundle["training_arrays"],
+            safe_split_indices_path=resource_bundle["safe_split_indices"],
+            training_script_path=resource_bundle["training_script"],
         )
         return {**{key: str(value) for key, value in bundle.items()}, "conditional_contrast": str(conditional)}
 

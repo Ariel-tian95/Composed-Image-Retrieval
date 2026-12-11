@@ -12,6 +12,9 @@ from typing import Any, Mapping, Sequence
 import numpy as np
 
 from .data_interface import (
+    CONDITIONAL_SLEEVE_ATTRIBUTE_IDS,
+    CONDITIONAL_SLEEVE_SCOPE,
+    _canonical_split,
     _identifier_text,
     load_conditional_contrast_states,
     parse_id_list,
@@ -52,6 +55,7 @@ def construct_simulated_queries(
     *,
     supported_dimensions: Sequence[str] = ("sleeve_length", "neckline", "color", "pattern"),
     conditional_contrast_records: Sequence[Mapping[str, Any]] = (),
+    conditional_contrast_only: bool = False,
     max_queries_per_split: int | Mapping[str, int] = 1000,
     max_pair_samples_per_split: int | Mapping[str, int] = 10000,
     seed: int = 20261211,
@@ -83,6 +87,10 @@ def construct_simulated_queries(
     unknown_dimensions = set(supported_dimensions) - set(schema.dimensions)
     if unknown_dimensions:
         raise ValueError(f"不支持的模拟属性头：{sorted(unknown_dimensions)}")
+    if conditional_contrast_only and "sleeve_length" not in supported_dimensions:
+        raise ValueError("conditional_contrast_only 要求启用 sleeve_length")
+    if conditional_contrast_only and not conditional_contrast_records:
+        raise ValueError("conditional_contrast_only 需要已核验的三类袖长条件监督")
     reliable = known_mask.astype(bool) & np.isin(
         label_source, [LABEL_SOURCE_CODES["real"], LABEL_SOURCE_CODES["deterministic_derived"]]
     )
@@ -137,39 +145,56 @@ def construct_simulated_queries(
         union = ref | target
         return len(ref & target) / len(union) if union else 0.0
 
-    # 袖长三类互斥信息只在其标注的参考图和训练划分内生成 Modify。
-    contrast_operations: list[tuple[str, str, str]] = []
+    # 三类袖长局部互斥信息按其原正式集合单独生成 Modify，不跨集合借用。
+    conditional_by_split: dict[str, dict[str, list[str]]] = {
+        split: {attribute_id: [] for attribute_id in CONDITIONAL_SLEEVE_ATTRIBUTE_IDS}
+        for split in split_names
+    }
     for record in conditional_contrast_records:
         reference_id = _identifier_text(record.get("item_ID", ""))
-        if reference_id not in id_to_row or split_by_item_id.get(reference_id) != "train":
-            raise ValueError(f"条件对照只允许引用正式训练集图片：{reference_id}")
-        if str(record.get("safe_split", "")) != "train":
-            raise ValueError("当前交接包的条件袖长对照只能来自 safe_split=train")
+        if reference_id not in id_to_row:
+            raise ValueError(f"条件对照引用的图片不在当前集合：{reference_id}")
+        row_split = _canonical_split(split_by_item_id[reference_id])
+        record_split = _canonical_split(record.get("safe_split", ""))
+        if row_split not in conditional_by_split or record_split != row_split:
+            raise ValueError(f"条件对照划分与正式划分不一致：{reference_id}")
         reference_row = id_to_row[reference_id]
         source_id = _identifier_text(record.get("source_positive", ""))
-        if source_id not in schema.attribute_ids:
-            raise ValueError(f"条件袖长 source_positive 不在真实词表：{source_id}")
+        if source_id not in CONDITIONAL_SLEEVE_ATTRIBUTE_IDS:
+            raise ValueError(f"条件袖长 source_positive 超出已核验三类范围：{source_id}")
         source_index = schema.attribute_ids.index(source_id)
         if (
-            schema.attribute_dimensions[source_index] != "sleeve_length"
-            or not reliable[reference_row, source_index]
+            not reliable[reference_row, source_index]
             or targets[reference_row, source_index] < 0.5
         ):
             raise ValueError(f"条件袖长 source_positive 未被该图可靠正例支持：{reference_id}")
         alternatives = record.get("reliable_contrast_classes", [])
         if isinstance(alternatives, str):
             alternatives = json.loads(alternatives)
-        if not isinstance(alternatives, list) or len(alternatives) != 2:
+        if (
+            not isinstance(alternatives, list)
+            or len(alternatives) != 2
+            or set(alternatives) != set(CONDITIONAL_SLEEVE_ATTRIBUTE_IDS) - {source_id}
+        ):
             raise ValueError("每条条件袖长记录必须含两个可靠对照类别")
-        for alternative in alternatives:
-            target_id = _identifier_text(alternative)
-            if target_id not in schema.attribute_ids:
-                raise ValueError(f"条件袖长目标类别不在真实词表：{target_id}")
-            target_index = schema.attribute_ids.index(target_id)
-            if schema.attribute_dimensions[target_index] != "sleeve_length" or target_id == source_id:
-                raise ValueError("袖长条件目标必须是 source_positive 之外的同头类别")
-            contrast_operations.append((reference_id, target_id, "modify"))
-    rng.shuffle(contrast_operations)
+        if str(record.get("scope", "")) != CONDITIONAL_SLEEVE_SCOPE:
+            raise ValueError(f"条件袖长 scope 与已核验规则不一致：{reference_id}")
+        for target_id in alternatives:
+            conditional_by_split[row_split][target_id].append(reference_id)
+
+    def balanced_conditional_operations(
+        target_rows: Mapping[str, list[str]],
+    ) -> list[tuple[str, str, str]]:
+        """按目标袖长状态轮转，尽量平衡限额内的三类 Modify 查询。"""
+        buckets = {target: list(target_rows.get(target, ())) for target in CONDITIONAL_SLEEVE_ATTRIBUTE_IDS}
+        for bucket in buckets.values():
+            rng.shuffle(bucket)
+        selected: list[tuple[str, str, str]] = []
+        while any(buckets.values()):
+            for target_id in CONDITIONAL_SLEEVE_ATTRIBUTE_IDS:
+                if buckets[target_id]:
+                    selected.append((buckets[target_id].pop(), target_id, "modify"))
+        return selected
 
     def append_query(
         reference_id: str,
@@ -217,11 +242,12 @@ def construct_simulated_queries(
         if not indices:
             continue
 
-        # 独立队列保持属性头和操作多样；训练集条件袖长对照排在前面，优先保留可构造排序对的监督。
+        # 第一轮可只消费条件袖长 Modify；通用查询路径保留给后续扩展。
         queues: dict[tuple[str, str], list[tuple[int, int | None, int, str]]] = {}
-        if split == "train":
-            conditional_rows = [row for row in contrast_operations]
-            rng.shuffle(conditional_rows)
+        conditional_rows = balanced_conditional_operations(conditional_by_split[split])
+        if conditional_rows:
+            # Priority queues are consumed from the end; reverse to keep the balanced prefix.
+            conditional_rows.reverse()
             queues[("sleeve_length", "modify")] = [
                 (id_to_row[reference_id], None, schema.attribute_ids.index(target_id), "derived_conditional_contrast")
                 for reference_id, target_id, _ in conditional_rows
@@ -262,7 +288,7 @@ def construct_simulated_queries(
             )
             return selected
 
-        for dimension in supported_dimensions:
+        for dimension in (() if conditional_contrast_only else supported_dimensions):
             head_index = schema.dimensions.index(dimension)
             head = np.asarray(schema.head_indices[head_index], dtype=np.int64)
             split_rows = np.asarray(indices, dtype=np.int64)
@@ -309,7 +335,7 @@ def construct_simulated_queries(
                         )
                     )
 
-        # 先消费有可靠负类证据的袖长修改，再轮转填充其他明确监督；未知标签永不成为候选对。
+        # 先消费目标状态平衡后的条件袖长修改，再轮转填充其他明确监督。
         ordered_keys = sorted(queues)
         priority = ("sleeve_length", "modify")
         if priority in queues:
@@ -330,7 +356,7 @@ def construct_simulated_queries(
                 selected_rows.append(
                     (reference_id, None, attribute_index, priority[0], "modify", provenance)
                 )
-        while len(selected_rows) < limit and ordered_keys:
+        while not conditional_contrast_only and len(selected_rows) < limit and ordered_keys:
             remaining_keys: list[tuple[str, str]] = []
             for key in ordered_keys:
                 queue = queues[key]
@@ -458,11 +484,25 @@ def validate_simulated_query_split_isolation(
                 raise ValueError(f"同一或反向图像对跨集合泄漏：{reference_id}, {target_id}")
 
 
-def query_statistics(query_rows: Sequence[Mapping[str, str]]) -> dict[str, Any]:
+def query_statistics(
+    query_rows: Sequence[Mapping[str, str]],
+    conditional_contrast_records: Sequence[Mapping[str, Any]] = (),
+) -> dict[str, Any]:
     """汇总分集合、操作和属性头的模拟查询覆盖，不推断检索性能。"""
     grouped: dict[str, dict[str, Any]] = {}
     by_target: dict[str, int] = {}
     references: dict[str, set[str]] = {split: set() for split in ("train", "validation", "test")}
+    conditional_record_counts = {split: 0 for split in references}
+    conditional_source_counts: dict[str, int] = {}
+    conditional_query_counts = {split: 0 for split in references}
+    conditional_target_counts: dict[str, int] = {}
+    for record in conditional_contrast_records:
+        split = _canonical_split(record.get("safe_split", ""))
+        if split in conditional_record_counts:
+            conditional_record_counts[split] += 1
+            source_id = _identifier_text(record.get("source_positive", ""))
+            key = f"{split}/{source_id}"
+            conditional_source_counts[key] = conditional_source_counts.get(key, 0) + 1
     for row in query_rows:
         split = str(row.get("split", ""))
         operation = str(row.get("operation", ""))
@@ -474,6 +514,12 @@ def query_statistics(query_rows: Sequence[Mapping[str, str]]) -> dict[str, Any]:
         for target_id in target_ids:
             target_key = f"{split}/{dimension}/{operation}/{target_id}"
             by_target[target_key] = by_target.get(target_key, 0) + 1
+            if row.get("label_provenance") == "derived_conditional_contrast":
+                conditional_target_counts[f"{split}/{target_id}"] = (
+                    conditional_target_counts.get(f"{split}/{target_id}", 0) + 1
+                )
+        if row.get("label_provenance") == "derived_conditional_contrast" and split in conditional_query_counts:
+            conditional_query_counts[split] += 1
         if split in references:
             references[split].add(_identifier_text(row.get("reference_item_ID", "")))
     return {
@@ -483,6 +529,18 @@ def query_statistics(query_rows: Sequence[Mapping[str, str]]) -> dict[str, Any]:
         "queries_by_split_dimension_operation_target": [
             {"key": key, "queries": by_target[key]} for key in sorted(by_target)
         ],
+        "conditional_sleeve_supervision": {
+            "record_count_by_split": conditional_record_counts,
+            "source_positive_record_count_by_split": [
+                {"key": key, "records": conditional_source_counts[key]}
+                for key in sorted(conditional_source_counts)
+            ],
+            "generated_modify_query_count_by_split": conditional_query_counts,
+            "generated_modify_query_count_by_target_state": [
+                {"key": key, "queries": conditional_target_counts[key]}
+                for key in sorted(conditional_target_counts)
+            ],
+        },
         "candidate_retrieval_not_run": True,
     }
 
@@ -537,6 +595,7 @@ def generate_from_config(config_path: str | Path) -> Path:
         {str(key): str(value) for key, value in assignments.items()},
         vocabulary,
         conditional_contrast_records=conditional_records,
+        conditional_contrast_only=bool(data.get("conditional_contrast_only", False)),
         supported_dimensions=data.get(
             "simulated_dimensions", ("sleeve_length", "neckline", "color", "pattern")
         ),
@@ -568,7 +627,11 @@ def generate_from_config(config_path: str | Path) -> Path:
         stats_path = resolve_config_path(statistics_output)
         stats_path.parent.mkdir(parents=True, exist_ok=True)
         stats_path.write_text(
-            json.dumps(query_statistics(output_rows), ensure_ascii=False, indent=2),
+            json.dumps(
+                query_statistics(output_rows, conditional_records),
+                ensure_ascii=False,
+                indent=2,
+            ),
             encoding="utf-8",
         )
     return destination

@@ -1,0 +1,173 @@
+{
+  "query_count": 700,
+  "unique_reference_images_by_split": {
+    "train": 498,
+    "validation": 100,
+    "test": 99
+  },
+  "queries_by_split_dimension_operation": [
+    {
+      "split": "test",
+      "dimension": "sleeve_length",
+      "operation": "modify",
+      "queries": 100
+    },
+    {
+      "split": "train",
+      "dimension": "sleeve_length",
+      "operation": "modify",
+      "queries": 500
+    },
+    {
+      "split": "validation",
+      "dimension": "sleeve_length",
+      "operation": "modify",
+      "queries": 100
+    }
+  ],
+  "queries_by_split_dimension_operation_target": [
+    {
+      "key": "test/sleeve_length/modify/sleeve_length::Long Sleeved",
+      "queries": 33
+    },
+    {
+      "key": "test/sleeve_length/modify/sleeve_length::Short Sleeves",
+      "queries": 33
+    },
+    {
+      "key": "test/sleeve_length/modify/sleeve_length::Sleeveless",
+      "queries": 34
+    },
+    {
+      "key": "train/sleeve_length/modify/sleeve_length::Long Sleeved",
+      "queries": 166
+    },
+    {
+      "key": "train/sleeve_length/modify/sleeve_length::Short Sleeves",
+      "queries": 167
+    },
+    {
+      "key": "train/sleeve_length/modify/sleeve_length::Sleeveless",
+      "queries": 167
+    },
+    {
+      "key": "validation/sleeve_length/modify/sleeve_length::Long Sleeved",
+      "queries": 33
+    },
+    {
+      "key": "validation/sleeve_length/modify/sleeve_length::Short Sleeves",
+      "queries": 33
+    },
+    {
+      "key": "validation/sleeve_length/modify/sleeve_length::Sleeveless",
+      "queries": 34
+    }
+  ],
+  "conditional_sleeve_supervision": {
+    "record_count_by_split": {
+      "train": 18976,
+      "validation": 2333,
+      "test": 2347
+    },
+    "source_positive_record_count_by_split": [
+      {
+        "key": "test/sleeve_length::Long Sleeved",
+        "records": 1158
+      },
+      {
+        "key": "test/sleeve_length::Short Sleeves",
+        "records": 343
+      },
+      {
+        "key": "test/sleeve_length::Sleeveless",
+        "records": 846
+      },
+      {
+        "key": "train/sleeve_length::Long Sleeved",
+        "records": 9484
+      },
+      {
+        "key": "train/sleeve_length::Short Sleeves",
+        "records": 2738
+      },
+      {
+        "key": "train/sleeve_length::Sleeveless",
+        "records": 6754
+      },
+      {
+        "key": "validation/sleeve_length::Long Sleeved",
+        "records": 1170
+      },
+      {
+        "key": "validation/sleeve_length::Short Sleeves",
+        "records": 350
+      },
+      {
+        "key": "validation/sleeve_length::Sleeveless",
+        "records": 813
+      }
+    ],
+    "generated_modify_query_count_by_split": {
+      "train": 500,
+      "validation": 100,
+      "test": 100
+    },
+    "generated_modify_query_count_by_target_state": [
+      {
+        "key": "test/sleeve_length::Long Sleeved",
+        "queries": 33
+      },
+      {
+        "key": "test/sleeve_length::Short Sleeves",
+        "queries": 33
+      },
+      {
+        "key": "test/sleeve_length::Sleeveless",
+        "queries": 34
+      },
+      {
+        "key": "train/sleeve_length::Long Sleeved",
+        "queries": 166
+      },
+      {
+        "key": "train/sleeve_length::Short Sleeves",
+        "queries": 167
+      },
+      {
+        "key": "train/sleeve_length::Sleeveless",
+        "queries": 167
+      },
+      {
+        "key": "validation/sleeve_length::Long Sleeved",
+        "queries": 33
+      },
+      {
+        "key": "validation/sleeve_length::Short Sleeves",
+        "queries": 33
+      },
+      {
+        "key": "validation/sleeve_length::Sleeveless",
+        "queries": 34
+      }
+    ]
+  },
+  "candidate_retrieval_not_run": true,
+  "source_rule_verification": {
+    "rule": "train_12_heads.py::core_targets keeps rows with exactly one positive in the three-class sleeve core",
+    "expected_record_count": 18976,
+    "parquet_record_count": 18976,
+    "training_array_record_count": 18976,
+    "exact_parquet_match": true
+  },
+  "conditional_supervision_record_count_by_split": {
+    "train": 18976,
+    "validation": 2333,
+    "test": 2347
+  },
+  "training_script_sha256": "0ee7f722de10527eebf3f9848ad169db09b9dac1488d0b1284d4b459b594ba66",
+  "training_arrays_sha256": "6b784385b2857e6dfe1de7e1d3c8c53095556bc3ab31d480c980ba9a1eb4d31a",
+  "safe_split_indices_sha256": "10856f68b955e96287ba7518ec2baf1a912dd1890e0d722d681985e20ed5d3d2",
+  "attribute_labels_sha256": "8afba2d2dacde7ad5cad0fd72d214ec3e0f611de8bd59abe94377f20cc146cf2",
+  "split_assignments_sha256": "b3dbbc27399686274a152f5b5267b543487d598ed10f4408996f013d325149b3",
+  "derived_contrast_parquet_sha256": "0a8c692b1a58f283cfcda8871d1711e245dbd5e405897223ed93a27d9f153eb9"
+}

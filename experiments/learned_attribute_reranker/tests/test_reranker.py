@@ -40,13 +40,17 @@ from experiments.learned_attribute_reranker.frozen_runtime import (
     resolve_memberb_package_paths,
 )
 from experiments.learned_attribute_reranker.data_interface import (
+    CONDITIONAL_SLEEVE_ATTRIBUTE_IDS,
+    CONDITIONAL_SLEEVE_SCOPE,
     cross_split_duplicate_features,
     load_attribute_provenance,
     load_conditional_contrast_states,
     load_split_assignments,
+    overlay_conditional_contrast_states,
     read_csv_rows,
 )
 from experiments.learned_attribute_reranker.prepare_data import (
+    construct_unique_sleeve_contrast_records,
     convert_attribute_labels,
     import_prepared_handoff_bundle,
     convert_feature_shards,
@@ -54,6 +58,7 @@ from experiments.learned_attribute_reranker.prepare_data import (
 )
 from experiments.learned_attribute_reranker.simulate_queries import (
     construct_simulated_queries,
+    query_statistics,
     validate_simulated_query_split_isolation,
     write_reference_image_manifest,
 )
@@ -1220,18 +1225,34 @@ class AttributeTransitionRerankerTests(unittest.TestCase):
                 )
 
     def test_conditional_sleeve_contrast_generates_only_supported_modify_and_rank_labels(self):
-        item_ids = ["long-ref", "short-positive", "long-negative"]
         long_id = "sleeve_length::Long Sleeved"
         short_id = "sleeve_length::Short Sleeves"
         sleeveless_id = "sleeve_length::Sleeveless"
-        rows = [
-            {"feature_row": 0, "item_ID": "long-ref", "source_positive": long_id,
-             "reliable_contrast_classes": [short_id, sleeveless_id], "safe_split": "train"},
-            {"feature_row": 1, "item_ID": "short-positive", "source_positive": short_id,
-             "reliable_contrast_classes": [long_id, sleeveless_id], "safe_split": "train"},
-            {"feature_row": 2, "item_ID": "long-negative", "source_positive": long_id,
-             "reliable_contrast_classes": [short_id, sleeveless_id], "safe_split": "train"},
-        ]
+        item_ids = []
+        rows = []
+        split_map = {}
+        item_by_split_source = {}
+        source_row_counts = {long_id: 9, short_id: 3, sleeveless_id: 6}
+        for split in ("train", "validation", "test"):
+            for source_id in CONDITIONAL_SLEEVE_ATTRIBUTE_IDS:
+                for repeat in range(source_row_counts[source_id]):
+                    item_id = (
+                        f"{split}-{source_id.rsplit('::', 1)[-1].lower().replace(' ', '-')}-{repeat}"
+                    )
+                    item_by_split_source.setdefault((split, source_id), []).append(item_id)
+                    item_ids.append(item_id)
+                    split_map[item_id] = split
+                    rows.append({
+                        "feature_row": len(rows),
+                        "item_ID": item_id,
+                        "source_positive": source_id,
+                        "reliable_contrast_classes": [
+                            attribute_id for attribute_id in CONDITIONAL_SLEEVE_ATTRIBUTE_IDS
+                            if attribute_id != source_id
+                        ],
+                        "scope": CONDITIONAL_SLEEVE_SCOPE,
+                        "safe_split": split,
+                    })
         with tempfile.TemporaryDirectory(prefix="conditional-sleeve-") as directory:
             path = Path(directory) / "contrast.json"
             path.write_text(json.dumps({
@@ -1239,7 +1260,6 @@ class AttributeTransitionRerankerTests(unittest.TestCase):
                 "record_count": len(rows),
                 "records": rows,
             }), encoding="utf-8")
-            split_map = {item_id: "train" for item_id in item_ids}
             states, normalized = load_conditional_contrast_states(
                 path,
                 SCHEMA,
@@ -1247,16 +1267,26 @@ class AttributeTransitionRerankerTests(unittest.TestCase):
                 split_map,
                 feature_rows={item_id: index for index, item_id in enumerate(item_ids)},
             )
-        self.assertEqual(states["long-ref"][long_id], True)
-        self.assertEqual(states["long-ref"][short_id], False)
-        self.assertEqual(len(normalized), 3)
+        self.assertEqual(len(normalized), 54)
 
-        targets = np.zeros((3, SCHEMA.num_classes), dtype=np.float32)
+        targets = np.zeros((len(item_ids), SCHEMA.num_classes), dtype=np.float32)
         known = np.zeros_like(targets, dtype=bool)
         source = np.zeros_like(targets, dtype=np.uint8)
-        for row, attribute_id in enumerate((long_id, short_id, long_id)):
+        for row, record in enumerate(rows):
+            attribute_id = record["source_positive"]
             index = class_index(SCHEMA, attribute_id)
             targets[row, index], known[row, index], source[row, index] = 1.0, True, 1
+        labels_by_id = {
+            item_id: torch.from_numpy(targets[index].copy())
+            for index, item_id in enumerate(item_ids)
+        }
+        known_by_id = {
+            item_id: torch.from_numpy(known[index].copy())
+            for index, item_id in enumerate(item_ids)
+        }
+        labels_by_id, known_by_id = overlay_conditional_contrast_states(
+            labels_by_id, known_by_id, states, SCHEMA
+        )
         queries = construct_simulated_queries(
             item_ids,
             targets,
@@ -1265,39 +1295,80 @@ class AttributeTransitionRerankerTests(unittest.TestCase):
             split_map,
             SCHEMA,
             conditional_contrast_records=normalized,
-            max_queries_per_split=2,
+            conditional_contrast_only=True,
+            supported_dimensions=("sleeve_length",),
+            max_queries_per_split={"train": 10, "validation": 10, "test": 10},
             seed=SEED,
         )
-        self.assertEqual(len(queries), 2)
+        self.assertEqual(len(queries), 30)
         self.assertEqual({row["operation"] for row in queries}, {"modify"})
         self.assertEqual({row["label_provenance"] for row in queries}, {"derived_conditional_contrast"})
-
-        # 条件负类经独立 overlay 后可监督袖长正负候选；未被记录的类别仍未知。
-        id_to_row = {item_id: index for index, item_id in enumerate(item_ids)}
-        labels_by_id = {item_id: torch.from_numpy(targets[index].copy()) for index, item_id in enumerate(item_ids)}
-        known_by_id = {item_id: torch.from_numpy(known[index].copy()) for index, item_id in enumerate(item_ids)}
-        for item_id, states_for_item in states.items():
-            for attribute_id, value in states_for_item.items():
-                index = class_index(SCHEMA, attribute_id)
-                labels_by_id[item_id][index] = float(value)
-                known_by_id[item_id][index] = True
-        modify = {
-            "query_id": "contrast-probe",
-            "reference_item_ID": "long-ref",
-            "dimension": "sleeve_length",
-            "operation": "modify",
-            "target_attribute_ids": json.dumps([short_id]),
-        }
-        supervision = build_constraint_supervision(
-            [modify],
-            ["contrast-probe"],
-            [["short-positive", "long-negative"]],
-            labels_by_id,
-            known_by_id,
-            SCHEMA,
+        stats = query_statistics(queries, normalized)
+        self.assertEqual(
+            stats["conditional_sleeve_supervision"]["record_count_by_split"],
+            {"train": 18, "validation": 18, "test": 18},
         )
-        self.assertEqual(supervision["candidate_satisfied"].tolist(), [[1.0, 0.0]])
-        self.assertTrue(bool(supervision["candidate_pair_mask"][0, 0, 1]))
+        self.assertEqual(
+            stats["conditional_sleeve_supervision"]["generated_modify_query_count_by_split"],
+            {"train": 10, "validation": 10, "test": 10},
+        )
+        for split in ("train", "validation", "test"):
+            targets_by_state = [
+                row for row in stats["conditional_sleeve_supervision"][
+                    "generated_modify_query_count_by_target_state"
+                ] if row["key"].startswith(f"{split}/")
+            ]
+            counts = [row["queries"] for row in targets_by_state]
+            self.assertEqual(len(counts), 3)
+            self.assertLessEqual(max(counts) - min(counts), 1)
+
+        # 每个 split 只用本集合参考图和候选图构造监督，且局部对照不扩展到其他属性。
+        for split in ("train", "validation", "test"):
+            reference_id = item_by_split_source[(split, long_id)][0]
+            positive_id = item_by_split_source[(split, short_id)][0]
+            negative_id = reference_id
+            query_id = f"probe-{split}"
+            modify = {
+                "query_id": query_id,
+                "reference_item_ID": reference_id,
+                "dimension": "sleeve_length",
+                "operation": "modify",
+                "target_attribute_ids": json.dumps([short_id]),
+            }
+            supervision = build_constraint_supervision(
+                [modify],
+                [query_id],
+                [[positive_id, negative_id]],
+                labels_by_id,
+                known_by_id,
+                SCHEMA,
+            )
+            self.assertEqual(supervision["candidate_satisfied"].tolist(), [[1.0, 0.0]])
+            self.assertTrue(bool(supervision["candidate_pair_mask"][0, 0, 1]))
+            self.assertTrue(bool(supervision["operation_mask"][0, dimension_index(SCHEMA, "sleeve_length")]))
+            for attribute_id in CONDITIONAL_SLEEVE_ATTRIBUTE_IDS:
+                self.assertTrue(bool(known_by_id[reference_id][class_index(SCHEMA, attribute_id)]))
+            self.assertFalse(bool(known_by_id[reference_id][class_index(SCHEMA, "color::Red")]))
+
+    def test_unique_sleeve_rule_keeps_exactly_one_of_the_three_source_positive_states(self):
+        sleeve_ids = list(CONDITIONAL_SLEEVE_ATTRIBUTE_IDS)
+        sleeve_indices = [class_index(SCHEMA, attribute_id) for attribute_id in sleeve_ids]
+        targets = np.zeros((3, SCHEMA.num_classes), dtype=np.uint8)
+        targets[0, sleeve_indices[2]] = 1
+        targets[0, class_index(SCHEMA, "color::Red")] = 1
+        targets[2, sleeve_indices[0:2]] = 1
+
+        records = construct_unique_sleeve_contrast_records(
+            [10, 11, 12], ["unique", "none", "multiple"], targets,
+            SCHEMA, "val", record_origin="training_arrays.gt_val",
+        )
+
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]["feature_row"], 10)
+        self.assertEqual(records[0]["item_ID"], "unique")
+        self.assertEqual(records[0]["source_positive"], sleeve_ids[2])
+        self.assertEqual(set(records[0]["reliable_contrast_classes"]), set(sleeve_ids[:2]))
+        self.assertEqual(records[0]["safe_split"], "validation")
 
     def test_feature_and_label_converters_preserve_rows_provenance_and_unknowns(self):
         with tempfile.TemporaryDirectory(prefix="prepare-converters-") as directory:

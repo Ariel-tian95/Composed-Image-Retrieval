@@ -17,6 +17,16 @@ import torch
 from .schema import AttributeSchema
 
 
+CONDITIONAL_SLEEVE_ATTRIBUTE_IDS = (
+    "sleeve_length::Sleeveless",
+    "sleeve_length::Short Sleeves",
+    "sleeve_length::Long Sleeved",
+)
+CONDITIONAL_SLEEVE_SCOPE = (
+    "conditional source-labeled 3-way sleeve; no statement about other sleeve subclasses"
+)
+
+
 def resolve_config_path(value: str | os.PathLike[str]) -> Path:
     """展开配置中的环境变量；禁止把当前机器路径写入代码。"""
     raw = os.path.expandvars(os.fspath(value))
@@ -412,7 +422,7 @@ def load_conditional_contrast_states(
         if item_id in seen_items:
             raise ValueError(f"条件对照 item_ID 重复：{item_id}")
         seen_items.add(item_id)
-        expected_split = str(split_by_item_id[item_id])
+        expected_split = _canonical_split(split_by_item_id[item_id])
         row_split = _canonical_split(row.get("safe_split", ""))
         if row_split != expected_split:
             raise ValueError(f"条件对照划分与正式划分不一致：{item_id}")
@@ -428,6 +438,13 @@ def load_conditional_contrast_states(
         all_ids = [positive, *(_identifier_text(value) for value in raw_contrasts)]
         if len(set(all_ids)) != 3:
             raise ValueError(f"条件对照类重复或 source_positive 被列为负类：{item_id}")
+        if set(all_ids) != set(CONDITIONAL_SLEEVE_ATTRIBUTE_IDS):
+            raise ValueError(
+                f"条件袖长对照必须恰好覆盖三类声明状态：{item_id}"
+            )
+        scope = str(row.get("scope", ""))
+        if scope != CONDITIONAL_SLEEVE_SCOPE:
+            raise ValueError(f"条件袖长 scope 与已核验规则不一致：{item_id}")
         indices: list[int] = []
         for attribute_id in all_ids:
             if attribute_id not in schema.attribute_ids:
@@ -447,7 +464,7 @@ def load_conditional_contrast_states(
                 "item_ID": item_id,
                 "source_positive": positive,
                 "reliable_contrast_classes": list(all_ids[1:]),
-                "scope": str(row.get("scope", "")),
+                "scope": scope,
                 "source_weight": source_weight,
                 "loss": str(row.get("loss", "")),
                 "safe_split": row_split,
@@ -456,6 +473,49 @@ def load_conditional_contrast_states(
     if payload.get("record_count") != len(normalized):
         raise ValueError("条件对照 record_count 与 records 行数不一致")
     return states, normalized
+
+
+def overlay_conditional_contrast_states(
+    labels_by_id: Mapping[str, torch.Tensor],
+    known_by_id: Mapping[str, torch.Tensor],
+    states_by_id: Mapping[str, Mapping[str, bool]],
+    schema: AttributeSchema,
+) -> tuple[dict[str, torch.Tensor], dict[str, torch.Tensor]]:
+    """把三类袖长局部对照叠加到监督视图，其他标签与未知项保持原样。"""
+    if set(labels_by_id) != set(known_by_id):
+        raise ValueError("labels_by_id 与 known_by_id 的 item_ID 集合不一致")
+    labels = dict(labels_by_id)
+    known = dict(known_by_id)
+    allowed = set(CONDITIONAL_SLEEVE_ATTRIBUTE_IDS)
+    for raw_item_id, raw_states in states_by_id.items():
+        item_id = _identifier_text(raw_item_id)
+        if item_id not in labels:
+            raise ValueError(f"条件袖长监督 item_ID 不在标签映射：{item_id}")
+        if set(raw_states) != allowed or sum(bool(value) for value in raw_states.values()) != 1:
+            raise ValueError(f"条件袖长监督必须恰含一个正状态和两个局部对照：{item_id}")
+        label_row = labels[item_id].clone()
+        known_row = known[item_id].bool().clone()
+        if label_row.shape != (schema.num_classes,) or known_row.shape != (schema.num_classes,):
+            raise ValueError(f"条件袖长监督标签行维度与词表不一致：{item_id}")
+        for attribute_id, value in raw_states.items():
+            class_index = schema.attribute_ids.index(attribute_id)
+            expected = bool(value)
+            if expected and (
+                not bool(known_row[class_index]) or not bool(label_row[class_index] >= 0.5)
+            ):
+                raise ValueError(
+                    f"条件对照正类没有对应的真实/派生标签：item_ID={item_id}, "
+                    f"attribute_id={attribute_id}"
+                )
+            if bool(known_row[class_index]) and bool(label_row[class_index] >= 0.5) != expected:
+                raise ValueError(
+                    f"条件对照与来源标签冲突：item_ID={item_id}, attribute_id={attribute_id}"
+                )
+            label_row[class_index] = float(expected)
+            known_row[class_index] = True
+        labels[item_id] = label_row
+        known[item_id] = known_row
+    return labels, known
 
 
 def load_imaterialist_bundle(

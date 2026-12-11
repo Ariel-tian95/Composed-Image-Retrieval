@@ -22,6 +22,7 @@ from .data_interface import (
     load_conditional_contrast_states,
     load_imaterialist_bundle,
     load_reference_token_array,
+    overlay_conditional_contrast_states,
     read_csv_rows,
     resolve_config_path,
     sha256_file,
@@ -494,27 +495,10 @@ def generate_training_cache(config: Mapping[str, Any]) -> Path:
             bundle.split_by_item_id,
             feature_rows=feature_rows,
         )
-        # 条件负类只叠加在标签监督视图；不会写入冻结模型输入或候选检索。
-        for item_id, states in contrast_states.items():
-            label_row = labels_by_id[item_id].clone()
-            known_row = known_by_id[item_id].clone()
-            for attribute_id, value in states.items():
-                class_index = schema.attribute_ids.index(attribute_id)
-                if value and (
-                    not known_row[class_index] or not bool(label_row[class_index] >= 0.5)
-                ):
-                    raise ValueError(
-                        f"条件对照正类没有对应的真实/派生标签：item_ID={item_id}, "
-                        f"attribute_id={attribute_id}"
-                    )
-                if known_row[class_index] and bool(label_row[class_index] >= 0.5) != value:
-                    raise ValueError(
-                        f"条件对照与来源标签冲突：item_ID={item_id}, attribute_id={attribute_id}"
-                    )
-                label_row[class_index] = float(value)
-                known_row[class_index] = True
-            labels_by_id[item_id] = label_row
-            known_by_id[item_id] = known_row
+        # 条件负类按各自正式 split 叠加在监督视图；不进入模型输入或候选检索。
+        labels_by_id, known_by_id = overlay_conditional_contrast_states(
+            labels_by_id, known_by_id, contrast_states, schema
+        )
     for shard_index, groups in enumerate(query_batches):
         if cache.is_complete("supervision", shard_index):
             continue
