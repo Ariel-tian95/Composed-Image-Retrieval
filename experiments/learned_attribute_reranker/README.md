@@ -16,15 +16,18 @@
 准备配置示例：[prepare_config.example.json](prepare_config.example.json)。训练与缓存配置示例：[config.example.json](config.example.json)。所有挂载路径通过配置或环境变量提供。
 
 ```shell
+python -m experiments.learned_attribute_reranker.audit_training_resources --resource-dir /kaggle/working/cir_training_resources --vocabulary /kaggle/input/datasets/monica123444/cir-model-weights/vocabulary/image_attribute_vocabulary.json --checkpoint-a /kaggle/input/datasets/monica123444/cir-model-weights/checkpoints/attribute_heads_A.pt --checkpoint-b /kaggle/input/datasets/monica123444/cir-model-weights/checkpoints/attribute_heads_B.pt
 python -m experiments.learned_attribute_reranker.prepare_data --config /kaggle/working/prepare.json
 python -m experiments.learned_attribute_reranker.simulate_queries --config /kaggle/working/reranker.json
+python -m experiments.learned_attribute_reranker.restore_reference_images --manifest /kaggle/working/reference_images.csv --output-dir /kaggle/working/reference_images
 python -m experiments.learned_attribute_reranker.kaggle_cache --config /kaggle/working/reranker.json
+# 仅在 supervision_coverage.json 证明验证集存在真实可比排序对后，再调用 train.py。
 python -m experiments.learned_attribute_reranker.train --config /kaggle/working/reranker.json
 ```
 
 `prepare_data` 可使用 `prepare_config.example.json` 的 `resource_bundle` 直接导入已整理资源；它会逐行核验 `idx`、`item_ID`、`feature_row`、split 与 12 头类别顺序，并将 51 条 `excluded` 留在审计映射内。交接包的 37,952×768 特征已排除空 shard `00012`，无需再拼接或重算。传统分片输入仍要求 19 个有效分片和对应 row manifest。缺少正式划分、标签或词表时会报错，不会生成替代数据。
 
-标签包里的 `known_mask=true` 仅表示已观察正例；`targets=0` 且 `known_mask=false` 表示未知。`source_code` 为 0 未知、1 直接真实标签、2 确定性语义派生；本包没有 CLIP 伪标签。`derived_contrast_supervision.parquet` 只有 18,976 条训练集袖长条件三分类记录，每条列出一个正类及两个可靠对照类；最多可构造 37,952 条目标态 Modify 标注。该范围不覆盖袖长其余状态、颜色、图案或领口的负例。验证/测试没有对应条件负类，因此不能据此进行正式早停或报告重排序 Recall。
+标签包里的 `known_mask=true` 仅表示已观察正例；`targets=0` 且 `known_mask=false` 表示未知。`source_code` 为 0 未知、1 直接真实标签、2 确定性语义派生；`attribute_labels.npz` 没有 CLIP 伪标签，B 的伪正例单独存于 `B_actual_pseudo_positive_train.parquet`。`derived_contrast_supervision.parquet` 只有 18,976 条训练集袖长条件三分类记录，每条列出一个正类及两个可靠对照类；最多可构造 37,952 条目标态 Modify 标注。该范围不覆盖袖长其余状态、颜色、图案或领口的负例。验证/测试没有对应条件负类，因此不能据此进行正式早停或报告重排序 Recall。
 
 资源包没有原图、VTE 图像 token 缓存、A/B 检查点或 memberb 词表/推理代码；A/B 代码与权重仍从同仓库 `memberb` 分支读取。真实 A/B 检查点对 4 条真实特征均输出 `[4,258]`，词表顺序与标签矩阵一致，A/B 分别启用 206/256 类，模型无梯度且保持冻结。原始 `valid_features.npy` 的来源记录为 Context-I2W 检查点 SHA256 `155bb110234bc6aaba60045173eb6bfce402928ad288ba5188dbe13c46676eb4`，但本包仅附历史兼容性记录，epoch_30 检查点仍需独立挂载。缓存生成还需实际查询参考图或与该检查点兼容的 VTE token 缓存，不能用全局 768 维特征替代图像 token。
 
@@ -35,6 +38,24 @@ Kaggle `cir-model-weights` 在此配置中只提供 memberb A/B 12 头交付包�
 训练日志 `training.jsonl` 记录总损失、各子损失、有效正/负候选及排序对数量、监督覆盖和零监督跳过数。`evaluation.json` 比较原始排序与重排序的候选对准确率、Top-1 属性满足率、监督覆盖率，并在验证集选定最佳 checkpoint 后才运行测试集一次。模拟标签指标不代表 FashionIQ Recall。
 
 缓存接口、正式划分隔离和标签文件约定见 [DATA_INTERFACE.md](DATA_INTERFACE.md)。
+
+## 阶段三补充：真实资源验收和 Kaggle 入口
+
+本次补充新增 `audit_training_resources.py`、有限采样查询生成、参考图清单与 Hugging Face 按 ID 恢复工具，以及 [Kaggle notebook](kaggle_stage3.ipynb) 和 [Kaggle 配置](kaggle_stage3.example.json)。Notebook 依次核验挂载、审计资源、生成最多 500/100/100 条 train/validation/test 查询、恢复所需参考图、生成官方 Context-I2W Top-100 缓存并检查监督覆盖；默认关闭训练。
+
+审计使用真实交接 ZIP 和 memberb 词表完成，结果如下：
+
+- 真实特征 `[37952,768] float32`，L2 范数最小/中位数/最大为 `0.99999982/1/1.00000012`。
+- `training_arrays.train/val` 的顺序与安全划分 `feature_row` 完全一致；excluded 为 51 行，未进入查询或候选库。正式保留行跨集合完全重复特征组为 0。
+- 交接包 `file_inventory.csv` 的 50 项大小与 SHA256 全部匹配；`verification_summary.json` 的 split/来源计数一致。memberb A/B 检查点 SHA256 分别为 `a53365ea…d9670`、`d9040866…f521`，与 summary 及 `memberb` 提交 `55509218fa665979e2fe6e378e1b44c1325f884c` 对应。
+- 属性矩阵共有 198,596 个已知正位置、0 个已知负位置、9,593,020 个未知位置。真实直接来源 195,590，确定性派生 3,006；B 模型另有 132,663 个 CLIP 伪正例，全部仍为标签矩阵中的未知项。
+- `derived_contrast_supervision.parquet` 的 18,976 行全部属于 train，只覆盖 `Sleeveless/Short Sleeves/Long Sleeved` 三个有条件对照的袖长状态。可以生成 37,952 条目标状态 Modify 候选文本监督；本次限额采样选取 500 条训练 Modify 查询。
+- 真实数据查询采样实际生成 train 500 条袖长 Modify，validation 100 条 Keep（颜色/领口/图案/袖长各 25），test 同样 100 条 Keep；参考图去重后分别为 496、88、88 张。没有 Add/Remove，因为实际标签没有已知负位置；不从未知标签推导负例。
+- 真实 Kaggle 图片恢复接口已按一个实际参考 `item_ID` 完成端到端小测，只保存被请求的 1 张图片。完整 700-query 参考图尚未恢复。
+
+现有资源不足以启动有效重排序训练：验证集没有袖长条件对照，所有类别都是正例或未知，无法构造真实可比的正负候选对。训练入口现在会在优化器更新前检查训练集和验证集均有排序对；验证排序对为零时直接拒绝训练，避免把文本解析损失下降误报为重排序训练成功。正式 Context-I2W 图像检索缓存尚未在本机运行；需在 Kaggle 挂载 epoch_30、A/B 检查点和恢复的参考图后运行 notebook。该模拟查询监督覆盖指标不等于 FashionIQ Recall。
+
+图片恢复使用 Hugging Face `Marqo/iMaterialist` Dataset Viewer 过滤接口，仅按所需 `item_ID` 查找/下载图片；该数据集资源规模较大，Viewer 对部分大 Parquet 可能标记 partial，工具会对缺失 ID 报错，不静默替换。[数据集卡](https://huggingface.co/datasets/Marqo/iMaterialist) · [Viewer filter API 文档](https://huggingface.co/docs/dataset-viewer/en/filter)。
 
 ## 测试
 

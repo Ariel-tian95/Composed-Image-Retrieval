@@ -1,0 +1,89 @@
+{
+  "dataset_sources": {
+    "resource_bundle": "monica123444/cir-training-resources",
+    "memberb_package": "monica123444/cir-model-weights",
+    "official_context_i2w_checkpoint": "monica123444/epoch-30"
+  },
+  "device": "cuda:0",
+  "cache_dir": "/kaggle/working/learned_attribute_reranker/cache",
+  "reuse_cache": true,
+  "top_k": 100,
+  "gallery_batch_size": 256,
+  "query_batch_size": 16,
+  "context_i2w": {
+    "root": "/kaggle/working/Composed-Image-Retrieval",
+    "checkpoint_path": "/kaggle/input/datasets/monica123444/epoch-30/epoch_30.pt",
+    "model_name": "ViT-L/14",
+    "middle_dim": 512,
+    "n_layer": 2
+  },
+  "memberb": {
+    "root": "/kaggle/input/datasets/monica123444/cir-model-weights",
+    "experiment": "B",
+    "experiments": ["A", "B"],
+    "vocabulary_path": "/kaggle/input/datasets/monica123444/cir-model-weights/vocabulary/image_attribute_vocabulary.json",
+    "inference_file": "/kaggle/input/datasets/monica123444/cir-model-weights/inference/inference_12_heads.py",
+    "checkpoint_paths": {
+      "A": "/kaggle/input/datasets/monica123444/cir-model-weights/checkpoints/attribute_heads_A.pt",
+      "B": "/kaggle/input/datasets/monica123444/cir-model-weights/checkpoints/attribute_heads_B.pt"
+    }
+  },
+  "data": {
+    "row_manifest": "/kaggle/working/learned_attribute_reranker/prepared/row_manifest.csv",
+    "features": "/kaggle/working/cir_training_resources/resources/step1/valid_features.npy",
+    "feature_key": "features",
+    "feature_encoder": "resource-bundle valid_features.npy; 37952x768 L2-normalized; provenance is recorded in bundle_metadata.json",
+    "labels": "/kaggle/working/learned_attribute_reranker/prepared/attribute_labels.npz",
+    "original_split": "/kaggle/working/learned_attribute_reranker/prepared/split_assignments.json",
+    "conditional_contrast_supervision": "/kaggle/working/learned_attribute_reranker/prepared/conditional_contrast_supervision.json",
+    "query_annotations": "/kaggle/working/learned_attribute_reranker/queries.csv",
+    "reference_manifest_output": "/kaggle/working/learned_attribute_reranker/reference_images.csv",
+    "query_statistics_output": "/kaggle/working/learned_attribute_reranker/query_statistics.json",
+    "image_root": "/kaggle/working/learned_attribute_reranker/reference_images",
+    "image_path_column": "image_path",
+    "image_filename_template": "{item_ID}.jpg",
+    "shard_column": "shard_id",
+    "excluded_shard_ids": ["00012"],
+    "expected_effective_rows": 37952,
+    "split_index_field": "item_ID",
+    "reject_cross_split_duplicate_features": true,
+    "simulated_dimensions": ["sleeve_length", "neckline", "color", "pattern"],
+    "max_queries_by_split": {"train": 500, "validation": 100, "test": 100},
+    "max_pair_samples_by_split": {"train": 10000, "validation": 4000, "test": 4000},
+    "simulation_seed": 20261211
+  },
+  "reranker": {
+    "text_dim": 768,
+    "hidden_dim": 128,
+    "alpha": 0.2,
+    "dropout": 0.1,
+    "operation_threshold": 0.45,
+    "target_threshold": 0.5,
+    "soft_gate_temperature": 0.1,
+    "enabled_heads": ["sleeve_length", "neckline", "color", "pattern"],
+    "lambda_text": 1.0,
+    "lambda_attr": 1.0,
+    "rank_margin": 0.2
+  },
+  "supervision": {
+    "label_source_types": ["real", "deterministic_derived"]
+  },
+  "training": {
+    "device": "cuda:0",
+    "learning_rate": 0.001,
+    "batch_size": 8,
+    "epochs": 20,
+    "weight_decay": 0.0001,
+    "patience": 4,
+    "min_delta": 0.0,
+    "num_workers": 0,
+    "seed": 20261211,
+    "deterministic": true,
+    "alpha": 0.2,
+    "lambda_text": 1.0,
+    "lambda_attr": 1.0,
+    "require_ranking_supervision": true
+  },
+  "training_cache_dir": "/kaggle/working/learned_attribute_reranker/cache",
+  "training_output_dir": "/kaggle/working/learned_attribute_reranker/training"
+}

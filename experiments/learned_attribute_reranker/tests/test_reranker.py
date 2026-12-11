@@ -10,6 +10,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import csv
+from io import BytesIO
 from pathlib import Path
 from types import ModuleType, SimpleNamespace
 from unittest.mock import patch
@@ -50,7 +52,13 @@ from experiments.learned_attribute_reranker.prepare_data import (
     convert_feature_shards,
     convert_original_split,
 )
-from experiments.learned_attribute_reranker.simulate_queries import construct_simulated_queries
+from experiments.learned_attribute_reranker.simulate_queries import (
+    construct_simulated_queries,
+    validate_simulated_query_split_isolation,
+    write_reference_image_manifest,
+)
+from experiments.learned_attribute_reranker.restore_reference_images import restore_reference_images
+from experiments.learned_attribute_reranker.cache_audit import summarize_cache_supervision
 from experiments.learned_attribute_reranker.kaggle_cache import _query_groups
 from experiments.learned_attribute_reranker.training import (
     CachedQueryDataset,
@@ -163,6 +171,7 @@ def make_synthetic_cache(root: Path, schema: AttributeSchema = SCHEMA) -> None:
         "cross_split_duplicate_feature_count": 0,
         "attribute_ids": list(schema.attribute_ids),
         "head_indices": [list(indices) for indices in schema.head_indices],
+        "dimensions": list(schema.dimensions),
         "trained_class_mask": list(schema.trained_class_mask or [True] * schema.num_classes),
         "enabled_heads": list(schema.dimensions),
     }
@@ -260,6 +269,108 @@ def load_actual_memberb_predictor(experiment: str, checkpoint_bytes: bytes, temp
 
 
 class AttributeTransitionRerankerTests(unittest.TestCase):
+    def test_context_topk_excludes_reference_image_from_initial_candidates(self):
+        gallery = torch.tensor([[1.0, 0.0], [0.9, 0.1], [0.0, 1.0]])
+        scores, indices = FrozenContextI2W.topk(
+            torch.tensor([[1.0, 0.0]]), gallery, k=2, exclude_indices=torch.tensor([0])
+        )
+        self.assertNotIn(0, indices.tolist()[0])
+        self.assertEqual(indices.tolist(), [[1, 2]])
+        self.assertTrue(torch.isfinite(scores).all())
+
+    def test_reference_image_manifest_deduplicates_ids_and_preserves_query_map(self):
+        with tempfile.TemporaryDirectory(prefix="reference-list-") as directory:
+            output = Path(directory) / "references.csv"
+            write_reference_image_manifest(
+                [
+                    {"query_id": "q1", "reference_item_ID": "item-a", "split": "train"},
+                    {"query_id": "q2", "reference_item_ID": "item-a", "split": "train"},
+                    {"query_id": "q3", "reference_item_ID": "item-b", "split": "validation"},
+                ],
+                [
+                    {"item_ID": "item-a", "idx": "17", "feature_row": "4", "shard_id": "00001", "split": "train"},
+                    {"item_ID": "item-b", "idx": "29", "feature_row": "8", "source_shard": "00002", "split": "validation"},
+                ],
+                output,
+            )
+            rows = read_csv_rows(output)
+            self.assertEqual(len(rows), 2)
+            by_id = {row["item_ID"]: row for row in rows}
+            self.assertEqual(json.loads(by_id["item-a"]["query_ids"]), ["q1", "q2"])
+            self.assertEqual(by_id["item-a"]["idx"], "17")
+            self.assertEqual(by_id["item-a"]["feature_row"], "4")
+            self.assertEqual(by_id["item-b"]["shard_id"], "00002")
+
+    def test_simulated_reference_target_and_reversed_pairs_cannot_cross_splits(self):
+        rows = [
+            {"query_id": "q1", "reference_item_ID": "a", "target_item_ID_for_audit_only": "b", "split": "train"},
+            {"query_id": "q2", "reference_item_ID": "b", "target_item_ID_for_audit_only": "a", "split": "test"},
+        ]
+        with self.assertRaisesRegex(ValueError, "参考图跨集合"):
+            validate_simulated_query_split_isolation(rows, {"a": "train", "b": "train"})
+
+    def test_reference_restore_downloads_only_requested_ids_and_resumes(self):
+        with tempfile.TemporaryDirectory(prefix="restore-reference-") as directory:
+            root = Path(directory)
+            manifest = root / "references.csv"
+            manifest.write_text(
+                "item_ID,idx,feature_row,split,query_id,query_ids\n42,9,3,train,q1,\"[\\\"q1\\\"]\"\n",
+                encoding="utf-8",
+            )
+            image_bytes = BytesIO()
+            from PIL import Image
+
+            Image.new("RGB", (4, 4), color="red").save(image_bytes, format="JPEG")
+
+            class Response:
+                def __init__(self, payload=None, content=b""):
+                    self.payload, self.content = payload, content
+
+                def raise_for_status(self):
+                    return None
+
+                def json(self):
+                    return self.payload
+
+            class Session:
+                calls = []
+
+                def get(self, url, **kwargs):
+                    self.calls.append((url, kwargs))
+                    if url.endswith("/filter"):
+                        return Response({"partial": True, "rows": [{"row_idx": 12, "row": {"item_ID": 42, "image": {"src": "https://datasets-server.huggingface.co/cached-assets/test.jpg"}}}]})
+                    return Response(content=image_bytes.getvalue())
+
+            session = Session()
+            result = restore_reference_images(manifest, root / "images", session=session)
+            self.assertEqual(result["downloaded_count"], 1)
+            self.assertEqual(len(session.calls), 2)
+            self.assertTrue((root / "images" / "42.jpg").is_file())
+            self.assertEqual(read_csv_rows(root / "images" / "restored_reference_images.csv")[0]["source_row_idx"], "12")
+
+    def test_reference_restore_fails_explicitly_for_partial_index_misses(self):
+        with tempfile.TemporaryDirectory(prefix="restore-reference-miss-") as directory:
+            root = Path(directory)
+            manifest = root / "references.csv"
+            manifest.write_text(
+                "item_ID,idx,feature_row,split,query_id\n43,10,4,train,q2\n",
+                encoding="utf-8",
+            )
+
+            class Response:
+                def raise_for_status(self):
+                    return None
+
+                def json(self):
+                    return {"partial": True, "rows": []}
+
+            class Session:
+                def get(self, *args, **kwargs):
+                    return Response()
+
+            with self.assertRaisesRegex(RuntimeError, "部分索引"):
+                restore_reference_images(manifest, root / "images", session=Session())
+
     def setUp(self):
         torch.manual_seed(SEED)
 
@@ -1373,6 +1484,30 @@ class AttributeTransitionRerankerTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "跨集合"):
                 CachedQueryDataset(root, "train")
 
+    def test_cache_audit_reports_split_attribute_operation_coverage(self):
+        with tempfile.TemporaryDirectory(prefix="cache-supervision-audit-") as directory:
+            root = Path(directory)
+            cache_root = root / "cache"
+            make_synthetic_cache(cache_root)
+            query_path = root / "queries.csv"
+            query_path.write_text(
+                "query_id,reference_item_ID,split,dimension,operation\n"
+                "q-train,train-reference,train,color,add\n"
+                "q-validation,validation-reference,validation,color,add\n"
+                "q-test,test-reference,test,color,add\n",
+                encoding="utf-8",
+            )
+            summary = summarize_cache_supervision(
+                cache_root, query_path, output_path=root / "coverage.json"
+            )
+            self.assertEqual(summary["by_split"]["train"]["comparable_rank_pairs"], 1)
+            self.assertEqual(summary["by_split"]["validation"]["satisfied_candidates"], 1)
+            self.assertEqual(
+                summary["by_split"]["test"]["by_dimension_operation"]["color/add"]["violated_candidates"],
+                1,
+            )
+            self.assertTrue((root / "coverage.json").is_file())
+
     def test_training_collate_pads_variable_candidate_counts_without_supervising_padding(self):
         with tempfile.TemporaryDirectory(prefix="variable-k-collate-") as directory:
             root = Path(directory)
@@ -1481,6 +1616,25 @@ class AttributeTransitionRerankerTests(unittest.TestCase):
                 self.assertTrue(torch.equal(value, repeat_last["model_state_dict"][key]), key)
             for expected_path in (root / "full" / "best.pt", root / "full" / "training.jsonl", root / "full" / "evaluation.json"):
                 self.assertTrue(expected_path.is_file())
+
+    def test_training_refuses_text_only_selection_when_validation_has_no_rank_pairs(self):
+        with tempfile.TemporaryDirectory(prefix="no-val-ranking-") as directory:
+            root = Path(directory)
+            cache_root = root / "cache"
+            make_synthetic_cache(cache_root)
+            validation_part = cache_root / "supervision" / "part-000001.pt"
+            payload = torch.load(validation_part, map_location="cpu", weights_only=False)
+            payload["candidate_pair_mask"].zero_()
+            torch.save(payload, validation_part)
+            model = AttributeTransitionReranker(SCHEMA, dropout=0.0)
+            with self.assertRaisesRegex(RuntimeError, "只有文本解析损失不足以验收"):
+                train_from_cache(
+                    model,
+                    cache_root,
+                    {"epochs": 1, "patience": 1, "batch_size": 1, "seed": SEED},
+                    root / "output",
+                )
+            self.assertFalse((root / "output" / "last.pt").exists())
 
     def test_zero_supervision_training_epoch_is_reported_as_failure(self):
         with tempfile.TemporaryDirectory(prefix="zero-supervision-") as directory:

@@ -115,6 +115,33 @@ Context-I2W 的官方 epoch_30 文件按 `src/eval_retrieval.py::load_model` 的
 
 `target_item_ID_for_audit_only` 只用于审计，不被模型输入、检索候选或监督构造读取。Keep 可没有显式目标值；`keep_attribute_ids` 表示需保持的已知状态。相对描述若不能由可靠标签构造，不生成该查询。
 
+查询构造使用按 split、attribute_id 及可靠状态分组的有界采样，不生成 `N×N` 全量有序图片对。配置支持每个 split 独立的 `max_queries_by_split` 和 `max_pair_samples_by_split`，并使用固定种子；配对时优先要求两侧都已观察到类别时类别相同，再按其他已观察支持属性的 Jaccard 重合度排序。查询参考图与 `target_item_ID_for_audit_only` 必须在同一正式 split，反向图像对校验不会跨集合。审计目标图仅辅助构造/复核，任何目标图均不被缓存逻辑当成唯一正确检索结果。
+
+在当前真实标签中 `known_mask=true` 的全部位置都是正例，已知负例数为 0。因而 Add 和 Remove 查询必须等具体属性出现可依赖的已知 0 后才能生成；图片没有该属性标注仍为未知。普通 Modify 仅接受该属性头全部类别都可靠已知、且仅一个状态为正的图像对。当前只有训练集的三类袖长条件监督提供可靠对照，不扩展到另外三个袖长类别、颜色、图案或领口。
+
+`reference_manifest_output` 可选地写出去重参考图清单：
+
+`item_ID,idx,feature_row,shard_id,split,query_id,query_ids`
+
+每个 item_ID 一行；`query_ids` 为该参考图的 JSON 数组，`query_id` 保存排序后第一个关联查询以兼容逐行工具。`restore_reference_images.py` 读取此清单，按 ID 分批调用 Hugging Face Dataset Viewer `/filter` 获取 `image.src`，只下载请求的参考图片至 `{item_ID}.jpg`，并为每个下载记录来源行号和原始索引。请求 ID 若未完整命中则失败，不替换样本。可用 Hugging Face token 环境变量 `HF_TOKEN` 访问需要凭据的数据集；公开 Marqo 数据集无需 token。大 Parquet 的 Viewer 可能返回部分索引，所以恢复前应检查脚本报告和缺失列表。
+
+Context-I2W 检索对每条 query 使用其 split 的完整合法图库；Top-K 排序后会排除 query reference 本身。对同一 split 中其他不同 item_ID 的重复向量，不因特征相似而认定为相同图片；已有安全划分排除了跨集合完全重复向量组，但集合内完全同向量及近重复外观仍需可靠身份映射后再排除。缓存 `supervision_coverage.json` 按 split、属性头和操作统计参考图数、有效候选状态、满足/违反候选数、可比正负排序对和监督覆盖率；该文件不代表 FashionIQ 检索 Recall。
+
+真实资源审计入口：
+
+```shell
+python -m experiments.learned_attribute_reranker.audit_training_resources \
+  --resource-dir /path/to/extracted/classification_head_training_resources \
+  --vocabulary /path/to/cir-model-weights/vocabulary/image_attribute_vocabulary.json \
+  --checkpoint-a /path/to/cir-model-weights/checkpoints/attribute_heads_A.pt \
+  --checkpoint-b /path/to/cir-model-weights/checkpoints/attribute_heads_B.pt \
+  --output /path/to/resource_audit.json
+```
+
+该入口只读核验 `file_inventory.csv` 的每项大小和 SHA256、`verification_summary.json` 汇总、`training_arrays.npz` 与安全划分、AB 原始正例与 B CLIP 伪正例 Parquet、类别顺序和特征映射。提供 A/B 权重时还会逐项核对模型哈希。它不会把伪正例合并进真实监督，也不会重新划分数据。交付的 [kaggle_stage3.ipynb](kaggle_stage3.ipynb) 与 [kaggle_stage3.example.json](kaggle_stage3.example.json) 展示完整的 Kaggle 输入挂载、审计、准备、query/图片恢复、缓存和条件训练顺序。默认不启动训练。
+
+训练前会默认要求 train 和 validation 均有非零、由真实标签构造的比较排序对。当前资源的条件负类只在 train，validation/test 只有已知正例和未知项，因此在取得可靠验证负类之前，训练入口会拒绝启动；不得只用操作解析或文本损失选择重排序模型。
+
 ## 6. 冻结特征缓存分组
 
 `kaggle_cache.py` 生成可复用分片：

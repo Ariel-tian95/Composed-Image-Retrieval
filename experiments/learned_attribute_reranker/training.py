@@ -541,6 +541,17 @@ def train_from_cache(
         raise ValueError("batch_size 必須為正數，num_workers 不得為負")
     train_data = CachedQueryDataset(cache_root, "train")
     validation_data = CachedQueryDataset(cache_root, "validation")
+    rank_pair_counts = {
+        "train": _count_dataset_rank_pairs(train_data),
+        "validation": _count_dataset_rank_pairs(validation_data),
+    }
+    if bool(training_config.get("require_ranking_supervision", True)) and any(
+        count == 0 for count in rank_pair_counts.values()
+    ):
+        raise RuntimeError(
+            "拒绝启动重排序训练：训练集与验证集都必须有真实标签构造的可比正负候选对；"
+            f"当前 pair counts={rank_pair_counts}。只有文本解析损失不足以验收重排序训练。"
+        )
     train_generator = torch.Generator().manual_seed(seed)
     train_loader = _loader(train_data, batch_size, True, seed, num_workers, train_generator, deterministic)
     validation_loader = _loader(
@@ -640,6 +651,7 @@ def train_from_cache(
         "best_epoch": int(best_payload["epoch"]),
         "completed_epochs": completed_epochs,
         "best_validation_loss": float(best_payload["best_validation_loss"]),
+        "ranking_pair_counts_before_training": rank_pair_counts,
         "test_metrics_after_selection": test_metrics,
         "best_checkpoint": str(best_path.resolve()),
         "last_checkpoint": str((destination / "last.pt").resolve()),
@@ -648,6 +660,15 @@ def train_from_cache(
         json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8"
     )
     return result
+
+
+def _count_dataset_rank_pairs(dataset: CachedQueryDataset) -> int:
+    """在训练前只统计已经由外部标签构造的可比候选对。"""
+    pair_count = 0
+    for index in range(len(dataset)):
+        supervision = dataset[index]["supervision"]
+        pair_count += int(supervision["candidate_pair_mask"].bool().sum().item())
+    return pair_count
 
 
 def schema_from_config(config: Mapping[str, Any]) -> AttributeSchema:

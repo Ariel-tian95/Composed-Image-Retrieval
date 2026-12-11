@@ -209,17 +209,33 @@ class FrozenContextI2W:
         composed_features: torch.Tensor,
         gallery_features: torch.Tensor,
         k: int = 100,
+        exclude_indices: torch.Tensor | None = None,
     ) -> tuple[torch.Tensor, torch.Tensor]:
         if composed_features.ndim != 2 or gallery_features.ndim != 2:
             raise ValueError("检索特征必须为二维张量")
         if composed_features.shape[-1] != gallery_features.shape[-1]:
             raise ValueError("查询与图库特征维度不一致")
+        if int(k) < 1:
+            raise ValueError("top-k 数量必须为正数")
         count = min(int(k), gallery_features.shape[0])
         if count < 1:
             raise ValueError("图库不能为空")
         similarities = F.normalize(composed_features.float(), dim=-1) @ F.normalize(
             gallery_features.float(), dim=-1
         ).T
+        if exclude_indices is not None:
+            excluded = torch.as_tensor(exclude_indices, device=similarities.device, dtype=torch.long)
+            if excluded.shape != (composed_features.shape[0],):
+                raise ValueError("exclude_indices 必须为每条查询一个局部图库行号")
+            valid = (excluded >= 0) & (excluded < gallery_features.shape[0])
+            if not valid.all():
+                raise ValueError("exclude_indices 超出当前检索图库范围")
+            if gallery_features.shape[0] <= count:
+                count = gallery_features.shape[0] - 1
+            if count < 1:
+                raise ValueError("排除参考图后没有可检索候选")
+            similarities = similarities.clone()
+            similarities.scatter_(1, excluded[:, None], -torch.inf)
         return similarities.topk(count, dim=-1, largest=True, sorted=True)
 
 

@@ -14,6 +14,7 @@ import numpy as np
 from .data_interface import (
     _identifier_text,
     load_conditional_contrast_states,
+    parse_id_list,
     read_csv_rows,
     resolve_config_path,
 )
@@ -22,11 +23,22 @@ from .prepare_data import LABEL_SOURCE_CODES
 from .schema import AttributeSchema
 
 
+DIMENSION_TEXT = {
+    "sleeve_length": "sleeve length",
+    "neckline": "neckline",
+    "color": "color",
+    "pattern": "pattern",
+}
+
 TEMPLATES = {
-    "modify": ("Change it to {value}.", "Make it {value} instead."),
-    "add": ("Add {value}.", "Include {value}."),
-    "remove": ("Remove {value}.", "Take away {value}."),
-    "keep": ("Keep {value}.", "Retain {value}."),
+    "modify": (
+        "Change it to {value}.",
+        "Make it {value} instead.",
+        "Switch it to {value}.",
+    ),
+    "add": ("Add {value} to the design.", "Include {value} in the design."),
+    "remove": ("Remove {value} from the design.", "Take away {value}."),
+    "keep": ("Keep the {dimension} as {value}.", "Please retain the {value} {dimension}."),
 }
 
 
@@ -40,16 +52,31 @@ def construct_simulated_queries(
     *,
     supported_dimensions: Sequence[str] = ("sleeve_length", "neckline", "color", "pattern"),
     conditional_contrast_records: Sequence[Mapping[str, Any]] = (),
-    max_queries_per_split: int = 1000,
+    max_queries_per_split: int | Mapping[str, int] = 1000,
+    max_pair_samples_per_split: int | Mapping[str, int] = 10000,
     seed: int = 20261211,
 ) -> list[dict[str, str]]:
-    """只从已知且来源为真实/确定性派生的标签生成监督，不把未知当负例。"""
+    """按属性状态分组有界采样，不物化全量图像对，也不把未知当负例。"""
     count, classes = len(item_ids), schema.num_classes
     expected = (count, classes)
     if targets.shape != expected or known_mask.shape != expected or label_source.shape != expected:
         raise ValueError("模拟查询标签和来源必须与 item_ID 对齐并具有 [N,258] 形状")
-    if max_queries_per_split < 1:
-        raise ValueError("max_queries_per_split 必须大于 0")
+    split_names = ("train", "validation", "test")
+
+    def split_limits(value: int | Mapping[str, int], label: str, default: int) -> dict[str, int]:
+        if isinstance(value, Mapping):
+            result = {
+                split: int(value.get(split, value.get({"validation": "val"}.get(split, split), default)))
+                for split in split_names
+            }
+        else:
+            result = {split: int(value) for split in split_names}
+        if any(limit < 1 for limit in result.values()):
+            raise ValueError(f"{label} 各集合配置必须大于 0")
+        return result
+
+    query_limits = split_limits(max_queries_per_split, "max_queries_per_split", 1000)
+    pair_limits = split_limits(max_pair_samples_per_split, "max_pair_samples_per_split", 10000)
     missing = [item_id for item_id in item_ids if item_id not in split_by_item_id]
     if missing:
         raise ValueError(f"正式划分缺少 item_ID：{missing[0]}")
@@ -62,7 +89,7 @@ def construct_simulated_queries(
     if np.any(reliable & ~np.isin(targets, [0, 1])):
         raise ValueError("可靠的已知属性标签必须为 0/1")
 
-    by_split: dict[str, list[int]] = {name: [] for name in ("train", "validation", "test")}
+    by_split: dict[str, list[int]] = {name: [] for name in split_names}
     id_to_row = {_identifier_text(item_id): index for index, item_id in enumerate(item_ids)}
     if len(id_to_row) != count:
         raise ValueError("item_ID 不唯一")
@@ -73,6 +100,42 @@ def construct_simulated_queries(
     rng = random.Random(seed)
     output: list[dict[str, str]] = []
     global_query_index = 0
+    category_head = schema.head_indices[schema.dimensions.index("category")] if "category" in schema.dimensions else ()
+    supported_global_indices = {
+        index
+        for dimension in supported_dimensions
+        for index in schema.head_indices[schema.dimensions.index(dimension)]
+    }
+    row_positive_sets: dict[int, set[int]] = {
+        row: {
+            int(index)
+            for index in np.flatnonzero(reliable[row] & (targets[row] >= 0.5)).tolist()
+            if index in supported_global_indices
+        }
+        for rows in by_split.values()
+        for row in rows
+    }
+
+    def shared_category(reference_row: int, target_row: int) -> bool:
+        if not category_head:
+            return True
+        ref_categories = {
+            index for index in category_head
+            if reliable[reference_row, index] and targets[reference_row, index] >= 0.5
+        }
+        target_categories = {
+            index for index in category_head
+            if reliable[target_row, index] and targets[target_row, index] >= 0.5
+        }
+        # 只有两侧类别均有可靠正标注时才据类别排除，不把缺失类别当作不匹配。
+        return not ref_categories or not target_categories or bool(ref_categories & target_categories)
+
+    def similarity(reference_row: int, target_row: int, dimension: str) -> float:
+        ignored = set(schema.head_indices[schema.dimensions.index(dimension)])
+        ref = row_positive_sets[reference_row] - ignored
+        target = row_positive_sets[target_row] - ignored
+        union = ref | target
+        return len(ref & target) / len(union) if union else 0.0
 
     # 袖长三类互斥信息只在其标注的参考图和训练划分内生成 Modify。
     contrast_operations: list[tuple[str, str, str]] = []
@@ -120,13 +183,17 @@ def construct_simulated_queries(
     ) -> None:
         nonlocal global_query_index
         dimension = schema.attribute_dimensions[schema.attribute_ids.index(target_id)] if target_id else ""
-        template = TEMPLATES[operation][global_query_index % len(TEMPLATES[operation])]
+        dimension_text = DIMENSION_TEXT.get(dimension, dimension.replace("_", " "))
+        template = rng.choice(TEMPLATES[operation])
         output.append(
             {
                 "query_id": f"sim-{split}-{global_query_index:08d}",
                 "reference_item_ID": reference_id,
                 "target_item_ID_for_audit_only": audit_target_id,
-                "caption1": template.format(value=schema.values[schema.attribute_ids.index(target_id)])
+                "caption1": template.format(
+                    value=schema.values[schema.attribute_ids.index(target_id)],
+                    dimension=dimension_text,
+                )
                 if target_id
                 else template,
                 "caption2": "",
@@ -145,86 +212,279 @@ def construct_simulated_queries(
         global_query_index += 1
 
     for split, indices in by_split.items():
-        split_count = 0
+        limit = query_limits[split]
+        pair_budget = pair_limits[split]
+        if not indices:
+            continue
+
+        # 独立队列保持属性头和操作多样；训练集条件袖长对照排在前面，优先保留可构造排序对的监督。
+        queues: dict[tuple[str, str], list[tuple[int, int | None, int, str]]] = {}
         if split == "train":
-            selected_contrasts = [row for row in contrast_operations]
-            for reference_id, target_id, operation in selected_contrasts[:max_queries_per_split]:
-                append_query(
-                    reference_id,
-                    target_id,
-                    operation,
-                    split,
-                    provenance="derived_conditional_contrast",
-                )
-                split_count += 1
+            conditional_rows = [row for row in contrast_operations]
+            rng.shuffle(conditional_rows)
+            queues[("sleeve_length", "modify")] = [
+                (id_to_row[reference_id], None, schema.attribute_ids.index(target_id), "derived_conditional_contrast")
+                for reference_id, target_id, _ in conditional_rows
+            ]
 
-        # 随机采样有向图像对，避免对 30k 真实训练图显式构造 O(N^2) 对象。
-        pair_count = len(indices) * max(0, len(indices) - 1)
-        remaining = max_queries_per_split - split_count
-        sample_count = min(pair_count, max(512, remaining * 20)) if remaining > 0 else 0
-        sampled_flat = (
-            list(range(pair_count))
-            if pair_count <= sample_count
-            else rng.sample(range(pair_count), sample_count)
-        )
-        pairs: list[tuple[int, int]] = []
-        row_width = max(1, len(indices) - 1)
-        for flat in sampled_flat:
-            left_pos, right_pos = divmod(flat, row_width)
-            if right_pos >= left_pos:
-                right_pos += 1
-            pairs.append((indices[left_pos], indices[right_pos]))
-        for reference_row, target_row in pairs:
-            if split_count >= max_queries_per_split:
-                break
-            reference_id = _identifier_text(item_ids[reference_row])
-            target_id = _identifier_text(item_ids[target_row])
-            generated: list[tuple[int, str, tuple[int, ...], tuple[int, ...]]] = []
-            for dimension in supported_dimensions:
-                head_index = schema.dimensions.index(dimension)
-                head = np.asarray(schema.head_indices[head_index], dtype=np.int64)
-                ref_known = reliable[reference_row, head]
-                target_known = reliable[target_row, head]
-                ref_positive = targets[reference_row, head] >= 0.5
-                target_positive = targets[target_row, head] >= 0.5
+        supported_indices = [
+            index for dimension in supported_dimensions
+            for index in schema.head_indices[schema.dimensions.index(dimension)]
+        ]
+        per_attribute_trials = max(1, min(32, pair_budget // max(1, 4 * len(supported_indices))))
+        trials_used = 0
 
-                # Modify 只在两侧该头均完整已知且各自恰有一个正状态时生成。
-                if ref_known.all() and target_known.all():
-                    ref_states = np.flatnonzero(ref_positive)
-                    target_states = np.flatnonzero(target_positive)
-                    if len(ref_states) == 1 and len(target_states) == 1 and ref_states[0] != target_states[0]:
-                        generated.append((head[int(target_states[0])], "modify", (), ()))
-
-                # 可共存属性按单类增删构造，不对同头其他值做互斥竞争。
-                for local_index, global_index in enumerate(head.tolist()):
-                    if not (ref_known[local_index] and target_known[local_index]):
-                        continue
-                    if not ref_positive[local_index] and target_positive[local_index]:
-                        generated.append((global_index, "add", (), ()))
-                    elif ref_positive[local_index] and not target_positive[local_index]:
-                        generated.append((global_index, "remove", (), ()))
-                    elif ref_positive[local_index] and target_positive[local_index]:
-                        generated.append((global_index, "keep", (global_index,), ()))
-
-            # 每个模拟 query 仅表达一个头内操作；同一图像对可生成不同 query，
-            # 不把 Add/Remove/Keep 压缩成一个无法解释的复合标签。
-            chosen = list({(item[0], item[1]): item for item in generated}.values())
-            for global_index, operation, keep_indices, _ in chosen:
-                append_query(
-                    reference_id,
-                    schema.attribute_ids[global_index],
-                    operation,
-                    split,
-                    keep_ids=[schema.attribute_ids[index] for index in keep_indices]
-                    if operation == "keep" else (),
-                    audit_target_id=target_id,
-                )
-                split_count += 1
-                if split_count >= max_queries_per_split:
+        def sample_pairs(
+            reference_rows: Sequence[int], target_rows: Sequence[int],
+            attribute_index: int, operation: str,
+        ) -> list[tuple[int, int, int, str]]:
+            nonlocal trials_used
+            if not reference_rows or not target_rows or trials_used >= pair_budget:
+                return []
+            selected: list[tuple[int, int, int, str]] = []
+            seen: set[tuple[int, int]] = set()
+            attempts = min(per_attribute_trials * 4, pair_budget - trials_used)
+            for _ in range(attempts):
+                trials_used += 1
+                reference_row = rng.choice(reference_rows)
+                target_row = rng.choice(target_rows)
+                if reference_row == target_row or (reference_row, target_row) in seen:
+                    continue
+                seen.add((reference_row, target_row))
+                if not shared_category(reference_row, target_row):
+                    continue
+                selected.append((reference_row, target_row, attribute_index, "real_or_deterministic_derived"))
+                if len(selected) >= per_attribute_trials:
                     break
+            # 从有限候选中保留同类别且其余已观察属性更相似的图像对。
+            selected.sort(
+                key=lambda pair: similarity(pair[0], pair[1], schema.attribute_dimensions[attribute_index]),
+            )
+            return selected
+
+        for dimension in supported_dimensions:
+            head_index = schema.dimensions.index(dimension)
+            head = np.asarray(schema.head_indices[head_index], dtype=np.int64)
+            split_rows = np.asarray(indices, dtype=np.int64)
+            for class_index in head.tolist():
+                positive_rows = [
+                    int(row) for row in split_rows
+                    if reliable[row, class_index] and targets[row, class_index] >= 0.5
+                ]
+                negative_rows = [
+                    int(row) for row in split_rows
+                    if reliable[row, class_index] and targets[row, class_index] < 0.5
+                ]
+                attr_id = schema.attribute_ids[class_index]
+                if positive_rows:
+                    queues.setdefault((dimension, "keep"), []).extend(
+                        sample_pairs(positive_rows, positive_rows, class_index, "keep")
+                    )
+                if positive_rows and negative_rows:
+                    queues.setdefault((dimension, "add"), []).extend(
+                        sample_pairs(negative_rows, positive_rows, class_index, "add")
+                    )
+                    queues.setdefault((dimension, "remove"), []).extend(
+                        sample_pairs(positive_rows, negative_rows, class_index, "remove")
+                    )
+
+            # 普通 Modify 仅接受该头逐类别完整已知且恰有一个正状态的真实/派生样本。
+            complete_rows = [
+                int(row) for row in split_rows
+                if reliable[row, head].all()
+                and int(np.count_nonzero(targets[row, head] >= 0.5)) == 1
+            ]
+            state_rows: dict[int, list[int]] = {int(index): [] for index in head.tolist()}
+            for row in complete_rows:
+                active = np.flatnonzero(targets[row, head] >= 0.5)
+                state_rows[int(head[int(active[0])])].append(row)
+            for source_index in head.tolist():
+                for target_index in head.tolist():
+                    if source_index == target_index:
+                        continue
+                    queues.setdefault((dimension, "modify"), []).extend(
+                        sample_pairs(
+                            state_rows[int(source_index)], state_rows[int(target_index)],
+                            int(target_index), "modify",
+                        )
+                    )
+
+        # 先消费有可靠负类证据的袖长修改，再轮转填充其他明确监督；未知标签永不成为候选对。
+        ordered_keys = sorted(queues)
+        priority = ("sleeve_length", "modify")
+        if priority in queues:
+            ordered_keys.remove(priority)
+            ordered_keys.insert(0, priority)
+        seen_queries: set[tuple[str, str, str, str]] = set()
+        selected_rows: list[tuple[str, str | None, int, str, str, str]] = []
+        # 有可靠条件对照时先保留真实可比排序监督，避免普通 Keep 文本占满训练配额。
+        if priority in queues:
+            while len(selected_rows) < limit and queues[priority]:
+                reference_row, _, attribute_index, provenance = queues[priority].pop()
+                reference_id = _identifier_text(item_ids[reference_row])
+                attribute_id = schema.attribute_ids[attribute_index]
+                dedupe_key = (reference_id, "modify", attribute_id, "")
+                if dedupe_key in seen_queries:
+                    continue
+                seen_queries.add(dedupe_key)
+                selected_rows.append(
+                    (reference_id, None, attribute_index, priority[0], "modify", provenance)
+                )
+        while len(selected_rows) < limit and ordered_keys:
+            remaining_keys: list[tuple[str, str]] = []
+            for key in ordered_keys:
+                queue = queues[key]
+                if not queue:
+                    continue
+                reference_row, target_row, attribute_index, provenance = queue.pop()
+                reference_id = _identifier_text(item_ids[reference_row])
+                target_id = _identifier_text(item_ids[target_row]) if target_row is not None else ""
+                operation = key[1]
+                attribute_id = schema.attribute_ids[attribute_index]
+                dedupe_key = (reference_id, operation, attribute_id, target_id)
+                if dedupe_key in seen_queries:
+                    continue
+                seen_queries.add(dedupe_key)
+                selected_rows.append((reference_id, target_id or None, attribute_index, key[0], operation, provenance))
+                if queue:
+                    remaining_keys.append(key)
+                if len(selected_rows) >= limit:
+                    break
+            ordered_keys = remaining_keys
+
+        for reference_id, target_id, attribute_index, dimension, operation, provenance in selected_rows:
+            attribute_id = schema.attribute_ids[attribute_index]
+            append_query(
+                reference_id,
+                attribute_id,
+                operation,
+                split,
+                keep_ids=[attribute_id] if operation == "keep" else (),
+                provenance=provenance,
+                audit_target_id=target_id or "",
+            )
     if not output:
         raise ValueError("没有由可靠已知标签构成的可用组合查询；不会生成替代监督")
     return output
+
+
+def write_reference_image_manifest(
+    query_rows: Sequence[Mapping[str, str]],
+    row_manifest: Sequence[Mapping[str, str]],
+    output_path: str | Path,
+) -> Path:
+    """导出去重参考图清单，保留 item_ID 到历史行号、划分和 query 的对应关系。"""
+    manifest_by_id: dict[str, Mapping[str, str]] = {}
+    for row in row_manifest:
+        item_id = _identifier_text(row.get("item_ID", ""))
+        if not item_id or item_id in manifest_by_id:
+            raise ValueError(f"row_manifest 的 item_ID 缺失或重复：{item_id!r}")
+        manifest_by_id[item_id] = row
+    queries_by_reference: dict[str, list[str]] = {}
+    split_by_reference: dict[str, str] = {}
+    for row in query_rows:
+        item_id = _identifier_text(row.get("reference_item_ID", ""))
+        query_id = str(row.get("query_id", ""))
+        if not item_id or not query_id:
+            raise ValueError("模拟 query 必须含 reference_item_ID 和 query_id")
+        if item_id not in manifest_by_id:
+            raise ValueError(f"参考图 item_ID 不在 row_manifest：{item_id}")
+        manifest_row = manifest_by_id[item_id]
+        split = str(row.get("split", manifest_row.get("split", "")))
+        canonical = {"val": "validation", "valid": "validation", "dev": "validation"}.get(split.lower(), split.lower())
+        manifest_split = str(manifest_row.get("split", "")).lower()
+        manifest_split = {"val": "validation", "valid": "validation", "dev": "validation"}.get(manifest_split, manifest_split)
+        if canonical != manifest_split or canonical == "excluded":
+            raise ValueError(f"query {query_id} 的 reference split 映射不一致或已 excluded")
+        if item_id in split_by_reference and split_by_reference[item_id] != canonical:
+            raise ValueError(f"参考图 item_ID 跨集合重复出现：{item_id}")
+        split_by_reference[item_id] = canonical
+        queries_by_reference.setdefault(item_id, []).append(query_id)
+
+    destination = Path(output_path)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    fields = ("item_ID", "idx", "feature_row", "shard_id", "split", "query_id", "query_ids")
+    temporary = destination.with_suffix(destination.suffix + ".tmp")
+    with temporary.open("w", encoding="utf-8-sig", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        for item_id in sorted(
+            queries_by_reference,
+            key=lambda value: (0, int(value)) if value.isdigit() else (1, value),
+        ):
+            source = manifest_by_id[item_id]
+            query_ids = sorted(set(queries_by_reference[item_id]))
+            writer.writerow(
+                {
+                    "item_ID": item_id,
+                    "idx": source.get("idx", ""),
+                    "feature_row": source.get("feature_row", ""),
+                    "shard_id": source.get("shard_id", source.get("source_shard", "")),
+                    "split": split_by_reference[item_id],
+                    "query_id": query_ids[0],
+                    "query_ids": json.dumps(query_ids, ensure_ascii=False),
+                }
+            )
+    temporary.replace(destination)
+    return destination
+
+
+def validate_simulated_query_split_isolation(
+    query_rows: Sequence[Mapping[str, str]],
+    split_by_item_id: Mapping[str, str],
+) -> None:
+    """確認 query 參考圖與審計目標均屬同一正式集合，並拒絕 excluded 項。"""
+    pair_split: dict[frozenset[str], str] = {}
+    query_splits: dict[str, str] = {}
+    for row in query_rows:
+        query_id = str(row.get("query_id", ""))
+        reference_id = _identifier_text(row.get("reference_item_ID", ""))
+        split = str(row.get("split", "")).lower()
+        split = {"val": "validation", "valid": "validation", "dev": "validation"}.get(split, split)
+        if not query_id or reference_id not in split_by_item_id:
+            raise ValueError("模拟 query 缺少 query_id 或 reference item_ID 不在正式划分")
+        if split not in {"train", "validation", "test"} or split_by_item_id[reference_id] != split:
+            raise ValueError(f"query {query_id} 的参考图跨集合或属于 excluded")
+        if query_id in query_splits and query_splits[query_id] != split:
+            raise ValueError(f"同一 query_id 跨集合出现：{query_id}")
+        query_splits[query_id] = split
+        target_id = _identifier_text(row.get("target_item_ID_for_audit_only", ""))
+        if target_id:
+            if target_id not in split_by_item_id or split_by_item_id[target_id] != split:
+                raise ValueError(f"query {query_id} 的审计目标图不属于同一正式集合")
+            pair = frozenset((reference_id, target_id))
+            previous_split = pair_split.setdefault(pair, split)
+            if previous_split != split:
+                raise ValueError(f"同一或反向图像对跨集合泄漏：{reference_id}, {target_id}")
+
+
+def query_statistics(query_rows: Sequence[Mapping[str, str]]) -> dict[str, Any]:
+    """汇总分集合、操作和属性头的模拟查询覆盖，不推断检索性能。"""
+    grouped: dict[str, dict[str, Any]] = {}
+    by_target: dict[str, int] = {}
+    references: dict[str, set[str]] = {split: set() for split in ("train", "validation", "test")}
+    for row in query_rows:
+        split = str(row.get("split", ""))
+        operation = str(row.get("operation", ""))
+        dimension = str(row.get("dimension", ""))
+        key = f"{split}/{dimension}/{operation}"
+        stats = grouped.setdefault(key, {"split": split, "dimension": dimension, "operation": operation, "queries": 0})
+        stats["queries"] += 1
+        target_ids = parse_id_list(row.get("target_attribute_ids"))
+        for target_id in target_ids:
+            target_key = f"{split}/{dimension}/{operation}/{target_id}"
+            by_target[target_key] = by_target.get(target_key, 0) + 1
+        if split in references:
+            references[split].add(_identifier_text(row.get("reference_item_ID", "")))
+    return {
+        "query_count": len(query_rows),
+        "unique_reference_images_by_split": {split: len(ids) for split, ids in references.items()},
+        "queries_by_split_dimension_operation": [grouped[key] for key in sorted(grouped)],
+        "queries_by_split_dimension_operation_target": [
+            {"key": key, "queries": by_target[key]} for key in sorted(by_target)
+        ],
+        "candidate_retrieval_not_run": True,
+    }
 
 
 def generate_from_config(config_path: str | Path) -> Path:
@@ -280,9 +540,15 @@ def generate_from_config(config_path: str | Path) -> Path:
         supported_dimensions=data.get(
             "simulated_dimensions", ("sleeve_length", "neckline", "color", "pattern")
         ),
-        max_queries_per_split=int(data.get("max_simulated_queries_per_split", 1000)),
+        max_queries_per_split=data.get(
+            "max_queries_by_split", int(data.get("max_simulated_queries_per_split", 1000))
+        ),
+        max_pair_samples_per_split=data.get(
+            "max_pair_samples_by_split", int(data.get("max_pair_samples_per_split", 10000))
+        ),
         seed=int(data.get("simulation_seed", 20261211)),
     )
+    validate_simulated_query_split_isolation(output_rows, assignments)
     destination = resolve_config_path(data["query_annotations_output"])
     destination.parent.mkdir(parents=True, exist_ok=True)
     temporary = destination.with_suffix(destination.suffix + ".tmp")
@@ -291,6 +557,20 @@ def generate_from_config(config_path: str | Path) -> Path:
         writer.writeheader()
         writer.writerows(output_rows)
     temporary.replace(destination)
+    manifest_rows = read_csv_rows(resolve_config_path(data["row_manifest"]))
+    reference_output = data.get("reference_manifest_output")
+    if reference_output:
+        write_reference_image_manifest(
+            output_rows, manifest_rows, resolve_config_path(reference_output)
+        )
+    statistics_output = data.get("query_statistics_output")
+    if statistics_output:
+        stats_path = resolve_config_path(statistics_output)
+        stats_path.parent.mkdir(parents=True, exist_ok=True)
+        stats_path.write_text(
+            json.dumps(query_statistics(output_rows), ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
     return destination
 
 

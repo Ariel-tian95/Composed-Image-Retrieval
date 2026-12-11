@@ -132,10 +132,21 @@ def _query_batches(query_groups: list[dict[str, Any]], batch_size: int) -> list[
 
 
 def _image_path(row: Mapping[str, str], config: Mapping[str, Any]) -> str:
-    image_column = config["data"].get("image_path_column", "image_path")
-    image = Path(row[image_column]).expanduser()
+    data = config["data"]
+    image_column = data.get("image_path_column", "image_path")
+    raw_path = row.get(image_column, "").strip()
+    if not raw_path and data.get("image_filename_template"):
+        try:
+            raw_path = str(data["image_filename_template"]).format(**row)
+        except KeyError as exc:
+            raise ValueError(f"image_filename_template 引用缺失清单字段：{exc}") from exc
+    if not raw_path:
+        raise ValueError(
+            f"参考图清单没有 {image_column}；请提供 image_path 或 image_filename_template"
+        )
+    image = Path(raw_path).expanduser()
     if not image.is_absolute():
-        root = resolve_config_path(config["data"]["image_root"])
+        root = resolve_config_path(data["image_root"])
         image = root / image
     if not image.is_file():
         raise FileNotFoundError(f"参考图像不存在：{image}")
@@ -223,6 +234,8 @@ def generate_training_cache(config: Mapping[str, Any]) -> Path:
             "schema.py": sha256_file(Path(__file__).parent / "schema.py"),
             "prepare_data.py": sha256_file(Path(__file__).parent / "prepare_data.py"),
             "simulate_queries.py": sha256_file(Path(__file__).parent / "simulate_queries.py"),
+            "cache_audit.py": sha256_file(Path(__file__).parent / "cache_audit.py"),
+            "restore_reference_images.py": sha256_file(Path(__file__).parent / "restore_reference_images.py"),
         },
         "schema_sha256": _schema_digest(schema),
         "attribute_ids": list(schema.attribute_ids),
@@ -421,16 +434,25 @@ def generate_training_cache(config: Mapping[str, Any]) -> Path:
             [group["caption2"] for group in groups],
             reference_image_tokens=reference_image_tokens,
         )
+        reference_indices = torch.tensor(
+            [gallery_index[group["reference_item_ID"]] for group in groups], dtype=torch.long
+        )
+        reference_local_indices = torch.searchsorted(split_gallery_indices, reference_indices)
+        if (
+            torch.any(reference_local_indices >= split_gallery_indices.numel())
+            or not torch.equal(
+                split_gallery_indices.index_select(0, reference_local_indices), reference_indices
+            )
+        ):
+            raise ValueError("查询参考图未映射到其正式集合的候选图库")
         top_scores, local_top_indices = context.topk(
             encoded["composed_features"].cpu(),
             gallery_features.index_select(0, split_gallery_indices),
             top_k,
+            exclude_indices=reference_local_indices,
         )
         # 仅在同一官方数据划分的图库内检索，再映射回连续全局 cache_row。
         top_indices = split_gallery_indices[local_top_indices]
-        reference_indices = torch.tensor(
-            [gallery_index[group["reference_item_ID"]] for group in groups], dtype=torch.long
-        )
         input_payload, mapping = build_model_input_shard(
             [group["query_id"] for group in groups],
             encoded["text_features"].cpu(),
@@ -537,6 +559,13 @@ def generate_training_cache(config: Mapping[str, Any]) -> Path:
     context.assert_frozen_eval()
     for classifier in classifiers.values():
         classifier.assert_frozen()
+    from .cache_audit import summarize_cache_supervision
+
+    summarize_cache_supervision(
+        cache_root,
+        queries_path,
+        output_path=cache_root / "supervision_coverage.json",
+    )
     return cache_root
 
 
