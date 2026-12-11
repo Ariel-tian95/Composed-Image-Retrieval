@@ -1,7 +1,6 @@
 """分别导出图片、prepared、缓存、训练目录并校验 SHA256；不包含冻结模型检查点。"""
 from __future__ import annotations
 import argparse
-import hashlib
 import json
 import shutil
 import stat
@@ -10,6 +9,77 @@ from pathlib import Path, PurePosixPath
 from .data_interface import sha256_file
 
 FORMAT = "reranker_resources_v1"
+
+
+def ensure_disk_space(path, required_bytes, *, operation="资源操作", reserve_bytes=64 * 1024**2):
+    probe = Path(path).resolve()
+    while not probe.exists():
+        probe = probe.parent
+    free = shutil.disk_usage(probe).free
+    needed = int(required_bytes) + int(reserve_bytes)
+    if free < needed:
+        raise OSError(f"{operation}磁盘空间不足：目标 {path}，预计需 {needed / 1024**3:.3f} GiB"
+                      f"（含安全余量），可用 {free / 1024**3:.3f} GiB；不会重建冻结模型缓存。")
+    return {"free_bytes": free, "required_bytes": needed}
+
+
+def cleanup_owned_temporary(path, expected):
+    """只清理本次调用创建、且解析后仍为预期位置的临时文件/目录。"""
+    path, expected = Path(path), Path(expected).resolve()
+    if path.resolve() != expected or path.is_symlink() or expected == expected.parent:
+        raise ValueError("拒绝清理非预期临时路径")
+    if path.is_dir():
+        shutil.rmtree(path)
+    elif path.exists():
+        path.unlink()
+
+
+def _assert_same_payload(left, right):
+    import torch
+    if isinstance(left, torch.Tensor):
+        torch.testing.assert_close(left, right, rtol=0, atol=0, equal_nan=True)
+    elif isinstance(left, dict):
+        if left.keys() != right.keys():
+            raise ValueError("压紧改变 payload 键")
+        for key in left:
+            _assert_same_payload(left[key], right[key])
+    elif isinstance(left, (tuple, list)):
+        if type(left) is not type(right) or len(left) != len(right):
+            raise ValueError("压紧改变序列")
+        for a, b in zip(left, right):
+            _assert_same_payload(a, b)
+    elif left != right:
+        raise ValueError("压紧改变非张量元数据")
+
+
+def compact_cache_file(path, *, destination=None, in_place=False):
+    """逐文件压紧并重新加载核对数值，临时空间只需紧凑分片大小；不调用模型。"""
+    import torch
+    from .data_interface import compact_tensor_payload, tensor_payload_bytes
+    source = Path(path).resolve()
+    target = source if in_place else Path(destination).resolve() if destination else None
+    if target is None or (not in_place and target.exists()):
+        raise ValueError("须显式 in_place=True 或指定不存在的 destination")
+    if not in_place and target == source:
+        raise ValueError("覆盖源文件必须显式 in_place=True")
+    original = torch.load(source, map_location="cpu", weights_only=False)
+    compact = compact_tensor_payload(original)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    ensure_disk_space(target.parent, tensor_payload_bytes(compact) + 1024**2, operation="紧凑分片迁移")
+    temporary = target.with_name(target.name + ".compacting")
+    if temporary.exists():
+        raise FileExistsError(temporary)
+    before_size, before_hash = source.stat().st_size, sha256_file(source)
+    try:
+        torch.save(compact, temporary)
+        _assert_same_payload(original, torch.load(temporary, map_location="cpu", weights_only=False))
+        temporary.replace(target)
+    except BaseException:
+        temporary.unlink(missing_ok=True)
+        raise
+    return {"source": str(source), "target": str(target), "before_bytes": before_size,
+            "after_bytes": target.stat().st_size, "before_sha256": before_hash,
+            "after_sha256": sha256_file(target), "tensor_values_verified_equal": True}
 
 
 def export_resources(source, archive, *, kind):
@@ -42,11 +112,18 @@ def export_resources(source, archive, *, kind):
     manifest = {"format": FORMAT, "kind": kind, "original_root": str(source), "files": files}
     archive.parent.mkdir(parents=True, exist_ok=True)
     temporary = archive.with_suffix(archive.suffix + ".tmp")
-    with zipfile.ZipFile(temporary, "w", compression=zipfile.ZIP_STORED, allowZip64=True) as bundle:
-        bundle.writestr("resource_manifest.json", json.dumps(manifest, ensure_ascii=False, indent=2))
-        for record in files:
-            bundle.write(source / record["path"], record["path"])
-    temporary.replace(archive)
+    if temporary.exists():
+        raise FileExistsError(f"存在旧临时归档，请先检查：{temporary}")
+    ensure_disk_space(archive.parent, sum(row["size"] for row in files) + 1024**2, operation="ZIP 导出")
+    try:
+        with zipfile.ZipFile(temporary, "w", compression=zipfile.ZIP_STORED, allowZip64=True) as bundle:
+            bundle.writestr("resource_manifest.json", json.dumps(manifest, ensure_ascii=False, indent=2))
+            for record in files:
+                bundle.write(source / record["path"], record["path"])
+        temporary.replace(archive)
+    except BaseException:
+        temporary.unlink(missing_ok=True)
+        raise
     archive.with_suffix(archive.suffix + ".sha256").write_text(sha256_file(archive), encoding="ascii")
     return manifest
 
@@ -75,7 +152,7 @@ def verify_resources(root):
     return manifest
 
 
-def import_resources(archive, destination, *, expected_sha256=None):
+def _import_resources(archive, destination, *, expected_sha256=None):
     archive, destination = Path(archive), Path(destination).resolve()
     if not archive.is_file():
         raise FileNotFoundError(archive)
@@ -121,6 +198,20 @@ def import_resources(archive, destination, *, expected_sha256=None):
     return manifest
 
 
+def import_resources(archive, destination, *, expected_sha256=None):
+    destination = Path(destination).resolve()
+    staging = destination.with_name(destination.name + ".importing")
+    if destination.exists() or staging.exists():
+        raise FileExistsError("目标或旧临时恢复目录已存在；不覆盖或清理历史数据")
+    with zipfile.ZipFile(archive) as bundle:
+        ensure_disk_space(destination.parent, sum(info.file_size for info in bundle.infolist()), operation="ZIP 恢复")
+    try:
+        return _import_resources(archive, destination, expected_sha256=expected_sha256)
+    except BaseException:
+        cleanup_owned_temporary(staging, staging)
+        raise
+
+
 def relocate_config(config, replacements):
     """仅返回新的配置；不改写已校验缓存 metadata、ID、split 或输入张量。"""
     if isinstance(config, dict):
@@ -152,6 +243,11 @@ def main():
     relocate.add_argument("--config", required=True)
     relocate.add_argument("--replacements", required=True, help='JSON，如 {"/kaggle/working/old":"/kaggle/input/restored"}')
     relocate.add_argument("--output", required=True)
+    compact = sub.add_parser("compact")
+    compact.add_argument("--cache", required=True)
+    compact.add_argument("--groups", nargs="+", default=["gallery"])
+    compact.add_argument("--in-place", action="store_true", help="显式原地逐分片压紧；通过数值验证才替换")
+    compact.add_argument("--output", required=True, help="独立目录，保存压紧文件或原地操作 receipt")
     args = parser.parse_args()
     if args.command == "export":
         result = export_resources(args.source, args.archive, kind=args.kind)
@@ -159,6 +255,26 @@ def main():
         result = import_resources(args.archive, args.destination, expected_sha256=args.sha256)
     elif args.command == "verify":
         result = verify_resources(args.root)
+    elif args.command == "compact":
+        output = Path(args.output).resolve()
+        if output.exists():
+            raise FileExistsError(output)
+        paths = []
+        for group in args.groups:
+            if group not in {"gallery", "model_inputs", "mapping", "supervision", "query_features"}:
+                raise ValueError("非法缓存分组")
+            paths.extend(sorted((Path(args.cache) / group).glob("part-*.pt")))
+        if not paths:
+            raise FileNotFoundError("未发现缓存分片；不创建空缓存")
+        output.mkdir(parents=True)
+        records = []
+        try:
+            for path in paths:
+                records.append(compact_cache_file(path, in_place=args.in_place,
+                               destination=output / path.parent.name / path.name))
+        finally:
+            (output / "compaction_receipt.json").write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8")
+        result = {"kind": "compact", "files": records}
     else:
         if Path(args.output).exists():
             raise FileExistsError(args.output)

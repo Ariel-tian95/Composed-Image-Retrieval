@@ -688,9 +688,41 @@ class ResumableCache:
         if self.is_complete(group, shard_index):
             return destination
         temporary = destination.with_suffix(".pt.tmp")
-        torch.save(dict(payload), temporary)
-        temporary.replace(destination)
+        from .resources import ensure_disk_space
+        compact = compact_tensor_payload(dict(payload))
+        ensure_disk_space(destination.parent, tensor_payload_bytes(compact) + 1024**2, operation="缓存分片保存")
+        if temporary.exists():
+            raise FileExistsError(f"存在旧临时分片，请先检查：{temporary}")
+        try:
+            torch.save(compact, temporary)
+            temporary.replace(destination)
+        except BaseException:
+            temporary.unlink(missing_ok=True)
+            raise
         return destination
+
+
+def compact_tensor_payload(value: Any) -> Any:
+    """切断切片/expand 的底层大 storage；contiguous() 对连续视图本身不足以压紧。"""
+    if isinstance(value, torch.Tensor):
+        return value.detach().cpu().clone(memory_format=torch.contiguous_format)
+    if isinstance(value, dict):
+        return {key: compact_tensor_payload(item) for key, item in value.items()}
+    if isinstance(value, tuple):
+        return tuple(compact_tensor_payload(item) for item in value)
+    if isinstance(value, list):
+        return [compact_tensor_payload(item) for item in value]
+    return value
+
+
+def tensor_payload_bytes(value: Any) -> int:
+    if isinstance(value, torch.Tensor):
+        return value.numel() * value.element_size()
+    if isinstance(value, Mapping):
+        return sum(tensor_payload_bytes(item) for item in value.values())
+    if isinstance(value, (tuple, list)):
+        return sum(tensor_payload_bytes(item) for item in value)
+    return 0
 
 
 def build_model_input_shard(

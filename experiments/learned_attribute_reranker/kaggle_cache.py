@@ -381,7 +381,7 @@ def generate_training_cache(config: Mapping[str, Any]) -> Path:
                 "original_feature_row": torch.tensor(
                     [int(row["original_feature_row"]) for row in bundle.row_manifest[start:stop]]
                 ),
-                "features": gallery_features[start:stop].cpu(),
+                "features": gallery_features[start:stop].detach().cpu().clone(),
                 "attribute_scores": scores,
                 "trained_class_mask": masks,
             }

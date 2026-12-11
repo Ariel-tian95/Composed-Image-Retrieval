@@ -106,3 +106,105 @@ python -m compileall -q experiments/learned_attribute_reranker
 Notebook 用 nbformat 验证并编译所有代码单元；本轮没有 Kaggle 挂载和 GPU 环境，**没有执行真实 Notebook 的完整端到端路径，也没有验收 Python 3.13/T4、网络数据流、完整分类器诊断或修正训练效果**。运行步骤就是上述两个 Notebook 的顺序。已查看一次 V0 test；后续正式报告必须披露这一事实，不能将重复调参后的 test 当未触碰的独立确认集。
 
 资源与缓存契约见 [DATA_INTERFACE.md](DATA_INTERFACE.md)。代码和测试完成后停止，不在本地启动正式训练或下载全量数据。
+
+## 本轮补充：基线细粒度属性瓶颈验证
+
+新增主逻辑只有 `baseline_failure_analysis.py`，Kaggle 入口只有 `kaggle_baseline_analysis.ipynb`，回归测试在既有 tests 目录。复用 `diagnosis.py` 的规则分数、gallery 加载、pairwise 评价及现有缓存 Dataset，没有新建仓库、worktree、外层目录或第二套模型。结果统一位于 `results/baseline_failure_analysis/<日期或运行ID>/`。历史目录仅只读核查，未删除、合并或迁移。
+
+### 本地真实统计与可得结论
+
+本地已有 shirt 官方 validation 2,038 条实际查询、6,346 个图库 ID，以及历史三组 baseline 逐查询精确排名。每条实际查询有两条 caption，不能拆成两个样本。历史结果中的 A/D/E/F/G 行只提取 A，重复 baseline 不叠加为新查询。
+
+| 历史样本 | n | 原始 R@10 | R@50 | R@100 | 范围 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| multi_shirt / uniform_shirt64 | 64 | 23.4375% | 46.8750% | 64.0625% | 按 seed=20261204 从 shirt 文本均匀抽样；历史暴露不能排除 |
+| sleeve_independent64 | 64 | 21.8750% | 46.8750% | 60.9375% | 历史可解析袖长筛选并排除已暴露参考图；不是全量代表 |
+| sleeve_regression32 | 32 | 31.2500% | 46.8750% | 56.2500% | 袖长筛选、已暴露的回归样本，只作探索 |
+
+三组分别保存，不能按 160 个独立、随机查询合并。`independent64` 中有共享参考图，统计以类别+参考图聚类重采样。实际结果、精确 MRR/中位排名、各属性/衣类/单多属性分组、原文与匹配证据见各目录 report.md、summary.json、query_metrics.csv、group_metrics.csv、manual_review.csv 和 figures。
+
+均匀 64 条样本中，当前保守规则识别的袖长明确修改有 8 条，其 R@10=0/8；未检测到袖长明确修改的 56 条为 15/56=26.7857%。R@50 为 1/8 对 29/56，R@100 为 5/8 对 36/56。这是小样本、规则识别后的探索性关联。只有 shirt 排名，尚未验证跨衣类结论；人工规则还未经过盲法审核。现有结果不能证明“所有细粒度属性修改普遍更难”，也不能用历史 E6 报告替代全量逐查询复算。
+
+规则版本 `fashioniq_attribute_scope_v1` 在读取排名前固定。复用真实 12 头词表与历史 constraints.py 的原生别名，但不沿用旧规则将每句属性描述直接默认 Modify 的行为：单纯具体状态描述记 mention；明确 change/make/remove/from-to 或相对 longer/shorter 等才进入检测修改组；具体状态、相对修改和笼统修改分别保留。比较/否定范围以各 caption 的 clause 处理。多属性同句仍有范围歧义，manual_review.csv 提供待填的人审入口；不为获得正向结果调整规则。“未检测到修改”不等于真实没有修改，“提及属性”不等于细粒度难度。
+
+统计输出包括查询/参考图数量、R@10/50/100、完整 MRR、中位排名及95%区间。主要属性对比家族固定为各属性修改 vs 未检测到修改的3个 Recall，使用 Bonferroni familywise 区间；其余分组为描述性探索。类别×两句总词数区间 [0,10)/[10,20)/[20,30)/[30,+∞) 用共同支持样本标准化差值，报告覆盖，不能解释为因果效应。
+
+**小样本边界保护**：经验 Bootstrap 对全命中/全未中组无法生成未观察事件，会给过窄区间。原始 bootstrap 分布仍保留，但主区间在参考图均独立时采用保守 Clopper-Pearson 联合界；边界且有共享参考图时给无信息范围，不宣称显著。单参考图 MRR/中位排名不提供虚假的精确区间。不能仅看 0/8 或退化 bootstrap 区间得出研究问题成立。
+
+### 项目结构与资源审计
+
+只读审计结果在 `results/baseline_failure_analysis/20261211_uniform_shirt64/resource_inventory.json`。当前三套代码目录是已有 Git worktree，不是本轮生成的重复仓库；`attribute-transition-ivs` 另一个已有工作目录在项目外，远端分支也已核查，未修改它。
+
+| 检查 | 实际发现与建议 |
+| --- | --- |
+| 重复源码 | worktree、archive/base_snapshot、local_assets/amgm_old_extracted 有相同源码；不同研究版本是有意保留。按 commit/来源引用，不直接合并或删除 |
+| 重复资源 | memberb-assets 的 step5b/deliverable 与 Kaggle upload 包中有相同小型头权重；属于交付打包复制，不据此断言重复下载。今后用资源清单/Dataset 版本引用 |
+| 同名不同脚本 | audit 记录同名脚本不同 SHA 的候选；例如原模型 model.py 与新增重排序 model.py 本就不同用途，不可凭文件名合并 |
+| 大型 Git 文件 | 开始审计时当前 HEAD 没有 >=10 MiB 的 blob；本地 epoch_30.pt 约2.36 GiB，仍是未跟踪资源，本轮不提交。模块 .gitignore 补充 pt/pth/ckpt/npy/npz/zip 排除 |
+| 来源不明结果 | 静态检查记录相邻 provenance/config/input_signature/cache_audit 是否存在；不能据此声称复验了所有历史指标。E6 只有报告，没有找到原始全量输出 |
+| 硬编码路径 | 发现历史/测试脚本中的 Windows 路径候选；保留历史内容。本轮核心函数只接受配置/参数，运行时路径集中在 Notebook |
+| Notebook 入口 | 若干历史 sleeve Notebook 未见显式 EXPECTED_COMMIT 检查，列为静态风险，未连接 Kaggle 不能直接断言已失效。新入口核验 commit、拒绝旧 checkout/已加载旧模块 |
+
+已核查远端研究分支：context-i2w-reproduction、attribute-guidance-module、attribute-transition-ivs、pilot-study、sleeve-pilot-20261203、learned-attribute-reranker；并比对实时远端 tip 与本地 tracking 快照。可获取资源路径及版本记录在 audit，未克隆新的完整仓库。
+
+| 资源 | 状态及下一步 |
+| --- | --- |
+| shirt 官方验证文本与部分真实排名 | 本地可直接使用；部分 rank_changes.csv 也在 GitHub attribute-guidance-module 分支 |
+| dress/toptee 官方标注 | [官方仓库 captions](https://github.com/XiaoxiaoGuo/fashion-iq/tree/master/captions) 可获取；本轮未下载图片或全量数据 |
+| E6 全量 baseline/E6 逐查询输出 | 未在所查本地/远端分支找到。需田果提供 query_id/category/reference_id/target_id、两句 caption、baseline/E6 精确 rank、Top-100 IDs/scores、配置及 commit；报告汇总不能代替 |
+| 历史 gallery/query features | 仅见历史 Kaggle 缓存引用；本地 raw queries NPZ 是排名排列，不是特征，不能冒充图库/查询特征 |
+| Context-I2W checkpoint、A/B 权重与词表 | 当前本地已有 checkpoint 及历史 memberb12 包；本轮未启动模型或正式训练 |
+| V0 cache、training、prepared、参考图、queries、config | 用户报告在 `02-cache-generation` 当前 Kaggle 会话。Codex 本地不能直接读；是否持久化为 Dataset 必须现场检查 |
+| FashionIQ 候选可信属性 GT | 未提供；不能用 A/B 预测当 GT 做真实目标 Oracle-GT Recall 结论 |
+| 本轮全量 baseline 排名导出 | 未执行；仅提供显式导出入口，优先向组员获取已有结果 |
+
+### Kaggle 入口与用户操作
+
+实际相对路径：`experiments/learned_attribute_reranker/kaggle_baseline_analysis.ipynb`。从 GitHub 下载此 Notebook 导入 Kaggle，或在当前 **02-cache-generation** 会话运行其中代码。新 Notebook/新会话与旧 working 独立，不能自动继承旧文件或变量。
+
+1. Cell 1 核验 Git commit 和最小统计依赖；复用已有代码 checkout，默认 CPU。不安装旧 requirements，不替换 torch/CUDA。
+2. Cell 2 集中设置 RESOURCE_ROOT、FashionIQ 标注与精确排名路径、运行开关和输出。旧会话默认 `/kaggle/working/learned_attribute_reranker`；新会话必须指向已持久化缓存 Dataset。用户已有 cir-training-resources、cir-model-weights、epoch-30、imaterialist-features，不表示 V0 cache 已成功备份。
+3. Cell 3 检查资源。完整 baseline 属性满足只需 cache 的 model_inputs/mapping/supervision/metadata/row_mapping、queries；A/B 规则另需 gallery A/B 属性分数。参考/六种转换组需 prepared 条件标签；缺该文件仍可做整体/目标组，参考状态标 unknown。
+4. Cell 4 调用统一 Python 入口，独立执行可用的 FashionIQ 与 iMaterialist 分析。缺一种资源会明确记录，不阻塞另一种。Cell 5/6 分别展示基线满足能力与 Oracle。Cell 7 显示实际图表和报告。
+5. Cell 8 导出 `/kaggle/working/baseline_analysis_<run_id>.zip` 和 `.zip.sha256`。只包含轻量统计，避免再压入16GiB缓存。右侧 Output/Files 下载两者，或 Save Version 后在 Output 下载；下载后本地核对 SHA256。
+
+**需要返回本地的文件**：ZIP 与 SHA256；其中应含 config.json、provenance.json、summary.json、query_metrics.csv、group_metrics.csv、report.md、实际生成的 figures，以及 manual_review.csv（如有）。请另返回人工填写后的 manual_review.csv。缺数据的部分不会创建虚构指标或空图。无需返回2.36GiB原模型权重。
+
+完整 FashionIQ 排名缺失时，可在 CONFIG.fashioniq.feature_resources 按类别提供 gallery_features.npy/gallery_ids.json/query_features.npy/query_ids.json，显式开启 `RUN_FULL_INFERENCE` 做全库打分导出。没有 query_features 时，还需官方模型配置和参考原图，可用同一入口生成组合特征；始终复用 gallery 特征。参考图在排名前排除，真实 target ID 仅在排序后定位名次；稳定 tie 顺序按图库原顺序。默认不执行完整推理。导出命令：
+
+```shell
+python -m experiments.learned_attribute_reranker.baseline_failure_analysis --config /path/analysis.json --export-feature-ranks /path/baseline_query_ranks.csv
+# 若确实缺 query features，额外显式 --allow-inference，且提供 context_i2w/reference images。
+python -m experiments.learned_attribute_reranker.baseline_failure_analysis --config /path/analysis.json --output /path/results/new_run --export-zip /path/baseline_analysis.zip
+```
+
+### iMaterialist 满足率与 Oracle 的定义
+
+只读 validation 原始排序。Attribute Satisfaction@1/5/10/20/50/100 同时报 micro（已知满足总数/已知候选总数）、macro（有已知标签的查询等权）、已知覆盖、满足/违反/未知数，以及 First Satisfied Rank、未找到已知满足候选比例。按目标袖长、可信参考袖长和实际出现的六种转换方向分组，缺失参考状态明确 unknown。
+
+随机参照针对**同一实际候选池**，逐查询计算精确已知覆盖、任一满足候选命中概率与 first-rank 期望；随机排列 Monte Carlo 估计整个池的 micro/macro 满足率，报告数值标准误，不假设满足率50%。随机 pairwise 期望在存在有效正负对时才为0.5。
+
+Oracle-GT 诊断按“已知满足 > 未知 > 已知违反”分区，同区保留 baseline 顺序，候选集合不变。它直接使用评价标签，满足率提升有循环性，不是独立研究证据。Oracle-Text-A/B 复用 diagnosis.rule_scores，只使用已知文本目标和冻结分类器属性分数；alpha 扫描及选择仅用 validation。真实 FashionIQ Top-100 覆盖（R@100）给固定池目标召回上限，iMaterialist 模拟满足率不能替代真实 Recall。
+
+### 缓存存储修复与空间预检
+
+用户报告的 Kaggle 实测为149个 gallery 分片，单片逻辑0.75 MiB、底层storage 111.1875 MiB、冗余148.25倍，gallery 共16.254 GiB；这是用户现场记录，本轮没有本地复测该大缓存。已证实 `gallery_features[start:stop].cpu()` 在 CPU 上可能仍是大张量视图；连续视图调用 contiguous() 也不一定切断底层 storage。新写入使用独立 clone，并在 ResumableCache.save 递归压紧所有张量，包括 model_inputs 中的切片及 expand mask。保持 dtype/shape/数值、ID、split 不变，不修改模型结构。
+
+旧缓存可逐分片压紧，无需重跑冻结模型。以下命令只在用户明确运行后原地替换，每个分片先写紧凑临时文件、重新加载并逐值校验，再替换；receipt 保存原/新文件大小、哈希及数值一致记录。用户正在手动修复时不要同时运行或并发统计。
+
+```shell
+python -m experiments.learned_attribute_reranker.resources compact --cache /kaggle/working/learned_attribute_reranker/cache_sleeve_modify_v1 --groups gallery --in-place --output /kaggle/working/gallery_compaction_receipt_new_run
+# 不加 --in-place 时，仅将指定分组写入全新 output 目录；它不是完整可训练缓存。
+```
+
+物理压紧改变 .pt 的字节哈希，但不改变张量数值或 cache metadata；已通过数值验证的紧凑旧缓存继续被 Dataset/分析入口接受。若原目录有导入归档的旧 resource_manifest，它仍对应旧字节，verify 会报不匹配；保留它和 receipt 作为来源记录，重新 export 为紧凑资源生成新 manifest，不能把旧物理哈希当作仍然匹配。
+
+缓存保存、压紧、监督迁移、ZIP 导出/恢复均做剩余磁盘空间预检（含64MiB安全余量）。只清理**本次创建**的失败临时文件/目录，不清理用户原有 .tmp/.migrating/.importing；原文件只有校验成功才替换。源缓存16GiB时普通监督迁移/ZIP仍可能需要同等额外空间，应先完成逐分片压紧，避免重复保存大 storage。未在当前 Kaggle 磁盘现场验收，不声称已修复用户正在运行的会话。
+
+### 本轮验证边界
+
+新增回归覆盖：两句caption范围、mention/modify区分、重复方法行与ID冲突、参考图聚类、Recall/MRR/中位数、极端小样本区间、类别/长度调整、未知标签/随机池期望、Oracle-GT候选不变、真目标不参与特征排序、紧凑序列化大小及数值一致、旧缓存兼容、空间不足和异常清理、缺一种资源时另一种正常执行、默认仅 validation、Notebook 8个单元格格式与安全开关。
+
+真实 Kaggle V0 属性满足曲线、六类转换、A/B 与 Oracle-GT 对照仍须用户运行；Python 3.13/T4、网页运行和完整模型排名导出未验收。没有操作 Kaggle 网页、租服务器或启动正式训练；开发与现有本地 CPU 分析完成后停止。
+
+本轮最终本地验收：全套73项 unittest通过，compileall、Notebook nbformat/全部代码单元编译和实验目录 git diff --check 通过。真实部分排名的轻量 CPU 分析与图表已执行；真实 Kaggle Notebook、GPU推理和V0现场存储压紧未执行。

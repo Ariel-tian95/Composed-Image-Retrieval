@@ -182,7 +182,7 @@ python -m experiments.learned_attribute_reranker.audit_training_resources \
 
 索引从真实 attribute_ids 查找，不硬编码列号；目标类未训练时不产生该头监督，其他未训练类仍屏蔽。非核心袖长、其他头、Add/Remove、多目标或复杂查询、没有显式 target 的开放文本不套用三类互斥规则。文本 value head 继续使用独立 sigmoid + masked BCE，以维持其他多标签头语义。三类单目标的“未选择=0”仅属于文本解析器，与图像属性的“未知”不同。
 
-`migrate_supervision` 要求源缓存、原查询标注和全新目标目录。它核验 query_id/参考图/split，以及可用的 query 文件哈希；只修改 supervision 下的 value_targets/value_mask，保留 candidate_satisfied、候选对 mask 和属性满足标签。全部 model_inputs、mapping、gallery 等文件与源逐字节 SHA256 一致；旧缓存不改写；导入归档的旧 resource_manifest envelope 不作为新版完整性清单复制。迁移先写 .migrating，成功才重命名，失败不留下貌似有效的目标缓存。metadata.migration 保存源根、旧 metadata 哈希、全部源文件哈希、queries 哈希及新增 mask 数。迁移不运行 Context-I2W/分类器，也不重新选择 Top-K。旧缓存缺失时必须恢复，或先显式构建新缓存；不默认为空。
+`migrate_supervision` 要求源缓存、原查询标注和全新目标目录。它核验 query_id/参考图/split，以及可用的 query 文件哈希；只修改 supervision 下的 value_targets/value_mask，保留 candidate_satisfied、候选对 mask 和属性满足标签。全部 model_inputs、mapping、gallery 等文件与源逐字节 SHA256 一致；旧缓存不改写；导入归档的旧 resource_manifest envelope 不作为新版完整性清单复制。迁移先做磁盘预检并写 .migrating，成功才重命名，失败清理本次创建的临时目录，不留下貌似有效的目标缓存；预先存在的临时目录拒绝复用且不清理。metadata.migration 保存源根、旧 metadata 哈希、全部源文件哈希、queries 哈希及新增 mask 数。迁移不运行 Context-I2W/分类器，也不重新选择 Top-K。旧缓存缺失时必须恢复，或先显式构建新缓存；不默认为空。
 
 新构建缓存还保存 source_queries.csv、experiment_config.json、code_commit.txt 和可用的 query statistics/参考清单。旧缓存 metadata 未带 cache_format_version 时按 v1 读取，保留 V0。v1 与 v2 用独立目录；已有缓存的代码哈希不同会被 ResumableCache 拒绝，需直接加载旧缓存或显式迁移，不强制伪装为相同版本。
 
@@ -202,8 +202,39 @@ A/B 分类诊断使用独立条件标签文件，经原 split、item_ID、featur
 
 `resources export/import/verify/relocate` 支持 images/prepared/cache/training 四类独立归档。export 写 resource_manifest.json（每文件相对路径、大小、SHA256、格式版本、原根目录）和 ZIP sidecar SHA256。cache 必须含非空 gallery 及完整三集合缓存契约；training 必须含 best.pt、last.pt、training.jsonl、evaluation.json，同时保存 training_config/provenance。prepared 包含转换后的接口、标签、条件文件和来源 metadata；若 features_path 指向独立挂载，恢复时仍需挂载原特征文件或另外带上它，不隐式下载。
 
-所有归档需来自可信实验输出（PyTorch 缓存/检查点通过 torch.load 读取）。导入到全新目录，先在 .importing 目录核验 manifest、文件大小/哈希、缓存版本和 split 隔离，完成才重命名为目标。失败保留 .importing 供检查，不返回一个貌似有效的空缓存；已有目标不覆盖。路径穿越/重复归档项/符号链接被拒绝。仅资源目录打包，不将原始 2.36 GiB Context-I2W 权重重复包含进来；大型冻结权重混入会报错。
+所有归档需来自可信实验输出（PyTorch 缓存/检查点通过 torch.load 读取）。导入到全新目录，先在 .importing 目录核验 manifest、文件大小/哈希、缓存版本和 split 隔离，完成才重命名为目标。异常时清理本次新建的 .importing，不返回貌似有效的空缓存；预先存在的临时目录和目标均不覆盖、不清理。路径穿越/重复归档项/符号链接被拒绝。仅资源目录打包，不将原始 2.36 GiB Context-I2W 权重重复包含进来；大型冻结权重混入会报错。
 
 `relocate_config(config, {旧根:新根})` 只在路径边界替换字符串，生成独立配置，不修改 item_ID/feature_row/idx/split，也不改写已校验缓存文件或 provenance 历史路径。导入后用 metadata 的类别顺序、mask、版本与当前模型核对，缺文件立即失败。迁移来源和外部冻结模型哈希仍保留原记录。
 
 Kaggle working 目录不等于持久化存储。需 Save Version 保留 Notebook 输出，或将图片/缓存/训练 ZIP 和 SHA256 上传为新的 Kaggle Dataset；queries/statistics、config、code_commit 也一并保存。详细挂载和开关在 README 及两个 Notebook。
+
+
+## 11. 基线失效分析数据契约与跨环境边界
+
+统一入口 baseline_failure_analysis.py；配置字段 vocabulary、seed、bootstrap_repeats、fashioniq、imaterialist、project_audit 均由调用方提供，不在核心函数写 Windows/Kaggle 固定路径。新 Notebook 是 kaggle_baseline_analysis.ipynb，8 个代码单元格以 # Cell N：中文用途 开头。默认 CPU，split 只允许 validation，无训练调用，完整推理默认关闭。
+
+FashionIQ.annotations 为 category→官方 cap.<category>.val.json；每条必须恰好两句 caption，query_id=<category>-val-<原始零起始序号补齐5位>。保留 candidate 为 reference_id、target 为 target_id，caption1/2 和总词数。真实 query 只计一次。vocabulary 支持 memberb 12头 attributes 列表或历史分头 classes；词表/来源哈希随 provenance 保存。
+
+rank_files CSV 接受 query_id、reference_id、target_id（可选但提供时核验）、target_rank，或旧 rank_changes.csv 的 method、baseline_rank。旧文件仅取 method=A（可配置），重复 query 的原始排名必须相同；冲突、错误参考ID、非整数/非1起始排名直接报错。rank_is_exact=false 的截断候选排名不能用于完整 MRR/中位数。不同样本选择机制分别保存 run，不合并成全量。缺 rank 时仅做真实标注规则计数，不伪造 Recall。只拿到部分衣类标注时明确类别覆盖，不能将局部样本宣称为全量 FashionIQ。
+
+feature_resources 每类别须给 gallery_features（N×D npy）与 gallery_ids（N个唯一ID JSON），query_features（Q×D npy）与 query_ids（顺序须与官方对应）。检查维度、有限值、非零向量；归一化余弦打分后稳定全库排序，reference 排除，target ID 仅在最终排名定位。缺 query_features 只能在显式允许推理且提供官方模型和参考原图时组合编码；不重新编码图库。此入口未在完整真实 Kaggle 环境运行。
+
+imaterialist.cache 指向当前会话或持久化 Dataset 的真实 V0 缓存；只创建 validation Dataset。query_id/参考ID/split/目标和可用的原 query SHA 必须匹配。未知 candidate_supervision_mask 不进入负例；K 按实际有效候选数截断，空池报错。contrast 可选，提供时沿用原 scope/item_ID/feature_row/split 检查，从可信参考条件标签确定三类状态转换；缺失时参考组 unknown，不推断不存在。Oracle-Text 还需 gallery A/B、真实词表和 trained mask；gallery 缺失时保留 baseline 与 Oracle-GT，明确跳过分类器对照。
+
+At-K 同时输出已知条件满足率（满足/已知）、已知覆盖率（已知/有效TopK）、任一已知满足候选的 query 比例。micro 合并候选计数，macro 对 topK 至少一个已知候选的 query 等权；无已知标签的满足率为 null。First Satisfied Rank 是原排序中首个已知满足位置，没有找到为 null，并另报未找到比例。不同 K 的 macro 可用 query 数不同，必须结合覆盖阅读。
+
+同池随机排序的精确公式：P(TopK 至少一个已知满足)=1-C(N-S,K)/C(N,K)，已知覆盖期望=(S+V)/N，存在已知满足时 first-rank 期望=(N+1)/(S+1)。条件已知精度按 query 为 S/(S+V)。全体 query 的 micro/macro 随机比值用独立随机排列 Monte Carlo 估计，报告数值标准误；不把“比值期望”和“期望之比”混淆，不一律用50%。
+
+Oracle-GT 明确使用可信评价标签，满足>未知>违反，同区保持原序；仅作诊断，候选集合保持不变，提升有循环性。Oracle-Text-A/B 只接受 query target 和 classifier scores，不接受候选真标签构造推理分数。所有 alpha 选择使用 validation；真实目标 recall 上限为 baseline R@100，不能用 iMaterialist 模拟标签或预测属性当作 FashionIQ 真目标属性。
+
+Bootstrap 单位为 category+reference_id，同参考查询一起重采样；输出 query/cluster 数。主要属性对比有预先固定的多重比较家族，同时输出点态和 Bonferroni区间。极端全中/全未中经验 bootstrap 会退化：独立参考图采用保守二项 Clopper-Pearson联合界，共享参考图的边界情况输出无信息范围，原始bootstrap值仍保留；不据退化区间宣称显著。类别×总词数固定分箱的调整仅共同支持样本，报告样本覆盖和不足。
+
+输出目录为 results/baseline_failure_analysis/<日期或run_id>/，config/provenance/summary/query_metrics/group_metrics/report/实际figures。manual_review 保留原文、匹配词、规则和待填人审列。轻量 ZIP 含 analysis_manifest.json（每文件大小/SHA）及 ZIP sidecar SHA，禁止混入模型/缓存大文件。Kaggle working 不可从本地直接读取；新会话不继承旧会话资源。可直接用02-cache-generation当前文件，或显式挂载已保存的 Dataset；缺失一种数据不阻塞另一实验。
+
+## 12. 紧凑序列化及空间预检
+
+ResumableCache.save 对所有 tensor 递归 detach→CPU→contiguous clone，切断切片或 expand 的大底层 storage。kaggle_cache.gallery.features 也显式 clone；只调用 .cpu() 或 .contiguous() 对连续视图不保证物理紧凑。保存前按紧凑逻辑字节加安全余量预检磁盘，失败清理本次 .pt.tmp。原 .pt 的字段、dtype、shape、值及索引不变。
+
+resources.compact 可选择 gallery/model_inputs/mapping/supervision/query_features，逐文件 torch.load→clone→临时保存→重新加载逐值验证后替换或写独立目标；in_place 必须显式开启。receipt 保存前后文件大小/哈希、数值校验结果。旧 metadata 不因紧凑存储变化而伪造新推理来源；物理hash变动与语义一致是两回事。旧归档 envelope 物理hash会失效，应保留来源并重新 export 生成当前manifest。
+
+缓存迁移/ZIP存储/恢复先核查预计额外磁盘空间并保留64MiB安全余量。异常只清理当前调用新建的临时文件/目录，路径解析后须仍是预期位置；预先存在的临时文件和历史资源不清理。原文件校验成功前不替换。建议先完成紧凑旧分片，再做整套迁移/归档；不为节省存储重新运行冻结模型。已人工逐值核对的紧凑 V0 缓存可直接由当前 Dataset 与分析入口读取。

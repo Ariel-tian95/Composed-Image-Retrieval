@@ -13,7 +13,7 @@ from .data_interface import (TEXT_SUPERVISION_VERSION, apply_core_text_supervisi
 from .training import CachedQueryDataset, schema_from_cache
 
 
-def migrate_text_supervision(source: str | Path, destination: str | Path, queries: str | Path) -> Path:
+def _migrate_text_supervision(source: str | Path, destination: str | Path, queries: str | Path) -> Path:
     source, destination, queries = Path(source).resolve(), Path(destination).resolve(), Path(queries)
     if destination.exists() or source in destination.parents or destination in source.parents:
         raise FileExistsError("迁移需要源缓存以外的全新独立目录，保留旧版缓存")
@@ -67,6 +67,22 @@ def migrate_text_supervision(source: str | Path, destination: str | Path, querie
     shutil.copy2(queries, destination / "source_queries.csv")
     destination.replace(final_destination)
     return final_destination
+
+
+def migrate_text_supervision(source: str | Path, destination: str | Path, queries: str | Path) -> Path:
+    from .resources import ensure_disk_space, cleanup_owned_temporary
+    source, destination = Path(source).resolve(), Path(destination).resolve()
+    staging = destination.with_name(destination.name + ".migrating")
+    if destination.exists() or staging.exists():
+        raise FileExistsError("目标或旧临时迁移目录已存在；不覆盖或清理历史数据")
+    if not source.is_dir():
+        raise FileNotFoundError(source)
+    ensure_disk_space(destination.parent, sum(p.stat().st_size for p in source.rglob("*") if p.is_file()), operation="监督缓存迁移")
+    try:
+        return _migrate_text_supervision(source, destination, queries)
+    except BaseException:
+        cleanup_owned_temporary(staging, staging)
+        raise
 
 
 def main():
