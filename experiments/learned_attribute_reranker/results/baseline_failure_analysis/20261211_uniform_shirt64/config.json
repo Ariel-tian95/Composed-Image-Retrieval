@@ -1,0 +1,128 @@
+{
+  "split": "validation",
+  "device": "cpu",
+  "seed": 20261211,
+  "bootstrap_repeats": 2000,
+  "make_figures": true,
+  "vocabulary": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\memberb12\\vocabulary\\image_attribute_vocabulary.json",
+  "fashioniq": {
+    "annotations": {
+      "shirt": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\data\\fashion-iq\\json\\cap.shirt.val.json",
+      "dress": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\local_assets\\fashion-iq\\json\\cap.dress.val.json",
+      "toptee": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\local_assets\\fashion-iq\\json\\cap.toptee.val.json"
+    },
+    "rank_files": [
+      "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\original\\multi_shirt\\evaluation_private\\rank_changes.csv"
+    ],
+    "method": "A",
+    "sampling_note": "multi_shirt：原 protocol.py 以 seed=20261204 对全部 shirt 文本均匀抽取64条，包含解析失败，不读取 target/rank 选样。历史暴露不能排除；本次只探索，不能代表全部类别。",
+    "annotation_counts_by_category": {
+      "shirt": 2038,
+      "dress": 2017,
+      "toptee": 1961
+    }
+  },
+  "imaterialist": {
+    "cache": "/kaggle/working/learned_attribute_reranker/cache_sleeve_modify_v1",
+    "queries": "/kaggle/working/learned_attribute_reranker/queries_sleeve_modify_v1.csv",
+    "run_oracles": true
+  },
+  "project_audit": {
+    "repo_root": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w",
+    "roots": [
+      "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w",
+      "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance",
+      "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve",
+      "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets",
+      "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs"
+    ],
+    "branches": [
+      "research/context-i2w-reproduction",
+      "research/attribute-guidance-module",
+      "research/attribute-transition-ivs",
+      "research/pilot-study",
+      "research/sleeve-pilot-20261203",
+      "research/learned-attribute-reranker"
+    ],
+    "resource_catalog": [
+      {
+        "resource": "FashionIQ shirt 官方验证文本及 gallery ID",
+        "status": "本地可直接使用",
+        "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\data\\fashion-iq\\json\\cap.shirt.val.json",
+        "counts": "2038 queries, 6346 gallery IDs",
+        "scope": "两条 caption 合为一个查询"
+      },
+      {
+        "resource": "FashionIQ dress/toptee 官方验证文本",
+        "status": "本地可直接使用（额外已存在的 attribute-transition-ivs worktree）；官方 GitHub 亦可获取",
+        "source": "https://github.com/XiaoxiaoGuo/fashion-iq/tree/master/captions",
+        "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\local_assets\\fashion-iq\\json",
+        "counts": {
+          "dress": 2017,
+          "toptee": 1961
+        }
+      },
+      {
+        "resource": "partial baseline exact query ranks",
+        "status": "本地可直接使用 / GitHub 可获取",
+        "source_branch": "research/attribute-guidance-module",
+        "cohorts": [
+          "multi_shirt uniform64",
+          "sleeve independent64",
+          "sleeve regression32"
+        ],
+        "warning": "共享或重复 query 不当作独立新增样本"
+      },
+      {
+        "resource": "E6 报告",
+        "status": "本地可直接使用 / GitHub 可获取",
+        "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\references\\team_E6_report.md",
+        "warning": "只有报告，未找到 E6 全量逐查询排名/原始输出"
+      },
+      {
+        "resource": "E6 全量原始排名、baseline全量逐查询rank、参数及源码",
+        "status": "需要组员提供或用户在 Kaggle 导出",
+        "request": "query_id/category/reference_id/target_id/two captions/baseline target_rank; E6 target_rank; Top100 IDs/scores; gallery IDs; commit/config"
+      },
+      {
+        "resource": "历史6346x768 gallery / query features",
+        "status": "仅见 Kaggle 历史缓存来源记录；本地未找到可读取全量特征",
+        "evidence": "independent64 cache_audit.json identifies /kaggle/working/amgm-cache images*.pt; local raw queries NPZ are rank permutations, not features"
+      },
+      {
+        "resource": "Context-I2W epoch_30 checkpoint",
+        "status": "本地可直接使用，未启动模型推理",
+        "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\checkpoints\\epoch_30.pt",
+        "bytes": 2532409369
+      },
+      {
+        "resource": "memberb A/B weights and vocabulary",
+        "status": "本地可直接使用",
+        "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\memberb12",
+        "warning": "iMaterialist gallery score cache is separate"
+      },
+      {
+        "resource": "V0 cache/training/images/prepared/queries/config",
+        "status": "用户报告仅 Kaggle 当前02-cache-generation会话；本地不可直接读取，持久化需现场检查",
+        "runtime_root": "/kaggle/working/learned_attribute_reranker",
+        "known_datasets": [
+          "cir-training-resources",
+          "cir-model-weights",
+          "epoch-30",
+          "imaterialist-features"
+        ],
+        "warning": "这些已存在 Dataset 不证明 V0 cache 已备份"
+      },
+      {
+        "resource": "FashionIQ 候选可信属性真标签",
+        "status": "尚未向本轮提供；需要组员提供",
+        "warning": "不使用分类器预测冒充 GT，不进行真实目标 Oracle-GT Recall 推断"
+      },
+      {
+        "resource": "本轮全量排名推理输出",
+        "status": "本轮尚未生成",
+        "reason": "默认关闭全量推理；提供已有特征/官方模型导出入口"
+      }
+    ]
+  }
+}

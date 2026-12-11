@@ -1,0 +1,45 @@
+{
+  "code_commit": "6a390cea5aa90710be9517c3aa5d0c7b113993a4",
+  "analysis_source_sha256": "851f39d078b8896c13465795cbfd87a7b7b8013b4cdb92df9c619932de0d2d96",
+  "rule_version": "fashioniq_attribute_scope_v1",
+  "inputs": [
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\data\\fashion-iq\\json\\cap.shirt.val.json",
+      "size": 398072,
+      "sha256": "7b7ca3797b85dddfd83e74cdb4454cb63e3e7c09acef2590155efbacea6d7feb",
+      "hash_status": "computed"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\original\\regression32\\evaluation_private\\rank_changes.csv",
+      "size": 6345,
+      "sha256": "f7702c7156523c42196df417c7695e05e747b1aeccd0bc2a3487f2065874ea7e",
+      "hash_status": "computed"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\memberb12\\vocabulary\\image_attribute_vocabulary.json",
+      "size": 254876,
+      "sha256": "e114c9b3461cb37760a8c3fe74a9ed25141b483b1b9266b17d3757d8cbbc6e3d",
+      "hash_status": "computed"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\local_assets\\fashion-iq\\json\\cap.dress.val.json",
+      "size": 397427,
+      "sha256": "5e5117d45695df9c3ca91fac3e0bc49e6422ae9c8b3793f0ac9b3ab83adb7de9",
+      "hash_status": "computed"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\local_assets\\fashion-iq\\json\\cap.toptee.val.json",
+      "size": 391897,
+      "sha256": "b4e09f428e6c255cc4b4ec46e77908305ab83075d82840c960be81af15cdc5eb",
+      "hash_status": "computed"
+    }
+  ],
+  "runtime": "CPU statistics; model inference only via separate explicit export command",
+  "independent_reconciliation": {
+    "official_reference_and_target_ids_match_A_cases": true,
+    "recall_10_50_100_full_mrr_and_median_recomputed_from_A_csv": true,
+    "case_file": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\original\\regression32\\evaluation_private\\cases.json",
+    "case_file_sha256": "5ebc5d4a137523e5ba8b3459bdc857843f69807d5573d470b3d690f0753d5be7",
+    "method": "Python standard-library csv/json/statistics; checked separately from analysis aggregate helpers"
+  }
+}

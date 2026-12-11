@@ -1,0 +1,3010 @@
+{
+  "repo_root": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w",
+  "branch": "research/learned-attribute-reranker",
+  "commit": "6a390cea5aa90710be9517c3aa5d0c7b113993a4",
+  "worktrees": "worktree D:/Projects/CourseProjects/Context-I2W/context-i2w\nHEAD 6a390cea5aa90710be9517c3aa5d0c7b113993a4\nbranch refs/heads/research/learned-attribute-reranker\n\nworktree D:/Projects/CourseProjects/Context-I2W/context-i2w-guidance\nHEAD 6878d146120bb052aac0be5a1e6a9e2067779e19\nbranch refs/heads/research/attribute-guidance-module\n\nworktree D:/Projects/CourseProjects/Context-I2W/context-i2w-sleeve\nHEAD b7d2bb12d45b02be9397509c6bce1548c31c40ff\nbranch refs/heads/research/sleeve-pilot-20261203\n\nworktree D:/Projects/CourseProjects/商务大数据实验/attribute-transition-ivs\nHEAD 5b9393e8f84fc1651f3c824ae4cc5ac60bd4bad4\nbranch refs/heads/research/attribute-transition-ivs\n\n",
+  "file_count_scanned": 1687,
+  "roots": [
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets",
+    "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs"
+  ],
+  "duplicate_small_code_or_resources": [
+    {
+      "bytes_each": 4392,
+      "sha256": "3ac0ae29d1cd7165603ec7d65cbe2e9ebb0a21e1d84d9c6d6fab403efed8201b",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\data\\coco\\prepare_data.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\data\\coco\\prepare_data.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\data\\coco\\prepare_data.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\data\\coco\\prepare_data.py"
+      ]
+    },
+    {
+      "bytes_each": 1525,
+      "sha256": "39cb016da9a80556e5bb1d5ff44977ebfc4ea17ec810d2dd95e20ab442d77f17",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\data\\imgnet\\split_real.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\data\\imgnet\\split_real.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\data\\imgnet\\split_real.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\data\\imgnet\\split_real.py"
+      ]
+    },
+    {
+      "bytes_each": 11105,
+      "sha256": "b01d7d36dfd70d504fb373aa5a8f06a619c70852c97bfaa39389283c7b20a179",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\model\\clip.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\model\\clip.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\model\\clip.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\model\\clip.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\model\\clip.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\context_i2w\\model\\clip.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\model\\clip.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\model\\clip.py"
+      ]
+    },
+    {
+      "bytes_each": 26472,
+      "sha256": "dd9e4a10fd4fd9b025d5bb8d9d695e4ab00f9e03414b9bd046f7a23bb620ec4d",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\src\\data.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\src\\data.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\src\\data.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\src\\data.py"
+      ]
+    },
+    {
+      "bytes_each": 11889,
+      "sha256": "f6925b98fbca32075a2435aacc853fd4ad8d25bb2e6c37565cfd57f7f25315b4",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\src\\demo.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\src\\demo.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\src\\demo.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\src\\demo.py"
+      ]
+    },
+    {
+      "bytes_each": 15378,
+      "sha256": "fb64221ae13cafcc89f50b6fb578849fdf2743a95845e332e6270a6f55143eec",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\src\\eval_retrieval.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\src\\eval_retrieval.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\src\\eval_retrieval.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\src\\eval_retrieval.py"
+      ]
+    },
+    {
+      "bytes_each": 35356,
+      "sha256": "ce03f19551bdc1072317c248ebce095d931568816f6ddac56ee4e242cac34a8a",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\src\\eval_utils.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\src\\eval_utils.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\src\\eval_utils.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\src\\eval_utils.py"
+      ]
+    },
+    {
+      "bytes_each": 3181,
+      "sha256": "e8159ec88e6817006ea40c77f9c7e42668c9283244248e0d00a8cd0fda21fa6b",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\src\\logger.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\src\\logger.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\src\\logger.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\src\\logger.py"
+      ]
+    },
+    {
+      "bytes_each": 14556,
+      "sha256": "d1feacfa309ba171b160e5926f2b778cc73bd40d5e15602c77e0dc30c3947347",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\src\\main.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\src\\main.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\src\\main.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\src\\main.py"
+      ]
+    },
+    {
+      "bytes_each": 10897,
+      "sha256": "bbcf04d1767ec893f92b03df8910013c89e2b0598f4e400338d048836bf71800",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\src\\params.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\src\\params.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\src\\params.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\src\\params.py"
+      ]
+    },
+    {
+      "bytes_each": 16025,
+      "sha256": "79021afb55baff077c6cb1d594b49218d473d9aead882e2bafc03eddf27e013c",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\src\\trainer.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\src\\trainer.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\src\\trainer.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\src\\trainer.py"
+      ]
+    },
+    {
+      "bytes_each": 1826,
+      "sha256": "51c34297af22d8b9bf078232a5e244daf4ce69003955f194d3d8fae4b0a676af",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\src\\utils.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\src\\utils.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\src\\utils.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\src\\utils.py"
+      ]
+    },
+    {
+      "bytes_each": 9784,
+      "sha256": "0b4780b58cea00efa117001c88a9e9adb9706b98e96c3f7a9e023b49b39b6a97",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\third_party\\open_clip\\clip.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\third_party\\open_clip\\clip.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\third_party\\open_clip\\clip.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\third_party\\open_clip\\clip.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\third_party\\open_clip\\clip.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\third_party\\open_clip\\clip.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\third_party\\open_clip\\clip.py"
+      ]
+    },
+    {
+      "bytes_each": 17808,
+      "sha256": "3c48b7842bb1515bcf720aa41ac7a31cdce376c3dfb7019d26f2c419ff3f40a2",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\third_party\\open_clip\\model.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\third_party\\open_clip\\model.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\third_party\\open_clip\\model.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\third_party\\open_clip\\model.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\third_party\\open_clip\\model.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\third_party\\open_clip\\model.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\third_party\\open_clip\\model.py"
+      ]
+    },
+    {
+      "bytes_each": 675,
+      "sha256": "2e2544d3cb6bfd947022eaac618c67b45f0d0728723a720f0c02d996dcd49880",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\third_party\\open_clip\\scheduler.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\third_party\\open_clip\\scheduler.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\third_party\\open_clip\\scheduler.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\third_party\\open_clip\\scheduler.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\third_party\\open_clip\\scheduler.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\third_party\\open_clip\\scheduler.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\third_party\\open_clip\\scheduler.py"
+      ]
+    },
+    {
+      "bytes_each": 5301,
+      "sha256": "a72093eb165b87ab5151afbdee22e8c987df597159c841782fe3ca44fd9d7d77",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\third_party\\open_clip\\simple_tokenizer.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\third_party\\open_clip\\simple_tokenizer.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\third_party\\open_clip\\simple_tokenizer.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\third_party\\open_clip\\simple_tokenizer.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\third_party\\open_clip\\simple_tokenizer.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\context_i2w\\third_party\\open_clip\\simple_tokenizer.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\third_party\\open_clip\\simple_tokenizer.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\third_party\\open_clip\\simple_tokenizer.py"
+      ]
+    },
+    {
+      "bytes_each": 4762,
+      "sha256": "bce7ad01b1131e4461e52e29c99dff18f27e031d5ea0a6fd1573e7e26ced4100",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\third_party\\open_clip\\simple_tokenizer_origin.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\third_party\\open_clip\\simple_tokenizer_origin.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\third_party\\open_clip\\simple_tokenizer_origin.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\third_party\\open_clip\\simple_tokenizer_origin.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\third_party\\open_clip\\simple_tokenizer_origin.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\third_party\\open_clip\\simple_tokenizer_origin.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\third_party\\open_clip\\simple_tokenizer_origin.py"
+      ]
+    },
+    {
+      "bytes_each": 645,
+      "sha256": "8d0c32d6dde8557bd1e04d2f1ccc99a652d433e9bd6a1b187a757cd36fb01ef1",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\attribute_recognition\\example_usage.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\attribute_recognition\\example_usage.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\attribute_recognition\\example_usage.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\attribute_recognition\\example_usage.py"
+      ]
+    },
+    {
+      "bytes_each": 12888,
+      "sha256": "cd2ac942d8ec7ee94c0399e33cd252846d878d41c7dfb316e16e500b3f38b4fd",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\attribute_recognition\\predict.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\attribute_recognition\\predict.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\attribute_recognition\\predict.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\attribute_recognition\\predict.py"
+      ]
+    },
+    {
+      "bytes_each": 4118,
+      "sha256": "9313dd9ae11b3136fe662d128973aa011ba0b83eaf98df42084c0580b103a105",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\attribute_recognition\\verify_delivery.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\attribute_recognition\\verify_delivery.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\attribute_recognition\\verify_delivery.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\attribute_recognition\\verify_delivery.py"
+      ]
+    },
+    {
+      "bytes_each": 248,
+      "sha256": "7d40b223d2ceadd92f5d17164b3c1f0ff1bc36d77de0700eeffc4cdc6f7f21ca",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\bootstrap.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\base_snapshot\\bootstrap.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_guidance\\bootstrap.py"
+      ]
+    },
+    {
+      "bytes_each": 10089,
+      "sha256": "14e4f0ddf6ee47ca554bce77958bd489a964489975e8a4eb9806d0d4404c2ccb",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\build_delivery.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\base_snapshot\\build_delivery.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_guidance\\build_delivery.py"
+      ]
+    },
+    {
+      "bytes_each": 1164,
+      "sha256": "e244e98625200ed9162111a2cb3e98e91feb89029ecad565486e8536b72c3f13",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\check_heads12.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\base_snapshot\\check_heads12.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_guidance\\check_heads12.py"
+      ]
+    },
+    {
+      "bytes_each": 4613,
+      "sha256": "8c8d2788bcb8f5cf00a471a6acc71548b9dc8caee7e09e3d73a252037eeec287",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\check_local.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\base_snapshot\\check_local.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_guidance\\check_local.py"
+      ]
+    },
+    {
+      "bytes_each": 1419,
+      "sha256": "f4a3446ad91103b20461489f4385a065fbd65f099217447bf119d50845f3278e",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\evaluation.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\base_snapshot\\evaluation.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_guidance\\evaluation.py"
+      ]
+    },
+    {
+      "bytes_each": 2445,
+      "sha256": "745442032f5ec17b01c2924e87d191f725a30c957de8bedaab2a7f0c37423cfe",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\heads12.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\base_snapshot\\heads12.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_guidance\\heads12.py"
+      ]
+    },
+    {
+      "bytes_each": 3935,
+      "sha256": "0ec7835e9b8cedbb34ff5ec4b8207bb1de609ca3861310faa50fbac44054851b",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\module.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\base_snapshot\\module.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_guidance\\module.py"
+      ]
+    },
+    {
+      "bytes_each": 7168,
+      "sha256": "fb1e54a1a8dc155856ab250ec4177c57a2c82c981cd697da88e82fc29ac8330e",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\operations.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\base_snapshot\\operations.py"
+      ]
+    },
+    {
+      "bytes_each": 5582,
+      "sha256": "268ecde1e9caed55028b3ed54cf600baf708eba5f7982b4babc2d75f48a7d36a",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\optimize.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\base_snapshot\\optimize.py"
+      ]
+    },
+    {
+      "bytes_each": 9770,
+      "sha256": "1eaee1b052cfc7914f8d0e848690377d31765969ce0011416bb44a32ec6e8ca1",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\run.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\base_snapshot\\run.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_guidance\\run.py"
+      ]
+    },
+    {
+      "bytes_each": 2955,
+      "sha256": "a2fd81e9108f176a18ad58d27871fb7600b0da89269ab828e7a0c0e7d73031cd",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\runtime.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\base_snapshot\\runtime.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_guidance\\runtime.py"
+      ]
+    },
+    {
+      "bytes_each": 3306,
+      "sha256": "9405b1a10557dd4ad9a664fbb05e634a490facfcf007dd64e28e864c2cdb00db",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\synthetic.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\base_snapshot\\synthetic.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_guidance\\synthetic.py"
+      ]
+    },
+    {
+      "bytes_each": 3023,
+      "sha256": "0731fc7d31ea9eec4221935b2d3577fe8f5b9557cd6c64751f6aad4b0fd8ad39",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\validate_delivery.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\base_snapshot\\validate_delivery.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_guidance\\validate_delivery.py"
+      ]
+    },
+    {
+      "bytes_each": 7169,
+      "sha256": "ac3b7f62ce674ca2a6dd9b1b50e5bb1e9fd56fda5acd2bfeea83a3007395a2df",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\base_snapshot\\tests\\test_guidance.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\tests\\test_guidance.py"
+      ]
+    },
+    {
+      "bytes_each": 5413,
+      "sha256": "a3940eb9efae08abfdf7e70788326390636e2a2bcf329913bddaaabdecc5b067",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\base_snapshot\\tests\\test_runtime.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\tests\\test_runtime.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_guidance\\tests\\test_runtime.py"
+      ]
+    },
+    {
+      "bytes_each": 5480,
+      "sha256": "b9926aff0a8d89fcc9469a0b136a0522c63b293d5ab1a55c31a26bb79cf90db0",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\overlays\\margin_005\\optimize.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\overlays\\semantic_combo\\optimize.py"
+      ]
+    },
+    {
+      "bytes_each": 8099,
+      "sha256": "3759124bc977f02001efcd5023114169d159b3c4484399ca5a12da101c822692",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00025.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00025.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 8693,
+      "sha256": "ff0fd1f18214b781552541bec7e323914dc3e4e875011f5b7cab0c498424fd78",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00032.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00032.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 11828,
+      "sha256": "b33498e37ebbe66dcf1aa046baed92f7ac994d70b4559d42120bc2bf55abed7c",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00045.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00045.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 686,
+      "sha256": "d6360b6909a60e2aacb418658412be397b085f857a4de15b657061d5434b99e5",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00093.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00093.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 79987,
+      "sha256": "947ec9d868aa003da086b194b3bfd4b0f0eb95b02e1c485fbd021d41be360384",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00093.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00093.npz"
+      ]
+    },
+    {
+      "bytes_each": 11852,
+      "sha256": "f0ea5603db545b4c325f08ddc3a16794e81b3fa70eed695e18d352287de94d14",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00109.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00109.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 4637,
+      "sha256": "2d29b044bc42e34326f2e4f555c7bd0db3c64f0471b0fafd0ec1192f36f4af9c",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00146.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00146.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 4676,
+      "sha256": "e9e87a671ff3dfe259210504e72ec0ce7687ae1fdcca971b599ab6ec03047b9b",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00182.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01777.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00182.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01777.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 8110,
+      "sha256": "efd8536650e284de8d75d52391e2e645ef14e8eb22b47953087aea1116f9c5dd",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00212.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00212.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 8110,
+      "sha256": "d1ed452d7f98b1f2977bade92b183cb4b3c978a76cfcaf1d8c6b8476451a71ae",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00768.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00768.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 4699,
+      "sha256": "6f7b7f2844d5d9266670a66f713633a1ed7fbb36919be2f0c6226c214360f076",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00269.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00269.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 8116,
+      "sha256": "b8dac91a0731c57c9591a9e1d89a71fc689dc1668ca90f519f645a1cca7d77c3",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00272.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00272.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 4688,
+      "sha256": "05ae7e40ff1cc33b7daa8922b7454b070f0bca1c52f36ec98ab07aa7e704da81",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00336.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00336.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 8045,
+      "sha256": "55815f08c9bc1525c3fdaf8fc64134d23f6ee75934767025986edca4bb4e1bca",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00376.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00376.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 15665,
+      "sha256": "df8cfc1a53729c51445328e445310ce47d6c90f0cfadbabd5ac727588225fbb3",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00381.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00381.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 4298,
+      "sha256": "be657214e7049c35780dcee8575d0bfdb37851e2b5b4601f35b14713fd969341",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00389.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00389.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 8058,
+      "sha256": "c27a54624626798341fc69c4c0da19a018e7a2cc068c65f0234fdb31e0c9ecda",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00396.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00396.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 8058,
+      "sha256": "25afbf02c0d3a32fe3d1509c0d650e58ff6682b85357e8d1bb0d5dd82b6a2b61",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00934.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00934.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 8038,
+      "sha256": "e7699e028183c77e33ec0f4bb83f38701287372c31f2b6c1a0609337f0726264",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00464.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00464.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 8062,
+      "sha256": "e2540babc2f0d53439071651de9dd04e530579eed10a3891548e91899833c987",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00468.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00468.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 8123,
+      "sha256": "ed5ee778a97b2a14a03d95775eef05c78f43aa62966c68644db839fe3793e22b",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00566.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00566.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 11813,
+      "sha256": "964bdf400db738a1c276a220181b0620fbd7e388bc2c0de00c337f23439a7383",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00606.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00606.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 11887,
+      "sha256": "3047acd871399c40dbb3f1d4d0aaf2b01ea2d6ee210ad9bf61624999e4845156",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00648.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00648.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 11820,
+      "sha256": "ddd4e73eede2acb6bc70787386477fe31dd665c06244fb18d176d7fd2c906c40",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00658.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00658.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 8148,
+      "sha256": "b460c7f8e7c7ced85f60acc2267e2a7dc28f472eb8420f6f356065c0316a4512",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00669.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00669.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 8106,
+      "sha256": "b93fb456d22f63d5b570fc5d7957a0024ee07f5206289a0c713ef6abb292d0a6",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00704.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00704.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 8106,
+      "sha256": "fe27a264c81ed1d1c3147fb266d96230c07ed8b733272080cf76fac2da430b64",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01364.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01364.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 4292,
+      "sha256": "bb0d1765de2ee73ee88165bb48a9790c281d771c652dddc6dce485ff2c1f00ac",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00706.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00706.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 11857,
+      "sha256": "0fd7d8120f1081041c83c154a23deaf2b6e0d08e5f93c97114ce7763425c8625",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00707.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00707.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 8094,
+      "sha256": "ba8c88883521415a7c35e23fbc585510f555ae7b0020beab4216393d49258c77",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00737.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00737.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 11807,
+      "sha256": "7a0391216847059909e2fa34fa2ecfd58810099419e738c56d60bf6bd8c3ae65",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00775.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00775.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 12236,
+      "sha256": "a4fab789d0e94054ff744fba63c29b1ac9c8c244a9d38eb81b94d4da4121c478",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00797.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00797.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 4930,
+      "sha256": "d439c78be10ee188387c68126f5618eea60722c69807b81ea2c72a20628d3762",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-00801.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-00801.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 8131,
+      "sha256": "a69516f2924788676907d73c2f891975ba7035d7f2769f7c486afeb8bea5e69e",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01059.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01059.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 8131,
+      "sha256": "adc6d3c861839df6183b65d6e10ec790424234c97e58911051920107235ac046",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\runtime.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\runtime.py"
+      ]
+    },
+    {
+      "bytes_each": 4928,
+      "sha256": "9538fb0cca86d77e6a977c1d4e2b713eb8d9ad9dbcf5740aaf50e8c3fee2f5dc",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01063.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01063.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 8054,
+      "sha256": "c48f77944ee71f1da7d27b9234f4e00a7e5957fde29615f8d8fb8702503f7a84",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01066.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01066.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 15688,
+      "sha256": "bebc409c95ff79db3514aab85236911efed2e0cf673d69ad9c361f7c06140cca",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01085.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01085.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 12250,
+      "sha256": "40625b63d4dcfab494c4fd2dec01cc6f2991907c976de6746b069b33350bc362",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01097.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01097.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 907,
+      "sha256": "d5c46c4540f2a2b82b6b757f38920c07645898a44586a527608d6f6c7a2758d3",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01117.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01117.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 79892,
+      "sha256": "eb63f3a212feb77678c18ca59c8d7dfc596e8e8326115fba79422a40d967c885",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01117.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01117.npz"
+      ]
+    },
+    {
+      "bytes_each": 8050,
+      "sha256": "053e54d0fcf01305c029bc7875076dd57e6a847ad5fb5286d9ce02119ece1887",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01157.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01157.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 8159,
+      "sha256": "eaa4b124d665a14649b9df3ef62668f652ff5b26624e16770da83fb63c39124e",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01230.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01230.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 8051,
+      "sha256": "fd86c093c9e68ad3ee4c5194e070119a9e72687858ba59aaae50958b30a2e8d7",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01245.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01245.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 12165,
+      "sha256": "b772f1e2c6febb5511799899666c5e1cad96122cbbd59e3c36a66ac13b6e0cac",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01297.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01297.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 15558,
+      "sha256": "7c86be00576d4f76346739d0a342d9bd77115934e426745fe07d346c743fde6c",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01305.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01305.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 8136,
+      "sha256": "31fa385e02dadba7ff05967100d85d97cc4199753ef7b1331916f39c0a0129fe",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01349.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01349.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 15588,
+      "sha256": "8c982e3ed354e1e5ef71e7c1073518a625b8452e54f86389d214cabff793d870",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01367.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01367.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 8037,
+      "sha256": "cae0eee495a8111d49de0c583f56a326652029b7053b54f3ca8de528bec2e6ed",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01381.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01381.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 11826,
+      "sha256": "e5f685d89aea42e1432eb1d3927574cbc15ba69a761d3ee6996d917d36db4c73",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01409.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01409.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 8034,
+      "sha256": "bc0d69c204a64b6d19dba80c3317cf80685b5a98c517f5141e12831cd99cbc11",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01444.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01444.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 8118,
+      "sha256": "aa5feb114a1fc5935392e017be27d43bc1b95c1eb71465688f5350158e2c5b51",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01461.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01461.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 8103,
+      "sha256": "5df9ca3ff4a58774d843fae10cbd918172ca81149844a1d1d7b4453f469d4407",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01475.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01475.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 11841,
+      "sha256": "108d7cbccaa8a7d3828157f9a6e5b4805a9aa03865c38961ec1c487ddce039c6",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01477.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01477.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 4900,
+      "sha256": "a874cc8f7da4d60a760844c5a130bb8dfc4ee3150e6ed06b3b7c9d65328dab72",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01497.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01497.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 11880,
+      "sha256": "0e69a5bd14c81bc05d4d7ecfdf4a5663aaeec11505f38c138fd8cf324e854ad6",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01670.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01670.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 19367,
+      "sha256": "70719157ea57d999cd22609cadf26bc935e62d9b74d204e26103a293ea17777c",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01707.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01707.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 11895,
+      "sha256": "eb738b1a1a5bfcda51b7ed148e2a36c673263b5ede76fc353852ceaafb5866a3",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01718.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01718.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 11811,
+      "sha256": "226f2d4491357b6bbdc6c3942e7b0ddc91a9e4bb6127a2facf606e2e1dce2cea",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01737.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01737.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 11868,
+      "sha256": "681c298871d547e40b1753f3ea76b0ee93c92ef789f5f064f006bccc52bc963b",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01851.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01851.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 8043,
+      "sha256": "546e6a83a33cb56f3314e56f862a44b92105e68f55f1d3e8e3b2fd4f036e2e65",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01948.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01948.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 4906,
+      "sha256": "b91f62f2c835f1df66de99867445cbe91ffd4b1b35c2dbd0ad40e52c53d52a7a",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01967.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01967.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 4923,
+      "sha256": "532624634e40a0b29470281dc2ed2a8efe612b8b2f6e72952a1ec196ebec55ea",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01987.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01987.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 4902,
+      "sha256": "3e8f32e88c1310385f4aa3d6ee6d18193f6ce134a7bf144b470a25778fae4699",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01990.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01990.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 4969,
+      "sha256": "b40eaf2a2628ef0d7ead18b4b63a1f46f1d83236ca95b979b3ebc0f5d8fbea65",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\alpha_002\\independent64\\queries\\shirt-val-01992.attention.npz",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\holdout_raw\\runs\\independent64\\original\\independent64\\queries\\shirt-val-01992.attention.npz"
+      ]
+    },
+    {
+      "bytes_each": 6892,
+      "sha256": "5aed6f34299048dde3dc01b8ca89e54c877a7db7cc621117ac6414b98febf698",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\adaptation.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\adaptation.py"
+      ]
+    },
+    {
+      "bytes_each": 1797,
+      "sha256": "6a92949959be4d02398ba53f652f2d9c09e737d1d3b186ea5270a4d34aeb0da4",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\audit_sources.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\audit_sources.py"
+      ]
+    },
+    {
+      "bytes_each": 264,
+      "sha256": "46b31d7adc2628dca06dc3892518c3c3f16b40db93f186f6bf4bf3430041e193",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\bootstrap.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\bootstrap.py"
+      ]
+    },
+    {
+      "bytes_each": 11530,
+      "sha256": "8ccdf2a63ed85b2fd48ae48c2287131820a95a833720cfeb973f62454bdb3b72",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\build_delivery.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\build_delivery.py"
+      ]
+    },
+    {
+      "bytes_each": 3973,
+      "sha256": "36312d5bfd8e606b55e9e735543724fa2c35bdb67f71193bdc7fd1c8977ad647",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\check_checkpoint.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\check_checkpoint.py"
+      ]
+    },
+    {
+      "bytes_each": 5832,
+      "sha256": "3b846a2915138dd6fa5cee0737a6c1c4bc03995a605c243859ca15ebb2f656a1",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\constraints.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\constraints.py"
+      ]
+    },
+    {
+      "bytes_each": 5237,
+      "sha256": "bc9a324756730ad2888c494d88a6b27e2f45e090e9c98ca8096e29e85e5527cb",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\evaluation.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\evaluation.py"
+      ]
+    },
+    {
+      "bytes_each": 2145,
+      "sha256": "7281eaacf5231ca65e77d3d93f3a1ae0aabb4320bc661b2c5fa8c1baebe4dffb",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\prepare_local.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\prepare_local.py"
+      ]
+    },
+    {
+      "bytes_each": 4907,
+      "sha256": "4b599dcd1ca3e05c32f5e6cd85663da01895f4220c3368023d58239dc8f599fb",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\protocol.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\protocol.py"
+      ]
+    },
+    {
+      "bytes_each": 11290,
+      "sha256": "15812390a9a04e2a010588eea5182dc104083e08c93d170494f39f1dc765b73c",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\run.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\run.py"
+      ]
+    },
+    {
+      "bytes_each": 5062,
+      "sha256": "7a0b1891a684c9c66b6e52f280fd72f3066197e91721402e59a239e963b67ff6",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\scoring.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\scoring.py"
+      ]
+    },
+    {
+      "bytes_each": 11419,
+      "sha256": "4b8f5d0e6974708209220771dca6265d8c7f69f8b76b082261e14f027fcb5023",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\test_transition.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\test_transition.py"
+      ]
+    },
+    {
+      "bytes_each": 2715,
+      "sha256": "c9ebcbecc85eced9387d5b2ee1f87bc8cfc8d9c9831556c7de9ab310d4469228",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\validate_delivery.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\validate_delivery.py"
+      ]
+    },
+    {
+      "bytes_each": 6104,
+      "sha256": "607522f04c6bbf9bcd4beb194db35828b4a599ddc5c4ad21dea913b2442c534e",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\audit_environment.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\audit_environment.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\audit_environment.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\audit_environment.py"
+      ]
+    },
+    {
+      "bytes_each": 5015,
+      "sha256": "6730c132e979a44e71f0fd42dbc8750c7c538533ac9ef7c255a33bd49a065fec",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\build_manifest.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\build_manifest.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\build_manifest.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\build_manifest.py"
+      ]
+    },
+    {
+      "bytes_each": 5357,
+      "sha256": "c541bf3b8688142429ab6cf379e06d61c812a10e9d4b1221f4c19217cd2f15e2",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\build_review.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\build_review.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\build_review.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\build_review.py"
+      ]
+    },
+    {
+      "bytes_each": 4439,
+      "sha256": "ba72340ec37c1a0726252405044da32bf78bcbc5027b59698d0c8368468f37e3",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\build_sleeve_notebook.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\build_sleeve_notebook.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\build_sleeve_notebook.py"
+      ]
+    },
+    {
+      "bytes_each": 17631,
+      "sha256": "dc9f667601242f1269adbfcf7e6dbc5e673178d9f57401443a20728604dc464e",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\build_suite_delivery.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\build_suite_delivery.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\build_suite_delivery.py"
+      ]
+    },
+    {
+      "bytes_each": 2933,
+      "sha256": "f8b91465f9aa113587700f7873ea19bd350ac7c2eb1aa618fe82de0e045b0288",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\check_suite_real_features.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\check_suite_real_features.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\check_suite_real_features.py"
+      ]
+    },
+    {
+      "bytes_each": 6606,
+      "sha256": "bc2ac1e0a86979d09cc68b911b9fe86aa9f9b5791d501c5b993c7fbe17258f63",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\common.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\common.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\common.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\experiments\\pilot_study\\scripts\\common.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\pilot_study\\scripts\\common.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\common.py"
+      ]
+    },
+    {
+      "bytes_each": 8144,
+      "sha256": "dea6e11007e67e4e200bdccd15bb29cdb57d7647df2b76eb8f8f4ef923155780",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\compare_reranking.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\compare_reranking.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\compare_reranking.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\compare_reranking.py"
+      ]
+    },
+    {
+      "bytes_each": 5171,
+      "sha256": "db77b001061fdc7444a81490090a70ed6b59ffdf5473f5ccfcbc6395cd43f873",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\evaluate_ivs.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\evaluate_ivs.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\evaluate_ivs.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\evaluate_ivs.py"
+      ]
+    },
+    {
+      "bytes_each": 4200,
+      "sha256": "dcc0deff4a0a48e9bca4be0918d3457801a42ef9ca14522c02e0ae5708c706ea",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\feature_cache.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\feature_cache.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\feature_cache.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\experiments\\pilot_study\\scripts\\feature_cache.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\pilot_study\\scripts\\feature_cache.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\feature_cache.py"
+      ]
+    },
+    {
+      "bytes_each": 12843,
+      "sha256": "a1dc15438c784e40312c90074cd4d478ff4d8f4501acc730b3052568381b2497",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\ivs_probe.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\ivs_probe.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\ivs_probe.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\ivs_probe.py"
+      ]
+    },
+    {
+      "bytes_each": 6429,
+      "sha256": "182b59de26ba64f82ba5670afb2cd2290626df300ad6a94f0c3baf64a241fc39",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\memberb_adapter.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\memberb_adapter.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\pilot_study\\scripts\\memberb_adapter.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\memberb_adapter.py"
+      ]
+    },
+    {
+      "bytes_each": 9108,
+      "sha256": "b8edfeb50fcabe20eea0d8a9319340a9806a1ff62e7ef96a9bee1ffcd5cf211d",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\parse_attributes.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\parse_attributes.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\parse_attributes.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\experiments\\pilot_study\\scripts\\parse_attributes.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\pilot_study\\scripts\\parse_attributes.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\parse_attributes.py"
+      ]
+    },
+    {
+      "bytes_each": 9444,
+      "sha256": "0c339eecb3d2638d0309a5ad9086736a2e72aa9ac9baadd0dc4887b0544ad8e7",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\run_baseline.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\run_baseline.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\run_baseline.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\run_baseline.py"
+      ]
+    },
+    {
+      "bytes_each": 1958,
+      "sha256": "964b19c2b069cf69bae9667f40f2d4d332bd1b4ff20a5c26d6c1cbe16f7ac772",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\run_logged.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\run_logged.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\run_logged.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\run_logged.py"
+      ]
+    },
+    {
+      "bytes_each": 12652,
+      "sha256": "b89c54d5a8bf2682973121890bf3923c0c513344337a6a44eac70c417ee405e5",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\run_sleeve_suite.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\run_sleeve_suite.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\run_sleeve_suite.py"
+      ]
+    },
+    {
+      "bytes_each": 10168,
+      "sha256": "5e036d85600680dd2189a327304d006571e6cf99841b85e39e72c9dc99b81737",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\score_attributes.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\score_attributes.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\score_attributes.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\score_attributes.py"
+      ]
+    },
+    {
+      "bytes_each": 5226,
+      "sha256": "203aa445883da5a4327dcfab97cc31f3fa81dc80f4b35363bbd79a70326aa835",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\score_memberb.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\score_memberb.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\score_memberb.py"
+      ]
+    },
+    {
+      "bytes_each": 10086,
+      "sha256": "f7fbcd1447c867665b8b64dc361135dded0ffb3a3dcf5113daf876eb68b9c1a8",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\sleeve_pilot.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\sleeve_pilot.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\sleeve_pilot.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\experiments\\pilot_study\\scripts\\sleeve_pilot.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\pilot_study\\scripts\\sleeve_pilot.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\sleeve_pilot.py"
+      ]
+    },
+    {
+      "bytes_each": 5283,
+      "sha256": "18c9e3020ea03416b7bfb31c31f08110bca173728e119fd23c259c3629d42edb",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\suite_evaluation.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\suite_evaluation.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\pilot_study\\scripts\\suite_evaluation.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\suite_evaluation.py"
+      ]
+    },
+    {
+      "bytes_each": 7584,
+      "sha256": "549d8ff86ba9cf7a9cf4a53decd5bf3949350ca46830f19403b7e68c4e98dbde",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\suite_protocol.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\suite_protocol.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\pilot_study\\scripts\\suite_protocol.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\suite_protocol.py"
+      ]
+    },
+    {
+      "bytes_each": 14917,
+      "sha256": "ac1761f299ee4c0582ec670c3d56e5222c74e6b29d4977fe56c45bd7c488c12a",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\suite_runtime.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\suite_runtime.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\pilot_study\\scripts\\suite_runtime.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\suite_runtime.py"
+      ]
+    },
+    {
+      "bytes_each": 4647,
+      "sha256": "2adf56c5bcf11547ab99b2d9b9e885f72b10c72d486b9eaff48df3963ec768de",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\summarize_attributes.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\summarize_attributes.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\summarize_attributes.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\summarize_attributes.py"
+      ]
+    },
+    {
+      "bytes_each": 8880,
+      "sha256": "2995f8df10131bd3c962e17adbb17d92dbf652111f6fba2795278aba6badb642",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\test_cache_memberb.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\test_cache_memberb.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\test_cache_memberb.py"
+      ]
+    },
+    {
+      "bytes_each": 6801,
+      "sha256": "e97797624e29c46e3b79e7ec1c549c2d198fa30b0f3cc98c023b69791634622e",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\test_notebook_regression.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\test_notebook_regression.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\test_notebook_regression.py"
+      ]
+    },
+    {
+      "bytes_each": 2064,
+      "sha256": "5864fa4645b5dbb7a980ea79fbc47950ceaedfc7c8c57ff002220ca4b8413a95",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\test_sleeve.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\test_sleeve.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\test_sleeve.py"
+      ]
+    },
+    {
+      "bytes_each": 15770,
+      "sha256": "b927860bf5a0a938cb55031c15e330abab4e2fc15d974587f0aa6bd89bd44284",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\test_sleeve_suite.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\test_sleeve_suite.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\test_sleeve_suite.py"
+      ]
+    },
+    {
+      "bytes_each": 5478,
+      "sha256": "4d16bbc30facdcd42ccf920b79339b1ce9ac2c4ff9e583a4714eba8313448907",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\verify_assets.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\verify_assets.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\verify_assets.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\verify_assets.py"
+      ]
+    },
+    {
+      "bytes_each": 256917,
+      "sha256": "ad98c5220949ba0597b3be0001f3f8b3c1482000f35471c7a9a7ed4cd35b6518",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\attribute_recognition\\heads\\category_head.pt",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\attribute_recognition\\heads\\category_head.pt",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\attribute_recognition\\heads\\category_head.pt",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\heads\\category_head.pt",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\attribute_recognition\\heads\\category_head.pt",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\attribute_recognition\\heads\\category_head.pt"
+      ]
+    },
+    {
+      "bytes_each": 65165,
+      "sha256": "74cfa3b50c82e2eadb5b88ec7d1b1b30f585295415816717141269b4633931a5",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\attribute_recognition\\heads\\color_weak_0p3_pilot.pt",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\attribute_recognition\\heads\\color_weak_0p3_pilot.pt",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\attribute_recognition\\heads\\color_weak_0p3_pilot.pt",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\heads\\color_weak_0p3_pilot.pt",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\attribute_recognition\\heads\\color_weak_0p3_pilot.pt",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\attribute_recognition\\heads\\color_weak_0p3_pilot.pt"
+      ]
+    },
+    {
+      "bytes_each": 108645,
+      "sha256": "1cd0b921302e339e79deb4d27b4ca3defe1abd703a38ad37c89728a0cc3fcf47",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\attribute_recognition\\heads\\material_texture_weak_0p1_pilot.pt",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\attribute_recognition\\heads\\material_texture_weak_0p1_pilot.pt",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\attribute_recognition\\heads\\material_texture_weak_0p1_pilot.pt",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\heads\\material_texture_weak_0p1_pilot.pt",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\attribute_recognition\\heads\\material_texture_weak_0p1_pilot.pt",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\attribute_recognition\\heads\\material_texture_weak_0p1_pilot.pt"
+      ]
+    },
+    {
+      "bytes_each": 27733,
+      "sha256": "b0d585bfac0883cd3d0db9641cf51fb2a6f3d5fa73610c8e4f3497bbbe371fba",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\attribute_recognition\\heads\\neckline_head.pt",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\attribute_recognition\\heads\\neckline_head.pt",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\attribute_recognition\\heads\\neckline_head.pt",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\heads\\neckline_head.pt",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\attribute_recognition\\heads\\neckline_head.pt",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\attribute_recognition\\heads\\neckline_head.pt"
+      ]
+    },
+    {
+      "bytes_each": 65309,
+      "sha256": "98b3740aaef66a99ed9618bf475fe3b3ab7be5f0b1536f52fa1e7f1c930909e7",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\attribute_recognition\\heads\\pattern_weak_0p1_pilot.pt",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\attribute_recognition\\heads\\pattern_weak_0p1_pilot.pt",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\attribute_recognition\\heads\\pattern_weak_0p1_pilot.pt",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\heads\\pattern_weak_0p1_pilot.pt",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\attribute_recognition\\heads\\pattern_weak_0p1_pilot.pt",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\attribute_recognition\\heads\\pattern_weak_0p1_pilot.pt"
+      ]
+    },
+    {
+      "bytes_each": 12293,
+      "sha256": "edce1799202d01271862e3afb365200c5a0be89aa8423c58e247fb5948b05a2b",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\attribute_recognition\\heads\\sleeve_head.pt",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\attribute_recognition\\heads\\sleeve_head.pt",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\attribute_recognition\\heads\\sleeve_head.pt",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\heads\\sleeve_head.pt",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\attribute_recognition\\heads\\sleeve_head.pt",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\attribute_recognition\\heads\\sleeve_head.pt"
+      ]
+    },
+    {
+      "bytes_each": 36171,
+      "sha256": "b17de590109b12be742ff1b5ab8620e765dea7814a59ef3961bd483533f8e007",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\model\\model.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\model\\model.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\model\\model.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\model\\model.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\context_i2w\\model\\model.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\model\\model.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\model\\model.py"
+      ]
+    },
+    {
+      "bytes_each": 624,
+      "sha256": "0dfcc39d8d7af19219babfb2c37831701eae72a569de824cfa8521296a380291",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\attribute_recognition\\example_usage.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\attribute_recognition\\example_usage.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\example.py"
+      ]
+    },
+    {
+      "bytes_each": 12624,
+      "sha256": "e9b46db7d694eccb19f0bf99983417c334a0389ad19f2684292b91224a8eec67",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\attribute_recognition\\predict.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\attribute_recognition\\predict.py"
+      ]
+    },
+    {
+      "bytes_each": 4028,
+      "sha256": "5afeeea8ec4292a5cc3ee65dbc438fed464da7af5192e4581a0f46d7d8d70f31",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\attribute_recognition\\verify_delivery.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\attribute_recognition\\verify_delivery.py"
+      ]
+    },
+    {
+      "bytes_each": 6296,
+      "sha256": "24c11cb52d1fd703ee13fc27120b6309613251e8b6f2f1ab7bb8c3cc8cda06cd",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\memberb_adapter.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\experiments\\pilot_study\\scripts\\memberb_adapter.py"
+      ]
+    },
+    {
+      "bytes_each": 12462,
+      "sha256": "5a6b7e3af27d3a5bca8b94d4d1b45b98978dd0dc6c0c130c14ef5d921c1561a3",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\run_sleeve_suite.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\experiments\\pilot_study\\scripts\\run_sleeve_suite.py"
+      ]
+    },
+    {
+      "bytes_each": 5190,
+      "sha256": "087b7a79b2b6f0ecd0e8a57cc52ed6270b03d90cfeae593535a440870af87916",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\suite_evaluation.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\experiments\\pilot_study\\scripts\\suite_evaluation.py"
+      ]
+    },
+    {
+      "bytes_each": 7450,
+      "sha256": "a3aa3113b18dd11cd968387d89b768d2a9d6c52098a0eb33384d9dbaf1fcb383",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\suite_protocol.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\experiments\\pilot_study\\scripts\\suite_protocol.py"
+      ]
+    },
+    {
+      "bytes_each": 14675,
+      "sha256": "d79f043ec100ee2ba054e610f165a873f8328a6e4e6241329c09638ae8c0ba48",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\suite_runtime.py",
+        "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\experiments\\pilot_study\\scripts\\suite_runtime.py"
+      ]
+    },
+    {
+      "bytes_each": 6786,
+      "sha256": "c4fdc4de8e147a1f53ec11ed087bb43bc75b4f5d808523932b57f04f34aa5626",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\adaptation.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\adaptation.py"
+      ]
+    },
+    {
+      "bytes_each": 1768,
+      "sha256": "54c0c143cf3742f31a42d775009f15222fc808cb318144bde65989acec38d8d2",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\audit_sources.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\audit_sources.py"
+      ]
+    },
+    {
+      "bytes_each": 257,
+      "sha256": "4344bcdcd3a2157ae2a74808f459ac6eff82025fb3da070dd4f2c51c50b40eb9",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\bootstrap.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\bootstrap.py"
+      ]
+    },
+    {
+      "bytes_each": 11364,
+      "sha256": "bda86f270fd492a3b2138729dcec6cde511e09dc93f1cb5897b8bae969d3a029",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\build_delivery.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\build_delivery.py"
+      ]
+    },
+    {
+      "bytes_each": 3906,
+      "sha256": "294d913e352d8d43d20fc28913a415181a191866c0c5f3a9c00227ab35f7a46d",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\check_checkpoint.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\check_checkpoint.py"
+      ]
+    },
+    {
+      "bytes_each": 5732,
+      "sha256": "d4238675532042604596ed5aefa60257d023bad15f70f7e959f4a811fc7a92d5",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\constraints.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\constraints.py"
+      ]
+    },
+    {
+      "bytes_each": 5155,
+      "sha256": "d52f8b0a44852bd84e17d8d05401007db96e73375e5cf05a0f07fb0661c0147f",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\evaluation.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\evaluation.py"
+      ]
+    },
+    {
+      "bytes_each": 2107,
+      "sha256": "6395f4836e93b64162f1ceba6f64f897c687b3f3106d26423a7155c4db6e3a3b",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\prepare_local.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\prepare_local.py"
+      ]
+    },
+    {
+      "bytes_each": 4823,
+      "sha256": "3b33cdb74ba2fe356648505c9e5e8b80d50fc7e238a134bcbac153332b0e9c50",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\protocol.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\protocol.py"
+      ]
+    },
+    {
+      "bytes_each": 11125,
+      "sha256": "4e3b65bdc6b1dcf287af7e9d1d5e90ef5152d1f98865897b2d0ab38d7d5c386a",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\run.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\run.py"
+      ]
+    },
+    {
+      "bytes_each": 8017,
+      "sha256": "4110d55e4720638ee3ba97300ff778b0843e351ebd936a3a018f894f5ea22d3c",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\runtime.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\runtime.py"
+      ]
+    },
+    {
+      "bytes_each": 4975,
+      "sha256": "f43da34b9547bd58a5409c9ae4c55f5bdb4fce518d8cf8b45470d18c8bc3fc38",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\scoring.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\scoring.py"
+      ]
+    },
+    {
+      "bytes_each": 11245,
+      "sha256": "360da303a5b614bbd155419e5502407fe4230d311c24405294dc37dac99d9866",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\test_transition.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\test_transition.py"
+      ]
+    },
+    {
+      "bytes_each": 2670,
+      "sha256": "f4f59106caf56f9dcff497d74c043a295b53283a19706bb2eb727d63c9d0eef5",
+      "paths": [
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\validate_delivery.py",
+        "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\validate_delivery.py"
+      ]
+    }
+  ],
+  "tracked_files_over_10MiB": [],
+  "same_name_script_version_candidates": [
+    {
+      "basename": "prepare_data.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\data\\coco\\prepare_data.py",
+          "sha256": "3ac0ae29d1cd7165603ec7d65cbe2e9ebb0a21e1d84d9c6d6fab403efed8201b"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\experiments\\learned_attribute_reranker\\prepare_data.py",
+          "sha256": "3ad83a33d68946b2e7c6b660c45c86b03d54460e43d019ef6830e3881dabad88"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\data\\coco\\prepare_data.py",
+          "sha256": "3ac0ae29d1cd7165603ec7d65cbe2e9ebb0a21e1d84d9c6d6fab403efed8201b"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\data\\coco\\prepare_data.py",
+          "sha256": "3ac0ae29d1cd7165603ec7d65cbe2e9ebb0a21e1d84d9c6d6fab403efed8201b"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\data\\coco\\prepare_data.py",
+          "sha256": "3ac0ae29d1cd7165603ec7d65cbe2e9ebb0a21e1d84d9c6d6fab403efed8201b"
+        }
+      ]
+    },
+    {
+      "basename": "memberb_adapter.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\experiments\\learned_attribute_reranker\\memberb_adapter.py",
+          "sha256": "93d9e0b790b6a52a83229686ea7fdf14a5ee906571fafeae23e8cded520a9aca"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\memberb_adapter.py",
+          "sha256": "182b59de26ba64f82ba5670afb2cd2290626df300ad6a94f0c3baf64a241fc39"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\memberb_adapter.py",
+          "sha256": "182b59de26ba64f82ba5670afb2cd2290626df300ad6a94f0c3baf64a241fc39"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\memberb_adapter.py",
+          "sha256": "24c11cb52d1fd703ee13fc27120b6309613251e8b6f2f1ab7bb8c3cc8cda06cd"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\experiments\\pilot_study\\scripts\\memberb_adapter.py",
+          "sha256": "24c11cb52d1fd703ee13fc27120b6309613251e8b6f2f1ab7bb8c3cc8cda06cd"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\pilot_study\\scripts\\memberb_adapter.py",
+          "sha256": "182b59de26ba64f82ba5670afb2cd2290626df300ad6a94f0c3baf64a241fc39"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\memberb_adapter.py",
+          "sha256": "182b59de26ba64f82ba5670afb2cd2290626df300ad6a94f0c3baf64a241fc39"
+        }
+      ]
+    },
+    {
+      "basename": "model.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\experiments\\learned_attribute_reranker\\model.py",
+          "sha256": "0a37dec7c57a785679ae4990019c28166648c1055c77fdbb6d6337749f7bc295"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\model\\model.py",
+          "sha256": "5540b97daf1f8fc012fb733f518b1d5d9e5ec466448567ed26bffddba0ea4f32"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\third_party\\open_clip\\model.py",
+          "sha256": "3c48b7842bb1515bcf720aa41ac7a31cdce376c3dfb7019d26f2c419ff3f40a2"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\model\\model.py",
+          "sha256": "b17de590109b12be742ff1b5ab8620e765dea7814a59ef3961bd483533f8e007"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\third_party\\open_clip\\model.py",
+          "sha256": "3c48b7842bb1515bcf720aa41ac7a31cdce376c3dfb7019d26f2c419ff3f40a2"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\model\\model.py",
+          "sha256": "b17de590109b12be742ff1b5ab8620e765dea7814a59ef3961bd483533f8e007"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\third_party\\open_clip\\model.py",
+          "sha256": "3c48b7842bb1515bcf720aa41ac7a31cdce376c3dfb7019d26f2c419ff3f40a2"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\model\\model.py",
+          "sha256": "b17de590109b12be742ff1b5ab8620e765dea7814a59ef3961bd483533f8e007"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\third_party\\open_clip\\model.py",
+          "sha256": "3c48b7842bb1515bcf720aa41ac7a31cdce376c3dfb7019d26f2c419ff3f40a2"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\model\\model.py",
+          "sha256": "b17de590109b12be742ff1b5ab8620e765dea7814a59ef3961bd483533f8e007"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\third_party\\open_clip\\model.py",
+          "sha256": "3c48b7842bb1515bcf720aa41ac7a31cdce376c3dfb7019d26f2c419ff3f40a2"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\context_i2w\\model\\model.py",
+          "sha256": "b17de590109b12be742ff1b5ab8620e765dea7814a59ef3961bd483533f8e007"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\model\\model.py",
+          "sha256": "b17de590109b12be742ff1b5ab8620e765dea7814a59ef3961bd483533f8e007"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\third_party\\open_clip\\model.py",
+          "sha256": "3c48b7842bb1515bcf720aa41ac7a31cdce376c3dfb7019d26f2c419ff3f40a2"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\model\\model.py",
+          "sha256": "b17de590109b12be742ff1b5ab8620e765dea7814a59ef3961bd483533f8e007"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\third_party\\open_clip\\model.py",
+          "sha256": "3c48b7842bb1515bcf720aa41ac7a31cdce376c3dfb7019d26f2c419ff3f40a2"
+        }
+      ]
+    },
+    {
+      "basename": "clip.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\model\\clip.py",
+          "sha256": "b01d7d36dfd70d504fb373aa5a8f06a619c70852c97bfaa39389283c7b20a179"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\third_party\\open_clip\\clip.py",
+          "sha256": "0b4780b58cea00efa117001c88a9e9adb9706b98e96c3f7a9e023b49b39b6a97"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\model\\clip.py",
+          "sha256": "b01d7d36dfd70d504fb373aa5a8f06a619c70852c97bfaa39389283c7b20a179"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\third_party\\open_clip\\clip.py",
+          "sha256": "0b4780b58cea00efa117001c88a9e9adb9706b98e96c3f7a9e023b49b39b6a97"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\model\\clip.py",
+          "sha256": "b01d7d36dfd70d504fb373aa5a8f06a619c70852c97bfaa39389283c7b20a179"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\third_party\\open_clip\\clip.py",
+          "sha256": "0b4780b58cea00efa117001c88a9e9adb9706b98e96c3f7a9e023b49b39b6a97"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\model\\clip.py",
+          "sha256": "b01d7d36dfd70d504fb373aa5a8f06a619c70852c97bfaa39389283c7b20a179"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\third_party\\open_clip\\clip.py",
+          "sha256": "0b4780b58cea00efa117001c88a9e9adb9706b98e96c3f7a9e023b49b39b6a97"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\model\\clip.py",
+          "sha256": "b01d7d36dfd70d504fb373aa5a8f06a619c70852c97bfaa39389283c7b20a179"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\third_party\\open_clip\\clip.py",
+          "sha256": "0b4780b58cea00efa117001c88a9e9adb9706b98e96c3f7a9e023b49b39b6a97"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\context_i2w\\model\\clip.py",
+          "sha256": "b01d7d36dfd70d504fb373aa5a8f06a619c70852c97bfaa39389283c7b20a179"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\model\\clip.py",
+          "sha256": "b01d7d36dfd70d504fb373aa5a8f06a619c70852c97bfaa39389283c7b20a179"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\third_party\\open_clip\\clip.py",
+          "sha256": "0b4780b58cea00efa117001c88a9e9adb9706b98e96c3f7a9e023b49b39b6a97"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\model\\clip.py",
+          "sha256": "b01d7d36dfd70d504fb373aa5a8f06a619c70852c97bfaa39389283c7b20a179"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\third_party\\open_clip\\clip.py",
+          "sha256": "0b4780b58cea00efa117001c88a9e9adb9706b98e96c3f7a9e023b49b39b6a97"
+        }
+      ]
+    },
+    {
+      "basename": "example_usage.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\attribute_recognition\\example_usage.py",
+          "sha256": "8d0c32d6dde8557bd1e04d2f1ccc99a652d433e9bd6a1b187a757cd36fb01ef1"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\attribute_recognition\\example_usage.py",
+          "sha256": "8d0c32d6dde8557bd1e04d2f1ccc99a652d433e9bd6a1b187a757cd36fb01ef1"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\attribute_recognition\\example_usage.py",
+          "sha256": "0dfcc39d8d7af19219babfb2c37831701eae72a569de824cfa8521296a380291"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\attribute_recognition\\example_usage.py",
+          "sha256": "0dfcc39d8d7af19219babfb2c37831701eae72a569de824cfa8521296a380291"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\attribute_recognition\\example_usage.py",
+          "sha256": "8d0c32d6dde8557bd1e04d2f1ccc99a652d433e9bd6a1b187a757cd36fb01ef1"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\attribute_recognition\\example_usage.py",
+          "sha256": "8d0c32d6dde8557bd1e04d2f1ccc99a652d433e9bd6a1b187a757cd36fb01ef1"
+        }
+      ]
+    },
+    {
+      "basename": "predict.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\attribute_recognition\\predict.py",
+          "sha256": "cd2ac942d8ec7ee94c0399e33cd252846d878d41c7dfb316e16e500b3f38b4fd"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\attribute_recognition\\predict.py",
+          "sha256": "cd2ac942d8ec7ee94c0399e33cd252846d878d41c7dfb316e16e500b3f38b4fd"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\attribute_recognition\\predict.py",
+          "sha256": "e9b46db7d694eccb19f0bf99983417c334a0389ad19f2684292b91224a8eec67"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\attribute_recognition\\predict.py",
+          "sha256": "e9b46db7d694eccb19f0bf99983417c334a0389ad19f2684292b91224a8eec67"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\deliverable\\predict.py",
+          "sha256": "1ed62852998ae385e61abc60b1a457a1ce2dc35d7fd0dddde0bc9802e9c6a337"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\attribute_recognition\\predict.py",
+          "sha256": "cd2ac942d8ec7ee94c0399e33cd252846d878d41c7dfb316e16e500b3f38b4fd"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\attribute_recognition\\predict.py",
+          "sha256": "cd2ac942d8ec7ee94c0399e33cd252846d878d41c7dfb316e16e500b3f38b4fd"
+        }
+      ]
+    },
+    {
+      "basename": "verify_delivery.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\attribute_recognition\\verify_delivery.py",
+          "sha256": "9313dd9ae11b3136fe662d128973aa011ba0b83eaf98df42084c0580b103a105"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\attribute_recognition\\verify_delivery.py",
+          "sha256": "9313dd9ae11b3136fe662d128973aa011ba0b83eaf98df42084c0580b103a105"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\memberb12\\examples\\verify_delivery.py",
+          "sha256": "1f88fdbbd16092bbc2511e5c7cbf40aa658f814d287fac846c3f38fc97356ef4"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\attribute_recognition\\verify_delivery.py",
+          "sha256": "5afeeea8ec4292a5cc3ee65dbc438fed464da7af5192e4581a0f46d7d8d70f31"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\attribute_recognition\\verify_delivery.py",
+          "sha256": "5afeeea8ec4292a5cc3ee65dbc438fed464da7af5192e4581a0f46d7d8d70f31"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\step5b\\verify_delivery.py",
+          "sha256": "ae8b9b6570827d44c8239620f6e2b92c2722b5e252afef1c966bbe94faf61f88"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\attribute_recognition\\verify_delivery.py",
+          "sha256": "9313dd9ae11b3136fe662d128973aa011ba0b83eaf98df42084c0580b103a105"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\attribute_recognition\\verify_delivery.py",
+          "sha256": "9313dd9ae11b3136fe662d128973aa011ba0b83eaf98df42084c0580b103a105"
+        }
+      ]
+    },
+    {
+      "basename": "bootstrap.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\bootstrap.py",
+          "sha256": "7d40b223d2ceadd92f5d17164b3c1f0ff1bc36d77de0700eeffc4cdc6f7f21ca"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\base_snapshot\\bootstrap.py",
+          "sha256": "7d40b223d2ceadd92f5d17164b3c1f0ff1bc36d77de0700eeffc4cdc6f7f21ca"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\bootstrap.py",
+          "sha256": "46b31d7adc2628dca06dc3892518c3c3f16b40db93f186f6bf4bf3430041e193"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_guidance\\bootstrap.py",
+          "sha256": "7d40b223d2ceadd92f5d17164b3c1f0ff1bc36d77de0700eeffc4cdc6f7f21ca"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\bootstrap.py",
+          "sha256": "46b31d7adc2628dca06dc3892518c3c3f16b40db93f186f6bf4bf3430041e193"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\bootstrap.py",
+          "sha256": "4344bcdcd3a2157ae2a74808f459ac6eff82025fb3da070dd4f2c51c50b40eb9"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\bootstrap.py",
+          "sha256": "4344bcdcd3a2157ae2a74808f459ac6eff82025fb3da070dd4f2c51c50b40eb9"
+        }
+      ]
+    },
+    {
+      "basename": "build_delivery.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\build_delivery.py",
+          "sha256": "14e4f0ddf6ee47ca554bce77958bd489a964489975e8a4eb9806d0d4404c2ccb"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\base_snapshot\\build_delivery.py",
+          "sha256": "14e4f0ddf6ee47ca554bce77958bd489a964489975e8a4eb9806d0d4404c2ccb"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\build_delivery.py",
+          "sha256": "8ccdf2a63ed85b2fd48ae48c2287131820a95a833720cfeb973f62454bdb3b72"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_guidance\\build_delivery.py",
+          "sha256": "14e4f0ddf6ee47ca554bce77958bd489a964489975e8a4eb9806d0d4404c2ccb"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\build_delivery.py",
+          "sha256": "8ccdf2a63ed85b2fd48ae48c2287131820a95a833720cfeb973f62454bdb3b72"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\build_delivery.py",
+          "sha256": "bda86f270fd492a3b2138729dcec6cde511e09dc93f1cb5897b8bae969d3a029"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\build_delivery.py",
+          "sha256": "bda86f270fd492a3b2138729dcec6cde511e09dc93f1cb5897b8bae969d3a029"
+        }
+      ]
+    },
+    {
+      "basename": "evaluation.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\evaluation.py",
+          "sha256": "f4a3446ad91103b20461489f4385a065fbd65f099217447bf119d50845f3278e"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\base_snapshot\\evaluation.py",
+          "sha256": "f4a3446ad91103b20461489f4385a065fbd65f099217447bf119d50845f3278e"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\evaluation.py",
+          "sha256": "bc9a324756730ad2888c494d88a6b27e2f45e090e9c98ca8096e29e85e5527cb"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_guidance\\evaluation.py",
+          "sha256": "f4a3446ad91103b20461489f4385a065fbd65f099217447bf119d50845f3278e"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\evaluation.py",
+          "sha256": "bc9a324756730ad2888c494d88a6b27e2f45e090e9c98ca8096e29e85e5527cb"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\evaluation.py",
+          "sha256": "d52f8b0a44852bd84e17d8d05401007db96e73375e5cf05a0f07fb0661c0147f"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\evaluation.py",
+          "sha256": "d52f8b0a44852bd84e17d8d05401007db96e73375e5cf05a0f07fb0661c0147f"
+        }
+      ]
+    },
+    {
+      "basename": "operations.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\operations.py",
+          "sha256": "fb1e54a1a8dc155856ab250ec4177c57a2c82c981cd697da88e82fc29ac8330e"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\base_snapshot\\operations.py",
+          "sha256": "fb1e54a1a8dc155856ab250ec4177c57a2c82c981cd697da88e82fc29ac8330e"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\overlays\\dedup\\operations.py",
+          "sha256": "acbcb3f773bc34b8eaf241c9dd7b137a8cd506d65fc42e1d5d911f5f4ef5a864"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\overlays\\semantic_combo\\operations.py",
+          "sha256": "2d2784f229f368be22ea59d876a5dc5a0147a55facd51eed50687365a9c83b1f"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\overlays\\source_fill\\operations.py",
+          "sha256": "8abc6aca84cf426bd45c3e94157b8371075aae234fe1c2775c94c09361f29e54"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_guidance\\operations.py",
+          "sha256": "5674ed1ddffe8c32ddfc40522f6ee1311c7d720653bfc0018208852117ca5ce0"
+        }
+      ]
+    },
+    {
+      "basename": "optimize.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\optimize.py",
+          "sha256": "268ecde1e9caed55028b3ed54cf600baf708eba5f7982b4babc2d75f48a7d36a"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\base_snapshot\\optimize.py",
+          "sha256": "268ecde1e9caed55028b3ed54cf600baf708eba5f7982b4babc2d75f48a7d36a"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\overlays\\margin_005\\optimize.py",
+          "sha256": "b9926aff0a8d89fcc9469a0b136a0522c63b293d5ab1a55c31a26bb79cf90db0"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\overlays\\semantic_combo\\optimize.py",
+          "sha256": "b9926aff0a8d89fcc9469a0b136a0522c63b293d5ab1a55c31a26bb79cf90db0"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_guidance\\optimize.py",
+          "sha256": "50b493c4eac8958064b04d0de9634167b6f0f56edbba158706d1c3882efb17f8"
+        }
+      ]
+    },
+    {
+      "basename": "run.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\run.py",
+          "sha256": "1eaee1b052cfc7914f8d0e848690377d31765969ce0011416bb44a32ec6e8ca1"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\base_snapshot\\run.py",
+          "sha256": "1eaee1b052cfc7914f8d0e848690377d31765969ce0011416bb44a32ec6e8ca1"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\run.py",
+          "sha256": "15812390a9a04e2a010588eea5182dc104083e08c93d170494f39f1dc765b73c"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_guidance\\run.py",
+          "sha256": "1eaee1b052cfc7914f8d0e848690377d31765969ce0011416bb44a32ec6e8ca1"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\run.py",
+          "sha256": "15812390a9a04e2a010588eea5182dc104083e08c93d170494f39f1dc765b73c"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\run.py",
+          "sha256": "4e3b65bdc6b1dcf287af7e9d1d5e90ef5152d1f98865897b2d0ab38d7d5c386a"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\run.py",
+          "sha256": "4e3b65bdc6b1dcf287af7e9d1d5e90ef5152d1f98865897b2d0ab38d7d5c386a"
+        }
+      ]
+    },
+    {
+      "basename": "runtime.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\runtime.py",
+          "sha256": "a2fd81e9108f176a18ad58d27871fb7600b0da89269ab828e7a0c0e7d73031cd"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\base_snapshot\\runtime.py",
+          "sha256": "a2fd81e9108f176a18ad58d27871fb7600b0da89269ab828e7a0c0e7d73031cd"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\runtime.py",
+          "sha256": "adc6d3c861839df6183b65d6e10ec790424234c97e58911051920107235ac046"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_guidance\\runtime.py",
+          "sha256": "a2fd81e9108f176a18ad58d27871fb7600b0da89269ab828e7a0c0e7d73031cd"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\runtime.py",
+          "sha256": "adc6d3c861839df6183b65d6e10ec790424234c97e58911051920107235ac046"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\runtime.py",
+          "sha256": "4110d55e4720638ee3ba97300ff778b0843e351ebd936a3a018f894f5ea22d3c"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\runtime.py",
+          "sha256": "4110d55e4720638ee3ba97300ff778b0843e351ebd936a3a018f894f5ea22d3c"
+        }
+      ]
+    },
+    {
+      "basename": "validate_delivery.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\validate_delivery.py",
+          "sha256": "0731fc7d31ea9eec4221935b2d3577fe8f5b9557cd6c64751f6aad4b0fd8ad39"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\base_snapshot\\validate_delivery.py",
+          "sha256": "0731fc7d31ea9eec4221935b2d3577fe8f5b9557cd6c64751f6aad4b0fd8ad39"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\validate_delivery.py",
+          "sha256": "c9ebcbecc85eced9387d5b2ee1f87bc8cfc8d9c9831556c7de9ab310d4469228"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_guidance\\validate_delivery.py",
+          "sha256": "0731fc7d31ea9eec4221935b2d3577fe8f5b9557cd6c64751f6aad4b0fd8ad39"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\validate_delivery.py",
+          "sha256": "c9ebcbecc85eced9387d5b2ee1f87bc8cfc8d9c9831556c7de9ab310d4469228"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\validate_delivery.py",
+          "sha256": "f4f59106caf56f9dcff497d74c043a295b53283a19706bb2eb727d63c9d0eef5"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\validate_delivery.py",
+          "sha256": "f4f59106caf56f9dcff497d74c043a295b53283a19706bb2eb727d63c9d0eef5"
+        }
+      ]
+    },
+    {
+      "basename": "test_guidance.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\code\\base_snapshot\\tests\\test_guidance.py",
+          "sha256": "ac3b7f62ce674ca2a6dd9b1b50e5bb1e9fd56fda5acd2bfeea83a3007395a2df"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\tests\\test_guidance.py",
+          "sha256": "ac3b7f62ce674ca2a6dd9b1b50e5bb1e9fd56fda5acd2bfeea83a3007395a2df"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_guidance\\tests\\test_guidance.py",
+          "sha256": "21ff9fcafa04a1c0abfa47fc326d952c1c02188c696603adece2eceb45eb06e7"
+        }
+      ]
+    },
+    {
+      "basename": "adaptation.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\adaptation.py",
+          "sha256": "5aed6f34299048dde3dc01b8ca89e54c877a7db7cc621117ac6414b98febf698"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\adaptation.py",
+          "sha256": "5aed6f34299048dde3dc01b8ca89e54c877a7db7cc621117ac6414b98febf698"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\adaptation.py",
+          "sha256": "c4fdc4de8e147a1f53ec11ed087bb43bc75b4f5d808523932b57f04f34aa5626"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\adaptation.py",
+          "sha256": "c4fdc4de8e147a1f53ec11ed087bb43bc75b4f5d808523932b57f04f34aa5626"
+        }
+      ]
+    },
+    {
+      "basename": "audit_sources.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\audit_sources.py",
+          "sha256": "6a92949959be4d02398ba53f652f2d9c09e737d1d3b186ea5270a4d34aeb0da4"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\audit_sources.py",
+          "sha256": "6a92949959be4d02398ba53f652f2d9c09e737d1d3b186ea5270a4d34aeb0da4"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\audit_sources.py",
+          "sha256": "54c0c143cf3742f31a42d775009f15222fc808cb318144bde65989acec38d8d2"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\audit_sources.py",
+          "sha256": "54c0c143cf3742f31a42d775009f15222fc808cb318144bde65989acec38d8d2"
+        }
+      ]
+    },
+    {
+      "basename": "check_checkpoint.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\check_checkpoint.py",
+          "sha256": "36312d5bfd8e606b55e9e735543724fa2c35bdb67f71193bdc7fd1c8977ad647"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\check_checkpoint.py",
+          "sha256": "36312d5bfd8e606b55e9e735543724fa2c35bdb67f71193bdc7fd1c8977ad647"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\check_checkpoint.py",
+          "sha256": "294d913e352d8d43d20fc28913a415181a191866c0c5f3a9c00227ab35f7a46d"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\check_checkpoint.py",
+          "sha256": "294d913e352d8d43d20fc28913a415181a191866c0c5f3a9c00227ab35f7a46d"
+        }
+      ]
+    },
+    {
+      "basename": "constraints.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\constraints.py",
+          "sha256": "3b846a2915138dd6fa5cee0737a6c1c4bc03995a605c243859ca15ebb2f656a1"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\constraints.py",
+          "sha256": "3b846a2915138dd6fa5cee0737a6c1c4bc03995a605c243859ca15ebb2f656a1"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\constraints.py",
+          "sha256": "d4238675532042604596ed5aefa60257d023bad15f70f7e959f4a811fc7a92d5"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\constraints.py",
+          "sha256": "d4238675532042604596ed5aefa60257d023bad15f70f7e959f4a811fc7a92d5"
+        }
+      ]
+    },
+    {
+      "basename": "prepare_local.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\prepare_local.py",
+          "sha256": "7281eaacf5231ca65e77d3d93f3a1ae0aabb4320bc661b2c5fa8c1baebe4dffb"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\prepare_local.py",
+          "sha256": "7281eaacf5231ca65e77d3d93f3a1ae0aabb4320bc661b2c5fa8c1baebe4dffb"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\prepare_local.py",
+          "sha256": "6395f4836e93b64162f1ceba6f64f897c687b3f3106d26423a7155c4db6e3a3b"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\prepare_local.py",
+          "sha256": "6395f4836e93b64162f1ceba6f64f897c687b3f3106d26423a7155c4db6e3a3b"
+        }
+      ]
+    },
+    {
+      "basename": "protocol.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\protocol.py",
+          "sha256": "4b599dcd1ca3e05c32f5e6cd85663da01895f4220c3368023d58239dc8f599fb"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\protocol.py",
+          "sha256": "4b599dcd1ca3e05c32f5e6cd85663da01895f4220c3368023d58239dc8f599fb"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\protocol.py",
+          "sha256": "3b33cdb74ba2fe356648505c9e5e8b80d50fc7e238a134bcbac153332b0e9c50"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\protocol.py",
+          "sha256": "3b33cdb74ba2fe356648505c9e5e8b80d50fc7e238a134bcbac153332b0e9c50"
+        }
+      ]
+    },
+    {
+      "basename": "scoring.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\scoring.py",
+          "sha256": "7a0b1891a684c9c66b6e52f280fd72f3066197e91721402e59a239e963b67ff6"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\scoring.py",
+          "sha256": "7a0b1891a684c9c66b6e52f280fd72f3066197e91721402e59a239e963b67ff6"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\scoring.py",
+          "sha256": "f43da34b9547bd58a5409c9ae4c55f5bdb4fce518d8cf8b45470d18c8bc3fc38"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\scoring.py",
+          "sha256": "f43da34b9547bd58a5409c9ae4c55f5bdb4fce518d8cf8b45470d18c8bc3fc38"
+        }
+      ]
+    },
+    {
+      "basename": "test_transition.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\test_transition.py",
+          "sha256": "4b8f5d0e6974708209220771dca6265d8c7f69f8b76b082261e14f027fcb5023"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\attribute_transition\\test_transition.py",
+          "sha256": "4b8f5d0e6974708209220771dca6265d8c7f69f8b76b082261e14f027fcb5023"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\attribute_transition\\test_transition.py",
+          "sha256": "360da303a5b614bbd155419e5502407fe4230d311c24405294dc37dac99d9866"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\test_transition.py",
+          "sha256": "360da303a5b614bbd155419e5502407fe4230d311c24405294dc37dac99d9866"
+        }
+      ]
+    },
+    {
+      "basename": "build_sleeve_notebook.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\build_sleeve_notebook.py",
+          "sha256": "ba72340ec37c1a0726252405044da32bf78bcbc5027b59698d0c8368468f37e3"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\build_sleeve_notebook.py",
+          "sha256": "ba72340ec37c1a0726252405044da32bf78bcbc5027b59698d0c8368468f37e3"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\build_sleeve_notebook.py",
+          "sha256": "a4f9f3c6c59dae9140246519cd403d5d7b1b208216dc456045b5aeab9c287f81"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\build_sleeve_notebook.py",
+          "sha256": "ba72340ec37c1a0726252405044da32bf78bcbc5027b59698d0c8368468f37e3"
+        }
+      ]
+    },
+    {
+      "basename": "build_suite_delivery.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\build_suite_delivery.py",
+          "sha256": "dc9f667601242f1269adbfcf7e6dbc5e673178d9f57401443a20728604dc464e"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\build_suite_delivery.py",
+          "sha256": "dc9f667601242f1269adbfcf7e6dbc5e673178d9f57401443a20728604dc464e"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\build_suite_delivery.py",
+          "sha256": "1029b50b148ad0f673c1074ad02a404da215637ddb70b1546f6b01a42ad350cd"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\build_suite_delivery.py",
+          "sha256": "dc9f667601242f1269adbfcf7e6dbc5e673178d9f57401443a20728604dc464e"
+        }
+      ]
+    },
+    {
+      "basename": "check_suite_real_features.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\check_suite_real_features.py",
+          "sha256": "f8b91465f9aa113587700f7873ea19bd350ac7c2eb1aa618fe82de0e045b0288"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\check_suite_real_features.py",
+          "sha256": "f8b91465f9aa113587700f7873ea19bd350ac7c2eb1aa618fe82de0e045b0288"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\check_suite_real_features.py",
+          "sha256": "543eeb3cb14459c5f3dc6f7c596e9e1cf90ddedea3447d37cfbdfe47459bf672"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\check_suite_real_features.py",
+          "sha256": "f8b91465f9aa113587700f7873ea19bd350ac7c2eb1aa618fe82de0e045b0288"
+        }
+      ]
+    },
+    {
+      "basename": "run_sleeve_suite.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\run_sleeve_suite.py",
+          "sha256": "b89c54d5a8bf2682973121890bf3923c0c513344337a6a44eac70c417ee405e5"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\run_sleeve_suite.py",
+          "sha256": "b89c54d5a8bf2682973121890bf3923c0c513344337a6a44eac70c417ee405e5"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\run_sleeve_suite.py",
+          "sha256": "5a6b7e3af27d3a5bca8b94d4d1b45b98978dd0dc6c0c130c14ef5d921c1561a3"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\experiments\\pilot_study\\scripts\\run_sleeve_suite.py",
+          "sha256": "5a6b7e3af27d3a5bca8b94d4d1b45b98978dd0dc6c0c130c14ef5d921c1561a3"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\run_sleeve_suite.py",
+          "sha256": "b89c54d5a8bf2682973121890bf3923c0c513344337a6a44eac70c417ee405e5"
+        }
+      ]
+    },
+    {
+      "basename": "score_memberb.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\score_memberb.py",
+          "sha256": "203aa445883da5a4327dcfab97cc31f3fa81dc80f4b35363bbd79a70326aa835"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\score_memberb.py",
+          "sha256": "203aa445883da5a4327dcfab97cc31f3fa81dc80f4b35363bbd79a70326aa835"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\score_memberb.py",
+          "sha256": "b831bcf50ca1487dd25a4fc9106d753a4ca5e744acddfd8560fe171a2e886caa"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\score_memberb.py",
+          "sha256": "203aa445883da5a4327dcfab97cc31f3fa81dc80f4b35363bbd79a70326aa835"
+        }
+      ]
+    },
+    {
+      "basename": "suite_evaluation.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\suite_evaluation.py",
+          "sha256": "18c9e3020ea03416b7bfb31c31f08110bca173728e119fd23c259c3629d42edb"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\suite_evaluation.py",
+          "sha256": "18c9e3020ea03416b7bfb31c31f08110bca173728e119fd23c259c3629d42edb"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\suite_evaluation.py",
+          "sha256": "087b7a79b2b6f0ecd0e8a57cc52ed6270b03d90cfeae593535a440870af87916"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\experiments\\pilot_study\\scripts\\suite_evaluation.py",
+          "sha256": "087b7a79b2b6f0ecd0e8a57cc52ed6270b03d90cfeae593535a440870af87916"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\pilot_study\\scripts\\suite_evaluation.py",
+          "sha256": "18c9e3020ea03416b7bfb31c31f08110bca173728e119fd23c259c3629d42edb"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\suite_evaluation.py",
+          "sha256": "18c9e3020ea03416b7bfb31c31f08110bca173728e119fd23c259c3629d42edb"
+        }
+      ]
+    },
+    {
+      "basename": "suite_protocol.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\suite_protocol.py",
+          "sha256": "549d8ff86ba9cf7a9cf4a53decd5bf3949350ca46830f19403b7e68c4e98dbde"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\suite_protocol.py",
+          "sha256": "549d8ff86ba9cf7a9cf4a53decd5bf3949350ca46830f19403b7e68c4e98dbde"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\suite_protocol.py",
+          "sha256": "a3aa3113b18dd11cd968387d89b768d2a9d6c52098a0eb33384d9dbaf1fcb383"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\experiments\\pilot_study\\scripts\\suite_protocol.py",
+          "sha256": "a3aa3113b18dd11cd968387d89b768d2a9d6c52098a0eb33384d9dbaf1fcb383"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\pilot_study\\scripts\\suite_protocol.py",
+          "sha256": "549d8ff86ba9cf7a9cf4a53decd5bf3949350ca46830f19403b7e68c4e98dbde"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\suite_protocol.py",
+          "sha256": "549d8ff86ba9cf7a9cf4a53decd5bf3949350ca46830f19403b7e68c4e98dbde"
+        }
+      ]
+    },
+    {
+      "basename": "suite_runtime.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\suite_runtime.py",
+          "sha256": "ac1761f299ee4c0582ec670c3d56e5222c74e6b29d4977fe56c45bd7c488c12a"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\suite_runtime.py",
+          "sha256": "ac1761f299ee4c0582ec670c3d56e5222c74e6b29d4977fe56c45bd7c488c12a"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\suite_runtime.py",
+          "sha256": "d79f043ec100ee2ba054e610f165a873f8328a6e4e6241329c09638ae8c0ba48"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_suite_resources\\experiments\\pilot_study\\scripts\\suite_runtime.py",
+          "sha256": "d79f043ec100ee2ba054e610f165a873f8328a6e4e6241329c09638ae8c0ba48"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\transition_resources\\experiments\\pilot_study\\scripts\\suite_runtime.py",
+          "sha256": "ac1761f299ee4c0582ec670c3d56e5222c74e6b29d4977fe56c45bd7c488c12a"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\suite_runtime.py",
+          "sha256": "ac1761f299ee4c0582ec670c3d56e5222c74e6b29d4977fe56c45bd7c488c12a"
+        }
+      ]
+    },
+    {
+      "basename": "test_cache_memberb.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\test_cache_memberb.py",
+          "sha256": "2995f8df10131bd3c962e17adbb17d92dbf652111f6fba2795278aba6badb642"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\test_cache_memberb.py",
+          "sha256": "2995f8df10131bd3c962e17adbb17d92dbf652111f6fba2795278aba6badb642"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\test_cache_memberb.py",
+          "sha256": "e83c6257f53a3c61fedc3782f6f7f9f3d9a9f0ab2eee832dd47dbd8cd898a1af"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\test_cache_memberb.py",
+          "sha256": "2995f8df10131bd3c962e17adbb17d92dbf652111f6fba2795278aba6badb642"
+        }
+      ]
+    },
+    {
+      "basename": "test_notebook_regression.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\test_notebook_regression.py",
+          "sha256": "e97797624e29c46e3b79e7ec1c549c2d198fa30b0f3cc98c023b69791634622e"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\test_notebook_regression.py",
+          "sha256": "e97797624e29c46e3b79e7ec1c549c2d198fa30b0f3cc98c023b69791634622e"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\test_notebook_regression.py",
+          "sha256": "d6a940293b6f7b2622208f848b1a4acbbf8e4c48d30c82a3dc5879ec91e22bb1"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\test_notebook_regression.py",
+          "sha256": "e97797624e29c46e3b79e7ec1c549c2d198fa30b0f3cc98c023b69791634622e"
+        }
+      ]
+    },
+    {
+      "basename": "test_sleeve.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\test_sleeve.py",
+          "sha256": "5864fa4645b5dbb7a980ea79fbc47950ceaedfc7c8c57ff002220ca4b8413a95"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\test_sleeve.py",
+          "sha256": "5864fa4645b5dbb7a980ea79fbc47950ceaedfc7c8c57ff002220ca4b8413a95"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\test_sleeve.py",
+          "sha256": "3a389c565fe31d7dc9d18071b601840c2598048667b060e663652f65d3c5e1d3"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\test_sleeve.py",
+          "sha256": "5864fa4645b5dbb7a980ea79fbc47950ceaedfc7c8c57ff002220ca4b8413a95"
+        }
+      ]
+    },
+    {
+      "basename": "test_sleeve_suite.py",
+      "files": [
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\scripts\\test_sleeve_suite.py",
+          "sha256": "b927860bf5a0a938cb55031c15e330abab4e2fc15d974587f0aa6bd89bd44284"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_old_extracted\\experiments\\pilot_study\\scripts\\test_sleeve_suite.py",
+          "sha256": "b927860bf5a0a938cb55031c15e330abab4e2fc15d974587f0aa6bd89bd44284"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\scripts\\test_sleeve_suite.py",
+          "sha256": "a8d9868bc78b9bc93ba00fea1ec45fcb348c08cc864708fe771a941e0ff59ccb"
+        },
+        {
+          "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\scripts\\test_sleeve_suite.py",
+          "sha256": "b927860bf5a0a938cb55031c15e330abab4e2fc15d974587f0aa6bd89bd44284"
+        }
+      ]
+    }
+  ],
+  "resource_status_catalog": [
+    {
+      "resource": "FashionIQ shirt 官方验证文本及 gallery ID",
+      "status": "本地可直接使用",
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\data\\fashion-iq\\json\\cap.shirt.val.json",
+      "counts": "2038 queries, 6346 gallery IDs",
+      "scope": "两条 caption 合为一个查询"
+    },
+    {
+      "resource": "FashionIQ dress/toptee 官方验证文本",
+      "status": "本地可直接使用（额外已存在的 attribute-transition-ivs worktree）；官方 GitHub 亦可获取",
+      "source": "https://github.com/XiaoxiaoGuo/fashion-iq/tree/master/captions",
+      "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\local_assets\\fashion-iq\\json",
+      "counts": {
+        "dress": 2017,
+        "toptee": 1961
+      }
+    },
+    {
+      "resource": "partial baseline exact query ranks",
+      "status": "本地可直接使用 / GitHub 可获取",
+      "source_branch": "research/attribute-guidance-module",
+      "cohorts": [
+        "multi_shirt uniform64",
+        "sleeve independent64",
+        "sleeve regression32"
+      ],
+      "warning": "共享或重复 query 不当作独立新增样本"
+    },
+    {
+      "resource": "E6 报告",
+      "status": "本地可直接使用 / GitHub 可获取",
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\references\\team_E6_report.md",
+      "warning": "只有报告，未找到 E6 全量逐查询排名/原始输出"
+    },
+    {
+      "resource": "E6 全量原始排名、baseline全量逐查询rank、参数及源码",
+      "status": "需要组员提供或用户在 Kaggle 导出",
+      "request": "query_id/category/reference_id/target_id/two captions/baseline target_rank; E6 target_rank; Top100 IDs/scores; gallery IDs; commit/config"
+    },
+    {
+      "resource": "历史6346x768 gallery / query features",
+      "status": "仅见 Kaggle 历史缓存来源记录；本地未找到可读取全量特征",
+      "evidence": "independent64 cache_audit.json identifies /kaggle/working/amgm-cache images*.pt; local raw queries NPZ are rank permutations, not features"
+    },
+    {
+      "resource": "Context-I2W epoch_30 checkpoint",
+      "status": "本地可直接使用，未启动模型推理",
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\checkpoints\\epoch_30.pt",
+      "bytes": 2532409369
+    },
+    {
+      "resource": "memberb A/B weights and vocabulary",
+      "status": "本地可直接使用",
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\memberb12",
+      "warning": "iMaterialist gallery score cache is separate"
+    },
+    {
+      "resource": "V0 cache/training/images/prepared/queries/config",
+      "status": "用户报告仅 Kaggle 当前02-cache-generation会话；本地不可直接读取，持久化需现场检查",
+      "runtime_root": "/kaggle/working/learned_attribute_reranker",
+      "known_datasets": [
+        "cir-training-resources",
+        "cir-model-weights",
+        "epoch-30",
+        "imaterialist-features"
+      ],
+      "warning": "这些已存在 Dataset 不证明 V0 cache 已备份"
+    },
+    {
+      "resource": "FashionIQ 候选可信属性真标签",
+      "status": "尚未向本轮提供；需要组员提供",
+      "warning": "不使用分类器预测冒充 GT，不进行真实目标 Oracle-GT Recall 推断"
+    },
+    {
+      "resource": "本轮全量排名推理输出",
+      "status": "本轮尚未生成",
+      "reason": "默认关闭全量推理；提供已有特征/官方模型导出入口"
+    }
+  ],
+  "hardcoded_windows_path_candidates": [
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\experiments\\learned_attribute_reranker\\kaggle_baseline_analysis.ipynb",
+      "windows_literals": [
+        "E:\\n",
+        "G:\\n",
+        "Q:\\n",
+        "S:\\n",
+        "T:\\n"
+      ]
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\experiments\\learned_attribute_reranker\\kaggle_reranker_diagnosis.ipynb",
+      "windows_literals": [
+        "G:\\n",
+        "S:\\n",
+        "T:\\n"
+      ]
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\experiments\\learned_attribute_reranker\\kaggle_stage3.ipynb",
+      "windows_literals": [
+        "D:\\n",
+        "E:\\n",
+        "S:\\n",
+        "T:\\n",
+        "Y:\\n"
+      ]
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\attribute_guidance_kaggle.ipynb",
+      "windows_literals": [
+        "S:\\n",
+        "T:\\n"
+      ]
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\attribute_transition_kaggle.ipynb",
+      "windows_literals": [
+        "A:\\n"
+      ]
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\sleeve_comparison_kaggle.ipynb",
+      "windows_literals": [
+        "A:\\n"
+      ]
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\sleeve_kaggle.ipynb",
+      "windows_literals": [
+        "B:\\\\n",
+        "K:\\\\n",
+        "M:\\\\n",
+        "S:\\\\n"
+      ]
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\evidence\\kaggle_20261203\\notebook09a6e8d667.ipynb",
+      "windows_literals": [
+        "S:\\\\n"
+      ]
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_upload\\attribute_guidance_kaggle.ipynb",
+      "windows_literals": [
+        "S:\\n",
+        "T:\\n"
+      ]
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_upload_v2\\attribute_guidance_kaggle.ipynb",
+      "windows_literals": [
+        "S:\\n",
+        "T:\\n"
+      ]
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\sleeve_comparison_kaggle.ipynb",
+      "windows_literals": [
+        "A:\\n"
+      ]
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\sleeve_kaggle.ipynb",
+      "windows_literals": [
+        "B:\\\\n",
+        "K:\\\\n",
+        "M:\\\\n",
+        "S:\\\\n"
+      ]
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\evidence\\kaggle_20261203\\notebook09a6e8d667.ipynb",
+      "windows_literals": [
+        "S:\\\\n"
+      ]
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_comparison_kaggle.ipynb",
+      "windows_literals": [
+        "A:\\n"
+      ]
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\attribute_transition_kaggle.ipynb",
+      "windows_literals": [
+        "A:\\n"
+      ]
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\attribute_transition_kaggle.ipynb",
+      "windows_literals": [
+        "A:\\n"
+      ]
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\sleeve_comparison_kaggle.ipynb",
+      "windows_literals": [
+        "A:\\n"
+      ]
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\sleeve_kaggle.ipynb",
+      "windows_literals": [
+        "B:\\\\n",
+        "K:\\\\n",
+        "M:\\\\n",
+        "S:\\\\n"
+      ]
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\evidence\\kaggle_20261203\\notebook09a6e8d667.ipynb",
+      "windows_literals": [
+        "S:\\\\n"
+      ]
+    }
+  ],
+  "notebook_static_audit": [
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\experiments\\learned_attribute_reranker\\kaggle_baseline_analysis.ipynb",
+      "static_issues": [],
+      "runtime_status": "未连接 Kaggle；静态检查不等于失效确认"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\experiments\\learned_attribute_reranker\\kaggle_reranker_diagnosis.ipynb",
+      "static_issues": [],
+      "runtime_status": "未连接 Kaggle；静态检查不等于失效确认"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\experiments\\learned_attribute_reranker\\kaggle_stage3.ipynb",
+      "static_issues": [],
+      "runtime_status": "未连接 Kaggle；静态检查不等于失效确认"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\attribute_guidance_kaggle.ipynb",
+      "static_issues": [],
+      "runtime_status": "未连接 Kaggle；静态检查不等于失效确认"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_transition\\attribute_transition_kaggle.ipynb",
+      "static_issues": [],
+      "runtime_status": "未连接 Kaggle；静态检查不等于失效确认"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\sleeve_comparison_kaggle.ipynb",
+      "static_issues": [],
+      "runtime_status": "未连接 Kaggle；静态检查不等于失效确认"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\sleeve_kaggle.ipynb",
+      "static_issues": [
+        "未见显式 EXPECTED_COMMIT 核验"
+      ],
+      "runtime_status": "未连接 Kaggle；静态检查不等于失效确认"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\pilot_study\\evidence\\kaggle_20261203\\notebook09a6e8d667.ipynb",
+      "static_issues": [
+        "未见显式 EXPECTED_COMMIT 核验"
+      ],
+      "runtime_status": "未连接 Kaggle；静态检查不等于失效确认"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_upload\\attribute_guidance_kaggle.ipynb",
+      "static_issues": [],
+      "runtime_status": "未连接 Kaggle；静态检查不等于失效确认"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\amgm_upload_v2\\attribute_guidance_kaggle.ipynb",
+      "static_issues": [],
+      "runtime_status": "未连接 Kaggle；静态检查不等于失效确认"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\sleeve_comparison_kaggle.ipynb",
+      "static_issues": [],
+      "runtime_status": "未连接 Kaggle；静态检查不等于失效确认"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\sleeve_kaggle.ipynb",
+      "static_issues": [
+        "未见显式 EXPECTED_COMMIT 核验"
+      ],
+      "runtime_status": "未连接 Kaggle；静态检查不等于失效确认"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-sleeve\\experiments\\pilot_study\\evidence\\kaggle_20261203\\notebook09a6e8d667.ipynb",
+      "static_issues": [
+        "未见显式 EXPECTED_COMMIT 核验"
+      ],
+      "runtime_status": "未连接 Kaggle；静态检查不等于失效确认"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\memberb-assets\\kaggle_sleeve_suite_upload\\sleeve_comparison_kaggle.ipynb",
+      "static_issues": [],
+      "runtime_status": "未连接 Kaggle；静态检查不等于失效确认"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\delivery\\attribute_transition_kaggle.ipynb",
+      "static_issues": [],
+      "runtime_status": "未连接 Kaggle；静态检查不等于失效确认"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\attribute_transition\\attribute_transition_kaggle.ipynb",
+      "static_issues": [],
+      "runtime_status": "未连接 Kaggle；静态检查不等于失效确认"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\sleeve_comparison_kaggle.ipynb",
+      "static_issues": [],
+      "runtime_status": "未连接 Kaggle；静态检查不等于失效确认"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\sleeve_kaggle.ipynb",
+      "static_issues": [
+        "未见显式 EXPECTED_COMMIT 核验"
+      ],
+      "runtime_status": "未连接 Kaggle；静态检查不等于失效确认"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\experiments\\pilot_study\\evidence\\kaggle_20261203\\notebook09a6e8d667.ipynb",
+      "static_issues": [
+        "未见显式 EXPECTED_COMMIT 核验"
+      ],
+      "runtime_status": "未连接 Kaggle；静态检查不等于失效确认"
+    }
+  ],
+  "results_without_adjacent_provenance_candidates": [],
+  "rank_files": [
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\alpha_002\\multi_shirt\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\alpha_002\\regression32\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\alpha_004\\multi_shirt\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\alpha_004\\regression32\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\alpha_012\\multi_shirt\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\alpha_012\\regression32\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\anchor_0\\multi_shirt\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\anchor_0\\regression32\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\anchor_01\\multi_shirt\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\anchor_01\\regression32\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\anchor_1\\multi_shirt\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\anchor_1\\regression32\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\balanced_combo\\multi_shirt\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\balanced_combo\\regression32\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\dedup\\multi_shirt\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\dedup\\regression32\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\feedback_5\\multi_shirt\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\feedback_5\\regression32\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\fixed_control\\multi_shirt\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\fixed_control\\regression32\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\full768\\multi_shirt\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\full768\\regression32\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\lr_001\\multi_shirt\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\lr_001\\regression32\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\margin_005\\multi_shirt\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\margin_005\\regression32\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\original\\multi_shirt\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\original\\regression32\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\semantic_combo\\multi_shirt\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\semantic_combo\\regression32\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\source_fill\\multi_shirt\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\source_fill\\regression32\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\steps_10\\multi_shirt\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\steps_10\\regression32\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\independent64\\alpha_002\\independent64\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\independent64\\original\\independent64\\evaluation_private\\rank_changes.csv",
+    "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\smoke\\retrieval\\smoke_shirt\\evaluation_private\\rank_changes.csv"
+  ],
+  "remote_branch_inventory": [
+    {
+      "branch": "research/context-i2w-reproduction",
+      "local_remote_tracking_sha": "80796c15e63379a8de0dd892f585c9786f9d879f",
+      "candidates": [],
+      "status": "GitHub 可获取的已存在 tracking 快照；实时 tip 单独核验"
+    },
+    {
+      "branch": "research/attribute-guidance-module",
+      "local_remote_tracking_sha": "6878d146120bb052aac0be5a1e6a9e2067779e19",
+      "candidates": [
+        "experiments/attribute_guidance/archive/2026-12-06/references/team_E6_report.md",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/alpha_002/multi_shirt/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/alpha_002/regression32/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/alpha_004/multi_shirt/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/alpha_004/regression32/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/alpha_012/multi_shirt/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/alpha_012/regression32/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/anchor_0/multi_shirt/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/anchor_0/regression32/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/anchor_01/multi_shirt/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/anchor_01/regression32/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/anchor_1/multi_shirt/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/anchor_1/regression32/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/balanced_combo/multi_shirt/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/balanced_combo/regression32/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/dedup/multi_shirt/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/dedup/regression32/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/feedback_5/multi_shirt/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/feedback_5/regression32/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/fixed_control/multi_shirt/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/fixed_control/regression32/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/full768/multi_shirt/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/full768/regression32/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/lr_001/multi_shirt/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/lr_001/regression32/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/margin_005/multi_shirt/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/margin_005/regression32/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/original/multi_shirt/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/original/regression32/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/semantic_combo/multi_shirt/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/semantic_combo/regression32/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/source_fill/multi_shirt/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/source_fill/regression32/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/steps_10/multi_shirt/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/development/steps_10/regression32/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/independent64/alpha_002/independent64/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/auto_summary/runs/independent64/original/independent64/evaluation_private/rank_changes.csv",
+        "experiments/attribute_guidance/archive/2026-12-06/results/smoke/retrieval/smoke_shirt/evaluation_private/rank_changes.csv",
+        "experiments/pilot_study/scripts/feature_cache.py"
+      ],
+      "status": "GitHub 可获取的已存在 tracking 快照；实时 tip 单独核验"
+    },
+    {
+      "branch": "research/attribute-transition-ivs",
+      "local_remote_tracking_sha": "5b9393e8f84fc1651f3c824ae4cc5ac60bd4bad4",
+      "candidates": [
+        "experiments/pilot_study/scripts/feature_cache.py"
+      ],
+      "status": "GitHub 可获取的已存在 tracking 快照；实时 tip 单独核验"
+    },
+    {
+      "branch": "research/pilot-study",
+      "local_remote_tracking_sha": "fefb7171764333ec8d977fce4aa94aaca916c226",
+      "candidates": [],
+      "status": "GitHub 可获取的已存在 tracking 快照；实时 tip 单独核验"
+    },
+    {
+      "branch": "research/sleeve-pilot-20261203",
+      "local_remote_tracking_sha": "b7d2bb12d45b02be9397509c6bce1548c31c40ff",
+      "candidates": [
+        "experiments/pilot_study/scripts/feature_cache.py"
+      ],
+      "status": "GitHub 可获取的已存在 tracking 快照；实时 tip 单独核验"
+    },
+    {
+      "branch": "research/learned-attribute-reranker",
+      "local_remote_tracking_sha": "20f450394d8cad6ce497efed41c762cd1f3634b5",
+      "candidates": [],
+      "status": "GitHub 可获取的已存在 tracking 快照；实时 tip 单独核验"
+    }
+  ],
+  "limits": "未哈希 >16MiB 大文件；重复源码可能是刻意的 Git worktree/交付快照。静态路径/来源候选只记录，不删除、不迁移历史目录。",
+  "recommendations": [
+    "当前研究仅在主 context-i2w/experiments/learned_attribute_reranker 开发。",
+    "保留历史 worktree；用清单引用原资源，确认后再单独规划清理。",
+    "重复权重和源码交付包保留来源指纹；今后按 Dataset/配置引用，避免重复下载。",
+    "Git 仅提交源码及轻量分析结果，二进制资源存 Kaggle Dataset 或独立本地目录。"
+  ]
+}

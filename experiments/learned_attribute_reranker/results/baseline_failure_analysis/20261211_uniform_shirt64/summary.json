@@ -1,0 +1,755 @@
+{
+  "run_time": "2026-12-11T18:14:12.338495+08:00",
+  "rule_version": "fashioniq_attribute_scope_v1",
+  "environment": "local or explicitly configured runtime; no automatic Kaggle access",
+  "test_evaluated": false,
+  "fashioniq": {
+    "status": "ranked",
+    "official_queries": 6016,
+    "ranked_queries": 64,
+    "rank_coverage": 0.010638297872340425,
+    "categories_covered": [
+      "shirt"
+    ],
+    "candidate_set_recall_upper_bound_at_100": 0.640625,
+    "bootstrap": {
+      "unit": "category + reference image cluster",
+      "repeats": 2000,
+      "seed": 20261211,
+      "family_size": 33,
+      "interval": "reference-cluster percentile, with exact-binomial union-bound boundary safeguard; pointwise and Bonferroni familywise 95%",
+      "adjustment": "category x combined caption word-count bins [0,10),[10,20),[20,30),[30,infinity); common support only"
+    },
+    "comparisons": [
+      {
+        "dimension": "color",
+        "k": 10,
+        "exposed_queries": 11,
+        "comparison_queries": 53,
+        "recall_difference": -0.0634648370497427,
+        "difference_ci95": [
+          -0.29828947368421044,
+          0.23648902821316542
+        ],
+        "difference_familywise_ci95": [
+          -0.3876180926916225,
+          0.4512444175515825
+        ],
+        "raw_bootstrap_ci95": [
+          -0.29828947368421044,
+          0.23648902821316542
+        ],
+        "boundary_outcomes": false,
+        "interval_note": "boundary safeguard: conservative binomial union-bound if references unique; uninformative bounds if shared; otherwise reference-cluster percentile bootstrap",
+        "adjusted_category_length_difference": -0.10429606625258799,
+        "adjusted_ci95": [
+          -0.30228366469943235,
+          0.15111932618760052
+        ],
+        "adjusted_familywise_ci95": [
+          -0.4177053569190671,
+          0.42149417249417287
+        ],
+        "adjusted_common_support_queries": 64,
+        "adjusted_common_support_share": 1.0,
+        "valid_bootstrap_replicates": 2000
+      },
+      {
+        "dimension": "color",
+        "k": 50,
+        "exposed_queries": 11,
+        "comparison_queries": 53,
+        "recall_difference": 0.20240137221269294,
+        "difference_ci95": [
+          -0.125,
+          0.5143779638785186
+        ],
+        "difference_familywise_ci95": [
+          -0.2886690624190624,
+          0.6666666666666667
+        ],
+        "raw_bootstrap_ci95": [
+          -0.125,
+          0.5143779638785186
+        ],
+        "boundary_outcomes": false,
+        "interval_note": "boundary safeguard: conservative binomial union-bound if references unique; uninformative bounds if shared; otherwise reference-cluster percentile bootstrap",
+        "adjusted_category_length_difference": 0.16643374741200828,
+        "adjusted_ci95": [
+          -0.20214779093455562,
+          0.5268510005619378
+        ],
+        "adjusted_familywise_ci95": [
+          -0.32243210065857464,
+          0.6818309771825415
+        ],
+        "adjusted_common_support_queries": 64,
+        "adjusted_common_support_share": 1.0,
+        "valid_bootstrap_replicates": 2000
+      },
+      {
+        "dimension": "color",
+        "k": 100,
+        "exposed_queries": 11,
+        "comparison_queries": 53,
+        "recall_difference": 0.10463121783876506,
+        "difference_ci95": [
+          -0.2222222222222222,
+          0.39366515837104077
+        ],
+        "difference_familywise_ci95": [
+          -0.4163443646996279,
+          0.4957327802916049
+        ],
+        "raw_bootstrap_ci95": [
+          -0.2222222222222222,
+          0.39366515837104077
+        ],
+        "boundary_outcomes": false,
+        "interval_note": "boundary safeguard: conservative binomial union-bound if references unique; uninformative bounds if shared; otherwise reference-cluster percentile bootstrap",
+        "adjusted_category_length_difference": 0.1141466097308489,
+        "adjusted_ci95": [
+          -0.25887152184438356,
+          0.4116540003024803
+        ],
+        "adjusted_familywise_ci95": [
+          -0.5035896659831349,
+          0.5316824838054469
+        ],
+        "adjusted_common_support_queries": 64,
+        "adjusted_common_support_share": 1.0,
+        "valid_bootstrap_replicates": 2000
+      },
+      {
+        "dimension": "decorative_details",
+        "k": 10,
+        "exposed_queries": 1,
+        "comparison_queries": 63,
+        "recall_difference": -0.23809523809523808,
+        "difference_ci95": [
+          -0.3796952081509254,
+          0.8587664581468064
+        ],
+        "difference_familywise_ci95": [
+          -0.4514874487771061,
+          0.9096902798470731
+        ],
+        "raw_bootstrap_ci95": [
+          -0.34500390320062435,
+          -0.14285714285714285
+        ],
+        "boundary_outcomes": true,
+        "interval_note": "boundary safeguard: conservative binomial union-bound if references unique; uninformative bounds if shared; otherwise reference-cluster percentile bootstrap",
+        "adjusted_category_length_difference": -0.30303030303030304,
+        "adjusted_ci95": [
+          -0.5116959073787084,
+          0.8471892918372192
+        ],
+        "adjusted_familywise_ci95": [
+          -0.6080851257165192,
+          0.9118104565059454
+        ],
+        "adjusted_common_support_queries": 34,
+        "adjusted_common_support_share": 0.53125,
+        "valid_bootstrap_replicates": 1235
+      },
+      {
+        "dimension": "decorative_details",
+        "k": 50,
+        "exposed_queries": 1,
+        "comparison_queries": 63,
+        "recall_difference": -0.47619047619047616,
+        "difference_ci95": [
+          -0.6228545637112679,
+          0.6550727761262177
+        ],
+        "difference_familywise_ci95": [
+          -0.6881092577581909,
+          0.729448262230393
+        ],
+        "raw_bootstrap_ci95": [
+          -0.5877309393702835,
+          -0.3548387096774194
+        ],
+        "boundary_outcomes": true,
+        "interval_note": "boundary safeguard: conservative binomial union-bound if references unique; uninformative bounds if shared; otherwise reference-cluster percentile bootstrap",
+        "adjusted_category_length_difference": -0.45454545454545453,
+        "adjusted_ci95": [
+          -0.6591199605878371,
+          0.7269907096674252
+        ],
+        "adjusted_familywise_ci95": [
+          -0.7436014388069239,
+          0.8134436197370288
+        ],
+        "adjusted_common_support_queries": 34,
+        "adjusted_common_support_share": 0.53125,
+        "valid_bootstrap_replicates": 1235
+      },
+      {
+        "dimension": "decorative_details",
+        "k": 100,
+        "exposed_queries": 1,
+        "comparison_queries": 63,
+        "recall_difference": 0.3650793650793651,
+        "difference_ci95": [
+          -0.7545622541823186,
+          0.5136962663104844
+        ],
+        "difference_familywise_ci95": [
+          -0.8198525663023889,
+          0.5838675059606011
+        ],
+        "raw_bootstrap_ci95": [
+          0.25396825396825395,
+          0.4838709677419355
+        ],
+        "boundary_outcomes": true,
+        "interval_note": "boundary safeguard: conservative binomial union-bound if references unique; uninformative bounds if shared; otherwise reference-cluster percentile bootstrap",
+        "adjusted_category_length_difference": 0.33333333333333337,
+        "adjusted_ci95": [
+          -0.8246526638619046,
+          0.5426203613482593
+        ],
+        "adjusted_familywise_ci95": [
+          -0.8941545884693677,
+          0.6371657005763967
+        ],
+        "adjusted_common_support_queries": 34,
+        "adjusted_common_support_share": 0.53125,
+        "valid_bootstrap_replicates": 1235
+      },
+      {
+        "dimension": "garment_length",
+        "k": 10,
+        "exposed_queries": 2,
+        "comparison_queries": 62,
+        "recall_difference": -0.24193548387096775,
+        "difference_ci95": [
+          -0.38520603308643,
+          0.7572627840883117
+        ],
+        "difference_familywise_ci95": [
+          -0.457625888573684,
+          0.889035849493416
+        ],
+        "raw_bootstrap_ci95": [
+          -0.3548387096774194,
+          -0.14285714285714285
+        ],
+        "boundary_outcomes": true,
+        "interval_note": "boundary safeguard: conservative binomial union-bound if references unique; uninformative bounds if shared; otherwise reference-cluster percentile bootstrap",
+        "adjusted_category_length_difference": -0.17857142857142858,
+        "adjusted_ci95": [
+          -0.395767794726809,
+          0.837376893007327
+        ],
+        "adjusted_familywise_ci95": [
+          -0.504994607231763,
+          0.9578905363519762
+        ],
+        "adjusted_common_support_queries": 30,
+        "adjusted_common_support_share": 0.46875,
+        "valid_bootstrap_replicates": 1724
+      },
+      {
+        "dimension": "garment_length",
+        "k": 50,
+        "exposed_queries": 2,
+        "comparison_queries": 62,
+        "recall_difference": -0.4838709677419355,
+        "difference_ci95": [
+          -0.631333270531679,
+          0.549791158335805
+        ],
+        "difference_familywise_ci95": [
+          -0.6965537041571079,
+          0.7052897924988427
+        ],
+        "raw_bootstrap_ci95": [
+          -0.6065573770491803,
+          -0.3548387096774194
+        ],
+        "boundary_outcomes": true,
+        "interval_note": "boundary safeguard: conservative binomial union-bound if references unique; uninformative bounds if shared; otherwise reference-cluster percentile bootstrap",
+        "adjusted_category_length_difference": -0.5357142857142857,
+        "adjusted_ci95": [
+          -0.7468820690561297,
+          0.5733758988771563
+        ],
+        "adjusted_familywise_ci95": [
+          -0.8253544981401111,
+          0.7533170931930214
+        ],
+        "adjusted_common_support_queries": 30,
+        "adjusted_common_support_share": 0.46875,
+        "valid_bootstrap_replicates": 1724
+      },
+      {
+        "dimension": "garment_length",
+        "k": 100,
+        "exposed_queries": 2,
+        "comparison_queries": 62,
+        "recall_difference": -0.6612903225806451,
+        "difference_ci95": [
+          -0.7905697573748145,
+          0.37622140783772307
+        ],
+        "difference_familywise_ci95": [
+          -0.8413665460943889,
+          0.5399852102113546
+        ],
+        "raw_bootstrap_ci95": [
+          -0.7741935483870968,
+          -0.5409836065573771
+        ],
+        "boundary_outcomes": true,
+        "interval_note": "boundary safeguard: conservative binomial union-bound if references unique; uninformative bounds if shared; otherwise reference-cluster percentile bootstrap",
+        "adjusted_category_length_difference": -0.6428571428571429,
+        "adjusted_ci95": [
+          -0.8319548746103089,
+          0.47346237836234617
+        ],
+        "adjusted_familywise_ci95": [
+          -0.8942222676523734,
+          0.6645308544025944
+        ],
+        "adjusted_common_support_queries": 30,
+        "adjusted_common_support_share": 0.46875,
+        "valid_bootstrap_replicates": 1724
+      },
+      {
+        "dimension": "material",
+        "k": 10,
+        "exposed_queries": 1,
+        "comparison_queries": 63,
+        "recall_difference": -0.23809523809523808,
+        "difference_ci95": [
+          -0.3796952081509254,
+          0.8587664581468064
+        ],
+        "difference_familywise_ci95": [
+          -0.4514874487771061,
+          0.9096902798470731
+        ],
+        "raw_bootstrap_ci95": [
+          -0.3492063492063492,
+          -0.12903225806451613
+        ],
+        "boundary_outcomes": true,
+        "interval_note": "boundary safeguard: conservative binomial union-bound if references unique; uninformative bounds if shared; otherwise reference-cluster percentile bootstrap",
+        "adjusted_category_length_difference": -0.30303030303030304,
+        "adjusted_ci95": [
+          -0.5116959073787084,
+          0.8471892918372192
+        ],
+        "adjusted_familywise_ci95": [
+          -0.6080851257165192,
+          0.9118104565059454
+        ],
+        "adjusted_common_support_queries": 34,
+        "adjusted_common_support_share": 0.53125,
+        "valid_bootstrap_replicates": 1257
+      },
+      {
+        "dimension": "material",
+        "k": 50,
+        "exposed_queries": 1,
+        "comparison_queries": 63,
+        "recall_difference": -0.47619047619047616,
+        "difference_ci95": [
+          -0.6228545637112679,
+          0.6550727761262177
+        ],
+        "difference_familywise_ci95": [
+          -0.6881092577581909,
+          0.729448262230393
+        ],
+        "raw_bootstrap_ci95": [
+          -0.6052042674993494,
+          -0.3492063492063492
+        ],
+        "boundary_outcomes": true,
+        "interval_note": "boundary safeguard: conservative binomial union-bound if references unique; uninformative bounds if shared; otherwise reference-cluster percentile bootstrap",
+        "adjusted_category_length_difference": -0.45454545454545453,
+        "adjusted_ci95": [
+          -0.6591199605878371,
+          0.7269907096674252
+        ],
+        "adjusted_familywise_ci95": [
+          -0.7436014388069239,
+          0.8134436197370288
+        ],
+        "adjusted_common_support_queries": 34,
+        "adjusted_common_support_share": 0.53125,
+        "valid_bootstrap_replicates": 1257
+      },
+      {
+        "dimension": "material",
+        "k": 100,
+        "exposed_queries": 1,
+        "comparison_queries": 63,
+        "recall_difference": -0.6507936507936508,
+        "difference_ci95": [
+          -0.780688609547342,
+          0.4850262720164309
+        ],
+        "difference_familywise_ci95": [
+          -0.8323105460858176,
+          0.5677715829533547
+        ],
+        "raw_bootstrap_ci95": [
+          -0.7619047619047619,
+          -0.5238095238095238
+        ],
+        "boundary_outcomes": true,
+        "interval_note": "boundary safeguard: conservative binomial union-bound if references unique; uninformative bounds if shared; otherwise reference-cluster percentile bootstrap",
+        "adjusted_category_length_difference": -0.696969696969697,
+        "adjusted_ci95": [
+          -0.8596892918372139,
+          0.49919590737871433
+        ],
+        "adjusted_familywise_ci95": [
+          -0.9121892443847079,
+          0.607706337837828
+        ],
+        "adjusted_common_support_queries": 34,
+        "adjusted_common_support_share": 0.53125,
+        "valid_bootstrap_replicates": 1257
+      },
+      {
+        "dimension": "neckline",
+        "k": 10,
+        "exposed_queries": 1,
+        "comparison_queries": 63,
+        "recall_difference": -0.23809523809523808,
+        "difference_ci95": [
+          -0.3796952081509254,
+          0.8587664581468064
+        ],
+        "difference_familywise_ci95": [
+          -0.4514874487771061,
+          0.9096902798470731
+        ],
+        "raw_bootstrap_ci95": [
+          -0.34500390320062435,
+          -0.14285714285714285
+        ],
+        "boundary_outcomes": true,
+        "interval_note": "boundary safeguard: conservative binomial union-bound if references unique; uninformative bounds if shared; otherwise reference-cluster percentile bootstrap",
+        "adjusted_category_length_difference": -0.30303030303030304,
+        "adjusted_ci95": [
+          -0.5116959073787084,
+          0.8471892918372192
+        ],
+        "adjusted_familywise_ci95": [
+          -0.6080851257165192,
+          0.9118104565059454
+        ],
+        "adjusted_common_support_queries": 34,
+        "adjusted_common_support_share": 0.53125,
+        "valid_bootstrap_replicates": 1235
+      },
+      {
+        "dimension": "neckline",
+        "k": 50,
+        "exposed_queries": 1,
+        "comparison_queries": 63,
+        "recall_difference": -0.47619047619047616,
+        "difference_ci95": [
+          -0.6228545637112679,
+          0.6550727761262177
+        ],
+        "difference_familywise_ci95": [
+          -0.6881092577581909,
+          0.729448262230393
+        ],
+        "raw_bootstrap_ci95": [
+          -0.5877309393702835,
+          -0.3548387096774194
+        ],
+        "boundary_outcomes": true,
+        "interval_note": "boundary safeguard: conservative binomial union-bound if references unique; uninformative bounds if shared; otherwise reference-cluster percentile bootstrap",
+        "adjusted_category_length_difference": -0.45454545454545453,
+        "adjusted_ci95": [
+          -0.6591199605878371,
+          0.7269907096674252
+        ],
+        "adjusted_familywise_ci95": [
+          -0.7436014388069239,
+          0.8134436197370288
+        ],
+        "adjusted_common_support_queries": 34,
+        "adjusted_common_support_share": 0.53125,
+        "valid_bootstrap_replicates": 1235
+      },
+      {
+        "dimension": "neckline",
+        "k": 100,
+        "exposed_queries": 1,
+        "comparison_queries": 63,
+        "recall_difference": 0.3650793650793651,
+        "difference_ci95": [
+          -0.7545622541823186,
+          0.5136962663104844
+        ],
+        "difference_familywise_ci95": [
+          -0.8198525663023889,
+          0.5838675059606011
+        ],
+        "raw_bootstrap_ci95": [
+          0.25396825396825395,
+          0.4838709677419355
+        ],
+        "boundary_outcomes": true,
+        "interval_note": "boundary safeguard: conservative binomial union-bound if references unique; uninformative bounds if shared; otherwise reference-cluster percentile bootstrap",
+        "adjusted_category_length_difference": 0.33333333333333337,
+        "adjusted_ci95": [
+          -0.8246526638619046,
+          0.5426203613482593
+        ],
+        "adjusted_familywise_ci95": [
+          -0.8941545884693677,
+          0.6371657005763967
+        ],
+        "adjusted_common_support_queries": 34,
+        "adjusted_common_support_share": 0.53125,
+        "valid_bootstrap_replicates": 1235
+      },
+      {
+        "dimension": "pattern",
+        "k": 10,
+        "exposed_queries": 6,
+        "comparison_queries": 58,
+        "recall_difference": -0.25862068965517243,
+        "difference_ci95": [
+          -0.40892144822334897,
+          0.37770852512667535
+        ],
+        "difference_familywise_ci95": [
+          -0.4838883106355608,
+          0.6326351446141298
+        ],
+        "raw_bootstrap_ci95": [
+          -0.3770491803278688,
+          -0.15374837027379396
+        ],
+        "boundary_outcomes": true,
+        "interval_note": "boundary safeguard: conservative binomial union-bound if references unique; uninformative bounds if shared; otherwise reference-cluster percentile bootstrap",
+        "adjusted_category_length_difference": -0.258176523297491,
+        "adjusted_ci95": [
+          -0.5015281188590799,
+          0.7226458533954132
+        ],
+        "adjusted_familywise_ci95": [
+          -0.5983183245671639,
+          0.8871108612793933
+        ],
+        "adjusted_common_support_queries": 64,
+        "adjusted_common_support_share": 1.0,
+        "valid_bootstrap_replicates": 1998
+      },
+      {
+        "dimension": "pattern",
+        "k": 50,
+        "exposed_queries": 6,
+        "comparison_queries": 58,
+        "recall_difference": 0.03448275862068967,
+        "difference_ci95": [
+          -0.47381363244176006,
+          0.5084745762711864
+        ],
+        "difference_familywise_ci95": [
+          -0.5969101027250449,
+          0.6803001792114703
+        ],
+        "raw_bootstrap_ci95": [
+          -0.47381363244176006,
+          0.5084745762711864
+        ],
+        "boundary_outcomes": false,
+        "interval_note": "boundary safeguard: conservative binomial union-bound if references unique; uninformative bounds if shared; otherwise reference-cluster percentile bootstrap",
+        "adjusted_category_length_difference": 0.02396953405017921,
+        "adjusted_ci95": [
+          -0.4725956982299498,
+          0.5235770982172012
+        ],
+        "adjusted_familywise_ci95": [
+          -0.6065877935196118,
+          0.694616466739139
+        ],
+        "adjusted_common_support_queries": 64,
+        "adjusted_common_support_share": 1.0,
+        "valid_bootstrap_replicates": 1998
+      },
+      {
+        "dimension": "pattern",
+        "k": 100,
+        "exposed_queries": 6,
+        "comparison_queries": 58,
+        "recall_difference": 0.028735632183907955,
+        "difference_ci95": [
+          -0.44406779661016943,
+          0.4098360655737705
+        ],
+        "difference_familywise_ci95": [
+          -0.731602446997741,
+          0.5041281458654351
+        ],
+        "raw_bootstrap_ci95": [
+          -0.44406779661016943,
+          0.4098360655737705
+        ],
+        "boundary_outcomes": false,
+        "interval_note": "boundary safeguard: conservative binomial union-bound if references unique; uninformative bounds if shared; otherwise reference-cluster percentile bootstrap",
+        "adjusted_category_length_difference": 0.02900985663082438,
+        "adjusted_ci95": [
+          -0.5079137965282265,
+          0.41381947595281315
+        ],
+        "adjusted_familywise_ci95": [
+          -0.7794618057874748,
+          0.5685214211076324
+        ],
+        "adjusted_common_support_queries": 64,
+        "adjusted_common_support_share": 1.0,
+        "valid_bootstrap_replicates": 1998
+      },
+      {
+        "dimension": "sleeve_length",
+        "k": 10,
+        "exposed_queries": 8,
+        "comparison_queries": 56,
+        "recall_difference": -0.26785714285714285,
+        "difference_ci95": [
+          -0.42188981792076563,
+          0.2758500402366537
+        ],
+        "difference_familywise_ci95": [
+          -0.49814208365725454,
+          0.5242733073072952
+        ],
+        "raw_bootstrap_ci95": [
+          -0.3898305084745763,
+          -0.15789473684210525
+        ],
+        "boundary_outcomes": true,
+        "interval_note": "boundary safeguard: conservative binomial union-bound if references unique; uninformative bounds if shared; otherwise reference-cluster percentile bootstrap",
+        "adjusted_category_length_difference": -0.2672275641025641,
+        "adjusted_ci95": [
+          -0.5158629620291401,
+          0.6221540732552324
+        ],
+        "adjusted_familywise_ci95": [
+          -0.613491483391063,
+          0.8250881972035078
+        ],
+        "adjusted_common_support_queries": 64,
+        "adjusted_common_support_share": 1.0,
+        "valid_bootstrap_replicates": 2000
+      },
+      {
+        "dimension": "sleeve_length",
+        "k": 50,
+        "exposed_queries": 8,
+        "comparison_queries": 56,
+        "recall_difference": -0.3928571428571429,
+        "difference_ci95": [
+          -0.6111111111111112,
+          -0.08483888660359253
+        ],
+        "difference_familywise_ci95": [
+          -0.6938149942043395,
+          0.2753712722463022
+        ],
+        "raw_bootstrap_ci95": [
+          -0.6111111111111112,
+          -0.08483888660359253
+        ],
+        "boundary_outcomes": false,
+        "interval_note": "boundary safeguard: conservative binomial union-bound if references unique; uninformative bounds if shared; otherwise reference-cluster percentile bootstrap",
+        "adjusted_category_length_difference": -0.38553685897435896,
+        "adjusted_ci95": [
+          -0.6225517003676471,
+          -0.04425149761308876
+        ],
+        "adjusted_familywise_ci95": [
+          -0.768595301071056,
+          0.2657522273202814
+        ],
+        "adjusted_common_support_queries": 64,
+        "adjusted_common_support_share": 1.0,
+        "valid_bootstrap_replicates": 2000
+      },
+      {
+        "dimension": "sleeve_length",
+        "k": 100,
+        "exposed_queries": 8,
+        "comparison_queries": 56,
+        "recall_difference": -0.017857142857142905,
+        "difference_ci95": [
+          -0.4080459770114943,
+          0.35002192982456126
+        ],
+        "difference_familywise_ci95": [
+          -0.6544191919191931,
+          0.47070022888988544
+        ],
+        "raw_bootstrap_ci95": [
+          -0.4080459770114943,
+          0.35002192982456126
+        ],
+        "boundary_outcomes": false,
+        "interval_note": "boundary safeguard: conservative binomial union-bound if references unique; uninformative bounds if shared; otherwise reference-cluster percentile bootstrap",
+        "adjusted_category_length_difference": -0.009815705128205121,
+        "adjusted_ci95": [
+          -0.42501458078266835,
+          0.3473954410005315
+        ],
+        "adjusted_familywise_ci95": [
+          -0.681104398873797,
+          0.4656929595009235
+        ],
+        "adjusted_common_support_queries": 64,
+        "adjusted_common_support_share": 1.0,
+        "valid_bootstrap_replicates": 2000
+      }
+    ],
+    "scope_notice": "Keyword detection is a rule-based proxy, not ground-truth granularity or causal difficulty.",
+    "sampling_note": "multi_shirt：原 protocol.py 以 seed=20261204 对全部 shirt 文本均匀抽取64条，包含解析失败，不读取 target/rank 选样。历史暴露不能排除；本次只探索，不能代表全部类别。",
+    "missing_rank_files": [],
+    "annotation_rule_counts": {
+      "mentioned_dimensions": {
+        "color": 4645,
+        "sleeve_length": 2135,
+        "pattern": 1521,
+        "decorative_details": 457,
+        "garment_length": 711,
+        "neckline": 580,
+        "fit": 270,
+        "texture": 131,
+        "material": 144,
+        "strap_style": 368,
+        "sleeve_style": 1
+      },
+      "explicit_modify_dimensions": {
+        "color": 1227,
+        "decorative_details": 135,
+        "garment_length": 653,
+        "pattern": 406,
+        "sleeve_length": 1242,
+        "neckline": 168,
+        "fit": 125,
+        "texture": 53,
+        "material": 27,
+        "strap_style": 79
+      }
+    }
+  },
+  "imaterialist": {
+    "status": "missing resource: 缓存缺少版本/划分 metadata.json：\\kaggle\\working\\learned_attribute_reranker\\cache_sleeve_modify_v1\\metadata.json"
+  },
+  "figures": [
+    "figures/fashioniq_recall10.png"
+  ]
+}

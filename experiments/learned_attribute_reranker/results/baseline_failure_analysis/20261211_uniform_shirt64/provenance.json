@@ -1,0 +1,57 @@
+{
+  "code_commit": "6a390cea5aa90710be9517c3aa5d0c7b113993a4",
+  "analysis_source_sha256": "851f39d078b8896c13465795cbfd87a7b7b8013b4cdb92df9c619932de0d2d96",
+  "rule_version": "fashioniq_attribute_scope_v1",
+  "inputs": [
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\checkpoints\\epoch_30.pt",
+      "size": 2532409369,
+      "sha256": null,
+      "hash_status": "large external resource; not hashed in lightweight analysis"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\data\\fashion-iq\\json\\cap.shirt.val.json",
+      "size": 398072,
+      "sha256": "7b7ca3797b85dddfd83e74cdb4454cb63e3e7c09acef2590155efbacea6d7feb",
+      "hash_status": "computed"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\references\\team_E6_report.md",
+      "size": 20457,
+      "sha256": "5a33f5280ef2f76408e72c968e9918b6184864fefa2f7d18054b243bc44ab4c7",
+      "hash_status": "computed"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\original\\multi_shirt\\evaluation_private\\rank_changes.csv",
+      "size": 12514,
+      "sha256": "55bf74decefaf930dc47b0462fa3daaa84c87f7ef4fe8b35f6c67d51bd074db7",
+      "hash_status": "computed"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\memberb12\\vocabulary\\image_attribute_vocabulary.json",
+      "size": 254876,
+      "sha256": "e114c9b3461cb37760a8c3fe74a9ed25141b483b1b9266b17d3757d8cbbc6e3d",
+      "hash_status": "computed"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\local_assets\\fashion-iq\\json\\cap.dress.val.json",
+      "size": 397427,
+      "sha256": "5e5117d45695df9c3ca91fac3e0bc49e6422ae9c8b3793f0ac9b3ab83adb7de9",
+      "hash_status": "computed"
+    },
+    {
+      "path": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\local_assets\\fashion-iq\\json\\cap.toptee.val.json",
+      "size": 391897,
+      "sha256": "b4e09f428e6c255cc4b4ec46e77908305ab83075d82840c960be81af15cdc5eb",
+      "hash_status": "computed"
+    }
+  ],
+  "runtime": "CPU statistics; model inference only via separate explicit export command",
+  "independent_reconciliation": {
+    "official_reference_and_target_ids_match_A_cases": true,
+    "recall_10_50_100_full_mrr_and_median_recomputed_from_A_csv": true,
+    "case_file": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\development\\original\\multi_shirt\\evaluation_private\\cases.json",
+    "case_file_sha256": "cd0c858eeaefa30253245929d636c60bb9501d929af9506910e5419aa20f662b",
+    "method": "Python standard-library csv/json/statistics; checked separately from analysis aggregate helpers"
+  }
+}

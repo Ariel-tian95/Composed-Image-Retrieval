@@ -1,0 +1,30 @@
+{
+  "split": "validation",
+  "device": "cpu",
+  "seed": 20261211,
+  "bootstrap_repeats": 2000,
+  "make_figures": true,
+  "vocabulary": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\local_assets\\memberb12\\vocabulary\\image_attribute_vocabulary.json",
+  "fashioniq": {
+    "annotations": {
+      "shirt": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\data\\fashion-iq\\json\\cap.shirt.val.json",
+      "dress": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\local_assets\\fashion-iq\\json\\cap.dress.val.json",
+      "toptee": "D:\\Projects\\CourseProjects\\商务大数据实验\\attribute-transition-ivs\\local_assets\\fashion-iq\\json\\cap.toptee.val.json"
+    },
+    "rank_files": [
+      "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w-guidance\\experiments\\attribute_guidance\\archive\\2026-12-06\\results\\auto_summary\\runs\\independent64\\original\\independent64\\evaluation_private\\rank_changes.csv"
+    ],
+    "method": "A",
+    "sampling_note": "independent64：历史 suite_protocol.py 先筛选可解析袖长约束并排除已暴露查询/参考图，再取64条。属于袖长预筛选验证样本，不能代表全量 FashionIQ，也不能据此独立证明袖长比其他查询难。",
+    "annotation_counts_by_category": {
+      "shirt": 2038,
+      "dress": 2017,
+      "toptee": 1961
+    }
+  },
+  "imaterialist": {
+    "cache": "/kaggle/working/learned_attribute_reranker/cache_sleeve_modify_v1",
+    "queries": "/kaggle/working/learned_attribute_reranker/queries_sleeve_modify_v1.csv",
+    "run_oracles": true
+  }
+}
