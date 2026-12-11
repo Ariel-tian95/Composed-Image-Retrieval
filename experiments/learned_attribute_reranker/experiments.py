@@ -9,15 +9,17 @@ from .training import train_from_config
 
 
 def make_experiment_configs(base, old_cache, corrected_cache, output_root, *, selection_metric="val_loss"):
+    if base.get("experiment", {}).get("variant") in {"V1", "V2", "V3"}:
+        raise ValueError("消融基准必须来自原始配置，不把某个 V1/V2/V3 配置再当作 V0 基础")
     metadata = json.loads((Path(corrected_cache) / "metadata.json").read_text(encoding="utf-8"))
     if metadata.get("text_supervision_version") != TEXT_SUPERVISION_VERSION:
         raise ValueError("V1/V2/V3 必须使用已修正且有版本记录的文本监督缓存")
-    if Path(old_cache).resolve() == Path(corrected_cache).resolve():
+    if old_cache is not None and Path(old_cache).resolve() == Path(corrected_cache).resolve():
         raise ValueError("V0 与修正缓存必须隔离")
     configs = {}
     for name in ("V0", "V1", "V2", "V3"):
         cfg = copy.deepcopy(base)
-        cfg["training_cache_dir"] = str(old_cache if name == "V0" else corrected_cache)
+        cfg["training_cache_dir"] = (str(old_cache) if old_cache is not None else None) if name == "V0" else str(corrected_cache)
         cfg["training_output_dir"] = str(Path(output_root) / f"{name}_{selection_metric}")
         training = cfg.setdefault("training", {})
         training.update({"evaluate_test": False, "selection_metric": selection_metric, "text_only": False})
@@ -27,6 +29,7 @@ def make_experiment_configs(base, old_cache, corrected_cache, output_root, *, se
         if name == "V3":
             training.update({"text_only": True, "lambda_attr": 0., "selection_metric": "val_text_loss"})
         cfg["experiment"] = {"variant": name, "v0_preserved_as_record": name == "V0",
+                             "history_only": name == "V0", "cache_available": old_cache is not None if name == "V0" else True,
                              "inference": "parsed_text_fixed_rule_B" if name == "V3" else "learned_reranker"}
         configs[name] = cfg
     return configs
@@ -35,7 +38,7 @@ def make_experiment_configs(base, old_cache, corrected_cache, output_root, *, se
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", required=True)
-    parser.add_argument("--old-cache", required=True)
+    parser.add_argument("--old-cache", help="仅有真实 v1 时指定；v2-only/新构建流程留空，V0 仍为历史记录")
     parser.add_argument("--corrected-cache", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--selection-metric", default="val_loss", choices=("val_loss", "pairwise_accuracy", "macro_pairwise_accuracy"))

@@ -5,7 +5,7 @@
     "official_context_i2w_checkpoint": "monica123444/epoch-30"
   },
   "device": "cuda:0",
-  "cache_dir": "/kaggle/working/learned_attribute_reranker/cache_sleeve_modify_v1",
+  "cache_dir": "/kaggle/working/learned_attribute_reranker/cache_sleeve_modify_v2",
   "reuse_cache": true,
   "top_k": 100,
   "gallery_batch_size": 256,
@@ -108,6 +108,6 @@
     "evaluate_test": false,
     "selection_metric": "val_loss"
   },
-  "training_cache_dir": "/kaggle/working/learned_attribute_reranker/cache_sleeve_modify_v1",
-  "training_output_dir": "/kaggle/working/learned_attribute_reranker/training_sleeve_modify_v1"
+  "training_cache_dir": "/kaggle/working/learned_attribute_reranker/cache_sleeve_modify_v2",
+  "training_output_dir": "/kaggle/working/learned_attribute_reranker/training_sleeve_modify_v2"
 }

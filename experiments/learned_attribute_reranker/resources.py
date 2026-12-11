@@ -6,7 +6,7 @@ import shutil
 import stat
 import zipfile
 from pathlib import Path, PurePosixPath
-from .data_interface import sha256_file
+from .data_interface import sha256_file, cache_file_map, cache_directory
 
 FORMAT = "reranker_resources_v1"
 
@@ -84,8 +84,8 @@ def compact_cache_file(path, *, destination=None, in_place=False):
 
 def export_resources(source, archive, *, kind):
     source, archive = Path(source).resolve(), Path(archive).resolve()
-    if kind not in {"images", "prepared", "cache", "training"}:
-        raise ValueError("kind 只能是 images/prepared/cache/training")
+    if kind not in {"images", "prepared", "cache", "training", "experiment"}:
+        raise ValueError("kind 只能是 images/prepared/cache/training/experiment")
     if not source.is_dir() or not any(source.iterdir()):
         raise FileNotFoundError(f"资源目录不存在或为空：{source}")
     if source == archive or source in archive.parents or archive.exists():
@@ -94,18 +94,19 @@ def export_resources(source, archive, *, kind):
         from .training import CachedQueryDataset
         for split in ("train", "validation", "test"):
             CachedQueryDataset(source, split)
-        if not list((source / "gallery").glob("part-*.pt")):
+        if not list(cache_directory(source, "gallery").glob("part-*.pt")):
             raise FileNotFoundError("缓存缺少 gallery，不能导出为空缓存")
     if kind == "training" and not all((source / name).is_file() for name in ("best.pt", "last.pt", "training.jsonl", "evaluation.json")):
         raise FileNotFoundError("训练资源必须包含 best/last、日志和评价结果")
     files = []
-    for path in sorted(source.rglob("*")):
+    file_map = cache_file_map(source) if kind == "cache" else {
+        p.relative_to(source).as_posix(): p for p in source.rglob("*") if p.is_file()}
+    for relative, path in sorted(file_map.items()):
         if path.is_symlink():
             raise ValueError(f"不接受资源符号链接：{path}")
         if path.is_file():
             if path.stat().st_size > 1024**3 and path.suffix in {".pt", ".pth", ".ckpt"}:
                 raise ValueError("禁止重复打包大型冻结模型检查点，请缩小资源目录")
-            relative = path.relative_to(source).as_posix()
             if relative == "resource_manifest.json":
                 continue  # 导入 envelope 不重复打包；为当前文件重新生成完整性清单。
             files.append({"path": relative, "size": path.stat().st_size, "sha256": sha256_file(path)})
@@ -119,7 +120,7 @@ def export_resources(source, archive, *, kind):
         with zipfile.ZipFile(temporary, "w", compression=zipfile.ZIP_STORED, allowZip64=True) as bundle:
             bundle.writestr("resource_manifest.json", json.dumps(manifest, ensure_ascii=False, indent=2))
             for record in files:
-                bundle.write(source / record["path"], record["path"])
+                bundle.write(file_map[record["path"]], record["path"])
         temporary.replace(archive)
     except BaseException:
         temporary.unlink(missing_ok=True)
@@ -232,7 +233,7 @@ def main():
     export = sub.add_parser("export")
     export.add_argument("--source", required=True)
     export.add_argument("--archive", required=True)
-    export.add_argument("--kind", required=True, choices=("images", "prepared", "cache", "training"))
+    export.add_argument("--kind", required=True, choices=("images", "prepared", "cache", "training", "experiment"))
     restore = sub.add_parser("import")
     restore.add_argument("--archive", required=True)
     restore.add_argument("--destination", required=True)
@@ -256,6 +257,8 @@ def main():
     elif args.command == "verify":
         result = verify_resources(args.root)
     elif args.command == "compact":
+        if args.in_place and (Path(args.cache) / "shared_groups.json").exists():
+            raise ValueError("共享缓存不原地压紧源；请显式选择源缓存或另存独立分片")
         output = Path(args.output).resolve()
         if output.exists():
             raise FileExistsError(output)

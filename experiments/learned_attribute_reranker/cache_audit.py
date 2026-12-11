@@ -10,7 +10,7 @@ from typing import Any
 
 import torch
 
-from .data_interface import read_csv_rows
+from .data_interface import cache_directory, verify_shared_groups, read_csv_rows
 
 
 def _empty_counts() -> dict[str, Any]:
@@ -43,6 +43,7 @@ def summarize_cache_supervision(
 ) -> dict[str, Any]:
     """只讀模型輸入 mapping 與獨立 supervision，不將標籤併入推理特徵。"""
     root = Path(cache_root).expanduser().resolve()
+    verify_shared_groups(root)
     query_rows = read_csv_rows(query_annotations)
     annotation_by_query: dict[str, list[dict[str, str]]] = defaultdict(list)
     for row in query_rows:
@@ -56,7 +57,7 @@ def summarize_cache_supervision(
         "candidate_sources_are_training_supervision_only": True,
         "fashioniq_recall": None,
     }
-    input_paths = sorted((root / "model_inputs").glob("part-*.pt"))
+    input_paths = sorted(cache_directory(root, "model_inputs").glob("part-*.pt"))
     if not input_paths:
         raise FileNotFoundError(f"缓存中没有 model_inputs：{root}")
 
@@ -65,7 +66,7 @@ def summarize_cache_supervision(
     by_operation: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)
     by_pair: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)
     for input_path in input_paths:
-        mapping_path = root / "mapping" / input_path.name
+        mapping_path = cache_directory(root, "mapping") / input_path.name
         supervision_path = root / "supervision" / input_path.name
         inputs = torch.load(input_path, map_location="cpu", weights_only=False)
         mapping = torch.load(mapping_path, map_location="cpu", weights_only=False)

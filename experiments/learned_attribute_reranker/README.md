@@ -44,21 +44,65 @@ AdamW，lr=0.001，batch=8，最大 20 轮，patience=4，alpha=0.2，lambda_tex
 | `experiments.py` | 生成独立 V0/V1/V2/V3 配置，只有显式 `--run` 才训练；V0 只保留历史记录 |
 | `training.py` / `train.py` | 缓存训练、损失日志、时间、micro/macro、分目标指标，loss/排序指标选择及默认关闭 test |
 | `restore_reference_images.py` | Viewer 命中立即保存；可选原始 stream 备用；原字节、断点续跑、来源/哈希/缺失/耗时清单 |
+| `kaggle_workflow.py` | 两个 Notebook 共用资源发现、v1/v2 衔接、严格预检、分阶段恢复及结果导出 |
 | `runtime_checks.py` | 最小依赖检查/补装、模型前路径核验、少量真实重编码+一条组合查询检查 |
-| `resources.py` | images/prepared/cache/training 分别导出/恢复、SHA256/缓存版本检查、配置路径重定位 |
+| `resources.py` | images/prepared/cache/training/experiment 分别导出/恢复、SHA256/缓存版本检查、配置路径重定位 |
 | `kaggle_cache.py` / `frozen_runtime.py` | 冻结模型缓存、引用路径前置核验、版本和代码来源记录 |
 | `tests/test_diagnosis.py`、`tests/test_reranker.py` | 合成集成回归及已有真实资源接口测试 |
 
-## 下一次 Kaggle 运行顺序与数据挂载
+## 正式实验前工程验收与 Kaggle 新会话步骤（2026-12-12）
 
-1. 优先寻找持久化的 cache、prepared、queries、参考图和可选 V0 best.pt。缺少文件明确报错，不默认为空数据。只有缓存确实不存在时才通过 stage3 显式构建；本轮没有执行恢复下载或正式训练。
-2. 使用 [kaggle_stage3.ipynb](kaggle_stage3.ipynb) 做缓存恢复/构建。构建时挂载 `monica123444/cir-training-resources`、`monica123444/cir-model-weights`、`monica123444/epoch-30`，资源包支持已解压目录或唯一的本地交接 ZIP（prepare 开关打开时解压）；Python 3.13/T4 的真实兼容性尚待验收。Cell 1 可设 `RERANKER_COMMIT` 固定 SHA；默认查询远端分支并严格核验 checkout。过期或有修改的 checkout 拒绝复用，不自动清理。路径在 Cell 3 配置。
-3. 先检查最小依赖；缺库时显式设 `INSTALL_MISSING=True`。只安装缺失的 einops-exts/einops/ftfy/regex/braceexpand/wandb/tensorboard/pyarrow 等；约束已有 torch/torchvision/torchaudio 版本，不安装论文旧 requirements，不升级 PyTorch/CUDA。
-4. 复用仓库已持久化的 [固定查询](results/conditional_sleeve_modify_20261211/queries.csv)、[统计](results/conditional_sleeve_modify_20261211/query_statistics.json)、[参考 ID 清单](results/conditional_sleeve_modify_20261211/reference_images.csv)，不重新采样。仅在必要时打开 prepare/图片恢复开关。Viewer 部分索引未命中不会阻止已找到图片保存；显式打开 `ALLOW_STREAM_SCAN` 后按原数据流匹配，不替换缺失图。历史实际恢复约扫描 105,000 行、耗时 301.89 秒恢复 697 张；本轮未重跑。
-5. 加载模型前 `preflight` 检查所有参考图。可开启 `RUN_REAL_SMOKE`：少量参考图重新编码、与历史 768 维特征比较余弦（默认门槛 0.98），执行一条真实组合查询，核验有限值、维度和冻结状态。该门槛是运行检查，不是识别性能指标。再显式开启完整缓存构建；已有缓存可直接由 Dataset 校验后复用。
-6. 使用 [kaggle_reranker_diagnosis.ipynb](kaggle_reranker_diagnosis.ipynb)。只需缓存、固定查询、prepared 中的条件标签和实验配置；不需要重新加载大模型。先迁移文本监督、跑最多 6 条 validation 查询 Smoke，再显式开启完整 validation 诊断。Smoke 的 alpha 结果只证明流程，不能用于正式选择。V0 best.pt 若不存在，不输出该模型概率矩阵或 learned 指标。
-7. 查看完整 validation 的解析矩阵、A/B 全集合与 Top-100 池诊断、Oracle Text 对照、梯度与门控，再开启 V1/V2/V3 正式训练。默认训练和 test 均关闭。配置与结果写独立目录，拒绝覆盖 best/last/log；按 validation 选择权重和 alpha。开发结束后停止，等待实际 Kaggle 结果。
-8. 分别导出资源，保留 ZIP 及 `.sha256`，使用 Kaggle Save Version 保存输出或上传为资源 Dataset；仅保存在 working 不能保证会话重启后仍存在。原始 2.36 GiB checkpoint 由独立挂载复用。
+本次基于远端 `51e880ce8aa9576c37bd06990ccb57513835ed76` 做最小工程修复。两个 Notebook 共用 `kaggle_workflow.py` 和 `/kaggle/working/learned_attribute_reranker/kaggle_session.json`；路径、设备、run_id 只在各 Notebook 的 **Cell 2** 设置。默认所有推理、诊断、正式训练、图片恢复、导出开关关闭，仅执行资源预检。模型结构、分类头和 Modify 状态转移公式未改；不增加研究模块。
+
+### 需要挂载哪些数据
+
+| 当前情况 | 必需资源 | 运行方式 |
+| --- | --- | --- |
+| 有完整 v1 缓存 | cache 全目录、该次原始 queries、原实验 config、prepared 中的 `conditional_contrast_supervision.json` | 保留 v1，自动创建独立 v2 监督 overlay；冻结 gallery/model_inputs/mapping 只读引用源，不重算 |
+| 有原生或已迁移 v2 | 完整 v2、原 queries/config、上述条件标签；若是 overlay，还必须有其引用的源缓存 | 校验版本、SHA、schema、A/B、候选和监督后直接诊断；不要求 v1 或 migration 字段 |
+| 无历史缓存 | `monica123444/cir-training-resources`、`monica123444/cir-model-weights`、`monica123444/epoch-30`；参考原图可挂载既有 images Dataset，否则显式恢复 | Stage3 用仓库固定 700 条查询构建 v2，随后直接诊断/消融；V0 仅保留真实历史记录 |
+
+历史会话 working 不会自动出现在新会话中。将已保存的 cache/prepared Dataset 加入 Input；具体 Dataset 名称取决于用户保存的版本，本仓库不假定它已存在。**仅缓存模式不需要原始图库特征、参考原图或两个冻结模型权重**，A/B 预测和词表顺序从缓存读取；外部词表/权重若存在则进一步核验。完整诊断必须有独立条件标签，不会跳过 A/B 评价后声称诊断完整。所有输入必须来自可信资源。
+
+若只保存了本工具导出的 ZIP，Cell 2 设置例如：
+
+```python
+SESSION['restore_archives'] = [
+    ['/kaggle/input/my-cache/cache.zip', str(WORK/'restored/cache')],
+    ['/kaggle/input/my-prepared/prepared.zip', str(WORK/'restored/prepared')],
+]
+```
+
+导入到新目录，核验 sidecar/manifest 后使用。已导入的相同目录只校验，不重复解压；冲突拒绝覆盖。若原始 cir-training-resources 只有交接 ZIP，在 Stage3 Cell 2 设置 `SESSION['bundle_archive']='/kaggle/input/.../bundle.zip'`，明确选择归档；本工具不在多份 ZIP 中猜选。prepared 归档若用于重新构建，还需其来源特征文件；只做缓存诊断不需这些特征。
+
+### 从新会话开始逐阶段运行
+
+1. 从本分支下载 [kaggle_stage3.ipynb](kaggle_stage3.ipynb) 与 [kaggle_reranker_diagnosis.ipynb](kaggle_reranker_diagnosis.ipynb)，导入 Kaggle，打开 Internet。构建或训练选择 T4。Cell 1 核验实际 Git SHA 并输出；默认读取远端本分支 tip，可在运行前通过环境变量 `RERANKER_COMMIT` 固定验收后的 SHA。旧模块已加载时重启 kernel，避免混用版本；dirty checkout 不自动清理。两个 Notebook 若运行在不同 Kaggle 会话，必须分别挂载资源、重填路径。
+2. 运行 Stage3 Cell 1–3。Cell 2 在计算前设置 `SESSION['device']='cuda:0'`（只预检可选 CPU）和本次 `run_id`。Cell 3 自动扫描 `/kaggle/working`、`/kaggle/input`，打印并保存 `resource_report.json`，列出路径、缓存版本、缺失项与歧义。同角色存在多份资源，即使内容相同也不静默择优。在 Cell 2 显式填写后重跑 Cell 2–3，例如：
+
+   ```python
+   SESSION['selections'].update({
+       'cache': '/kaggle/input/my-cache/cache_sleeve_modify_v2',
+       'queries': '/kaggle/input/my-cache/source_queries.csv',
+       'base_config': '/kaggle/input/my-cache/experiment_config.json',
+       'contrast': '/kaggle/input/my-prepared/conditional_contrast_supervision.json',
+   })
+   ```
+
+   选择原始实验配置，不选择已改参数的 V1/V2/V3 配置。共享配置自动写盘供下一 Notebook 读取。修改输入、设备、配置或代码后换 `run_id`；同一套输入/配置保留 run_id 才能跨 kernel 复用阶段。原始构建阶段记录另存 `WORK/build_stages`；构建输入改变时使用新的 `RERANKER_WORK`，不能复用旧构建记录。
+3. **资源预检/恢复或构建**：有 v1/v2 时 Stage3 Cell 4 自动衔接，`RUN_CACHE_BUILD=False` 保持关闭；Cell 5–7 跳过大模型。无缓存时，将 `RUN_CACHE_BUILD=True`；只有尚无 prepared 时设 `RUN_PREPARE=True`，选择 `heads`（含 vocabulary/inference/checkpoints 的包根）、`context_checkpoint`、`bundle`；已有 prepared 时选择 `prepared` 和 `features`。缺参考原图才设 `RUN_IMAGE_RECOVERY=True`，输出放 working；需要备用流扫描才设 `ALLOW_STREAM_SCAN=True`。缺库时显式 `INSTALL_MISSING=True`，不安装旧 requirements 或升级 torch/CUDA。先运行 Cell 5 准备输入，Cell 6 做原始资源预检；建议 `RUN_REAL_SMOKE=True` 做少量真实重编码/组合编码，成功后再执行 Cell 7 缓存构建。该 Smoke 与下一步缓存 Smoke 各有独立用途。Cell 7 写原生 v2，不构造 v1/V0 预测。缓存分片可恢复，完成阶段不会因后续失败重算。构建中断后保留 WORK，继续开启 RUN_CACHE_BUILD；本次未完成阶段的 metadata/部分分片会进入恢复分支，不按完整 v2 加载。
+4. **缓存 Smoke Test**：切换诊断 Notebook（同一 kernel 已导入旧模块时先 Restart Session，保留 working 文件），运行 Cell 1–4，读取同一 session 配置，完成版本/资源预检。缺路径会明确失败。设置 `RUN_SMOKE=True`，运行 Cell 5，最多 6 条 validation 查询验证诊断接口；该结果不用于正式 alpha 选择。
+5. **完整 validation 诊断**：设 `RUN_FULL_DIAGNOSIS=True`，运行 Cell 6。输出全部 validation 查询的 Baseline、Oracle-Text Rule-A/B、Reference-aware Rule-B、属性得分/残差分布及 alpha 扫描；A/B 分别输出全 validation 和 Top-100 唯一候选池的三类可信标签子集表现、总数/有标签数、Macro-F1、混淆矩阵、AUROC、分数差。全验证集含未知标签，不能伪造其分类真值或将条件子集准确率称为全数据准确率。没有 V0 best.pt 时明确跳过其解析器/门控；有真实 checkpoint 可填 `V0_CHECKPOINT`。训练后的每个变体会补齐相应解析器、梯度和门控诊断。完整 JSON 位于 `RUN_DIR/validation/diagnosis/diagnosis.json`。
+6. **正式消融**：先审阅完整 validation，再设 `RUN_TRAINING=True` 运行 Cell 7。`VARIANTS=['V1','V2','V3']` 可改为单一变体以分开运行；`SELECTION_METRIC='val_loss'` 为原对照，改选择方式必须换 run_id。V1 仅修文本监督，V2 仅关闭属性损失，V3 只训练文本并按 val_text_loss 选解析器，正式排序看 `Parsed-Text Fixed Rule-B (V3)`。缺完整 validation 完成记录或输入不一致会阻止正式训练。每个 `train_V*/weights` 保存 best/last/log，每个 `evaluate_V*/validation` 独立后处理；后处理失败重跑不重训。V0 历史真实记录另存 `historical_V0.json`，不运行 V0，不捏造丢失缓存/预测。`EVALUATE_TEST=False` 保持关闭，入口同时拒绝配置中的 test 评价。
+7. **结果导出**：设 `RUN_EXPORT=True`，运行 Cell 8；结果包在 `WORK/exports/<run_id>/results.zip`，含各阶段配置/输入哈希/报告/训练权重日志和 V0 历史记录。只导结果保持 `EXPORT_CACHE=False`，需迁移缓存到新会话才设 True 另写一次 `cache.zip`。Stage3 Cell 8 也可独立开 `EXPORT_CACHE=True` 导出缓存至 `WORK/cache_exports/<run_id>`。ZIP 与 `.zip.sha256` 一并保存，用 Kaggle Save Version 保留输出或上传为新 Dataset；working 本身不是持久化存储。相同导出可校验复用，实验增加阶段后用新的导出目录（不要覆盖旧包）。
+
+每个阶段保存 `request.json/completed.json` 和输出 SHA。重新运行 Notebook 时保持上游开关 False，直接运行需要的阶段；函数从磁盘读取已完成记录，不依赖先前 kernel 中的 Smoke/FULL/RESULTS 变量。仍需先执行 Cell 1–4 建立当前路径配置。哈希变化或阶段输出损坏会失败，不静默刷新来源证明。
+
+### 磁盘占用和源文件安全
+
+v1→v2 Notebook 默认 `storage_mode='overlay'`，只复制本地监督及小型元数据，冻结 gallery/model_inputs/mapping 不再完整复制，也不用硬链接。`shared_groups.json` 保存源位置和每个源分片 SHA；读缓存时核验，源变化即停止。源缓存必须保持挂载且只读；跨会话建议直接导出为自包含 ZIP，导出将共享组直接流式写入归档，恢复后不依赖原绝对路径。CLI 的旧默认 `copy` 保留兼容性；省空间须显式 `--storage-mode overlay`。
+
+原生 v2 直接复用，无迁移副本。压紧逐文件只需一个紧凑临时分片，导出额外约需一次归档大小，导入另需解压后大小；各操作预检这些额外空间并保留 64 MiB 余量。导出不创建完整中间缓存，也不打包原始 2.36 GiB 冻结权重。overlay 建立后禁止压紧其源；需要压紧应先完成并保存 receipt，再建立 overlay。CLI 拒绝对 overlay 自身做 `--in-place`，源被外部修改也会因哈希不符失败。压紧会改变物理 SHA：已有导入清单失效时保留旧清单/receipt，重新导出并导入到新目录得到匹配清单，再用于严格预检；不能把旧清单悄悄改成“通过”。失败只清理本次新建的临时项，不清理旧源或用户原有临时文件。
 
 ## 可复用命令
 
@@ -72,13 +116,13 @@ python -m experiments.learned_attribute_reranker.runtime_checks --config /path/c
 python -m experiments.learned_attribute_reranker.restore_reference_images --manifest /path/references.csv --output-dir /path/images --streaming-fallback
 
 # 保留 v1，生成 v2 文本监督；冻结模型、候选集合和特征均不重算。
-python -m experiments.learned_attribute_reranker.migrate_supervision --source /path/cache_v1 --destination /path/cache_v2 --queries /path/queries.csv
+python -m experiments.learned_attribute_reranker.migrate_supervision --source /path/cache_v1 --destination /path/cache_v2 --queries /path/queries.csv --storage-mode overlay
 
 # 没有 best.pt 时省略 --checkpoint；仍可做 Oracle 规则及 A/B 诊断。
 python -m experiments.learned_attribute_reranker.diagnosis --cache /path/cache_v2 --queries /path/queries.csv --contrast /path/prepared/conditional_contrast_supervision.json --output /path/diagnosis_validation --model-config /path/config.json --device cpu
 # 若 checkpoint 仍在，可加 --checkpoint /path/best.pt；必须用当时的结构参数。
 
-# 只生成配置；确认完整 validation 诊断后再加 --run V1 V2 V3。
+# 只生成配置；Kaggle 正式执行优先用有阶段校验的 Notebook。v2-only 时省略 --old-cache。
 python -m experiments.learned_attribute_reranker.experiments --config /path/config.json --old-cache /path/cache_v1 --corrected-cache /path/cache_v2 --output /path/ablations_loss --selection-metric val_loss
 # 另开输出目录，用 --selection-metric pairwise_accuracy 比较排序指标选择。
 
@@ -99,7 +143,7 @@ python -m unittest discover -s experiments/learned_attribute_reranker/tests -v
 python -m compileall -q experiments/learned_attribute_reranker
 ```
 
-本地最终验证：61 项 unittest 全部通过；compileall、Notebook nbformat/代码单元编译及本轮实验目录的 git diff --check 通过。
+2026-12-12 本地工程验收：85 项 unittest 全部通过；另核验 compileall、Notebook nbformat/代码单元编译及实验目录 git diff --check。新增模拟集成覆盖 v1 overlay、无 v1 的原生 v2、模拟新构建 v2 产物到 Smoke→完整 validation→V1/V2/V3→导出、来源哈希变更拒绝、阶段复用、后处理失败不重训、Notebook 中断构建分支和参考图字节校验。模拟构建产物不等于执行了真实冻结编码器。
 
 本轮主要通过合成小样本完成 prepare→loader、监督迁移→诊断、缓存→训练→验证→best/last、导出→恢复→校验及默认不访问 test 的集成回归。新增测试验证三个高目标 logit 的修正 value loss 约 10，而旧正例监督小于 1e-5；未知图像标签不变；规则零权重严格还原；训练软门控/推理硬门控可比较；原图流按 ID 恢复原始字节并续跑。已有测试包含实际本地 A/B 检查点/词表接口抽样，不代表完整验证集识别能力。
 
@@ -199,7 +243,7 @@ python -m experiments.learned_attribute_reranker.resources compact --cache /kagg
 
 物理压紧改变 .pt 的字节哈希，但不改变张量数值或 cache metadata；已通过数值验证的紧凑旧缓存继续被 Dataset/分析入口接受。若原目录有导入归档的旧 resource_manifest，它仍对应旧字节，verify 会报不匹配；保留它和 receipt 作为来源记录，重新 export 为紧凑资源生成新 manifest，不能把旧物理哈希当作仍然匹配。
 
-缓存保存、压紧、监督迁移、ZIP 导出/恢复均做剩余磁盘空间预检（含64MiB安全余量）。只清理**本次创建**的失败临时文件/目录，不清理用户原有 .tmp/.migrating/.importing；原文件只有校验成功才替换。源缓存16GiB时普通监督迁移/ZIP仍可能需要同等额外空间，应先完成逐分片压紧，避免重复保存大 storage。未在当前 Kaggle 磁盘现场验收，不声称已修复用户正在运行的会话。
+缓存保存、压紧、监督迁移、ZIP 导出/恢复均做剩余磁盘空间预检（含64MiB安全余量）。只清理**本次创建**的失败临时文件/目录，不清理用户原有 .tmp/.migrating/.importing；原文件只有校验成功才替换。源缓存16GiB时 copy 模式迁移/ZIP仍可能需要同等额外空间；2026-12-12 Notebook 已默认 overlay 免复制冻结组，但归档仍需一次 ZIP 空间，应先完成逐分片压紧。未在当前 Kaggle 磁盘现场验收，不声称已修复用户正在运行的会话。
 
 ### 本轮验证边界
 
@@ -207,7 +251,7 @@ python -m experiments.learned_attribute_reranker.resources compact --cache /kagg
 
 真实 Kaggle V0 属性满足曲线、六类转换、A/B 与 Oracle-GT 对照仍须用户运行；Python 3.13/T4、网页运行和完整模型排名导出未验收。没有操作 Kaggle 网页、租服务器或启动正式训练；开发与现有本地 CPU 分析完成后停止。
 
-本轮最终本地验收：全套74项 unittest通过，compileall、Notebook nbformat/全部代码单元编译和实验目录 git diff --check 通过。真实部分排名的轻量 CPU 分析与图表已执行；真实 Kaggle Notebook、GPU推理和V0现场存储压紧未执行。
+2026-12-11 基线分析轮次验收：当时全套74项 unittest通过，compileall、Notebook nbformat/全部代码单元编译和实验目录 git diff --check 通过。真实部分排名的轻量 CPU 分析与图表已执行；真实 Kaggle Notebook、GPU推理和V0现场存储压紧未执行。
 
 本轮最终三组报告均包含6,016条真实验证文本的规则计数；排名指标仍仅来自各组shirt样本。均匀64组袖长R@10差值的边界保护95%区间为[-42.19,+27.59]个百分点，包含零；R@50在多重比较校正后也不能据此断言差异。研究问题尚待全量排名及人工规则审核。
 

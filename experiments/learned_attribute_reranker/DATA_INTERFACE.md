@@ -182,7 +182,7 @@ python -m experiments.learned_attribute_reranker.audit_training_resources \
 
 索引从真实 attribute_ids 查找，不硬编码列号；目标类未训练时不产生该头监督，其他未训练类仍屏蔽。非核心袖长、其他头、Add/Remove、多目标或复杂查询、没有显式 target 的开放文本不套用三类互斥规则。文本 value head 继续使用独立 sigmoid + masked BCE，以维持其他多标签头语义。三类单目标的“未选择=0”仅属于文本解析器，与图像属性的“未知”不同。
 
-`migrate_supervision` 要求源缓存、原查询标注和全新目标目录。它核验 query_id/参考图/split，以及可用的 query 文件哈希；只修改 supervision 下的 value_targets/value_mask，保留 candidate_satisfied、候选对 mask 和属性满足标签。全部 model_inputs、mapping、gallery 等文件与源逐字节 SHA256 一致；旧缓存不改写；导入归档的旧 resource_manifest envelope 不作为新版完整性清单复制。迁移先做磁盘预检并写 .migrating，成功才重命名，失败清理本次创建的临时目录，不留下貌似有效的目标缓存；预先存在的临时目录拒绝复用且不清理。metadata.migration 保存源根、旧 metadata 哈希、全部源文件哈希、queries 哈希及新增 mask 数。迁移不运行 Context-I2W/分类器，也不重新选择 Top-K。旧缓存缺失时必须恢复，或先显式构建新缓存；不默认为空。
+`migrate_supervision` 要求源缓存、原查询标注和全新目标目录。它核验 query_id/参考图/split，以及可用的 query 文件哈希；只修改 supervision 下的 value_targets/value_mask，保留 candidate_satisfied、候选对 mask 和属性满足标签。全部 model_inputs、mapping、gallery 等文件与源逐字节 SHA256 一致；旧缓存不改写；导入归档的旧 resource_manifest envelope 不作为新版完整性清单复制。迁移先做磁盘预检并写 .migrating，成功才重命名，失败清理本次创建的临时目录，不留下貌似有效的目标缓存；预先存在的临时目录拒绝复用且不清理。metadata.migration 保存源根、旧 metadata 哈希、全部源文件哈希、queries 哈希及新增 mask 数。迁移不运行 Context-I2W/分类器，也不重新选择 Top-K。已有原生 v2 可直接加载，无需 v1 或 migration 字段；完全无缓存时显式新构建 v2 后直接诊断。V0 只保留真实历史记录，不默认为空或补造旧缓存。
 
 新构建缓存还保存 source_queries.csv、experiment_config.json、code_commit.txt 和可用的 query statistics/参考清单。旧缓存 metadata 未带 cache_format_version 时按 v1 读取，保留 V0。v1 与 v2 用独立目录；已有缓存的代码哈希不同会被 ResumableCache 拒绝，需直接加载旧缓存或显式迁移，不强制伪装为相同版本。
 
@@ -200,7 +200,7 @@ A/B 分类诊断使用独立条件标签文件，经原 split、item_ID、featur
 
 ## 10. 资源导出、恢复与路径重定位
 
-`resources export/import/verify/relocate` 支持 images/prepared/cache/training 四类独立归档。export 写 resource_manifest.json（每文件相对路径、大小、SHA256、格式版本、原根目录）和 ZIP sidecar SHA256。cache 必须含非空 gallery 及完整三集合缓存契约；training 必须含 best.pt、last.pt、training.jsonl、evaluation.json，同时保存 training_config/provenance。prepared 包含转换后的接口、标签、条件文件和来源 metadata；若 features_path 指向独立挂载，恢复时仍需挂载原特征文件或另外带上它，不隐式下载。
+`resources export/import/verify/relocate` 支持 images/prepared/cache/training/experiment 独立归档。export 写 resource_manifest.json（每文件相对路径、大小、SHA256、格式版本、原根目录）和 ZIP sidecar SHA256。cache 必须含非空 gallery 及完整三集合缓存契约；training 必须含 best.pt、last.pt、training.jsonl、evaluation.json，同时保存 training_config/provenance。prepared 包含转换后的接口、标签、条件文件和来源 metadata；若 features_path 指向独立挂载，恢复时仍需挂载原特征文件或另外带上它，不隐式下载。
 
 所有归档需来自可信实验输出（PyTorch 缓存/检查点通过 torch.load 读取）。导入到全新目录，先在 .importing 目录核验 manifest、文件大小/哈希、缓存版本和 split 隔离，完成才重命名为目标。异常时清理本次新建的 .importing，不返回貌似有效的空缓存；预先存在的临时目录和目标均不覆盖、不清理。路径穿越/重复归档项/符号链接被拒绝。仅资源目录打包，不将原始 2.36 GiB Context-I2W 权重重复包含进来；大型冻结权重混入会报错。
 
@@ -238,3 +238,12 @@ ResumableCache.save 对所有 tensor 递归 detach→CPU→contiguous clone，�
 resources.compact 可选择 gallery/model_inputs/mapping/supervision/query_features，逐文件 torch.load→clone→临时保存→重新加载逐值验证后替换或写独立目标；in_place 必须显式开启。receipt 保存前后文件大小/哈希、数值校验结果。旧 metadata 不因紧凑存储变化而伪造新推理来源；物理hash变动与语义一致是两回事。旧归档 envelope 物理hash会失效，应保留来源并重新 export 生成当前manifest。
 
 缓存迁移/ZIP存储/恢复先核查预计额外磁盘空间并保留64MiB安全余量。异常只清理当前调用新建的临时文件/目录，路径解析后须仍是预期位置；预先存在的临时文件和历史资源不清理。原文件校验成功前不替换。建议先完成紧凑旧分片，再做整套迁移/归档；不为节省存储重新运行冻结模型。已人工逐值核对的紧凑 V0 缓存可直接由当前 Dataset 与分析入口读取。
+
+
+## 13. Kaggle 共享冻结缓存与阶段契约（2026-12-12）
+
+Notebook 显式使用 migrate_text_supervision(..., storage_mode="overlay")；CLI/API 默认 copy 保持兼容，CLI 可加 --storage-mode overlay。overlay 中监督、metadata、row_mapping 保持本地；gallery/model_inputs/mapping 经 shared_groups.json 的 frozen_cache_references_v1 只读指向源目录，每个 part 文件保存 SHA256。cache_directory 统一解析位置，verify_shared_groups 核验文件集合和内容；不允许将监督/metadata 引用到外部。训练、诊断、缓存审计及基线分析都使用相同解析函数。冻结源不写入、不硬链接；任何改动使引用失效。导出 cache 时按逻辑相对路径流式展开共享文件，不打包 shared_groups.json，导入后是独立完整缓存。原始来源路径/迁移哈希仍在 metadata 中保存。
+
+kaggle_workflow.discover_resources 扫描 working/input，多个候选拒绝静默选择；两 Notebook 共用 SESSION['selections']。cache_preflight 核验查询字节哈希与单目标范围、schema 全局顺序、A/B trained masks、B候选/参考属性与 gallery 索引、split/候选行序、设备/参数以及三类文本监督和正负 pair masks。仅检查 train/validation 的监督数值；读取 test ID/split 做隔离契约验证，不评价 test 指标。没有历史完整性清单时只声明当前文件快照，不声称验证历史来源。
+
+preflight、smoke、validation、train_V*、evaluate_V*、export 为独立阶段。request 保存输入哈希、配置、可获得的 code commit；completed 保存阶段输出文件哈希和返回结果。只有输入相同且输出完整才复用；变化必须换 run_id。正式消融强制要求同一输入的完整 validation 已完成。训练失败可从 last.pt 续跑，训练完成而后处理失败只重试后处理。prepare/cache_build 也各有完成记录，原缓存分片断点机制保留。V0 配置始终 history_only，训练入口拒绝运行，真实历史 metrics 另附结果包。

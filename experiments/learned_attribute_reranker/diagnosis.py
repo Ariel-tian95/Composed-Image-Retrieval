@@ -9,7 +9,7 @@ from typing import Mapping
 import numpy as np
 import torch
 from torch import nn
-from .data_interface import (CONDITIONAL_SLEEVE_ATTRIBUTE_IDS as CORE,
+from .data_interface import (cache_directory, verify_shared_groups, CONDITIONAL_SLEEVE_ATTRIBUTE_IDS as CORE,
                              explicit_core_modify_target, load_conditional_contrast_states,
                              read_csv_rows, sha256_file)
 from .losses import compute_reranker_losses
@@ -200,9 +200,10 @@ def gradient_gate_diagnostics(model, inputs, supervision, *, alpha=.2, lambda_te
 
 def load_gallery(cache_root):
     root = Path(cache_root)
+    verify_shared_groups(root)
     mapping = json.loads((root / "row_mapping.json").read_text(encoding="utf-8"))
     ids, scores, masks, offset = [], {}, {}, 0
-    parts = sorted((root / "gallery").glob("part-*.pt"))
+    parts = sorted(cache_directory(root, "gallery").glob("part-*.pt"))
     if not parts:
         raise FileNotFoundError("缺少 gallery A/B 缓存；不会重新执行冻结模型")
     for path in parts:
@@ -216,6 +217,10 @@ def load_gallery(cache_root):
                 raise ValueError(f"gallery 缺少 {experiment}；不将缺失结果默认为空")
             scores.setdefault(experiment, []).append(payload["attribute_scores"][experiment])
             mask = payload["trained_class_mask"][experiment].bool()
+            if mask.shape != (scores[experiment][-1].shape[-1],):
+                raise ValueError("gallery trained_class_mask 维度错误")
+            if scores[experiment][-1].ndim != 2 or len(scores[experiment][-1]) != len(payload["item_ID"]):
+                raise ValueError("gallery 属性分数与 item_ID 行不对齐")
             if experiment in masks and not torch.equal(masks[experiment], mask):
                 raise ValueError("gallery 分片训练类 mask 不一致")
             masks[experiment] = mask
@@ -257,7 +262,7 @@ def diagnose_cache(cache_root, queries, output_dir, *, checkpoint=None, model_co
     batch = collate_cached_queries(selected_rows)
     # 映射来自 Top-K 缓存；不根据候选标签筛选或修改候选。
     mapping_by_query = {}
-    for path in sorted((root / "mapping").glob("part-*.pt")):
+    for path in sorted(cache_directory(root, "mapping").glob("part-*.pt")):
         mapping = torch.load(path, map_location="cpu", weights_only=False)
         for i, qid in enumerate(mapping["query_ids"]):
             mapping_by_query[str(qid)] = (str(mapping["reference_item_ids"][i]), [str(x) for x in mapping["candidate_item_ids"][i]])
@@ -341,6 +346,8 @@ def diagnose_cache(cache_root, queries, output_dir, *, checkpoint=None, model_co
         result["classifiers"] = {}
         for experiment in ("A", "B"):
             result["classifiers"][experiment] = {"full_split_conditional": classifier_diagnostics(gallery[experiment][indices][:, core], [truth[i] for i in indices]),
+                "full_split_total_count": sum(value == split for value in row_mapping["split_by_item_id"].values()),
+                "full_split_labelled_count": len(indices),
                 "topk_pool_unique_conditional": classifier_diagnostics(gallery[experiment][pool][:, core], [truth[i] for i in pool]) if pool else None,
                 "pool_unique_labelled_count": len(pool), "pool_unique_total_count": len(set(candidates[valid].flatten().tolist()))}
     result["methods"], result["validation_selected"] = {}, {}

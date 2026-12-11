@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from .data_interface import (CONDITIONAL_SLEEVE_ATTRIBUTE_IDS as CORE, explicit_core_modify_target,
+from .data_interface import (cache_directory, CONDITIONAL_SLEEVE_ATTRIBUTE_IDS as CORE, explicit_core_modify_target,
                              load_conditional_contrast_states, read_csv_rows, sha256_file)
 from .diagnosis import ALPHAS, load_gallery, ranking_report, rule_scores
 from .training import CachedQueryDataset, collate_cached_queries, schema_from_cache
@@ -505,7 +505,7 @@ def imaterialist_analysis(cache, queries_file, *, contrast_path=None, repeats=20
         try:
             gallery,masks,mapping=load_gallery(cache);index={item:i for i,item in enumerate(mapping['item_ID'])}
             mapping_by_query={}
-            for path in sorted((Path(cache)/'mapping').glob('part-*.pt')):
+            for path in sorted(cache_directory(cache, 'mapping').glob('part-*.pt')):
                 m=torch.load(path,map_location='cpu',weights_only=False)
                 for i,qid in enumerate(m['query_ids']):mapping_by_query[str(qid)]=(str(m['reference_item_ids'][i]),[str(x) for x in m['candidate_item_ids'][i]])
             refs=torch.tensor([index[mapping_by_query[qid][0]] for qid in batch['query_ids']])

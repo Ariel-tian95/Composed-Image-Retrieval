@@ -26,6 +26,54 @@ CONDITIONAL_SLEEVE_SCOPE = (
     "conditional source-labeled 3-way sleeve; no statement about other sleeve subclasses"
 )
 TEXT_SUPERVISION_VERSION = "core_sleeve_single_modify_v2"
+SHARED_CACHE_GROUPS = ("gallery", "model_inputs", "mapping")
+
+
+def cache_directory(root: str | Path, group: str) -> Path:
+    """只读组可引用源缓存；监督始终在本缓存内，避免复制未变冻结特征。"""
+    root = Path(root).resolve()
+    manifest = root / "shared_groups.json"
+    if manifest.is_file():
+        payload = json.loads(manifest.read_text(encoding="utf-8"))
+        if payload.get("format") != "frozen_cache_references_v1":
+            raise ValueError("不支持的共享缓存引用版本")
+        if group in payload["groups"]:
+            if group not in SHARED_CACHE_GROUPS:
+                raise ValueError("禁止将监督或元数据指向共享源")
+            path = Path(payload["groups"][group]["path"])
+            return path if path.is_absolute() else (root / path).resolve()
+    return root / group
+
+
+def verify_shared_groups(root: str | Path) -> None:
+    root = Path(root).resolve()
+    manifest = root / "shared_groups.json"
+    if not manifest.is_file():
+        return
+    payload = json.loads(manifest.read_text(encoding="utf-8"))
+    for group, record in payload["groups"].items():
+        directory = cache_directory(root, group)
+        observed = {p.name for p in directory.glob("part-*.pt")}
+        if observed != set(record["files"]):
+            raise FileNotFoundError(f"共享缓存文件集合变化或路径失效：{directory}")
+        for name, digest in record["files"].items():
+            if sha256_file(directory / name) != digest:
+                raise ValueError(f"共享冻结缓存哈希变化：{directory / name}；停止使用，不重建或覆盖源")
+
+
+def cache_file_map(root: str | Path) -> dict[str, Path]:
+    """导出时将共享只读组流式展开为一个自包含缓存，不在磁盘创建中间副本。"""
+    root = Path(root).resolve()
+    verify_shared_groups(root)
+    files = {p.relative_to(root).as_posix(): p for p in root.rglob("*") if p.is_file()
+             and p.name not in {"resource_manifest.json", "shared_groups.json"}}
+    for group in SHARED_CACHE_GROUPS:
+        for path in cache_directory(root, group).glob("part-*.pt"):
+            key = f"{group}/{path.name}"
+            if key in files and files[key].resolve() != path.resolve():
+                raise ValueError(f"本地/共享组冲突：{key}")
+            files[key] = path
+    return files
 
 
 def explicit_core_modify_target(row: Mapping[str, str]) -> str | None:

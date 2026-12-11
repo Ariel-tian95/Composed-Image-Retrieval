@@ -15,9 +15,13 @@ SUPPLEMENTAL = {"einops_exts": "einops-exts", "einops": "einops", "ftfy": "ftfy"
                 "pandas": "pandas", "datasets": "datasets", "requests": "requests", "tqdm": "tqdm", "PIL": "Pillow"}
 
 
-def check_dependencies(*, install_missing=False):
+def check_dependencies(*, install_missing=False, profile="frozen"):
     import torch
-    import torchvision
+    import numpy
+    if profile not in {"frozen", "cache"}:raise ValueError("profile 必须是 frozen 或 cache")
+    if profile == "frozen":
+        import torchvision
+    supplemental = SUPPLEMENTAL if profile == "frozen" else {}
     protected = {}
     for name in ("torch", "torchvision", "torchaudio"):
         try:
@@ -25,37 +29,43 @@ def check_dependencies(*, install_missing=False):
         except importlib.metadata.PackageNotFoundError:
             pass
     before_cuda = torch.version.cuda
-    missing = [package for module, package in SUPPLEMENTAL.items() if importlib.util.find_spec(module) is None]
+    missing = [package for module, package in supplemental.items() if importlib.util.find_spec(module) is None]
     if missing and install_missing:
         with tempfile.TemporaryDirectory() as directory:
             constraints = Path(directory) / "preserve_torch.txt"
             constraints.write_text("\n".join(f"{name}=={version}" for name, version in protected.items()), encoding="utf-8")
             subprocess.run([sys.executable, "-m", "pip", "install", "--constraint", str(constraints), *missing], check=True)
         importlib.invalidate_caches()
-    remaining = [package for module, package in SUPPLEMENTAL.items() if importlib.util.find_spec(module) is None]
+    remaining = [package for module, package in supplemental.items() if importlib.util.find_spec(module) is None]
     for name, version in protected.items():
         if importlib.metadata.version(name) != version:
             raise RuntimeError(f"依赖安装意外改变 {name}")
     if torch.version.cuda != before_cuda:
         raise RuntimeError("CUDA 环境意外变化")
-    result = {"python": sys.version, "protected_packages": protected, "cuda": before_cuda,
+    result = {"profile": profile, "python": sys.version, "protected_packages": protected, "cuda": before_cuda,
               "gpu_available": torch.cuda.is_available(), "missing": remaining,
               "install_command_packages": missing}
     if remaining:
         raise ModuleNotFoundError(f"缺少最小依赖：{remaining}；显式传入 install_missing=True 或 --install-missing。禁止安装旧 requirements.txt。")
     # find_spec 不足以发现 Python 3.13 二进制/依赖兼容性问题；实际导入一次。
-    for module in SUPPLEMENTAL:
+    for module in supplemental:
         importlib.import_module(module)
     return result
 
 
 def preflight(config):
-    from .data_interface import load_imaterialist_bundle, read_csv_rows, resolve_config_path
+    from .data_interface import (load_imaterialist_bundle, read_csv_rows, resolve_config_path,
+                                 sha256_file, CONDITIONAL_SLEEVE_ATTRIBUTE_IDS)
     from .kaggle_cache import _load_schema_from_memberb, _query_groups, _image_path
     from .frozen_runtime import resolve_memberb_package_paths
     schema = _load_schema_from_memberb(config)
     bundle = load_imaterialist_bundle(config, schema, include_labels=False)
     data = config["data"]
+    prepared_metadata = resolve_config_path(data["row_manifest"]).parent / "bundle_metadata.json"
+    if prepared_metadata.is_file():
+        expected = json.loads(prepared_metadata.read_text(encoding="utf-8")).get("features_sha256")
+        if expected and sha256_file(resolve_config_path(data["features"])) != expected:
+            raise ValueError("选定特征与 prepared 行映射的源特征 SHA 不一致")
     for key in ("labels", "query_annotations", "conditional_contrast_supervision"):
         if data.get(key) and not resolve_config_path(data[key]).is_file():
             raise FileNotFoundError(f"缺少 {key}: {data[key]}")
@@ -63,12 +73,23 @@ def preflight(config):
     for path in (resolve_config_path(context["checkpoint_path"]), resolve_config_path(context["root"]) / "src/eval_retrieval.py"):
         if not path.is_file():
             raise FileNotFoundError(path)
+    from .memberb_adapter import MemberBAttributeAdapter
+    classifier_resources = {}
     for experiment in ("A", "B"):
-        for path in resolve_memberb_package_paths(config["memberb"]["root"], experiment,
+        paths = resolve_memberb_package_paths(config["memberb"]["root"], experiment,
                      vocabulary_path=config["memberb"].get("vocabulary_path"), inference_file=config["memberb"].get("inference_file"),
-                     checkpoint_path=config["memberb"].get("checkpoint_paths", {}).get(experiment)):
+                     checkpoint_path=config["memberb"].get("checkpoint_paths", {}).get(experiment))
+        for path in (*paths, paths[0].with_name("model_12_heads.py")):
             if not path.is_file():
                 raise FileNotFoundError(path)
+        adapter = MemberBAttributeAdapter.from_files(paths[1], paths[2], experiment)
+        if adapter.schema.attribute_ids != schema.attribute_ids or adapter.schema.head_indices != schema.head_indices:
+            raise ValueError(f"{experiment} 词表/检查点全局顺序不一致")
+        core = [schema.attribute_ids.index(item) for item in CONDITIONAL_SLEEVE_ATTRIBUTE_IDS]
+        if not adapter.trained_class_mask[core].all():
+            raise ValueError(f"{experiment} 未训练全部核心袖长")
+        classifier_resources[experiment] = {"checkpoint": str(paths[2]), "sha256": sha256_file(paths[2]),
+                                           "trained_count": int(adapter.trained_class_mask.sum())}
     groups = _query_groups(read_csv_rows(data["query_annotations"]), bundle.split_by_item_id)
     by_id = {row["item_ID"]: row for row in bundle.row_manifest}
     if not data.get("reference_token_features"):
@@ -78,7 +99,8 @@ def preflight(config):
         raise FileNotFoundError(data["reference_token_features"])
     if not groups:
         raise ValueError("没有查询")
-    return {"gallery_rows": len(bundle.item_ids), "feature_dim": bundle.features.shape[1], "query_count": len(groups),
+    return {"classifiers": classifier_resources,
+            "gallery_rows": len(bundle.item_ids), "feature_dim": bundle.features.shape[1], "query_count": len(groups),
             "reference_count": len({g["reference_item_ID"] for g in groups})}
 
 

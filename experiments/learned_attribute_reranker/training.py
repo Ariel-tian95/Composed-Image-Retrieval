@@ -14,7 +14,7 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader, Dataset
 
-from .data_interface import resolve_config_path
+from .data_interface import cache_directory, verify_shared_groups, resolve_config_path
 from .frozen_runtime import resolve_memberb_package_paths
 from .losses import compute_reranker_losses
 from .memberb_adapter import MemberBAttributeAdapter
@@ -62,6 +62,7 @@ class CachedQueryDataset(Dataset):
         if split not in {"train", "validation", "test"}:
             raise ValueError("split 只能是 train/validation/test")
         self.root = Path(cache_root)
+        verify_shared_groups(self.root)
         metadata_path = self.root / "metadata.json"
         if not metadata_path.is_file():
             raise FileNotFoundError(f"缓存缺少版本/划分 metadata.json：{metadata_path}")
@@ -94,7 +95,7 @@ class CachedQueryDataset(Dataset):
         self.item_ids = ids
         self.split = split
 
-        model_parts = sorted((self.root / "model_inputs").glob("part-*.pt"))
+        model_parts = sorted(cache_directory(self.root, "model_inputs").glob("part-*.pt"))
         if not model_parts:
             raise FileNotFoundError(f"缓存没有 model_inputs 分片：{self.root}")
         entries: list[tuple[Path, int]] = []
@@ -102,7 +103,7 @@ class CachedQueryDataset(Dataset):
         seen_query_ids: set[str] = set()
         for input_path in model_parts:
             shard_index = int(input_path.stem.split("-")[-1])
-            mapping_file = self.root / "mapping" / input_path.name
+            mapping_file = cache_directory(self.root, "mapping") / input_path.name
             supervision_file = self.root / "supervision" / input_path.name
             if not mapping_file.is_file() or not supervision_file.is_file():
                 raise FileNotFoundError(f"缓存分片缺少 mapping/supervision：{input_path.name}")
@@ -791,6 +792,8 @@ def schema_from_cache(cache_root: str | Path) -> AttributeSchema:
 
 
 def train_from_config(config: Mapping[str, Any], *, resume_from: str | Path | None = None) -> dict[str, Any]:
+    if config.get("experiment", {}).get("history_only", False):
+        raise ValueError("V0 配置仅历史记录，不通过当前消融入口重训或伪造结果")
     training = dict(config.get("training", {}))
     training.setdefault("device", config.get("device", "cpu"))
     seed_everything(int(training.get("seed", 20261211)), bool(training.get("deterministic", True)))
