@@ -1,8 +1,8 @@
 {
   "dataset_sources": {
     "features_and_labels": "monica123444/imaterialist-features",
-    "context_i2w_weights": "monica123444/cir-model-weights",
-    "official_epoch_30_weights": "独立的官方 epoch_30 检查点数据集"
+    "memberb_12head_package": "monica123444/cir-model-weights",
+    "official_context_i2w_epoch_30_checkpoint": "独立的官方 epoch_30 检查点数据集"
   },
   "device": "cuda:0",
   "cache_dir": "${RERANKER_CACHE_DIR}",
@@ -12,30 +12,35 @@
   "query_batch_size": 16,
   "context_i2w": {
     "root": "${CONTEXT_I2W_SOURCE_ROOT}",
-    "clip_model_path": "${CIR_MODEL_WEIGHTS_PATH}",
     "checkpoint_path": "${CONTEXT_I2W_EPOCH30_CHECKPOINT}",
     "model_name": "ViT-L/14",
     "middle_dim": 512,
     "n_layer": 2
   },
   "memberb": {
-    "root": "${MEMBERB_CHECKOUT_ROOT}",
+    "root": "${KAGGLE_12HEADS_PACKAGE_ROOT}",
     "experiment": "B",
     "experiments": ["A", "B"]
   },
   "data": {
-    "row_manifest": "${IMATERIALIST_ROW_MANIFEST}",
-    "features": "${IMATERIALIST_FEATURE_MATRIX}",
+    "row_manifest": "${RERANKER_PREPARED_ROW_MANIFEST}",
+    "features": "${RERANKER_PREPARED_FEATURE_MATRIX}",
     "feature_key": "features",
     "feature_encoder": "Context-I2W ViT-L/14 normalized image features; source/version must match official checkpoint",
-    "labels": "${IMATERIALIST_CLEAN_LABELS_NPZ}",
-    "original_split": "${IMATERIALIST_ORIGINAL_12HEAD_SPLIT}",
-    "query_annotations": "${IMATERIALIST_QUERY_ANNOTATIONS}",
+    "labels": "${RERANKER_PREPARED_ATTRIBUTE_LABELS_NPZ}",
+    "original_split": "${RERANKER_PREPARED_SPLIT_ASSIGNMENTS}",
+    "query_annotations": "${RERANKER_QUERY_ANNOTATIONS_OUTPUT}",
     "image_root": "${IMATERIALIST_IMAGE_ROOT}",
     "image_path_column": "image_path",
     "shard_column": "shard_id",
     "excluded_shard_ids": ["00012"],
-    "expected_effective_rows": 37952
+    "expected_effective_rows": 37952,
+    "split_index_field": "item_ID",
+    "reject_cross_split_duplicate_features": true,
+    "simulated_dimensions": ["sleeve_length", "neckline", "color", "pattern"],
+    "max_simulated_queries_per_split": 1000,
+    "simulation_seed": 20261211,
+    "query_annotations_output": "${RERANKER_QUERY_ANNOTATIONS_OUTPUT}"
   },
   "reranker": {
     "text_dim": 768,
@@ -49,5 +54,23 @@
     "lambda_text": 1.0,
     "lambda_attr": 1.0,
     "rank_margin": 0.2
+  },
+  "supervision": {
+    "label_source_types": ["real", "deterministic_derived"]
+  },
+  "training": {
+    "device": "cuda:0",
+    "learning_rate": 0.001,
+    "batch_size": 8,
+    "epochs": 20,
+    "weight_decay": 0.0001,
+    "patience": 4,
+    "min_delta": 0.0,
+    "num_workers": 0,
+    "seed": 20261211,
+    "deterministic": true,
+    "alpha": 0.2,
+    "lambda_text": 1.0,
+    "lambda_attr": 1.0
   }
 }

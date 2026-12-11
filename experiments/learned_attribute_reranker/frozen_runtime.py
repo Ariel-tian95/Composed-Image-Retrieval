@@ -5,12 +5,12 @@ from __future__ import annotations
 import importlib
 import importlib.util
 import json
+import os
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-from types import SimpleNamespace
 from typing import Any, Mapping, Sequence
-from unittest.mock import patch
 
 import torch
 import torch.nn.functional as F
@@ -81,7 +81,6 @@ class FrozenContextI2W:
         context_root: str | Path,
         checkpoint_path: str | Path,
         model_name: str = "ViT-L/14",
-        clip_model_path: str | Path | None = None,
         middle_dim: int = 512,
         n_layer: int = 2,
         device: str = "cpu",
@@ -90,55 +89,48 @@ class FrozenContextI2W:
         checkpoint = Path(checkpoint_path).expanduser().resolve()
         if not checkpoint.is_file():
             raise FileNotFoundError(f"找不到 Context-I2W 检查点：{checkpoint}")
-        model_source = model_name
-        if clip_model_path is not None:
-            model_source_path = Path(clip_model_path).expanduser().resolve()
-            if not model_source_path.is_file():
-                raise FileNotFoundError(f"找不到 cir-model-weights 中的 CLIP 权重：{model_source_path}")
-            model_source = str(model_source_path)
         module = _official_context_module(root)
         device_obj = torch.device(device)
-        gpu = device_obj.index if device_obj.type == "cuda" else None
-        if device_obj.type == "cuda" and gpu is None:
-            gpu = 0
-        args = SimpleNamespace(
-            # 可直接从 Kaggle cir-model-weights 文件加载 CLIP 初始权重，epoch 检查点随后由官方 loader 覆盖。
-            model=model_source,
+        # 官方 eval_retrieval.load_model 的实际要求是 epoch 检查点同时含
+        # state_dict 与 state_dict_img2text。CLIP 本体由前者直接重建，
+        # 不需要 cir-model-weights 中并不存在的独立 CLIP 初始化文件。
+        payload = torch.load(checkpoint, map_location="cpu", weights_only=False)
+        if not isinstance(payload, Mapping) or not {
+            "state_dict", "state_dict_img2text"
+        }.issubset(payload):
+            raise ValueError(
+                "官方 epoch 检查点须同时包含 state_dict 和 state_dict_img2text"
+            )
+
+        def strip_ddp_prefix(state: Mapping[str, torch.Tensor]) -> dict[str, torch.Tensor]:
+            keys = list(state)
+            prefixed = [key.startswith("module.") for key in keys]
+            if any(prefixed) and not all(prefixed):
+                raise ValueError("官方 epoch 检查点混合了 DDP 与非 DDP 参数名")
+            return {
+                key[7:] if all(prefixed) else key: value
+                for key, value in state.items()
+            }
+
+        clip_state = strip_ddp_prefix(payload["state_dict"])
+        mapper_state = strip_ddp_prefix(payload["state_dict_img2text"])
+        model_definition = importlib.import_module("model.model")
+        model = model_definition.build_model(dict(clip_state)).float()
+        if int(model.embed_dim) != 768:
+            raise ValueError(
+                f"epoch_30 Context-I2W 特征维度为 {model.embed_dim}，期望 ViT-L/14 的 768 维"
+            )
+        img2text = module.IM2TEXT_OWM_Attn(
+            transformer_width=model.transformer_width,
+            vision_width=model.vision_width,
+            embed_dim=model.embed_dim,
             middle_dim=int(middle_dim),
+            output_dim=model.token_embedding.weight.shape[1],
             n_layer=int(n_layer),
-            precision="fp32",
-            gpu=gpu,
-            distributed=False,
-            dp=False,
-            multigpu=[],
-            use_bn_sync=False,
-            resume=str(checkpoint),
-            checkpoint_path=str(checkpoint.parent),
-        )
-        original_clip_load = module.load
-        original_torch_load = torch.load
-
-        def load_clip_on_selected_device(name: str, jit: bool = False):
-            return original_clip_load(name, device=str(device_obj), jit=jit)
-
-        # 官方 eval_retrieval 没有把 device 显式传给 CLIP loader；适配时固定到配置设备。
-        module.load = load_clip_on_selected_device
-        if device_obj.type == "cpu":
-            def load_checkpoint_on_cpu(*args: Any, **kwargs: Any):
-                kwargs.setdefault("map_location", "cpu")
-                return original_torch_load(*args, **kwargs)
-
-            torch.load = load_checkpoint_on_cpu
-        try:
-            if device_obj.type == "cpu":
-                # 官方 loader 在 CUDA 主机上会因 gpu=None 误走 DDP 分支；仅加载期间强制 CPU 路径。
-                with patch("torch.cuda.is_available", return_value=False):
-                    model, img2text, preprocess = module.load_model(args)
-            else:
-                model, img2text, preprocess = module.load_model(args)
-        finally:
-            module.load = original_clip_load
-            torch.load = original_torch_load
+        ).float()
+        img2text.load_state_dict(mapper_state, strict=True)
+        preprocess = module._transform(int(model.visual.input_resolution), is_train=False)
+        del payload, clip_state, mapper_state
         model.to(device_obj)
         img2text.to(device_obj)
         _freeze_eval(model)
@@ -246,14 +238,20 @@ class FrozenMemberB12Heads:
         memberb_root: str | Path,
         experiment: str,
         device: str = "cpu",
+        *,
+        vocabulary_path: str | Path | None = None,
+        inference_file: str | Path | None = None,
+        checkpoint_path: str | Path | None = None,
     ) -> "FrozenMemberB12Heads":
         if experiment not in {"A", "B"}:
             raise ValueError("memberb 12 头只支持 A 或 B")
-        root = Path(memberb_root).expanduser().resolve()
-        base = root / "classification head"
-        inference_file = base / "inference" / "inference_12_heads.py"
-        vocabulary_file = base / "vocabulary" / "image_attribute_vocabulary.json"
-        checkpoint_file = base / "checkpoints" / f"attribute_heads_{experiment}.pt"
+        inference_file, vocabulary_file, checkpoint_file = resolve_memberb_package_paths(
+            memberb_root,
+            experiment,
+            vocabulary_path=vocabulary_path,
+            inference_file=inference_file,
+            checkpoint_path=checkpoint_path,
+        )
         for path in (inference_file, vocabulary_file, checkpoint_file):
             if not path.is_file():
                 raise FileNotFoundError(f"缺少 memberb {experiment} 资源：{path}")
@@ -312,12 +310,63 @@ def load_external_models(config: Mapping[str, Any]) -> tuple[FrozenContextI2W, F
         context_cfg["root"],
         context_cfg["checkpoint_path"],
         model_name=context_cfg.get("model_name", "ViT-L/14"),
-        clip_model_path=context_cfg.get("clip_model_path"),
         middle_dim=context_cfg.get("middle_dim", 512),
         n_layer=context_cfg.get("n_layer", 2),
         device=device,
     )
     classifier = FrozenMemberB12Heads.load(
-        memberb_cfg["root"], memberb_cfg["experiment"], device=device
+        memberb_cfg["root"],
+        memberb_cfg["experiment"],
+        device=device,
+        vocabulary_path=memberb_cfg.get("vocabulary_path"),
+        inference_file=memberb_cfg.get("inference_file"),
+        checkpoint_path=memberb_cfg.get("checkpoint_paths", {}).get(
+            memberb_cfg["experiment"]
+        ),
     )
     return context, classifier
+
+
+def resolve_memberb_package_paths(
+    root: str | Path,
+    experiment: str,
+    *,
+    vocabulary_path: str | Path | None = None,
+    inference_file: str | Path | None = None,
+    checkpoint_path: str | Path | None = None,
+) -> tuple[Path, Path, Path]:
+    """兼容 memberb checkout 与 Kaggle 直接挂载的分类头交付目录。"""
+    if experiment not in {"A", "B"}:
+        raise ValueError("memberb 12 头只支持 A 或 B")
+
+    def configured(value: str | Path | None) -> Path | None:
+        if value is None:
+            return None
+        raw = os.path.expandvars(os.fspath(value))
+        unresolved = re.findall(r"\$\{[^}]+\}|%[^%]+%", raw)
+        if unresolved:
+            raise ValueError(f"memberb 配置路径包含未设置的环境变量：{unresolved[0]}")
+        return Path(raw).expanduser().resolve()
+
+    package_root = Path(root).expanduser().resolve()
+    base_candidates = [package_root / "classification head", package_root]
+    selected_base = next(
+        (
+            base
+            for base in base_candidates
+            if (base / "inference" / "inference_12_heads.py").is_file()
+            and (base / "vocabulary" / "image_attribute_vocabulary.json").is_file()
+        ),
+        package_root,
+    )
+    inferred = (
+        selected_base / "inference" / "inference_12_heads.py",
+        selected_base / "vocabulary" / "image_attribute_vocabulary.json",
+        selected_base / "checkpoints" / f"attribute_heads_{experiment}.pt",
+    )
+    result = (
+        configured(inference_file) or inferred[0],
+        configured(vocabulary_path) or inferred[1],
+        configured(checkpoint_path) or inferred[2],
+    )
+    return result

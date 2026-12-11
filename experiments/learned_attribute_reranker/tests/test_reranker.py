@@ -11,7 +11,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from types import SimpleNamespace
+from types import ModuleType, SimpleNamespace
 from unittest.mock import patch
 
 import numpy as np
@@ -35,6 +35,31 @@ from experiments.learned_attribute_reranker.frozen_runtime import (
     FrozenMemberB12Heads,
     _freeze_eval,
     assert_frozen_eval,
+    resolve_memberb_package_paths,
+)
+from experiments.learned_attribute_reranker.data_interface import (
+    cross_split_duplicate_features,
+    load_attribute_provenance,
+    load_split_assignments,
+    read_csv_rows,
+)
+from experiments.learned_attribute_reranker.prepare_data import (
+    convert_attribute_labels,
+    convert_feature_shards,
+    convert_original_split,
+)
+from experiments.learned_attribute_reranker.simulate_queries import construct_simulated_queries
+from experiments.learned_attribute_reranker.training import (
+    CachedQueryDataset,
+    _capture_rng_state,
+    _loader,
+    assert_optimizer_only_reranker,
+    collate_cached_queries,
+    evaluate_cache,
+    seed_everything,
+    train_from_cache,
+    train_one_epoch,
+    save_checkpoint,
 )
 
 
@@ -106,6 +131,95 @@ def configure_operation(
         model.text_parser.value_head.bias.fill_(-20.0)
         for attribute_id in target_ids:
             model.text_parser.value_head.bias[class_index(model.schema, attribute_id)] = 2.0
+
+
+def make_synthetic_cache(root: Path, schema: AttributeSchema = SCHEMA) -> None:
+    """为三集合训练循环写小型冻结特征与独立监督缓存。"""
+    root.mkdir(parents=True, exist_ok=True)
+    split_map = {}
+    all_ids = []
+    index_by_split = {}
+    for split in ("train", "validation", "test"):
+        ids = [f"{split}-reference", f"{split}-satisfied", f"{split}-violated"]
+        index_by_split[split] = ids
+        for item_id in ids:
+            split_map[item_id] = split
+            all_ids.append(item_id)
+    red = schema.attribute_ids.index("color::Red")
+    color_head = schema.dimensions.index("color")
+    row_mapping = {
+        "cache_row": list(range(len(all_ids))),
+        "idx": [str(500 + i) for i in range(len(all_ids))],
+        "item_ID": all_ids,
+        "feature_row": [str(900 + i) for i in range(len(all_ids))],
+        "source_split": [split_map[item_id] for item_id in all_ids],
+        "split_by_item_id": split_map,
+    }
+    metadata = {
+        "original_split_loaded": True,
+        "cross_split_duplicate_feature_count": 0,
+        "attribute_ids": list(schema.attribute_ids),
+        "head_indices": [list(indices) for indices in schema.head_indices],
+        "trained_class_mask": list(schema.trained_class_mask or [True] * schema.num_classes),
+        "enabled_heads": list(schema.dimensions),
+    }
+    (root / "metadata.json").write_text(json.dumps(metadata), encoding="utf-8")
+    (root / "row_mapping.json").write_text(json.dumps(row_mapping), encoding="utf-8")
+    for shard, split in enumerate(("train", "validation", "test")):
+        reference, positive, negative = index_by_split[split]
+        torch.manual_seed(SEED + shard)
+        candidate_attributes = torch.zeros(1, 2, schema.num_classes)
+        candidate_attributes[0, 0, red] = 0.95
+        candidate_attributes[0, 1, red] = 0.05
+        inputs = {
+            "query_ids": (f"q-{split}",),
+            "text_features": torch.randn(1, 768),
+            "reference_attributes": torch.zeros(1, schema.num_classes),
+            "candidate_attributes": candidate_attributes,
+            "original_scores": torch.zeros(1, 2),
+            "attribute_valid_mask": torch.ones(1, schema.num_classes, dtype=torch.bool),
+            "candidate_valid_mask": torch.ones(1, 2, dtype=torch.bool),
+            "topk_indices": torch.tensor([[all_ids.index(positive), all_ids.index(negative)]]),
+        }
+        operation_targets = torch.full((1, schema.num_heads), -1, dtype=torch.long)
+        operation_mask = torch.zeros(1, schema.num_heads, dtype=torch.bool)
+        operation_targets[0, color_head] = OPERATION_NAMES.index("add")
+        operation_mask[0, color_head] = True
+        value_targets = torch.zeros(1, schema.num_classes)
+        value_mask = torch.zeros(1, schema.num_classes, dtype=torch.bool)
+        value_targets[0, red] = 1.0
+        value_mask[0, red] = True
+        satisfaction = torch.full((1, 2, schema.num_heads), -1.0)
+        satisfaction_mask = torch.zeros(1, 2, schema.num_heads, dtype=torch.bool)
+        satisfaction[0, 0, color_head] = 1.0
+        satisfaction[0, 1, color_head] = 0.0
+        satisfaction_mask[0, :, color_head] = True
+        pair_mask = torch.zeros(1, 2, 2, dtype=torch.bool)
+        pair_mask[0, 0, 1] = True
+        supervision = {
+            "candidate_satisfied": torch.tensor([[1.0, 0.0]]),
+            "candidate_supervision_mask": torch.ones(1, 2, dtype=torch.bool),
+            "candidate_valid_mask": torch.ones(1, 2, dtype=torch.bool),
+            "candidate_pair_mask": pair_mask,
+            "operation_targets": operation_targets,
+            "operation_mask": operation_mask,
+            "value_targets": value_targets,
+            "value_mask": value_mask,
+            "attribute_satisfaction_targets": satisfaction,
+            "attribute_satisfaction_mask": satisfaction_mask,
+        }
+        mapping = {
+            "query_ids": (f"q-{split}",),
+            "reference_item_ids": (reference,),
+            "candidate_item_ids": ((positive, negative),),
+            "query_split": (split,),
+        }
+        for group, payload in (
+            ("model_inputs", inputs), ("mapping", mapping), ("supervision", supervision)
+        ):
+            directory = root / group
+            directory.mkdir(parents=True, exist_ok=True)
+            torch.save(payload, directory / f"part-{shard:06d}.pt")
 
 
 def memberb_blob(relative_path: str) -> bytes:
@@ -250,6 +364,39 @@ class AttributeTransitionRerankerTests(unittest.TestCase):
             self.assertTrue(all(torch.isfinite(value).all() for value in outputs.values()))
             self.assertTrue((outputs["delta_scores"].abs() <= 1).all())
         self.assertLess(model.num_trainable_parameters, 200_000)
+
+    def test_kaggle_direct_memberb_package_layout_loads_without_checkout_root(self):
+        try:
+            checkpoint = memberb_blob("classification head/checkpoints/attribute_heads_B.pt")
+            inference = memberb_blob("classification head/inference/inference_12_heads.py")
+            head_model = memberb_blob("classification head/inference/model_12_heads.py")
+        except subprocess.CalledProcessError:
+            self.skipTest("本地未获取 origin/memberb 分支资源")
+        with tempfile.TemporaryDirectory(prefix="kaggle-direct-12heads-") as directory:
+            root = Path(directory)
+            inference_dir, vocabulary_dir, checkpoint_dir = (
+                root / "inference", root / "vocabulary", root / "checkpoints"
+            )
+            inference_dir.mkdir()
+            vocabulary_dir.mkdir()
+            checkpoint_dir.mkdir()
+            (inference_dir / "inference_12_heads.py").write_bytes(inference)
+            (inference_dir / "model_12_heads.py").write_bytes(head_model)
+            (vocabulary_dir / "image_attribute_vocabulary.json").write_bytes(
+                VOCABULARY_PATH.read_bytes()
+            )
+            (checkpoint_dir / "attribute_heads_B.pt").write_bytes(checkpoint)
+            inference_file, vocabulary_file, checkpoint_file = resolve_memberb_package_paths(
+                root, "B"
+            )
+            self.assertEqual(inference_file, inference_dir / "inference_12_heads.py")
+            self.assertEqual(vocabulary_file, vocabulary_dir / "image_attribute_vocabulary.json")
+            self.assertEqual(checkpoint_file, checkpoint_dir / "attribute_heads_B.pt")
+            runtime = FrozenMemberB12Heads.load(root, "B", device="cpu")
+            prediction = runtime.predict(torch.randn(2, 768))
+            self.assertEqual(prediction["scores"].shape, (2, 258))
+            self.assertEqual(int(prediction["trained_class_mask"].sum()), 256)
+            runtime.assert_frozen()
 
     def test_alpha_zero_restores_original_scores_exactly(self):
         model = AttributeTransitionReranker(SCHEMA, dropout=0.0).eval()
@@ -435,6 +582,32 @@ class AttributeTransitionRerankerTests(unittest.TestCase):
         self.assertFalse(outputs["effective_attribute_mask"][0, maternity].item())
         self.assertTrue(torch.equal(outputs["delta_scores"], torch.zeros_like(outputs["delta_scores"])))
 
+    def test_untrained_target_is_excluded_from_candidate_and_text_supervision(self):
+        red = class_index(SCHEMA, "color::Red")
+        color_head = dimension_index(SCHEMA, "color")
+        labels = {"ref": torch.zeros(258), "cand": torch.zeros(258)}
+        labels["cand"][red] = 1.0
+        known = {item_id: torch.zeros(258, dtype=torch.bool) for item_id in labels}
+        known["ref"][red] = True
+        known["cand"][red] = True
+        trained = torch.ones(258, dtype=torch.bool)
+        trained[red] = False
+        rows = [{
+            "query_id": "unsupported-red",
+            "reference_item_ID": "ref",
+            "dimension": "color",
+            "operation": "add",
+            "target_attribute_ids": '["color::Red"]',
+            "keep_attribute_ids": "[]",
+        }]
+        supervision = build_constraint_supervision(
+            rows, ["unsupported-red"], [["cand"]], labels, known, SCHEMA, trained
+        )
+        self.assertFalse(supervision["operation_mask"][0, color_head])
+        self.assertFalse(supervision["value_mask"].any())
+        self.assertFalse(supervision["candidate_supervision_mask"].any())
+        self.assertFalse(supervision["attribute_satisfaction_mask"].any())
+
     def test_extra_unspecified_heads_do_not_dilute_active_constraint(self):
         focused = AttributeTransitionReranker(SCHEMA, dropout=0.0, enabled_heads=["color"]).eval()
         complete = AttributeTransitionReranker(SCHEMA, dropout=0.0).eval()
@@ -615,45 +788,65 @@ class AttributeTransitionRerankerTests(unittest.TestCase):
         self.assertEqual(values.shape, (2, 2))
         self.assertEqual(indices.shape, (2, 2))
 
-    def test_context_loader_uses_configured_cir_and_epoch30_weights(self):
+    def test_context_loader_rebuilds_clip_from_official_epoch30_checkpoint(self):
         class TinyModule(torch.nn.Module):
             def __init__(self):
                 super().__init__()
                 self.weight = torch.nn.Parameter(torch.ones(1))
                 self.embed_dim = 768
+                self.transformer_width = 4
+                self.vision_width = 4
+                self.token_embedding = torch.nn.Embedding(2, 4)
+                self.visual = SimpleNamespace(input_resolution=224)
 
         with tempfile.TemporaryDirectory(prefix="context-runtime-load-") as directory:
             root = Path(directory)
             checkpoint = root / "epoch_30.pt"
-            clip_weights = root / "cir_clip.pt"
-            checkpoint.write_bytes(b"checkpoint")
-            clip_weights.write_bytes(b"clip")
             model, mapper = TinyModule(), TinyModule()
             captured = {}
+            torch.save(
+                {
+                    "epoch": 30,
+                    "state_dict": {"clip_weight": torch.ones(1)},
+                    "state_dict_img2text": mapper.state_dict(),
+                },
+                checkpoint,
+            )
+            module = SimpleNamespace(
+                IM2TEXT_OWM_Attn=lambda **kwargs: mapper,
+                _transform=lambda size, is_train: (size, is_train),
+            )
+            def build_clip(state):
+                captured["clip_state"] = dict(state)
+                return model
 
-            def clip_load(name, device, jit):
-                captured["clip"] = (name, device, jit)
-                return model, None, lambda image: image
+            fake_third_party = ModuleType("third_party")
+            fake_third_party.__path__ = []
+            fake_open_clip = ModuleType("third_party.open_clip")
+            fake_open_clip.__path__ = []
+            fake_clip_tokenizer = ModuleType("third_party.open_clip.clip")
+            fake_clip_tokenizer.tokenize = lambda texts: torch.zeros(len(texts), 77, dtype=torch.long)
 
-            def official_load_model(args):
-                # 官方 load_model 先用 args.model 建立 CLIP，再加载 resume epoch 检查点。
-                module.load(args.model, jit=False)
-                captured["resume"] = args.resume
-                return model, mapper, lambda image: image
-
-            module = SimpleNamespace(load=clip_load, load_model=official_load_model)
             with patch(
                 "experiments.learned_attribute_reranker.frozen_runtime._official_context_module",
                 return_value=module,
+            ), patch.dict(
+                sys.modules, {"model.model": SimpleNamespace(build_model=build_clip)}
+            ), patch.dict(
+                sys.modules,
+                {
+                    "third_party": fake_third_party,
+                    "third_party.open_clip": fake_open_clip,
+                    "third_party.open_clip.clip": fake_clip_tokenizer,
+                },
             ):
                 runtime = FrozenContextI2W.load(
                     root,
                     checkpoint,
-                    clip_model_path=clip_weights,
                     device="cpu",
                 )
-            self.assertEqual(captured["clip"], (str(clip_weights), "cpu", False))
-            self.assertEqual(captured["resume"], str(checkpoint.resolve()))
+            self.assertEqual(captured["clip_state"], {"clip_weight": torch.ones(1)})
+            self.assertEqual(runtime.preprocess, (224, False))
             runtime.assert_frozen_eval()
 
     def test_imaterialist_mapping_excludes_shard_in_pairs_and_keeps_unknown_unknown(self):
@@ -775,6 +968,360 @@ class AttributeTransitionRerankerTests(unittest.TestCase):
         self.assertEqual(inputs["candidate_attributes"].shape, (1, 2, 258))
         self.assertFalse(inputs["attribute_valid_mask"][0, 0])
         self.assertEqual(mapping["candidate_item_ids"], (("b", "d"),))
+
+    def test_split_conversion_uses_ids_and_rejects_cross_split_feature_duplicates(self):
+        with tempfile.TemporaryDirectory(prefix="split-isolation-") as directory:
+            root = Path(directory)
+            manifest = root / "rows.csv"
+            manifest.write_text(
+                "idx,item_ID,feature_row,shard_id\n"
+                "11,item-a,0,00011\n12,item-b,1,00011\n13,item-c,2,00013\n",
+                encoding="utf-8",
+            )
+            source_split = root / "split.csv"
+            source_split.write_text(
+                "idx,item_ID,feature_row,split\n"
+                "11,item-a,0,train\n12,item-b,1,validation\n13,item-c,2,test\n",
+                encoding="utf-8",
+            )
+            converted = convert_original_split(
+                source_split, manifest, root / "canonical.json", index_field="idx"
+            )
+            assignment = load_split_assignments(converted, read_csv_rows(manifest))
+            self.assertEqual(assignment, {"item-a": "train", "item-b": "validation", "item-c": "test"})
+            np.savez(
+                root / "split.npz",
+                train=np.asarray(["item-a"]),
+                validation=np.asarray(["item-b"]),
+                test=np.asarray(["item-c"]),
+            )
+            npz_assignment = load_split_assignments(root / "split.npz", read_csv_rows(manifest))
+            self.assertEqual(npz_assignment, assignment)
+            duplicate_pairs = cross_split_duplicate_features(
+                np.asarray([[1, 2], [3, 4], [1, 2]], dtype=np.float32),
+                ["item-a", "item-b", "item-c"],
+                assignment,
+            )
+            self.assertEqual(duplicate_pairs, [("item-a", "item-c")])
+            source_split.write_text(
+                "idx,item_ID,feature_row,split\n11,item-b,0,train\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError):
+                load_split_assignments(source_split, read_csv_rows(manifest), index_field="idx")
+
+    def test_feature_and_label_converters_preserve_rows_provenance_and_unknowns(self):
+        with tempfile.TemporaryDirectory(prefix="prepare-converters-") as directory:
+            root = Path(directory)
+            specs = []
+            shard_payload = {
+                "00011": (["a", "b"], np.asarray([[1, 2], [3, 4]], dtype=np.float32), [101, 102]),
+                "00012": (["excluded"], np.asarray([[5, 6]], dtype=np.float32), [103]),
+                "00013": (["c"], np.asarray([[7, 8]], dtype=np.float32), [104]),
+            }
+            for shard_id, (ids, features, indices) in shard_payload.items():
+                feature_path = root / f"{shard_id}.npy"
+                np.save(feature_path, features)
+                manifest_path = root / f"{shard_id}.csv"
+                lines = ["idx,item_ID,feature_row"] + [
+                    f"{idx},{item_id},{local}" for local, (idx, item_id) in enumerate(zip(indices, ids))
+                ]
+                manifest_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+                specs.append({"shard_id": shard_id, "features": str(feature_path), "row_manifest": str(manifest_path)})
+            features_out, manifest_out = convert_feature_shards(
+                specs,
+                root / "merged.npy",
+                root / "merged.csv",
+                expected_valid_shards=2,
+                expected_effective_rows=3,
+            )
+            matrix = np.load(features_out)
+            merged_rows = read_csv_rows(manifest_out)
+            self.assertEqual(matrix.shape, (3, 2))
+            self.assertEqual([row["item_ID"] for row in merged_rows], ["a", "b", "c"])
+            self.assertEqual([row["idx"] for row in merged_rows], ["101", "102", "104"])
+            self.assertEqual([row["feature_row"] for row in merged_rows], ["0", "1", "2"])
+            self.assertEqual(merged_rows[-1]["source_feature_row"], "0")
+
+            red = class_index(SCHEMA, "color::Red")
+            blue = class_index(SCHEMA, "color::Blue")
+            real_targets = np.zeros((2, SCHEMA.num_classes), dtype=np.float32)
+            real_known = np.zeros_like(real_targets, dtype=bool)
+            real_targets[0, red], real_known[0, red] = 1.0, True
+            derived_targets = np.zeros((2, SCHEMA.num_classes), dtype=np.float32)
+            derived_known = np.zeros_like(derived_targets, dtype=bool)
+            derived_targets[0, red], derived_known[0, red] = 0.0, True
+            derived_targets[1, blue], derived_known[1, blue] = 1.0, True
+            pseudo_targets = np.zeros((1, SCHEMA.num_classes), dtype=np.float32)
+            pseudo_known = np.zeros_like(pseudo_targets, dtype=bool)
+            pseudo_targets[0, red], pseudo_known[0, red] = 1.0, True
+            for name, ids, targets, known in (
+                ("real", ["a", "b"], real_targets, real_known),
+                ("derived", ["a", "b"], derived_targets, derived_known),
+                ("pseudo", ["c"], pseudo_targets, pseudo_known),
+            ):
+                np.savez(
+                    root / f"{name}.npz",
+                    item_ID=np.asarray(ids),
+                    targets=targets,
+                    known_mask=known,
+                    attribute_ids=np.asarray(SCHEMA.attribute_ids),
+                )
+            labels_path = convert_attribute_labels(
+                [
+                    {"path": str(root / "real.npz"), "source_type": "real"},
+                    {"path": str(root / "derived.npz"), "source_type": "deterministic_derived"},
+                    {"path": str(root / "pseudo.npz"), "source_type": "clip_pseudo"},
+                ],
+                manifest_out,
+                SCHEMA,
+                root / "labels.npz",
+            )
+            with np.load(labels_path, allow_pickle=False) as archive:
+                self.assertEqual(float(archive["targets"][0, red]), 1.0)  # real 优先
+                self.assertEqual(int(archive["label_source"][0, red]), 1)
+                self.assertFalse(bool(archive["known_mask"][2, blue]))
+                self.assertEqual(int(archive["label_source"][1, blue]), 2)
+                self.assertEqual(int(archive["label_source"][2, red]), 3)
+            self.assertEqual(
+                int(load_attribute_provenance(labels_path, SCHEMA, ["a", "b", "c"])[2, red]),
+                3,
+            )
+
+            head_archive = {"item_ID": np.asarray(["a", "b", "c"])}
+            head_target_keys, head_id_keys = {}, {}
+            for head_index, head in enumerate(SCHEMA.heads):
+                target_key, ids_key = f"head_{head_index}", f"ids_{head_index}"
+                head_archive[target_key] = np.zeros((3, len(head.indices)), dtype=np.float32)
+                head_archive[ids_key] = np.asarray(head.attribute_ids)
+                head_target_keys[head.name] = target_key
+                head_id_keys[head.name] = ids_key
+            color_local = SCHEMA.heads[SCHEMA.dimensions.index("color")].attribute_ids.index("color::Red")
+            head_archive[head_target_keys["color"]][0, color_local] = 1.0
+            head_path = root / "head_labels.npz"
+            np.savez(head_path, **head_archive)
+            head_labels_path = convert_attribute_labels(
+                [
+                    {
+                        "path": str(head_path),
+                        "source_type": "real",
+                        "head_target_keys": head_target_keys,
+                        "head_attribute_ids_keys": head_id_keys,
+                        "negative_labels_complete": True,
+                    }
+                ],
+                manifest_out,
+                SCHEMA,
+                root / "head_labels_unified.npz",
+            )
+            with np.load(head_labels_path, allow_pickle=False) as archive:
+                self.assertEqual(archive["targets"].shape, (3, 258))
+                self.assertTrue(bool(archive["known_mask"][0, red]))
+                self.assertEqual(float(archive["targets"][0, red]), 1.0)
+
+    def test_simulated_queries_skip_unknown_and_pseudo_labels_and_keep_unmentioned_open(self):
+        item_ids = ["ref", "target", "unknown", "pseudo", "keep-ref", "keep-target", "sleeve-ref", "sleeve-target"]
+        targets = np.zeros((len(item_ids), SCHEMA.num_classes), dtype=np.float32)
+        known = np.zeros_like(targets, dtype=bool)
+        sources = np.zeros_like(targets, dtype=np.uint8)
+        reliable_code = 1
+        red, blue = class_index(SCHEMA, "color::Red"), class_index(SCHEMA, "color::Blue")
+        stripes = class_index(SCHEMA, "pattern::Stripes")
+        floral = class_index(SCHEMA, "pattern::Floral")
+        # ref -> target: Add Red, 同时允许 Blue 共存；Remove Stripes。
+        known[[0, 1], [red, red]] = True
+        targets[1, red] = 1.0
+        known[[0, 1], [blue, blue]] = True
+        targets[[0, 1], blue] = 0.0
+        known[[0, 1], [stripes, stripes]] = True
+        targets[0, stripes] = 1.0
+        targets[[0, 1], [red, red]] = [0.0, 1.0]
+        # 目标图同时有 Blue，不影响 Add Red 的语义。
+        targets[1, blue] = 1.0
+        # 未知与 pseudo-only 的 Red 不可用于操作监督。
+        known[2, red] = False
+        known[3, red] = True
+        targets[3, red] = 1.0
+        sources[3, red] = 3
+        # Keep 不需要指定一个修改目标值。
+        for row in (4, 5):
+            known[row, floral] = True
+            targets[row, floral] = 1.0
+        # Modify 只从两侧完整已知且各自单状态的袖长样本派生。
+        sleeve_indices = list(SCHEMA.head_indices[dimension_index(SCHEMA, "sleeve_length")])
+        for row, positive_local in ((6, 2), (7, 3)):
+            known[row, sleeve_indices] = True
+            targets[row, sleeve_indices[positive_local]] = 1.0
+        for row in range(len(item_ids)):
+            sources[row, known[row]] = reliable_code
+        sources[3, red] = 3
+        split_map = {item_id: "train" for item_id in item_ids}
+        queries = construct_simulated_queries(
+            item_ids,
+            targets,
+            known,
+            sources,
+            split_map,
+            SCHEMA,
+            max_queries_per_split=100,
+            seed=SEED,
+        )
+        add_red = [row for row in queries if row["reference_item_ID"] == "ref" and row["target_item_ID_for_audit_only"] == "target" and row["operation"] == "add" and row["target_attribute_ids"] == json.dumps(["color::Red"])]
+        self.assertTrue(add_red)
+        remove_stripes = [row for row in queries if row["reference_item_ID"] == "ref" and row["target_item_ID_for_audit_only"] == "target" and row["operation"] == "remove" and row["target_attribute_ids"] == json.dumps(["pattern::Stripes"])]
+        self.assertTrue(remove_stripes)
+        keep_rows = [row for row in queries if row["reference_item_ID"] == "keep-ref" and row["target_item_ID_for_audit_only"] == "keep-target" and row["operation"] == "keep"]
+        self.assertTrue(keep_rows)
+        self.assertEqual(keep_rows[0]["target_attribute_ids"], "[]")
+        self.assertTrue(keep_rows[0]["keep_attribute_ids"])
+        self.assertTrue(any(row["operation"] == "modify" and row["dimension"] == "sleeve_length" for row in queries))
+        self.assertFalse(any(row["reference_item_ID"] in {"unknown", "pseudo"} or row["target_item_ID_for_audit_only"] in {"unknown", "pseudo"} for row in queries))
+
+    def test_cached_dataset_enforces_query_and_gallery_split_isolation(self):
+        with tempfile.TemporaryDirectory(prefix="cached-splits-") as directory:
+            root = Path(directory)
+            make_synthetic_cache(root)
+            for split in ("train", "validation", "test"):
+                dataset = CachedQueryDataset(root, split)
+                self.assertEqual(len(dataset), 1)
+            mapping_path = root / "mapping" / "part-000002.pt"
+            mapping = torch.load(mapping_path, map_location="cpu", weights_only=False)
+            mapping["candidate_item_ids"] = (("validation-satisfied", "validation-violated"),)
+            torch.save(mapping, mapping_path)
+            inputs_path = root / "model_inputs" / "part-000002.pt"
+            inputs = torch.load(inputs_path, map_location="cpu", weights_only=False)
+            inputs["topk_indices"] = torch.tensor([[4, 5]])
+            torch.save(inputs, inputs_path)
+            with self.assertRaisesRegex(ValueError, "跨集合"):
+                CachedQueryDataset(root, "train")
+
+    def test_training_collate_pads_variable_candidate_counts_without_supervising_padding(self):
+        with tempfile.TemporaryDirectory(prefix="variable-k-collate-") as directory:
+            root = Path(directory)
+            make_synthetic_cache(root)
+            dataset = CachedQueryDataset(root, "train")
+            one_candidate = dataset[0]
+            one_candidate["inputs"]["candidate_attributes"] = one_candidate["inputs"]["candidate_attributes"][:1]
+            one_candidate["inputs"]["original_scores"] = one_candidate["inputs"]["original_scores"][:1]
+            one_candidate["inputs"]["candidate_valid_mask"] = one_candidate["inputs"]["candidate_valid_mask"][:1]
+            one_candidate["supervision"]["candidate_satisfied"] = one_candidate["supervision"]["candidate_satisfied"][:1]
+            one_candidate["supervision"]["candidate_supervision_mask"] = one_candidate["supervision"]["candidate_supervision_mask"][:1]
+            one_candidate["supervision"]["candidate_valid_mask"] = one_candidate["supervision"]["candidate_valid_mask"][:1]
+            one_candidate["supervision"]["attribute_satisfaction_targets"] = one_candidate["supervision"]["attribute_satisfaction_targets"][:1]
+            one_candidate["supervision"]["attribute_satisfaction_mask"] = one_candidate["supervision"]["attribute_satisfaction_mask"][:1]
+            one_candidate["supervision"]["candidate_pair_mask"] = one_candidate["supervision"]["candidate_pair_mask"][:1, :1]
+            batch = collate_cached_queries([one_candidate, dataset[0]])
+            self.assertEqual(batch["inputs"]["candidate_attributes"].shape, (2, 2, 258))
+            self.assertEqual(batch["supervision"]["candidate_pair_mask"].shape, (2, 2, 2))
+            self.assertFalse(batch["inputs"]["candidate_valid_mask"][0, 1])
+            self.assertFalse(batch["supervision"]["candidate_supervision_mask"][0, 1])
+            self.assertFalse(batch["supervision"]["candidate_pair_mask"][0, 1].any())
+
+    def test_full_synthetic_training_update_validation_resume_and_reproducibility(self):
+        with tempfile.TemporaryDirectory(prefix="reranker-training-") as directory:
+            root = Path(directory)
+            cache_root = root / "cache"
+            make_synthetic_cache(cache_root)
+            config = {
+                "seed": SEED,
+                "deterministic": True,
+                "device": "cpu",
+                "learning_rate": 0.002,
+                "batch_size": 1,
+                "epochs": 2,
+                "weight_decay": 0.0,
+                "patience": 4,
+                "alpha": 0.5,
+                "lambda_text": 1.0,
+                "lambda_attr": 1.0,
+                "rank_margin": 0.2,
+            }
+            seed_everything(SEED)
+            initial_model = AttributeTransitionReranker(SCHEMA, alpha=0.5, dropout=0.0)
+            initial_state = {key: value.clone() for key, value in initial_model.state_dict().items()}
+            train_data = CachedQueryDataset(cache_root, "train")
+            validation_data = CachedQueryDataset(cache_root, "validation")
+            train_generator = torch.Generator().manual_seed(SEED)
+            warm_model = AttributeTransitionReranker(SCHEMA, alpha=0.5, dropout=0.0)
+            warm_model.load_state_dict(initial_state)
+            warm_optimizer = torch.optim.AdamW(warm_model.parameters(), lr=config["learning_rate"], weight_decay=0.0)
+            warm_loader = _loader(train_data, 1, True, SEED, 0, train_generator, True)
+            seed_everything(SEED)
+            warm_before = {key: value.clone() for key, value in warm_model.state_dict().items()}
+            train_stats = train_one_epoch(warm_model, warm_loader, warm_optimizer, alpha=0.5)
+            self.assertEqual(train_stats["updated_batch_count"], 1)
+            self.assertEqual(train_stats["rank_pair_count"], 1)
+            self.assertEqual(train_stats["positive_candidate_count"], 1)
+            self.assertEqual(train_stats["negative_candidate_count"], 1)
+            self.assertTrue(any(not torch.equal(warm_before[key], value) for key, value in warm_model.state_dict().items()))
+            assert_optimizer_only_reranker(warm_model, warm_optimizer)
+            val_loader = _loader(validation_data, 1, False, SEED + 1, 0, torch.Generator().manual_seed(SEED + 1), True)
+            validation_stats = evaluate_cache(warm_model, val_loader, alpha=0.5)
+            self.assertEqual(validation_stats["pair_count"], 1)
+            self.assertIn("baseline_pairwise_accuracy", validation_stats)
+            self.assertIn("top1_satisfaction_rate", validation_stats)
+
+            checkpoint_dir = root / "resumed"
+            checkpoint_dir.mkdir()
+            warm_payload = {
+                "epoch": 0,
+                "model_state_dict": warm_model.state_dict(),
+                "optimizer_state_dict": warm_optimizer.state_dict(),
+                "best_validation_loss": validation_stats["val_loss"],
+                "epochs_without_improvement": 0,
+                "train_generator_state": train_generator.get_state(),
+                "rng_state": _capture_rng_state(),
+                "config": config,
+                "validation_metrics": validation_stats,
+            }
+            save_checkpoint(checkpoint_dir / "last.pt", warm_payload)
+            save_checkpoint(checkpoint_dir / "best.pt", warm_payload)
+
+            full_model = AttributeTransitionReranker(SCHEMA, alpha=0.5, dropout=0.0)
+            full_model.load_state_dict(initial_state)
+            full_result = train_from_cache(full_model, cache_root, config, root / "full")
+            resumed_model = AttributeTransitionReranker(SCHEMA, alpha=0.5, dropout=0.0)
+            resumed_model.load_state_dict(initial_state)
+            resumed_result = train_from_cache(
+                resumed_model,
+                cache_root,
+                config,
+                checkpoint_dir,
+                resume_from=checkpoint_dir / "last.pt",
+            )
+            self.assertEqual(full_result["completed_epochs"], 2)
+            self.assertEqual(resumed_result["completed_epochs"], 2)
+            full_last = torch.load(root / "full" / "last.pt", map_location="cpu", weights_only=False)
+            resumed_last = torch.load(checkpoint_dir / "last.pt", map_location="cpu", weights_only=False)
+            for key, value in full_last["model_state_dict"].items():
+                self.assertTrue(torch.equal(value, resumed_last["model_state_dict"][key]), key)
+            repeat_model = AttributeTransitionReranker(SCHEMA, alpha=0.5, dropout=0.0)
+            repeat_model.load_state_dict(initial_state)
+            train_from_cache(repeat_model, cache_root, config, root / "repeat")
+            repeat_last = torch.load(root / "repeat" / "last.pt", map_location="cpu", weights_only=False)
+            for key, value in full_last["model_state_dict"].items():
+                self.assertTrue(torch.equal(value, repeat_last["model_state_dict"][key]), key)
+            for expected_path in (root / "full" / "best.pt", root / "full" / "training.jsonl", root / "full" / "evaluation.json"):
+                self.assertTrue(expected_path.is_file())
+
+    def test_zero_supervision_training_epoch_is_reported_as_failure(self):
+        with tempfile.TemporaryDirectory(prefix="zero-supervision-") as directory:
+            root = Path(directory)
+            make_synthetic_cache(root)
+            supervision_path = root / "supervision" / "part-000000.pt"
+            supervision = torch.load(supervision_path, map_location="cpu", weights_only=False)
+            for key in (
+                "candidate_supervision_mask", "candidate_pair_mask", "operation_mask",
+                "value_mask", "attribute_satisfaction_mask",
+            ):
+                supervision[key].zero_()
+            torch.save(supervision, supervision_path)
+            dataset = CachedQueryDataset(root, "train")
+            loader = _loader(dataset, 1, False, SEED, 0, torch.Generator().manual_seed(SEED))
+            model = AttributeTransitionReranker(SCHEMA, dropout=0.0)
+            optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3)
+            with self.assertRaisesRegex(RuntimeError, "没有有效监督"):
+                train_one_epoch(model, loader, optimizer)
 
 
 if __name__ == "__main__":

@@ -18,13 +18,19 @@ from .data_interface import (
     build_constraint_supervision,
     build_model_input_shard,
     load_attribute_labels,
+    load_attribute_provenance,
     load_imaterialist_bundle,
     load_reference_token_array,
     read_csv_rows,
     resolve_config_path,
     sha256_file,
 )
-from .frozen_runtime import FrozenContextI2W, FrozenMemberB12Heads, load_external_models
+from .frozen_runtime import (
+    FrozenContextI2W,
+    FrozenMemberB12Heads,
+    load_external_models,
+    resolve_memberb_package_paths,
+)
 from .schema import AttributeSchema
 
 
@@ -52,8 +58,16 @@ def _source_hashes(root: Path, relative_paths: tuple[str, ...]) -> dict[str, str
 
 
 def _load_schema_from_memberb(config: Mapping[str, Any]) -> AttributeSchema:
-    memberb_root = resolve_config_path(config["memberb"]["root"])
-    vocabulary = memberb_root / "classification head" / "vocabulary" / "image_attribute_vocabulary.json"
+    memberb_cfg = config["memberb"]
+    _, vocabulary, _ = resolve_memberb_package_paths(
+        memberb_cfg["root"],
+        memberb_cfg.get("experiment", "B"),
+        vocabulary_path=memberb_cfg.get("vocabulary_path"),
+        inference_file=memberb_cfg.get("inference_file"),
+        checkpoint_path=memberb_cfg.get("checkpoint_paths", {}).get(
+            memberb_cfg.get("experiment", "B")
+        ),
+    )
     return AttributeSchema.from_files(vocabulary)
 
 
@@ -62,7 +76,9 @@ def _open_preprocessed(image_path: str, preprocess: Any) -> torch.Tensor:
         return preprocess(image.convert("RGB"))
 
 
-def _query_groups(rows: list[dict[str, str]]) -> list[dict[str, Any]]:
+def _query_groups(
+    rows: list[dict[str, str]], split_by_item_id: Mapping[str, str]
+) -> list[dict[str, Any]]:
     groups: OrderedDict[str, dict[str, Any]] = OrderedDict()
     for row in rows:
         query_id = str(row["query_id"])
@@ -70,13 +86,26 @@ def _query_groups(rows: list[dict[str, str]]) -> list[dict[str, Any]]:
             raise ValueError(
                 f"query_annotations 每行需包含 reference_item_ID 和 caption1，query_id={query_id}"
             )
+        reference_id = str(row["reference_item_ID"])
+        if reference_id not in split_by_item_id:
+            raise ValueError(f"query reference_item_ID 不属于正式划分：{reference_id}")
+        expected_split = split_by_item_id[reference_id]
+        supplied_split = row.get("split", "").strip().lower()
+        if supplied_split:
+            supplied_split = {"val": "validation", "valid": "validation", "dev": "validation"}.get(
+                supplied_split, supplied_split
+            )
+            if supplied_split != expected_split:
+                raise ValueError(
+                    f"query {query_id} 声明 split={supplied_split}，但 reference 属于 {expected_split}"
+                )
         if query_id not in groups:
             groups[query_id] = {
                 "query_id": query_id,
-                "reference_item_ID": row["reference_item_ID"],
+                "reference_item_ID": reference_id,
                 "caption1": row["caption1"],
                 "caption2": row.get("caption2") or "",
-                "split": row.get("split") or "",
+                "split": expected_split,
             }
         else:
             group = groups[query_id]
@@ -85,9 +114,18 @@ def _query_groups(rows: list[dict[str, str]]) -> list[dict[str, Any]]:
                     raise ValueError(f"同一 query_id 的 {key} 值不一致：{query_id}")
             if group["caption2"] != (row.get("caption2") or ""):
                 raise ValueError(f"同一 query_id 的 caption2 值不一致：{query_id}")
-            if group["split"] != (row.get("split") or ""):
-                raise ValueError(f"同一 query_id 的 split 值不一致：{query_id}")
+            if group["split"] != expected_split:
+                raise ValueError(f"同一 query_id 的 reference 跨越数据划分：{query_id}")
     return list(groups.values())
+
+
+def _query_batches(query_groups: list[dict[str, Any]], batch_size: int) -> list[list[dict[str, Any]]]:
+    """按正式划分分别分批，确保单个缓存分片不跨集合。"""
+    batches: list[list[dict[str, Any]]] = []
+    for split in ("train", "validation", "test"):
+        selected = [row for row in query_groups if row["split"] == split]
+        batches.extend(selected[start : start + batch_size] for start in range(0, len(selected), batch_size))
+    return batches
 
 
 def _image_path(row: Mapping[str, str], config: Mapping[str, Any]) -> str:
@@ -106,6 +144,49 @@ def generate_training_cache(config: Mapping[str, Any]) -> Path:
     schema = _load_schema_from_memberb(config)
     # 第一遍只读特征/清单；先完成 Top-K 和 model_inputs，再打开真实标签。
     bundle = load_imaterialist_bundle(config, schema, include_labels=False)
+    data_cfg = config["data"]
+    cache_root = resolve_config_path(config["cache_dir"])
+    context_checkpoint = resolve_config_path(config["context_i2w"]["checkpoint_path"])
+    labels_path = resolve_config_path(data_cfg["labels"])
+    manifest_path = resolve_config_path(data_cfg["row_manifest"])
+    split_path = resolve_config_path(data_cfg["original_split"])
+    queries_path = resolve_config_path(data_cfg["query_annotations"])
+    for required_path, description in (
+        (labels_path, "清洗标签"),
+        (queries_path, "模拟/人工操作监督"),
+        (context_checkpoint, "官方 Context-I2W epoch_30 检查点"),
+    ):
+        if not required_path.is_file():
+            raise FileNotFoundError(f"{description}尚未交付：{required_path}")
+    if not data_cfg.get("feature_encoder"):
+        raise ValueError("data.feature_encoder 必须记录 768 维特征来源/版本")
+    experiments = [str(value) for value in config["memberb"].get("experiments", ["A", "B"])]
+    if not experiments or any(value not in {"A", "B"} for value in experiments):
+        raise ValueError("memberb.experiments 只能包含 A/B")
+    for experiment in experiments:
+        inference_file, vocabulary_file, checkpoint_file = resolve_memberb_package_paths(
+            config["memberb"]["root"],
+            experiment,
+            vocabulary_path=config["memberb"].get("vocabulary_path"),
+            inference_file=config["memberb"].get("inference_file"),
+            checkpoint_path=config["memberb"].get("checkpoint_paths", {}).get(experiment),
+        )
+        for path in (inference_file, vocabulary_file, checkpoint_file):
+            if not path.is_file():
+                raise FileNotFoundError(f"memberb {experiment} 12 头资源尚未交付：{path}")
+    query_rows = read_csv_rows(queries_path)
+    query_groups = _query_groups(query_rows, bundle.split_by_item_id)
+    if not query_groups:
+        raise ValueError("query_annotations 为空；不生成空训练缓存")
+    allowed_label_sources = list(
+        config.get("supervision", {}).get(
+            "label_source_types", ["real", "deterministic_derived"]
+        )
+    )
+    valid_label_source_types = {"real", "deterministic_derived", "clip_pseudo"}
+    if not allowed_label_sources or set(allowed_label_sources) - valid_label_source_types:
+        raise ValueError("supervision.label_source_types 只能包含 real/deterministic_derived/clip_pseudo")
+
     context, selected_classifier = load_external_models(config)
     experiments = [str(value) for value in config["memberb"].get("experiments", ["A", "B"])]
     if not experiments or any(value not in {"A", "B"} for value in experiments):
@@ -114,7 +195,12 @@ def generate_training_cache(config: Mapping[str, Any]) -> Path:
     for experiment in experiments:
         if experiment not in classifiers:
             classifiers[experiment] = FrozenMemberB12Heads.load(
-                config["memberb"]["root"], experiment, device=str(config.get("device", "cpu"))
+                config["memberb"]["root"],
+                experiment,
+                device=str(config.get("device", "cpu")),
+                vocabulary_path=config["memberb"].get("vocabulary_path"),
+                inference_file=config["memberb"].get("inference_file"),
+                checkpoint_path=config["memberb"].get("checkpoint_paths", {}).get(experiment),
             )
     selected_experiment = str(config["memberb"]["experiment"])
     if selected_experiment not in classifiers:
@@ -123,17 +209,6 @@ def generate_training_cache(config: Mapping[str, Any]) -> Path:
     if bundle.features.shape[1] != context.model.embed_dim or bundle.features.shape[1] != 768:
         raise ValueError("图库特征必须是与官方 Context-I2W/ViT-L/14 一致的 768 维特征")
 
-    data_cfg = config["data"]
-    cache_root = resolve_config_path(config["cache_dir"])
-    context_checkpoint = resolve_config_path(config["context_i2w"]["checkpoint_path"])
-    labels_path = resolve_config_path(data_cfg["labels"])
-    manifest_path = resolve_config_path(data_cfg["row_manifest"])
-    split_path = resolve_config_path(data_cfg["original_split"])
-    queries_path = resolve_config_path(data_cfg["query_annotations"])
-    query_rows = read_csv_rows(queries_path)
-    query_groups = _query_groups(query_rows)
-    if not query_groups:
-        raise ValueError("query_annotations 为空；不生成空训练缓存")
     metadata = {
         "experiment_code_sha256": {
             "reranker_model.py": sha256_file(Path(__file__).parent / "model.py"),
@@ -141,11 +216,16 @@ def generate_training_cache(config: Mapping[str, Any]) -> Path:
             "memberb_adapter.py": sha256_file(Path(__file__).parent / "memberb_adapter.py"),
             "data_interface.py": sha256_file(Path(__file__).parent / "data_interface.py"),
             "frozen_runtime.py": sha256_file(Path(__file__).parent / "frozen_runtime.py"),
+            "kaggle_cache.py": sha256_file(Path(__file__).resolve()),
+            "schema.py": sha256_file(Path(__file__).parent / "schema.py"),
+            "prepare_data.py": sha256_file(Path(__file__).parent / "prepare_data.py"),
+            "simulate_queries.py": sha256_file(Path(__file__).parent / "simulate_queries.py"),
         },
         "schema_sha256": _schema_digest(schema),
         "attribute_ids": list(schema.attribute_ids),
         "dimensions": list(schema.dimensions),
         "head_indices": [list(value) for value in schema.head_indices],
+        "trained_class_mask": selected.adapter.trained_class_mask.tolist(),
         "feature_encoder": str(data_cfg["feature_encoder"]),
         "context_model": config["context_i2w"].get("model_name", "ViT-L/14"),
         "context_source_sha256": _source_hashes(
@@ -158,28 +238,19 @@ def generate_training_cache(config: Mapping[str, Any]) -> Path:
                 "third_party/open_clip/clip.py",
             ),
         ),
-        "context_clip_weights_sha256": (
-            sha256_file(resolve_config_path(config["context_i2w"]["clip_model_path"]))
-            if config["context_i2w"].get("clip_model_path")
-            else None
-        ),
         "context_i2w_checkpoint_sha256": sha256_file(context_checkpoint),
         "memberb_experiments": experiments,
         "memberb_selected_experiment": selected_experiment,
-        "memberb_source_sha256": _source_hashes(
-            resolve_config_path(config["memberb"]["root"]),
-            (
-                "classification head/inference/inference_12_heads.py",
-                "classification head/inference/model_12_heads.py",
-                "classification head/vocabulary/image_attribute_vocabulary.json",
-            ),
-        ),
+        "memberb_source_sha256": {},
         "memberb_checkpoint_sha256": {
             experiment: sha256_file(
-                resolve_config_path(config["memberb"]["root"])
-                / "classification head"
-                / "checkpoints"
-                / f"attribute_heads_{experiment}.pt"
+                resolve_memberb_package_paths(
+                    config["memberb"]["root"],
+                    experiment,
+                    vocabulary_path=config["memberb"].get("vocabulary_path"),
+                    inference_file=config["memberb"].get("inference_file"),
+                    checkpoint_path=config["memberb"].get("checkpoint_paths", {}).get(experiment),
+                )[2]
             )
             for experiment in experiments
         },
@@ -196,12 +267,37 @@ def generate_training_cache(config: Mapping[str, Any]) -> Path:
         "excluded_shards": list(data_cfg.get("excluded_shard_ids", ["00012"])),
         "excluded_item_count": len(bundle.excluded_item_ids),
         "effective_rows": len(bundle.item_ids),
+        "cross_split_duplicate_feature_count": bundle.cross_split_duplicate_count,
         "top_k": int(config.get("top_k", 100)),
         "gallery_batch_size": int(config.get("gallery_batch_size", 256)),
         "query_batch_size": int(config.get("query_batch_size", 32)),
-        "enabled_heads": list(config.get("reranker", {}).get("enabled_heads", [])),
+        "enabled_heads": (
+            list(config["reranker"]["enabled_heads"])
+            if "enabled_heads" in config.get("reranker", {})
+            else list(schema.dimensions)
+        ),
+        "supervision_label_source_types": allowed_label_sources,
         "composition_template": "official FashionIQ replacement token; single or two caption path",
         "original_split_loaded": True,
+        "split_query_counts": {
+            split: sum(row["split"] == split for row in query_groups)
+            for split in ("train", "validation", "test")
+        },
+    }
+    inference_file, vocabulary_file, _ = resolve_memberb_package_paths(
+        config["memberb"]["root"],
+        selected_experiment,
+        vocabulary_path=config["memberb"].get("vocabulary_path"),
+        inference_file=config["memberb"].get("inference_file"),
+        checkpoint_path=config["memberb"].get("checkpoint_paths", {}).get(selected_experiment),
+    )
+    model_heads_file = inference_file.with_name("model_12_heads.py")
+    if not model_heads_file.is_file():
+        raise FileNotFoundError(f"缺少 12 头模型定义文件：{model_heads_file}")
+    metadata["memberb_source_sha256"] = {
+        "inference_12_heads.py": sha256_file(inference_file),
+        "model_12_heads.py": sha256_file(model_heads_file),
+        "image_attribute_vocabulary.json": sha256_file(vocabulary_file),
     }
     cache = ResumableCache(cache_root, metadata, reuse=bool(config.get("reuse_cache", True)))
     split_copy = cache_root / f"source_original_split{split_path.suffix}"
@@ -231,8 +327,11 @@ def generate_training_cache(config: Mapping[str, Any]) -> Path:
                 "cache_row": torch.arange(start, stop),
                 "idx": tuple(row["idx"] for row in bundle.row_manifest[start:stop]),
                 "item_ID": tuple(bundle.item_ids[start:stop]),
-                "original_feature_row": torch.tensor(
+                "feature_row": torch.tensor(
                     [int(row["feature_row"]) for row in bundle.row_manifest[start:stop]]
+                ),
+                "original_feature_row": torch.tensor(
+                    [int(row["original_feature_row"]) for row in bundle.row_manifest[start:stop]]
                 ),
                 "features": gallery_features[start:stop].cpu(),
                 "attribute_scores": scores,
@@ -262,11 +361,22 @@ def generate_training_cache(config: Mapping[str, Any]) -> Path:
     top_k = int(config.get("top_k", 100))
     if gallery_batch_size < 1 or top_k < 1:
         raise ValueError("query_batch_size 和 top_k 必须大于 0")
-    for start in range(0, len(query_groups), gallery_batch_size):
-        shard_index = start // gallery_batch_size
+    query_batches = _query_batches(query_groups, gallery_batch_size)
+    indices_by_split = {
+        split: torch.tensor(
+            [index for index, item_id in enumerate(gallery_ids)
+             if bundle.split_by_item_id[item_id] == split],
+            dtype=torch.long,
+        )
+        for split in ("train", "validation", "test")
+    }
+    for shard_index, groups in enumerate(query_batches):
         if cache.is_complete("model_inputs", shard_index) and cache.is_complete("mapping", shard_index):
             continue
-        groups = query_groups[start : start + gallery_batch_size]
+        split = groups[0]["split"]
+        split_gallery_indices = indices_by_split[split]
+        if split_gallery_indices.numel() == 0:
+            raise ValueError(f"{split} 划分没有可检索候选图")
         for group in groups:
             if group["reference_item_ID"] not in row_by_id:
                 raise ValueError(f"query 參考 item_ID 不在排除後图库中：{group['reference_item_ID']}")
@@ -296,9 +406,13 @@ def generate_training_cache(config: Mapping[str, Any]) -> Path:
             [group["caption2"] for group in groups],
             reference_image_tokens=reference_image_tokens,
         )
-        top_scores, top_indices = context.topk(
-            encoded["composed_features"].cpu(), gallery_features, top_k
+        top_scores, local_top_indices = context.topk(
+            encoded["composed_features"].cpu(),
+            gallery_features.index_select(0, split_gallery_indices),
+            top_k,
         )
+        # 仅在同一官方数据划分的图库内检索，再映射回连续全局 cache_row。
+        top_indices = split_gallery_indices[local_top_indices]
         reference_indices = torch.tensor(
             [gallery_index[group["reference_item_ID"]] for group in groups], dtype=torch.long
         )
@@ -324,13 +438,17 @@ def generate_training_cache(config: Mapping[str, Any]) -> Path:
     labels, label_known_mask, label_source_rows = load_attribute_labels(
         labels_path, schema, gallery_ids
     )
+    provenance = load_attribute_provenance(labels_path, schema, gallery_ids)
+    source_codes = {"real": 1, "deterministic_derived": 2, "clip_pseudo": 3}
+    allowed_codes = torch.tensor(
+        [source_codes[name] for name in allowed_label_sources], dtype=provenance.dtype
+    )
+    label_known_mask &= torch.isin(provenance, allowed_codes)
     labels_by_id = {item_id: labels[i] for i, item_id in enumerate(gallery_ids)}
     known_by_id = {item_id: label_known_mask[i] for i, item_id in enumerate(gallery_ids)}
-    for start in range(0, len(query_groups), gallery_batch_size):
-        shard_index = start // gallery_batch_size
+    for shard_index, groups in enumerate(query_batches):
         if cache.is_complete("supervision", shard_index):
             continue
-        groups = query_groups[start : start + gallery_batch_size]
         mapping = torch.load(
             cache.shard_path("mapping", shard_index), map_location="cpu", weights_only=False
         )
@@ -341,6 +459,8 @@ def generate_training_cache(config: Mapping[str, Any]) -> Path:
             labels_by_id,
             known_by_id,
             schema,
+            selected.adapter.trained_class_mask,
+            config.get("reranker", {}).get("enabled_heads"),
         )
         cache.save("supervision", shard_index, supervision)
     row_mapping = {
@@ -348,8 +468,10 @@ def generate_training_cache(config: Mapping[str, Any]) -> Path:
         "idx": [row["idx"] for row in bundle.row_manifest],
         "item_ID": list(bundle.item_ids),
         "feature_row": [row["feature_row"] for row in bundle.row_manifest],
+        "source_feature_row": [row["original_feature_row"] for row in bundle.row_manifest],
         "label_row": [label_source_rows.get(row["item_ID"], "") for row in bundle.row_manifest],
-        "source_split": [row.get(data_cfg.get("split_column", "split"), "") for row in bundle.row_manifest],
+        "source_split": [bundle.split_by_item_id[row["item_ID"]] for row in bundle.row_manifest],
+        "split_by_item_id": bundle.split_by_item_id,
         "excluded_rows": [
             {**row, "label_row": label_source_rows.get(row["item_ID"], "")}
             for row in bundle.excluded_row_manifest

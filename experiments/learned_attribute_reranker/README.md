@@ -1,38 +1,39 @@
 # 可学习属性状态转移重排序器
 
-阶段二交付可复用的冻结模型特征接口与训练缓存生成器；本目录不训练重排序器、不搜索超参数，也不运行 FashionIQ 评价。
+阶段三提供真实数据转换、分集合缓存、可复现训练和验证入口。当前仓库没有收到原始安全划分与清洗标签，因此这里只运行合成接口测试；不启动正式训练、不下载数据或权重，也不报告 FashionIQ 检索指标。
 
-## 结构与约束
+## 结构
 
-- `model.py`：轻量文本解析器输出 `[B,12,5]` 操作 logits 和按真实词表顺序排列的 `[B,258]` 多标签值 logits。训练使用可微的操作/目标软门控；推理使用操作和目标置信阈值。Modify 只奖励目标状态及朝目标方向的正向变化；Add、Remove、Keep 分别使用增加、消失、一致性特征。
-- `frozen_runtime.py`：从配置指定的官方 Context-I2W checkout 调用 `encode_image_tokens`、VTE 映射和 `encode_text_img_retrieval` 伪词回填；调用 memberb 官方 A/B `Predictor` 和现有有序适配器。原模型固定 `eval()`、关闭梯度，运行后检查冻结状态。
-- `data_interface.py`：读入原始行映射、特征、显式属性 `known_mask` 和原始划分；构造分片缓存，并将推理输入、监督和 ID 映射写入不同目录。
-- `kaggle_cache.py`：Kaggle 可执行缓存入口，只做特征/标签接口适配和缓存生成。
+- `model.py`：保留阶段一/二的轻量文本操作解析器和有界属性状态残差，默认 157,510 个可训练参数。推理不接收标签。
+- `frozen_runtime.py`：调用官方 Context-I2W 的 IVS/VTE、伪词映射与检索编码；从官方 epoch_30 检查点中的 `state_dict` 重建 CLIP，并用 `state_dict_img2text` 恢复映射模块。官方 loader 源码要求这两个键；不需要独立 CLIP 初始权重。memberb 12 头加载器接受完整 checkout、Kaggle 直接挂载目录或显式文件路径。
+- `prepare_data.py`：合并特征分片、按真实 `item_ID` 对齐正式划分和逐图 12 头标签。保留真实、确定性派生和 CLIP 伪标签来源及未知状态。
+- `simulate_queries.py`：仅由可靠标签构造 sleeve length、neckline、color、pattern 模拟查询；未知项不作为负例，未提及属性不生成 Keep。
+- `kaggle_cache.py`：调用冻结模型生成分集合初始 Top-K 缓存，再单独保存标签监督。查询图库只从相同正式集合检索，Top-K 不由标签筛选。
+- `training.py` / `train.py`：PyTorch Dataset、DataLoader、AdamW、训练/验证、早停、断点恢复及一次性测试评估。优化器只含新增重排序器参数。
 
-12 头词表快照来源于 `memberb` commit `55509218fa665979e2fe6e378e1b44c1325f884c`；A/B 测试从该分支读取官方检查点和推理实现。训练参数量为 157,510。
+## Kaggle 运行顺序
 
-重排序输入维度为文本 `[B,768]`、参考属性 `[B,258]`、Top-K 候选属性 `[B,K,258]`、Context-I2W 相似度 `[B,K]`、静态分类头有效 mask `[B,258]` 和候选 mask `[B,K]`。K 可配置。`alpha=0` 原样返回初始得分。未校准 sigmoid 分数仅作为相对状态特征。
-
-同一属性头每个查询目前只监督一个主操作；一个头内同时要求多个不同操作时缓存生成会报错，数据准备端应先标未知/排除。颜色、图案等共存属性不做非目标类别竞争。Keep 使用明确标注的 `keep_attribute_ids`，不需要目标值。
-
-## Kaggle 配置与运行
-
-把 [config.example.json](config.example.json) 中的 `${...}` 环境变量指向 Kaggle 输入挂载、`cir-model-weights` 中的 CLIP 初始权重、独立官方 epoch 30 检查点、`memberb` checkout 和可写缓存目录。配置记录的来源为 `monica123444/imaterialist-features`、`monica123444/cir-model-weights` 和独立 epoch 30 数据集；本地路径不写入代码。
+准备配置示例：[prepare_config.example.json](prepare_config.example.json)。训练与缓存配置示例：[config.example.json](config.example.json)。所有挂载路径通过配置或环境变量提供。
 
 ```shell
-python -m experiments.learned_attribute_reranker.kaggle_cache --config /path/to/config.json
+python -m experiments.learned_attribute_reranker.prepare_data --config /kaggle/working/prepare.json
+python -m experiments.learned_attribute_reranker.simulate_queries --config /kaggle/working/reranker.json
+python -m experiments.learned_attribute_reranker.kaggle_cache --config /kaggle/working/reranker.json
+python -m experiments.learned_attribute_reranker.train --config /kaggle/working/reranker.json
 ```
 
-入口要求原始 12 头划分文件和显式 query 操作标注。缺任一文件时停止，不生成随机或替代正式划分；原始划分 JSON 原样复制到缓存，query 的可选 `split` 也保存在 mapping 中。缓存可按 batch 续跑；模型、检查点、词表、数据、划分或 query 标注哈希不匹配时拒绝复用。
+`prepare_data` 要求显式提供 19 个有效分片清单、排除 shard `00012` 后共 37,952 行、真实 12 头词表、原始安全划分和清洗标签。缺任一正式输入时会报错，不会随机生成替代划分/标签。`simulate_queries` 的输出是训练监督来源；它不指定检索候选。`kaggle_cache` 用 Context-I2W 为每条查询生成同集合候选，然后再基于标签生成排序监督。
+
+Kaggle `cir-model-weights` 在此配置中只提供 memberb A/B 12 头交付包。Context-I2W epoch_30 检查点需由独立数据集挂载；若它缺少 `state_dict` 或 `state_dict_img2text`，模型加载会直接失败。
+
+训练日志 `training.jsonl` 记录总损失、各子损失、有效正/负候选及排序对数量、监督覆盖和零监督跳过数。`evaluation.json` 比较原始排序与重排序的候选对准确率、Top-1 属性满足率、监督覆盖率，并在验证集选定最佳 checkpoint 后才运行测试集一次。模拟标签指标不代表 FashionIQ Recall。
+
+缓存接口、正式划分隔离和标签文件约定见 [DATA_INTERFACE.md](DATA_INTERFACE.md)。
 
 ## 测试
-
-在仓库根目录运行：
 
 ```shell
 python -m unittest discover -s experiments/learned_attribute_reranker/tests -v
 ```
 
-测试覆盖真实 memberb A/B 检查点接口、真实词表顺序、软门控梯度、官方 Context-I2W 方法调用约定、冻结状态、标签未知掩码和缓存行映射。模拟特征只验证接口及代码逻辑，不代表真实图像准确率或检索性能。
-
-详细文件格式和隔离规则见 [DATA_INTERFACE.md](DATA_INTERFACE.md)。
+测试中的随机特征和标签仅验证张量接口、损失、数据隔离及训练循环；不验证真实图像准确率或真实检索效果。

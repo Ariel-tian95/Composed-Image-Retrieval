@@ -101,8 +101,193 @@ class IMaterialistBundle:
     labels: torch.Tensor | None
     label_known_mask: torch.Tensor | None
     original_split: Any
+    split_by_item_id: dict[str, str]
+    cross_split_duplicate_count: int
     excluded_item_ids: tuple[str, ...]
     excluded_row_manifest: tuple[dict[str, str], ...]
+
+
+def _canonical_split(value: Any) -> str:
+    name = str(value).strip().lower()
+    aliases = {"valid": "validation", "val": "validation", "dev": "validation"}
+    name = aliases.get(name, name)
+    if name not in {"train", "validation", "test"}:
+        raise ValueError(f"未知数据划分名称：{value!r}；只接受 train/validation/test")
+    return name
+
+
+def load_split_assignments(
+    split_path: str | Path,
+    row_manifest: Sequence[Mapping[str, str]],
+    *,
+    index_field: str = "item_ID",
+) -> dict[str, str]:
+    """把原始划分文件严格映射到 item_ID，并验证完整、互斥及索引映射。"""
+    path = resolve_config_path(split_path)
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"原始 12 头数据划分文件尚未提供：{path}；不创建随机/替代正式划分。"
+        )
+    by_id: dict[str, Mapping[str, str]] = {}
+    by_field_index: dict[str, dict[str, str]] = {"idx": {}, "feature_row": {}}
+    for row in row_manifest:
+        item_id = _identifier_text(row.get("item_ID", ""))
+        if not item_id or item_id in by_id:
+            raise ValueError("row_manifest 的 item_ID 缺失或重复")
+        by_id[item_id] = row
+        for field in ("idx", "feature_row"):
+            source_value = (
+                row.get("source_feature_row", row.get(field, ""))
+                if field == "feature_row"
+                else row.get(field, "")
+            )
+            value = _identifier_text(source_value)
+            if value:
+                if value in by_field_index[field]:
+                    raise ValueError(f"row_manifest 的 {field} 不唯一：{value}")
+                by_field_index[field][value] = item_id
+    if index_field not in {"item_ID", "idx", "feature_row"}:
+        raise ValueError("split_index_field 只能是 item_ID、idx 或 feature_row")
+
+    def item_for(raw: Any) -> str:
+        value = _identifier_text(raw)
+        if index_field == "item_ID":
+            item_id = value
+        else:
+            item_id = by_field_index[index_field].get(value, "")
+        if item_id not in by_id:
+            raise ValueError(f"原始划分索引 {value!r} 无法映射到有效 item_ID")
+        row = by_id[item_id]
+        mapped_value = (
+            row.get("source_feature_row", row.get("feature_row", ""))
+            if index_field == "feature_row"
+            else row[index_field]
+        )
+        if index_field != "item_ID" and _identifier_text(mapped_value) != value:
+            raise ValueError(f"划分索引与 row_manifest 映射不一致：{index_field}={value}")
+        return item_id
+
+    raw_assignments: list[tuple[Any, Any]] = []
+    split_records: list[Mapping[str, Any]] = []
+    suffix = path.suffix.lower()
+    if suffix == ".csv":
+        rows = read_csv_rows(path)
+        if not rows:
+            raise ValueError("原始划分 CSV 为空")
+        split_column = "split" if "split" in rows[0] else "set" if "set" in rows[0] else ""
+        if not split_column or index_field not in rows[0]:
+            raise ValueError(f"划分 CSV 必须有 {index_field} 和 split/set 两列")
+        raw_assignments = [(row[index_field], row[split_column]) for row in rows]
+        split_records = rows
+    elif suffix == ".json":
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(payload, list):
+            split_records = [row for row in payload if isinstance(row, Mapping)]
+            raw_assignments = [
+                (row[index_field], row.get("split", row.get("set")))
+                for row in payload
+                if isinstance(row, Mapping) and index_field in row
+            ]
+        elif isinstance(payload, Mapping):
+            if isinstance(payload.get("assignments"), Mapping):
+                raw_assignments = list(payload["assignments"].items())
+                index_field = str(payload.get("index", index_field))
+            else:
+                for split_name, values in payload.items():
+                    if split_name not in {"train", "validation", "valid", "val", "dev", "test"}:
+                        continue
+                    if not isinstance(values, (list, tuple)):
+                        continue
+                    raw_assignments.extend((value, split_name) for value in values)
+        else:
+            raise ValueError("原始划分 JSON 必须为映射或行列表")
+    elif suffix == ".npz":
+        with np.load(path, allow_pickle=False) as archive:
+            if "assignments" in archive.files:
+                if index_field not in archive.files:
+                    raise ValueError(f"划分 NPZ 的 assignments 格式还需要 {index_field} 数组")
+                columns = {
+                    field: archive[field].tolist()
+                    for field in ("item_ID", "idx", "feature_row", "assignments")
+                    if field in archive.files
+                }
+                if len({len(values) for values in columns.values()}) != 1:
+                    raise ValueError("划分 NPZ 中索引、assignments 数组长度不一致")
+                split_records = [
+                    {field: values[row] for field, values in columns.items()}
+                    for row in range(len(columns["assignments"]))
+                ]
+                raw_assignments = list(zip(archive[index_field].tolist(), archive["assignments"].tolist()))
+            else:
+                for split_name in ("train", "validation", "valid", "val", "dev", "test"):
+                    if split_name in archive.files:
+                        raw_assignments.extend(
+                            (value, split_name) for value in archive[split_name].tolist()
+                        )
+    else:
+        raise ValueError("原始划分只支持 NPZ、JSON 或 CSV")
+
+    if not raw_assignments:
+        raise ValueError("划分文件中没有可识别的 train/validation/test 索引")
+    assignments: dict[str, str] = {}
+    for raw_index, raw_split in raw_assignments:
+        if raw_split is None:
+            raise ValueError("划分文件存在缺失 split 标签的记录")
+        item_id = item_for(raw_index)
+        split = _canonical_split(raw_split)
+        if item_id in assignments:
+            raise ValueError(
+                f"item_ID {item_id} 在划分文件中重复出现：{assignments[item_id]} 与 {split}"
+            )
+        assignments[item_id] = split
+    missing = set(by_id) - set(assignments)
+    extra = set(assignments) - set(by_id)
+    if missing or extra:
+        raise ValueError(
+            f"划分必须恰好覆盖保留样本；missing={len(missing)} extra={len(extra)}"
+        )
+    # 如果划分行同时带有 item_ID/idx/feature_row，则逐项交叉核验，避免错位。
+    for row in split_records:
+        if index_field not in row:
+            continue
+        item_id = item_for(row[index_field])
+        for field in ("item_ID", "idx", "feature_row"):
+            if field in row and _identifier_text(row[field]) and field in by_id[item_id]:
+                mapped_value = (
+                    by_id[item_id].get("source_feature_row", by_id[item_id].get("feature_row", ""))
+                    if field == "feature_row"
+                    else by_id[item_id][field]
+                )
+                if _identifier_text(mapped_value) != _identifier_text(row[field]):
+                    raise ValueError(f"划分文件 {field} 与 item_ID 映射不一致：{item_id}")
+    return assignments
+
+
+def cross_split_duplicate_features(
+    features: np.ndarray | torch.Tensor,
+    item_ids: Sequence[str],
+    split_by_item_id: Mapping[str, str],
+    feature_rows: Sequence[int] | None = None,
+) -> list[tuple[str, str]]:
+    """以逐行精确字节哈希检查跨集合重复特征，不做近似重复判定。"""
+    array = features.detach().cpu().numpy() if isinstance(features, torch.Tensor) else np.asarray(features)
+    selected_rows = list(feature_rows) if feature_rows is not None else list(range(array.shape[0]))
+    if array.ndim != 2 or len(item_ids) != len(selected_rows):
+        raise ValueError("特征与 item_ID 行数不匹配")
+    if selected_rows and (min(selected_rows) < 0 or max(selected_rows) >= array.shape[0]):
+        raise ValueError("重复特征检查的 feature_row 超出矩阵范围")
+    seen: dict[str, tuple[str, str]] = {}
+    duplicates: list[tuple[str, str]] = []
+    for source_row, item_id in zip(selected_rows, item_ids):
+        row = array[source_row]
+        split = split_by_item_id[item_id]
+        digest = hashlib.sha256(np.ascontiguousarray(row).view(np.uint8)).hexdigest()
+        prior = seen.get(digest)
+        if prior is not None and prior[1] != split:
+            duplicates.append((prior[0], item_id))
+        else:
+            seen.setdefault(digest, (item_id, split))
+    return duplicates
 
 
 def load_attribute_labels(
@@ -151,6 +336,45 @@ def load_attribute_labels(
     )
 
 
+def load_attribute_provenance(
+    label_path: str | Path,
+    schema: AttributeSchema,
+    item_ids: Sequence[str],
+) -> torch.Tensor:
+    """加载逐类别来源编码：0 未知、1 真实、2 确定性派生、3 CLIP 伪标签。"""
+    with np.load(resolve_config_path(label_path), allow_pickle=False) as archive:
+        if "item_ID" not in archive.files or "attribute_ids" not in archive.files or "label_source" not in archive.files:
+            raise ValueError("标签缓存必须含 item_ID、真实顺序的 attribute_ids 和 label_source 来源矩阵")
+        label_ids = [_identifier_text(value) for value in archive["item_ID"].tolist()]
+        attribute_ids = [_identifier_text(value) for value in archive["attribute_ids"].tolist()]
+        provenance = np.asarray(archive["label_source"], dtype=np.uint8)
+        if "known_mask" in archive.files:
+            raw_known = np.asarray(archive["known_mask"])
+            if not np.isin(raw_known, [0, 1]).all():
+                raise ValueError("provenance 缓存的 known_mask 必须是严格 0/1")
+            known = raw_known.astype(bool)
+        else:
+            known = None
+    if attribute_ids != list(schema.attribute_ids):
+        raise ValueError("label_source attribute_ids 顺序与真实 12 头词表不一致")
+    if provenance.shape != (len(label_ids), schema.num_classes) or not np.isin(provenance, [0, 1, 2, 3]).all():
+        raise ValueError("label_source 必须为 [N,258]，编码为 0/1/2/3")
+    if known is not None:
+        if known.shape != provenance.shape or np.any(known & (provenance == 0)):
+            raise ValueError("known_mask=true 的标签必须带有非零来源编码")
+        if np.any((~known) & (provenance != 0)):
+            raise ValueError("未知标签的来源编码必须为 0")
+    source_by_id = {item_id: row for row, item_id in enumerate(label_ids)}
+    if len(source_by_id) != len(label_ids):
+        raise ValueError("label_source 的 item_ID 重复")
+    mapped = np.zeros((len(item_ids), schema.num_classes), dtype=np.uint8)
+    for row_index, item_id in enumerate(item_ids):
+        source_row = source_by_id.get(item_id)
+        if source_row is not None:
+            mapped[row_index] = provenance[source_row]
+    return torch.from_numpy(mapped)
+
+
 def load_imaterialist_bundle(
     config: Mapping[str, Any],
     schema: AttributeSchema,
@@ -172,6 +396,10 @@ def load_imaterialist_bundle(
         raise ValueError(f"row_manifest 必须包含列：{sorted(required)}")
     if len({row["item_ID"] for row in rows}) != len(rows):
         raise ValueError("row_manifest 的 item_ID 不唯一")
+    for field in ("idx", "feature_row"):
+        values = [row[field] for row in rows]
+        if any(value == "" for value in values) or len(set(values)) != len(values):
+            raise ValueError(f"row_manifest 的 {field} 缺失或不唯一")
     shard_column = paths.get("shard_column", "shard_id")
     excluded_shards = {str(item) for item in paths.get("excluded_shard_ids", ["00012"])}
     excluded = [row for row in rows if row[shard_column] in excluded_shards]
@@ -194,22 +422,34 @@ def load_imaterialist_bundle(
 
     for cache_row, row in enumerate(retained):
         row["cache_row"] = str(cache_row)
-        row["original_feature_row"] = row["feature_row"]
+        row["original_feature_row"] = row.get("source_feature_row", row["feature_row"])
     split_path = resolve_config_path(paths["original_split"])
-    if not split_path.is_file():
-        raise FileNotFoundError(
-            f"原始 12 头数据划分文件尚未提供：{split_path}；不创建随机/替代正式划分。"
-        )
-    if split_path.suffix.lower() == ".csv":
-        split_payload: Any = read_csv_rows(split_path)
-        if not split_payload:
-            raise ValueError("原始划分 CSV 为空")
-    elif split_path.suffix.lower() == ".json":
-        split_payload = json.loads(split_path.read_text(encoding="utf-8"))
-        if not isinstance(split_payload, (dict, list)):
-            raise ValueError("原始划分 JSON 必须是对象或列表")
+    if split_path.suffix.lower() == ".json":
+        split_payload: Any = json.loads(split_path.read_text(encoding="utf-8"))
+    elif split_path.suffix.lower() == ".csv":
+        split_payload = read_csv_rows(split_path)
     else:
-        raise ValueError("原始划分文件当前支持 JSON 或 CSV，按原格式读取")
+        with np.load(split_path, allow_pickle=False) as archive:
+            split_payload = {key: archive[key].tolist() for key in archive.files}
+    split_by_item_id = load_split_assignments(
+        split_path,
+        retained,
+        index_field=str(paths.get("split_index_field", "item_ID")),
+    )
+    duplicates = cross_split_duplicate_features(
+        feature_array,
+        [row["item_ID"] for row in retained],
+        split_by_item_id,
+        feature_rows,
+    )
+    if duplicates and bool(paths.get("reject_cross_split_duplicate_features", True)):
+        example = ", ".join(f"{left}<->{right}" for left, right in duplicates[:5])
+        raise ValueError(
+            f"发现 {len(duplicates)} 对跨集合完全重复特征（例如 {example}）；"
+            "请核验数据划分/重复图片，不会静默继续。"
+        )
+    for row in retained:
+        row["split"] = split_by_item_id[row["item_ID"]]
     mapped_targets = mapped_known = None
     if include_labels:
         mapped_targets, mapped_known, label_rows = load_attribute_labels(
@@ -224,6 +464,8 @@ def load_imaterialist_bundle(
         labels=mapped_targets,
         label_known_mask=mapped_known,
         original_split=split_payload,
+        split_by_item_id=split_by_item_id,
+        cross_split_duplicate_count=len(duplicates),
         excluded_item_ids=tuple(row["item_ID"] for row in excluded),
         excluded_row_manifest=tuple(excluded),
     )
@@ -337,12 +579,24 @@ def build_constraint_supervision(
     labels_by_id: Mapping[str, torch.Tensor],
     known_by_id: Mapping[str, torch.Tensor],
     schema: AttributeSchema,
+    trained_class_mask: torch.Tensor | None = None,
+    enabled_heads: Sequence[str] | None = None,
 ) -> dict[str, torch.Tensor]:
     """从显式 query 操作和显式 known mask 构造损失监督；缺失标签保留未知。"""
     batch, candidates = len(query_ids), len(candidate_item_ids[0]) if query_ids else 0
     if len(candidate_item_ids) != batch or any(len(row) != candidates for row in candidate_item_ids):
         raise ValueError("candidate_item_ids 必须为等长 [B,K] 列表")
     heads, classes = schema.num_heads, schema.num_classes
+    supported_classes = (
+        torch.ones(classes, dtype=torch.bool)
+        if trained_class_mask is None
+        else torch.as_tensor(trained_class_mask, dtype=torch.bool).reshape(-1)
+    )
+    if supported_classes.shape != (classes,):
+        raise ValueError("trained_class_mask 必须按真实词表为 [258]")
+    enabled = set(schema.dimensions) if enabled_heads is None else set(enabled_heads)
+    if enabled - set(schema.dimensions):
+        raise ValueError(f"监督配置含未知属性头：{sorted(enabled - set(schema.dimensions))}")
     operations = {"modify": 0, "add": 1, "remove": 2, "keep": 3, "unspecified": 4}
     per_query: dict[str, list[Mapping[str, str]]] = {str(query_id): [] for query_id in query_ids}
     for row in rows:
@@ -361,6 +615,8 @@ def build_constraint_supervision(
 
     for qi, query_id in enumerate(query_ids):
         constraints: list[tuple[int, str, tuple[int, ...], tuple[int, ...]]] = []
+        seen_heads: set[int] = set()
+        unsupported_heads: set[int] = set()
         for row in per_query.get(str(query_id), []):
             dimension = row["dimension"]
             if dimension not in schema.dimensions:
@@ -369,12 +625,14 @@ def build_constraint_supervision(
             op = row["operation"].strip().lower()
             if op not in operations:
                 raise ValueError(f"未知操作类型：{op}")
-            if operation_mask[qi, head_idx]:
+            if head_idx in seen_heads:
                 raise ValueError(
                     f"query {query_id} 的 {dimension} 头包含多个操作；该模型暂不压缩复杂组合"
                 )
-            operation_targets[qi, head_idx] = operations[op]
-            operation_mask[qi, head_idx] = True
+            seen_heads.add(head_idx)
+            if dimension not in enabled:
+                unsupported_heads.add(head_idx)
+                continue
             target_ids = parse_id_list(row.get("target_attribute_ids"))
             keep_ids = parse_id_list(row.get("keep_attribute_ids"))
             target_indices = tuple(schema.attribute_ids.index(item) for item in target_ids)
@@ -383,9 +641,24 @@ def build_constraint_supervision(
                 raise ValueError("query attribute_id 与声明的 dimension 不一致")
             if op in {"modify", "add", "remove"} and not target_indices:
                 raise ValueError(f"{op} 操作必须提供 target_attribute_ids")
+            # 未训练目标状态不成为监督，也不重映射到该头其他已训练值。
+            if target_indices and not all(bool(supported_classes[index]) for index in target_indices):
+                unsupported_heads.add(head_idx)
+                continue
             if op == "keep" and not keep_indices:
                 # 无显式目标值时对整头已标注状态做一致性比较；未知位置依旧不计入判断。
-                keep_indices = schema.head_indices[head_idx]
+                keep_indices = tuple(
+                    index for index in schema.head_indices[head_idx]
+                    if bool(supported_classes[index])
+                )
+            elif keep_indices and not all(bool(supported_classes[index]) for index in keep_indices):
+                unsupported_heads.add(head_idx)
+                continue
+            if op == "keep" and not keep_indices:
+                unsupported_heads.add(head_idx)
+                continue
+            operation_targets[qi, head_idx] = operations[op]
+            operation_mask[qi, head_idx] = True
             for index in target_indices:
                 value_targets[qi, index] = 1.0
                 value_mask[qi, index] = True
@@ -445,7 +718,7 @@ def build_constraint_supervision(
                     bool(attr_mask[qi, ci, head_idx])
                     for head_idx, op, *_ in constraints
                     if op != "unspecified"
-                )
+                ) and not unsupported_heads
                 if not all(query_verdicts):
                     satisfied[qi, ci] = 0.0
                     candidate_mask[qi, ci] = True

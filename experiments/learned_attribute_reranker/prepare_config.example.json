@@ -1,0 +1,18 @@
+{
+  "data": {
+    "shards_manifest": "${IMATERIALIST_FEATURE_SHARDS_MANIFEST_CSV}",
+    "excluded_shard_ids": ["00012"],
+    "expected_valid_shards": 19,
+    "expected_effective_rows": 37952,
+    "original_split": "${IMATERIALIST_ORIGINAL_12HEAD_SPLIT}",
+    "split_index_field": "item_ID",
+    "label_sources": [
+      {
+        "path": "${IMATERIALIST_CLEAN_12HEAD_LABELS_NPZ}",
+        "source_type": "real"
+      }
+    ],
+    "vocabulary_path": "${KAGGLE_12HEADS_VOCABULARY}",
+    "prepared_output_dir": "${RERANKER_PREPARED_DATA_DIR}"
+  }
+}
