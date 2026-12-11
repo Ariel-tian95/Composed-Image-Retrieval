@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import random
+import time
 from collections import OrderedDict, defaultdict
 from functools import partial
 from pathlib import Path
@@ -65,6 +66,10 @@ class CachedQueryDataset(Dataset):
         if not metadata_path.is_file():
             raise FileNotFoundError(f"缓存缺少版本/划分 metadata.json：{metadata_path}")
         metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        if metadata.get("cache_format_version", 1) not in (1, 2):
+            raise ValueError("不支持的缓存版本；请使用匹配代码或显式迁移")
+        if metadata.get("cache_format_version", 1) == 2 and metadata.get("text_supervision_version") != "core_sleeve_single_modify_v2":
+            raise ValueError("v2 缓存缺少受支持的文本监督版本")
         if metadata.get("original_split_loaded") is not True:
             raise ValueError("训练缓存没有经过正式数据划分约束")
         if int(metadata.get("cross_split_duplicate_feature_count", -1)) != 0:
@@ -93,6 +98,7 @@ class CachedQueryDataset(Dataset):
         if not model_parts:
             raise FileNotFoundError(f"缓存没有 model_inputs 分片：{self.root}")
         entries: list[tuple[Path, int]] = []
+        self.query_ids: list[str] = []
         seen_query_ids: set[str] = set()
         for input_path in model_parts:
             shard_index = int(input_path.stem.split("-")[-1])
@@ -150,6 +156,7 @@ class CachedQueryDataset(Dataset):
                 if query_split != self.split:
                     continue
                 entries.append((input_path, row))
+                self.query_ids.append(query_id)
         self.entries = entries
         self._loaded_payloads: OrderedDict[
             str, tuple[dict[str, torch.Tensor], dict[str, torch.Tensor]]
@@ -178,6 +185,7 @@ class CachedQueryDataset(Dataset):
             "inputs": {key: inputs[key][row] for key in MODEL_INPUT_KEYS},
             "supervision": {key: value[row] for key, value in supervision.items()},
         }
+        result["query_id"] = self.query_ids[index]
         result["inputs"]["candidate_valid_mask"] = inputs["candidate_valid_mask"][row]
         return result
 
@@ -235,7 +243,8 @@ def collate_cached_queries(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
             values = [_pad_tensor(value, shape_tail, fill) for value in values]
         batch_supervision[key] = torch.stack(values)
     batch_supervision["candidate_valid_mask"] = batch_inputs["candidate_valid_mask"]
-    return {"inputs": batch_inputs, "supervision": batch_supervision}
+    return {"inputs": batch_inputs, "supervision": batch_supervision,
+            "query_ids": [row.get("query_id", "") for row in rows]}
 
 
 def _to_device(batch: Mapping[str, Any], device: torch.device) -> tuple[dict[str, torch.Tensor], dict[str, torch.Tensor]]:
@@ -279,6 +288,7 @@ def train_one_epoch(
     lambda_text: float = 1.0,
     lambda_attr: float = 1.0,
     rank_margin: float = 0.2,
+    text_only: bool = False,
 ) -> dict[str, float | int]:
     model.train()
     device_obj = torch.device(device)
@@ -312,6 +322,7 @@ def train_one_epoch(
         )
         meters["positive_candidate_count"] += int((candidate_known & (candidate_labels == 1)).sum().item())
         meters["negative_candidate_count"] += int((candidate_known & (candidate_labels == 0)).sum().item())
+        meters["unknown_candidate_count"] += int((supervision["candidate_valid_mask"].bool() & ~candidate_known).sum().item())
         if _supervision_count(losses) == 0:
             skipped_count += 1
             continue
@@ -319,7 +330,9 @@ def train_one_epoch(
             meters[name] += float(losses[name].detach().item())
         if not torch.isfinite(losses["loss"]):
             raise FloatingPointError("训练损失出现 NaN/Inf")
-        losses["loss"].backward()
+        objective = losses["text_loss"] * lambda_text if text_only else losses["loss"]
+        meters["objective_loss"] += float(objective.detach())
+        objective.backward()
         for name, parameter in model.named_parameters():
             if parameter.grad is not None and not torch.isfinite(parameter.grad).all():
                 raise FloatingPointError(f"重排序参数梯度出现 NaN/Inf：{name}")
@@ -331,7 +344,7 @@ def train_one_epoch(
         raise RuntimeError(
             f"本 epoch 的 {skipped_count} 个 batch 均没有有效监督；不将零监督记录为成功训练。"
         )
-    for key in ("loss", "rank_loss", "text_loss", "operation_loss", "value_loss", "attribute_loss"):
+    for key in ("loss", "rank_loss", "text_loss", "operation_loss", "value_loss", "attribute_loss", "objective_loss"):
         meters[key] /= updated
     meters.update({"batch_count": batch_count, "updated_batch_count": updated, "zero_supervision_batch_count": skipped_count})
     return dict(meters)
@@ -357,6 +370,10 @@ def _batch_metrics(
     pair_count = int(pair_mask.sum().item())
     learned_acc = float(((learned_gaps > 0).to(torch.float32) + 0.5 * (learned_gaps == 0)).masked_select(pair_mask).sum().item())
     baseline_acc = float(((baseline_gaps > 0).to(torch.float32) + 0.5 * (baseline_gaps == 0)).masked_select(pair_mask).sum().item())
+    per_query_pairs = pair_mask.sum(dim=(1, 2))
+    eligible = per_query_pairs > 0
+    correct = ((learned_gaps > 0).float() + 0.5 * (learned_gaps == 0)) * pair_mask
+    base_correct = ((baseline_gaps > 0).float() + 0.5 * (baseline_gaps == 0)) * pair_mask
     valid_count = candidate_valid.bool().sum().clamp_min(1)
     candidate_count = int(known.sum().item())
     pool_positive_count = int(((labels == 1) & known).sum().item())
@@ -376,6 +393,9 @@ def _batch_metrics(
             learned_top1_sat += int(labels[row, learned_index].item() == 1)
     return {
         "pair_count": pair_count,
+        "macro_pair_sum": float((correct.sum((1, 2))[eligible] / per_query_pairs[eligible]).sum()),
+        "baseline_macro_pair_sum": float((base_correct.sum((1, 2))[eligible] / per_query_pairs[eligible]).sum()),
+        "macro_pair_query_count": int(eligible.sum()),
         "pair_correct": learned_acc,
         "baseline_pair_correct": baseline_acc,
         "candidate_count": int(candidate_valid.sum().item()),
@@ -404,6 +424,8 @@ def evaluate_cache(
     model.eval()
     device_obj = torch.device(device)
     accum: dict[str, float] = defaultdict(float)
+    target_metrics = defaultdict(lambda: defaultdict(float))
+    residual_values, gap_values = [], []
     count_batches = 0
     for batch in loader:
         inputs, supervision = _to_device(batch, device_obj)
@@ -415,22 +437,42 @@ def evaluate_cache(
         metrics = _batch_metrics(
             outputs["scores"], inputs["original_scores"], supervision, inputs["candidate_valid_mask"]
         )
+        residual_values.append((outputs["scores"] - inputs["original_scores"])[inputs["candidate_valid_mask"]].cpu())
+        known_pairs = supervision["candidate_pair_mask"].bool()
+        raw = inputs["original_scores"]
+        gap_values.append((raw[:, :, None] - raw[:, None, :])[known_pairs].cpu())
+        from .data_interface import CONDITIONAL_SLEEVE_ATTRIBUTE_IDS
+        if set(CONDITIONAL_SLEEVE_ATTRIBUTE_IDS).issubset(model.schema.attribute_ids):
+            core = [model.schema.attribute_ids.index(item) for item in CONDITIONAL_SLEEVE_ATTRIBUTE_IDS]
+            head = model.schema.dimensions.index("sleeve_length")
+            text_target = supervision["value_targets"][:, core]
+            for position, name in enumerate(CONDITIONAL_SLEEVE_ATTRIBUTE_IDS):
+                selected = ((text_target[:, position] == 1) & (text_target.sum(1) == 1)
+                            & supervision["operation_mask"][:, head].bool()
+                            & (supervision["operation_targets"][:, head] == 0))
+                if selected.any():
+                    group = _batch_metrics(outputs["scores"][selected], raw[selected],
+                         {k: v[selected] for k, v in supervision.items()}, inputs["candidate_valid_mask"][selected])
+                    for key, value in group.items():
+                        target_metrics[name][key] += value
         for name, value in metrics.items():
             accum[name] += float(value)
         if _supervision_count(losses) == 0:
             continue
         count_batches += 1
-        for name in ("loss", "rank_loss", "text_loss", "attribute_loss"):
+        for name in ("loss", "rank_loss", "text_loss", "operation_loss", "value_loss", "attribute_loss"):
             accum[f"val_{name}"] += float(losses[name].item())
     if count_batches == 0:
         raise RuntimeError("验证集没有有效监督；不能进行早停或模型选择")
-    result = {name: accum[name] / count_batches for name in ("val_loss", "val_rank_loss", "val_text_loss", "val_attribute_loss")}
+    result = {name: accum[name] / count_batches for name in ("val_loss", "val_rank_loss", "val_text_loss", "val_operation_loss", "val_value_loss", "val_attribute_loss")}
     pair_count = int(accum["pair_count"])
     baseline_pair_count = pair_count
     result.update(
         {
             "pair_count": pair_count,
             "pairwise_accuracy": accum["pair_correct"] / pair_count if pair_count else None,
+            "macro_pairwise_accuracy": accum["macro_pair_sum"] / accum["macro_pair_query_count"] if accum["macro_pair_query_count"] else None,
+            "baseline_macro_pairwise_accuracy": accum["baseline_macro_pair_sum"] / accum["macro_pair_query_count"] if accum["macro_pair_query_count"] else None,
             "baseline_pairwise_accuracy": accum["baseline_pair_correct"] / baseline_pair_count if baseline_pair_count else None,
             "candidate_supervision_coverage": accum["supervised_candidate_count"] / max(1.0, accum["candidate_count"]),
             "candidate_satisfaction_rate": accum["satisfied_candidate_count"] / max(1.0, accum["supervised_candidate_count"]),
@@ -440,8 +482,25 @@ def evaluate_cache(
             "baseline_top1_coverage": accum["baseline_top1_known"] / max(1.0, accum["query_count"]),
             "query_count": int(accum["query_count"]),
             "supervised_candidate_count": int(accum["supervised_candidate_count"]),
+            "satisfied_candidate_count": int(accum["satisfied_candidate_count"]),
+            "violated_candidate_count": int(accum["supervised_candidate_count"] - accum["satisfied_candidate_count"]),
+            "unknown_candidate_count": int(accum["candidate_count"] - accum["supervised_candidate_count"]),
         }
     )
+    from .diagnosis import distribution
+    result["original_positive_negative_gaps"] = distribution(torch.cat(gap_values))
+    result["residual_amplitude"] = distribution(torch.cat(residual_values))
+    result["by_target"] = {}
+    for name, m in target_metrics.items():
+        result["by_target"][name] = {
+            "micro_pairwise_accuracy": m["pair_correct"] / m["pair_count"] if m["pair_count"] else None,
+            "macro_pairwise_accuracy": m["macro_pair_sum"] / m["macro_pair_query_count"] if m["macro_pair_query_count"] else None,
+            "top1_satisfaction_rate": m["top1_satisfied"] / m["top1_known"] if m["top1_known"] else None,
+            "top1_coverage": m["top1_known"] / m["query_count"],
+            "query_count": int(m["query_count"]), "pair_count": int(m["pair_count"]),
+            "satisfied_candidates": int(m["satisfied_candidate_count"]),
+            "violated_candidates": int(m["supervised_candidate_count"] - m["satisfied_candidate_count"]),
+            "unknown_candidates": int(m["candidate_count"] - m["supervised_candidate_count"])}
     return result
 
 
@@ -570,10 +629,23 @@ def train_from_cache(
     lambda_text = float(training_config.get("lambda_text", 1.0))
     lambda_attr = float(training_config.get("lambda_attr", 1.0))
     rank_margin = float(training_config.get("rank_margin", 0.2))
+    selection_metric = str(training_config.get("selection_metric", "val_loss"))
+    allowed_selection = {"val_loss", "val_text_loss", "pairwise_accuracy", "macro_pairwise_accuracy", "top1_satisfaction_rate"}
+    if selection_metric not in allowed_selection:
+        raise ValueError(f"selection_metric 必须是 {sorted(allowed_selection)}")
+    maximize = not selection_metric.startswith("val_")
+    best_selection_score = -float("inf") if maximize else float("inf")
+    text_only = bool(training_config.get("text_only", False))
     if epochs < 1 or patience < 1:
         raise ValueError("epochs 和 patience 必须为正数")
     destination = Path(output_dir)
     destination.mkdir(parents=True, exist_ok=True)
+    if not resume_from and any((destination / name).exists() for name in ("last.pt", "best.pt", "training.jsonl")):
+        raise FileExistsError("输出目录已有实验；请使用独立目录或显式 resume，禁止覆盖 V0")
+    (destination / "training_config.json").write_text(json.dumps(dict(training_config), indent=2), encoding="utf-8")
+    import subprocess
+    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=Path(__file__).parents[2], text=True).strip()
+    (destination / "provenance.json").write_text(json.dumps({"code_commit": commit, "cache_metadata": metadata}, ensure_ascii=False, indent=2), encoding="utf-8")
     log_path = destination / "training.jsonl"
     start_epoch = 0
     best_validation_loss = float("inf")
@@ -583,30 +655,43 @@ def train_from_cache(
         if not last_path.is_file():
             raise FileNotFoundError(f"断点检查点不存在：{last_path}")
         payload = load_checkpoint(last_path, model, optimizer, device=device)
+        if payload.get("config", {}).get("selection_metric", "val_loss") != selection_metric:
+            raise ValueError("resume 不允许更换检查点选择指标")
         start_epoch = int(payload["epoch"]) + 1
         best_validation_loss = float(payload["best_validation_loss"])
+        best_selection_score = float(payload.get("best_selection_score", best_validation_loss))
         epochs_without_improvement = int(payload["epochs_without_improvement"])
         if payload.get("train_generator_state") is not None:
             train_generator.set_state(payload["train_generator_state"])
     best_path = destination / "best.pt"
     completed_epochs = start_epoch
     for epoch in range(start_epoch, epochs):
+        epoch_start = time.perf_counter()
         train_metrics = train_one_epoch(
             model, train_loader, optimizer, device=device, alpha=alpha,
-            lambda_text=lambda_text, lambda_attr=lambda_attr, rank_margin=rank_margin,
+            lambda_text=lambda_text, lambda_attr=lambda_attr, rank_margin=rank_margin, text_only=text_only,
         )
         validation_metrics = evaluate_cache(
             model, validation_loader, device=device, alpha=alpha,
             lambda_text=lambda_text, lambda_attr=lambda_attr, rank_margin=rank_margin,
         )
         validation_loss = float(validation_metrics["val_loss"])
-        improved = validation_loss < best_validation_loss - min_delta
+        raw_selection = validation_metrics[selection_metric]
+        if raw_selection is None or not np.isfinite(raw_selection):
+            raise RuntimeError("验证选择指标没有有效值")
+        selection_score = float(raw_selection)
+        improved = (selection_score > best_selection_score + min_delta if maximize
+                    else selection_score < best_selection_score - min_delta)
+        best_validation_loss = min(best_validation_loss, validation_loss)
         if improved:
-            best_validation_loss = validation_loss
+            best_selection_score = selection_score
             epochs_without_improvement = 0
         else:
             epochs_without_improvement += 1
         record = {
+            "elapsed_seconds": time.perf_counter() - epoch_start,
+            "selection_metric": selection_metric,
+            "selection_score": selection_score,
             "epoch": epoch,
             "train": train_metrics,
             "validation": validation_metrics,
@@ -616,6 +701,7 @@ def train_from_cache(
         with log_path.open("a", encoding="utf-8") as stream:
             stream.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n")
         payload = {
+            "best_selection_score": best_selection_score,
             "epoch": epoch,
             "model_state_dict": model.state_dict(),
             "optimizer_state_dict": optimizer.state_dict(),
@@ -637,18 +723,21 @@ def train_from_cache(
         raise RuntimeError("训练结束但没有产生最佳验证检查点")
     best_payload = torch.load(best_path, map_location=device, weights_only=False)
     model.load_state_dict(best_payload["model_state_dict"], strict=True)
-    # 测试集只在根据验证集选好最佳检查点之后运行一次。
-    test_data = CachedQueryDataset(cache_root, "test")
-    test_loader = _loader(
-        test_data, batch_size, False, seed + 2, num_workers,
-        torch.Generator().manual_seed(seed + 2), deterministic,
-    )
-    test_metrics = evaluate_cache(
-        model, test_loader, device=device, alpha=alpha,
-        lambda_text=lambda_text, lambda_attr=lambda_attr, rank_margin=rank_margin,
-    )
+    # 默认不创建测试集 Dataset 或计算测试指标；正式评价必须显式开启。
+    test_metrics = None
+    if bool(training_config.get("evaluate_test", False)):
+        test_data = CachedQueryDataset(cache_root, "test")
+        test_loader = _loader(test_data, batch_size, False, seed + 2, num_workers,
+                              torch.Generator().manual_seed(seed + 2), deterministic)
+        test_metrics = evaluate_cache(model, test_loader, device=device, alpha=alpha,
+                                     lambda_text=lambda_text, lambda_attr=lambda_attr, rank_margin=rank_margin)
     result = {
         "best_epoch": int(best_payload["epoch"]),
+        "selection_metric": selection_metric,
+        "best_selection_score": best_payload.get("best_selection_score", best_payload["best_validation_loss"]),
+        "test_previously_viewed_in_v0": True,
+        "text_only": text_only,
+        "ranking_interpretation": "V3 ranking must use Parsed-Text Fixed Rule-B diagnosis" if text_only else "learned reranker",
         "completed_epochs": completed_epochs,
         "best_validation_loss": float(best_payload["best_validation_loss"]),
         "ranking_pair_counts_before_training": rank_pair_counts,
@@ -672,6 +761,9 @@ def _count_dataset_rank_pairs(dataset: CachedQueryDataset) -> int:
 
 
 def schema_from_config(config: Mapping[str, Any]) -> AttributeSchema:
+    cache_root = config.get("training_cache_dir", config.get("cache_dir"))
+    if cache_root and (resolve_config_path(cache_root) / "metadata.json").is_file():
+        return schema_from_cache(cache_root)
     memberb = config["memberb"]
     experiment = str(memberb.get("experiment", "B"))
     inference, vocabulary, checkpoint = resolve_memberb_package_paths(
@@ -683,6 +775,19 @@ def schema_from_config(config: Mapping[str, Any]) -> AttributeSchema:
     )
     adapter = MemberBAttributeAdapter.from_files(vocabulary, checkpoint, experiment)
     return adapter.schema
+
+
+def schema_from_cache(cache_root: str | Path) -> AttributeSchema:
+    metadata = json.loads((Path(cache_root) / "metadata.json").read_text(encoding="utf-8"))
+    ids = tuple(metadata["attribute_ids"])
+    dimensions = tuple(metadata["dimensions"])
+    head_indices = tuple(tuple(indices) for indices in metadata["head_indices"])
+    attr_dimensions = [""] * len(ids)
+    for dimension, indices in zip(dimensions, head_indices):
+        for index in indices:
+            attr_dimensions[index] = dimension
+    return AttributeSchema(dimensions, ids, tuple(item.split("::", 1)[-1] for item in ids),
+                           tuple(attr_dimensions), head_indices, tuple(metadata["trained_class_mask"]))
 
 
 def train_from_config(config: Mapping[str, Any], *, resume_from: str | Path | None = None) -> dict[str, Any]:

@@ -1189,6 +1189,14 @@ class AttributeTransitionRerankerTests(unittest.TestCase):
                 expected_valid_shards=2,
             )
             rows = read_csv_rows(result["row_manifest"])
+            # 交接包 prepare 输出不含 image_path，也必须能直接进入缓存加载器。
+            loaded = load_imaterialist_bundle({"data": {
+                "features": str(result["features"]), "row_manifest": str(result["row_manifest"]),
+                "original_split": str(result["split"]), "labels": str(result["labels"]),
+                "expected_effective_rows": 4, "image_filename_template": "{item_ID}.jpg",
+            }}, SCHEMA)
+            self.assertEqual(loaded.item_ids, ("10", "11", "12", "13"))
+            self.assertEqual(loaded.labels.shape, (4, SCHEMA.num_classes))
             assignments = load_split_assignments(result["split"], rows)
             self.assertEqual(assignments, {
                 "10": "train", "11": "validation", "12": "test", "13": "excluded"

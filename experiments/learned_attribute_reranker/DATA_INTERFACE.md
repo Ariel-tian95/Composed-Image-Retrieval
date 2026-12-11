@@ -1,6 +1,6 @@
 # 数据与缓存接口
 
-本说明定义真实数据进入重排序器的最小边界。正式划分和清洗标签未交付前，禁止训练入口生成替代监督或随机正式划分。
+本说明定义真实数据和冻结缓存进入重排序器的边界。真实首轮训练已在 Kaggle 完成，结果见 README 与 results/first_real_run_v0/metrics.json。本轮只修复代码及增加诊断；缓存可能丢失，缺失时禁止生成空监督、替代数据或随机正式划分。
 
 ## 1. 词表与冻结模型
 
@@ -43,7 +43,7 @@ Context-I2W 的官方 epoch_30 文件按 `src/eval_retrieval.py::load_model` 的
 - `feature_row`：统一矩阵中的连续行号，从 0 开始。
 - `source_feature_row`、`source_shard_row`、`shard_id`：来源映射。
 - `idx` 与 `item_ID`：保留原始值；有效样本 ID 不得重复。
-- `image_path`：如可用则保留，供真实 Context-I2W 查询编码。
+- `image_path`：可选；如可用则保留。图库行不要求该列，候选只复用现有 768 维特征。仅查询参考图在编码前解析 image_path 或合法 image_filename_template，并逐条核验文件存在；不得为其他候选伪造路径。
 
 默认要求恰好 19 个有效分片、排除 `00012` 后 37,952 行。测试或小规模接口验证可以显式覆盖期望值；正式配置不得下调。
 
@@ -125,7 +125,7 @@ Context-I2W 的官方 epoch_30 文件按 `src/eval_retrieval.py::load_model` 的
 
 `item_ID,idx,feature_row,shard_id,split,query_id,query_ids`
 
-每个 item_ID 一行；`query_ids` 为该参考图的 JSON 数组，`query_id` 保存排序后第一个关联查询以兼容逐行工具。`restore_reference_images.py` 读取此清单，按 ID 分批调用 Hugging Face Dataset Viewer `/filter` 获取 `image.src`，只下载请求的参考图片至 `{item_ID}.jpg`，并为每个下载记录来源行号和原始索引。请求 ID 若未完整命中则失败，不替换样本。可用 Hugging Face token 环境变量 `HF_TOKEN` 访问需要凭据的数据集；公开 Marqo 数据集无需 token。大 Parquet 的 Viewer 可能返回部分索引，所以恢复前应检查脚本报告和缺失列表。
+每个 item_ID 一行；`query_ids` 为该参考图的 JSON 数组，`query_id` 保存排序后第一个关联查询以兼容逐行工具。`restore_reference_images.py` 读取此清单，按 ID 分批调用 Hugging Face Dataset Viewer `/filter` 获取 `image.src`，只下载请求的参考图片至 `{item_ID}.jpg`，并为每个下载记录来源行号和原始索引。每个命中图片立即验证并保存，未命中不会阻塞命中记录的下载。显式开启 streaming_fallback 后使用 load_dataset("Marqo/iMaterialist", split="data", streaming=True)，select_columns(["item_ID","image"])，cast_column("image", HFImage(decode=False))，仅匹配缺失 ID 并保留原始 bytes；全部找到即停止。流扫描默认关闭。耗尽或中断时保留已匹配图片、来源清单和缺失 ID，不替换样本。已有图片验证及哈希检查通过后跳过；来源包含 dataset_viewer/hf_original_stream。可用 Hugging Face token 环境变量 `HF_TOKEN` 访问需要凭据的数据集；公开 Marqo 数据集无需 token。大 Parquet 的 Viewer 可能返回部分索引，所以恢复前应检查脚本报告和缺失列表。
 
 Context-I2W 检索对每条 query 使用其 split 的完整合法图库；Top-K 排序后会排除 query reference 本身。对同一 split 中其他不同 item_ID 的重复向量，不因特征相似而认定为相同图片；已有安全划分排除了跨集合完全重复向量组，但集合内完全同向量及近重复外观仍需可靠身份映射后再排除。缓存 `supervision_coverage.json` 按 split、属性头和操作统计参考图数、有效候选状态、满足/违反候选数、可比正负排序对和监督覆盖率；该文件不代表 FashionIQ 检索 Recall。
 
@@ -142,7 +142,7 @@ python -m experiments.learned_attribute_reranker.audit_training_resources \
 
 该入口只读核验 `file_inventory.csv` 的每项大小和 SHA256、`verification_summary.json` 汇总、`training_arrays.npz` 与安全划分、AB 原始正例与 B CLIP 伪正例 Parquet、类别顺序和特征映射。提供 A/B 权重时还会逐项核对模型哈希。它不会把伪正例合并进真实监督，也不会重新划分数据。交付的 [kaggle_stage3.ipynb](kaggle_stage3.ipynb) 与 [kaggle_stage3.example.json](kaggle_stage3.example.json) 展示 Kaggle 输入挂载、原始袖长规则核验、三集合 query/图片恢复、候选缓存和训练前排序检查。每个代码单元开头有 Cell 编号及中文用途注释；默认不启动训练。
 
-训练前会默认要求 train 和 validation 均有非零、由可靠真值构造的比较排序对。validation/test 的袖长条件记录在各自原集合内生成，候选监督也只使用同 split 的记录。是否形成有效排序对仍以 Top-K 缓存的 `supervision_coverage.json` 为准；任一必需集合为零时训练入口会拒绝启动。test 不参与该检查、早停或参数选择，只在完成选择后评估一次；不得只用操作解析或文本损失选择重排序模型。
+训练前会默认要求 train 和 validation 均有非零、由可靠真值构造的比较排序对。validation/test 的袖长条件记录在各自原集合内生成，候选监督也只使用同 split 的记录。是否形成有效排序对仍以 Top-K 缓存的 `supervision_coverage.json` 为准；任一必需集合为零时训练入口会拒绝启动。test 不参与该检查、早停或参数选择，默认完全不计算 test 指标；仅在显式 evaluate_test=true 时完成选择后评价。V1/V2 仍要求 train/validation 排序监督；V3 的文本预训练是显式 text_only 对照，其正式排序来自固定规则。
 
 ## 6. 冻结特征缓存分组
 
@@ -167,4 +167,43 @@ python -m experiments.learned_attribute_reranker.audit_training_resources \
 - 满足/违反候选成对排序准确率与候选对数量。
 - Top-K 候选监督覆盖率及候选池满足率。
 
-验证损失负责早停和最佳 checkpoint 选择；测试缓存只在选好最佳模型后评估一次。模拟特征上的这些属性监督指标不等于 FashionIQ Recall，也不代表真实图像性能。
+检查点选择由 training.selection_metric 指定，默认 val_loss（保留原模式），也支持 pairwise_accuracy、macro_pairwise_accuracy、top1_satisfaction_rate，以及 V3 的 val_text_loss。val_* 最小化，排序指标最大化；不允许 resume 时更换选择指标。所有权重/alpha 只用 validation；training.evaluate_test 默认 false。V0 test 已查看一次，正式报告必须披露。模拟特征上的属性指标不等于 FashionIQ Recall，也不代表真实图像性能。
+
+
+## 8. 文本选择监督 v2 与旧缓存迁移
+
+`text_supervision_version=core_sleeve_single_modify_v2`，`cache_format_version=2`。仅当整条 query 恰好一条显式结构化约束、dimension=sleeve_length、operation=modify、唯一 target_attribute_id 属于以下三类且 keep_attribute_ids 为空时，构造核心文本选择监督：
+
+| 显式文本目标 | Sleeveless | Short Sleeves | Long Sleeved | 三位置 mask |
+| --- | ---: | ---: | ---: | --- |
+| Sleeveless | 1 | 0 | 0 | true/true/true |
+| Short Sleeves | 0 | 1 | 0 | true/true/true |
+| Long Sleeved | 0 | 0 | 1 | true/true/true |
+
+索引从真实 attribute_ids 查找，不硬编码列号；目标类未训练时不产生该头监督，其他未训练类仍屏蔽。非核心袖长、其他头、Add/Remove、多目标或复杂查询、没有显式 target 的开放文本不套用三类互斥规则。文本 value head 继续使用独立 sigmoid + masked BCE，以维持其他多标签头语义。三类单目标的“未选择=0”仅属于文本解析器，与图像属性的“未知”不同。
+
+`migrate_supervision` 要求源缓存、原查询标注和全新目标目录。它核验 query_id/参考图/split，以及可用的 query 文件哈希；只修改 supervision 下的 value_targets/value_mask，保留 candidate_satisfied、候选对 mask 和属性满足标签。全部 model_inputs、mapping、gallery 等文件与源逐字节 SHA256 一致；旧缓存不改写；导入归档的旧 resource_manifest envelope 不作为新版完整性清单复制。迁移先写 .migrating，成功才重命名，失败不留下貌似有效的目标缓存。metadata.migration 保存源根、旧 metadata 哈希、全部源文件哈希、queries 哈希及新增 mask 数。迁移不运行 Context-I2W/分类器，也不重新选择 Top-K。旧缓存缺失时必须恢复，或先显式构建新缓存；不默认为空。
+
+新构建缓存还保存 source_queries.csv、experiment_config.json、code_commit.txt 和可用的 query statistics/参考清单。旧缓存 metadata 未带 cache_format_version 时按 v1 读取，保留 V0。v1 与 v2 用独立目录；已有缓存的代码哈希不同会被 ResumableCache 拒绝，需直接加载旧缓存或显式迁移，不强制伪装为相同版本。
+
+## 9. 诊断输入与指标契约
+
+`diagnosis.py` 读取选定 train/validation 的缓存和原结构化查询；test 需同时显式 split=test 和 evaluate_test，且只接受一个已在 validation 固定的 alpha（CLI --alphas），禁止在 test 扫描权重。labels 不参与推理模型或规则函数，唯一可供 Oracle Text 使用的真值是查询已指定的文本目标。Rule-A/B 采用原始分数 + alpha×目标属性分数；Reference-aware Rule-B 使用 `0.5*candidate_target + 0.25*max(candidate_target-reference_target,0) + 0.25*mean(max(reference_other-candidate_other,0))`（other 仅两个其他核心袖长）。没有候选真实标签参数。alpha=0 返回原分数精确副本，argmax/稳定排序保持一致。
+
+A/B 分类诊断使用独立条件标签文件，经原 split、item_ID、feature_row、scope 核验。仅在恰好一个可信核心正类的样本内，计算三分类 accuracy/各类 recall、Macro-F1、混淆矩阵，逐类 one-vs-rest accuracy/AUROC、正负分数分位数以及正确类减最强其他类的差。AUROC 同分计 0.5，缺任一类返回 null。分别报告 full_split_conditional 和 topk_pool_unique_conditional；后者按当前查询池的唯一图片计数，并输出可信标签覆盖数量。三类条件子集表现不能解释为原 12 头整个 validation 的整体准确率，也不能用原验证集整体表现代替 Top-K 池区分能力。
+
+文本矩阵行是真实显式目标、列为该三类的平均预测概率，固定顺序与上述表一致。non_target_false_pass_rate 以 2×query_count 为分母，另报任一非目标通过的 query 比例；multi-target/no-target 按 query 计数。另报完整 sleeve head（含非核心状态）的概率矩阵、硬门控目标权重矩阵、非核心激活率和全头 Top-1，以识别核心外概率对实际排序权重的影响；仅诊断，不增加非核心负监督。阈值来自模型配置。checkpoint 不存在则不生成解析/learned 输出；不能用随机模型代替丢失 V0 预测。
+
+训练和诊断记录 Micro（按有效候选对计权）、Macro（有有效候选对的查询等权）、Top-1 满足率（只在选中候选有可信标签时计算）、Top-1 coverage（有标签 Top-1/query 总数）、满足/违反/未知候选数及分目标状态结果。诊断无已知 Top-1 时满足率为 null；历史 training 字段在分母为零时保留 0，必须结合 coverage 阅读。原始相似度正负差、残差幅度以及训练耗时用于判断干预量级。各项 epoch loss 保留原有“有效 batch 的均值”口径，Micro/Macro 排序准确率则全局累积计数，不可混淆。
+
+梯度诊断在最多 8 条查询的同批输入上，关闭 dropout 后分别报告 rank、lambda_text×text、lambda_attr×attribute 的参数梯度范数和余弦；零梯度的夹角为 null。门控对比使用同参数/输入的 train 软门控与 eval 硬门控，记录分数差、Top-1 分歧和指标；不把差异自动归因为真实退化。诊断不更新权重。
+
+## 10. 资源导出、恢复与路径重定位
+
+`resources export/import/verify/relocate` 支持 images/prepared/cache/training 四类独立归档。export 写 resource_manifest.json（每文件相对路径、大小、SHA256、格式版本、原根目录）和 ZIP sidecar SHA256。cache 必须含非空 gallery 及完整三集合缓存契约；training 必须含 best.pt、last.pt、training.jsonl、evaluation.json，同时保存 training_config/provenance。prepared 包含转换后的接口、标签、条件文件和来源 metadata；若 features_path 指向独立挂载，恢复时仍需挂载原特征文件或另外带上它，不隐式下载。
+
+所有归档需来自可信实验输出（PyTorch 缓存/检查点通过 torch.load 读取）。导入到全新目录，先在 .importing 目录核验 manifest、文件大小/哈希、缓存版本和 split 隔离，完成才重命名为目标。失败保留 .importing 供检查，不返回一个貌似有效的空缓存；已有目标不覆盖。路径穿越/重复归档项/符号链接被拒绝。仅资源目录打包，不将原始 2.36 GiB Context-I2W 权重重复包含进来；大型冻结权重混入会报错。
+
+`relocate_config(config, {旧根:新根})` 只在路径边界替换字符串，生成独立配置，不修改 item_ID/feature_row/idx/split，也不改写已校验缓存文件或 provenance 历史路径。导入后用 metadata 的类别顺序、mask、版本与当前模型核对，缺文件立即失败。迁移来源和外部冻结模型哈希仍保留原记录。
+
+Kaggle working 目录不等于持久化存储。需 Save Version 保留 Notebook 输出，或将图片/缓存/训练 ZIP 和 SHA256 上传为新的 Kaggle Dataset；queries/statistics、config、code_commit 也一并保存。详细挂载和开关在 README 及两个 Notebook。

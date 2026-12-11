@@ -323,8 +323,8 @@ def load_external_models(config: Mapping[str, Any]) -> tuple[FrozenContextI2W, F
     memberb_cfg = config["memberb"]
     device = str(config.get("device", "cpu"))
     context = FrozenContextI2W.load(
-        context_cfg["root"],
-        context_cfg["checkpoint_path"],
+        context_root=context_cfg["root"],
+        checkpoint_path=context_cfg["checkpoint_path"],
         model_name=context_cfg.get("model_name", "ViT-L/14"),
         middle_dim=context_cfg.get("middle_dim", 512),
         n_layer=context_cfg.get("n_layer", 2),

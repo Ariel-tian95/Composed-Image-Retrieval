@@ -25,6 +25,46 @@ CONDITIONAL_SLEEVE_ATTRIBUTE_IDS = (
 CONDITIONAL_SLEEVE_SCOPE = (
     "conditional source-labeled 3-way sleeve; no statement about other sleeve subclasses"
 )
+TEXT_SUPERVISION_VERSION = "core_sleeve_single_modify_v2"
+
+
+def explicit_core_modify_target(row: Mapping[str, str]) -> str | None:
+    """仅结构化、显式单目标的三类袖长 Modify；不从开放文本猜测互斥标签。"""
+    targets = parse_id_list(row.get("target_attribute_ids"))
+    if (row.get("dimension") == "sleeve_length"
+            and row.get("operation", "").strip().lower() == "modify"
+            and len(targets) == 1 and targets[0] in CONDITIONAL_SLEEVE_ATTRIBUTE_IDS
+            and not parse_id_list(row.get("keep_attribute_ids"))):
+        return targets[0]
+    return None
+
+
+def apply_core_text_supervision(
+    rows: Sequence[Mapping[str, str]], query_ids: Sequence[str],
+    value_targets: torch.Tensor, value_mask: torch.Tensor, schema: AttributeSchema,
+    supported_classes: torch.Tensor, enabled_heads: Sequence[str],
+) -> None:
+    """只修改文本选择监督；图像标签、候选满足状态和其他袖长类别保持原语义。"""
+    if "sleeve_length" not in enabled_heads:
+        return
+    if not set(CONDITIONAL_SLEEVE_ATTRIBUTE_IDS).issubset(schema.attribute_ids):
+        return
+    core = [schema.attribute_ids.index(item) for item in CONDITIONAL_SLEEVE_ATTRIBUTE_IDS]
+    grouped = {}
+    for row in rows:
+        grouped.setdefault(str(row["query_id"]), []).append(row)
+    for qi, query_id in enumerate(query_ids):
+        constraints = grouped.get(str(query_id), [])
+        # 本轮只支持整条查询恰好一个显式约束；复杂组合不扩大互斥监督。
+        if len(constraints) != 1:
+            continue
+        target = explicit_core_modify_target(constraints[0])
+        if target is None or not bool(supported_classes[schema.attribute_ids.index(target)]):
+            continue
+        for index in core:
+            if bool(supported_classes[index]):
+                value_targets[qi, index] = float(schema.attribute_ids[index] == target)
+                value_mask[qi, index] = True
 
 
 def resolve_config_path(value: str | os.PathLike[str]) -> Path:
@@ -533,8 +573,8 @@ def load_imaterialist_bundle(
         "feature_row",
         paths.get("shard_column", "shard_id"),
     }
-    if not paths.get("reference_token_features"):
-        required.add(paths.get("image_path_column", "image_path"))
+    # 图库只需要已有全局特征。原图路径仅在查询参考图编码前逐条核验，
+    # 可由 image_filename_template 解析；候选行无需 image_path，不能伪造。
     if not rows or not required.issubset(rows[0]):
         raise ValueError(f"row_manifest 必须包含列：{sorted(required)}")
     if len({row["item_ID"] for row in rows}) != len(rows):
@@ -873,6 +913,9 @@ def build_constraint_supervision(
         negative = candidate_mask[qi] & (satisfied[qi] == 0)
         candidate_pair_mask[qi] = positive[:, None] & negative[None, :]
 
+    apply_core_text_supervision(
+        rows, query_ids, value_targets, value_mask, schema, supported_classes, tuple(enabled)
+    )
     return {
         "candidate_satisfied": satisfied,
         "candidate_supervision_mask": candidate_mask,

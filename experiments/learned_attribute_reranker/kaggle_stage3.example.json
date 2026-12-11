@@ -20,7 +20,10 @@
   "memberb": {
     "root": "/kaggle/input/datasets/monica123444/cir-model-weights",
     "experiment": "B",
-    "experiments": ["A", "B"],
+    "experiments": [
+      "A",
+      "B"
+    ],
     "vocabulary_path": "/kaggle/input/datasets/monica123444/cir-model-weights/vocabulary/image_attribute_vocabulary.json",
     "inference_file": "/kaggle/input/datasets/monica123444/cir-model-weights/inference/inference_12_heads.py",
     "checkpoint_paths": {
@@ -44,14 +47,26 @@
     "image_path_column": "image_path",
     "image_filename_template": "{item_ID}.jpg",
     "shard_column": "shard_id",
-    "excluded_shard_ids": ["00012"],
+    "excluded_shard_ids": [
+      "00012"
+    ],
     "expected_effective_rows": 37952,
     "split_index_field": "item_ID",
     "reject_cross_split_duplicate_features": true,
-    "simulated_dimensions": ["sleeve_length"],
+    "simulated_dimensions": [
+      "sleeve_length"
+    ],
     "conditional_contrast_only": true,
-    "max_queries_by_split": {"train": 500, "validation": 100, "test": 100},
-    "max_pair_samples_by_split": {"train": 10000, "validation": 4000, "test": 4000},
+    "max_queries_by_split": {
+      "train": 500,
+      "validation": 100,
+      "test": 100
+    },
+    "max_pair_samples_by_split": {
+      "train": 10000,
+      "validation": 4000,
+      "test": 4000
+    },
     "simulation_seed": 20261211
   },
   "reranker": {
@@ -62,13 +77,18 @@
     "operation_threshold": 0.45,
     "target_threshold": 0.5,
     "soft_gate_temperature": 0.1,
-    "enabled_heads": ["sleeve_length"],
+    "enabled_heads": [
+      "sleeve_length"
+    ],
     "lambda_text": 1.0,
     "lambda_attr": 1.0,
     "rank_margin": 0.2
   },
   "supervision": {
-    "label_source_types": ["real", "deterministic_derived"]
+    "label_source_types": [
+      "real",
+      "deterministic_derived"
+    ]
   },
   "training": {
     "device": "cuda:0",
@@ -84,7 +104,9 @@
     "alpha": 0.2,
     "lambda_text": 1.0,
     "lambda_attr": 1.0,
-    "require_ranking_supervision": true
+    "require_ranking_supervision": true,
+    "evaluate_test": false,
+    "selection_metric": "val_loss"
   },
   "training_cache_dir": "/kaggle/working/learned_attribute_reranker/cache_sleeve_modify_v1",
   "training_output_dir": "/kaggle/working/learned_attribute_reranker/training_sleeve_modify_v1"

@@ -193,6 +193,11 @@ def generate_training_cache(config: Mapping[str, Any]) -> Path:
     query_groups = _query_groups(query_rows, bundle.split_by_item_id)
     if not query_groups:
         raise ValueError("query_annotations 为空；不生成空训练缓存")
+    # 在载入大模型与执行图库推理之前核验所有参考图；候选原图不需要恢复。
+    if not data_cfg.get("reference_token_features"):
+        row_by_id = {row["item_ID"]: row for row in bundle.row_manifest}
+        for group in query_groups:
+            _image_path(row_by_id[group["reference_item_ID"]], config)
     allowed_label_sources = list(
         config.get("supervision", {}).get(
             "label_source_types", ["real", "deterministic_derived"]
@@ -225,6 +230,8 @@ def generate_training_cache(config: Mapping[str, Any]) -> Path:
         raise ValueError("图库特征必须是与官方 Context-I2W/ViT-L/14 一致的 768 维特征")
 
     metadata = {
+        "cache_format_version": 2,
+        "text_supervision_version": "core_sleeve_single_modify_v2",
         "experiment_code_sha256": {
             "reranker_model.py": sha256_file(Path(__file__).parent / "model.py"),
             "losses.py": sha256_file(Path(__file__).parent / "losses.py"),
@@ -329,6 +336,18 @@ def generate_training_cache(config: Mapping[str, Any]) -> Path:
         "image_attribute_vocabulary.json": sha256_file(vocabulary_file),
     }
     cache = ResumableCache(cache_root, metadata, reuse=bool(config.get("reuse_cache", True)))
+    import shutil
+    import subprocess
+    shutil.copy2(queries_path, cache_root / "source_queries.csv")
+    (cache_root / "experiment_config.json").write_text(
+        json.dumps(dict(config), ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    (cache_root / "code_commit.txt").write_text(subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=Path(__file__).parents[2], text=True
+    ).strip(), encoding="utf-8")
+    for key in ("query_statistics_output", "reference_manifest_output"):
+        if data_cfg.get(key) and resolve_config_path(data_cfg[key]).is_file():
+            shutil.copy2(resolve_config_path(data_cfg[key]), cache_root / Path(data_cfg[key]).name)
     split_copy = cache_root / f"source_original_split{split_path.suffix}"
     if not split_copy.exists():
         temporary_split = split_copy.with_suffix(".json.tmp")
