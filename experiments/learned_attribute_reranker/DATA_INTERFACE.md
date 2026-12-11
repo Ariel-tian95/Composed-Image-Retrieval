@@ -225,7 +225,7 @@ At-K 同时输出已知条件满足率（满足/已知）、已知覆盖率（�
 
 同池随机排序的精确公式：P(TopK 至少一个已知满足)=1-C(N-S,K)/C(N,K)，已知覆盖期望=(S+V)/N，存在已知满足时 first-rank 期望=(N+1)/(S+1)。条件已知精度按 query 为 S/(S+V)。全体 query 的 micro/macro 随机比值用独立随机排列 Monte Carlo 估计，报告数值标准误；不把“比值期望”和“期望之比”混淆，不一律用50%。
 
-Oracle-GT 明确使用可信评价标签，满足>未知>违反，同区保持原序；仅作诊断，候选集合保持不变，提升有循环性。Oracle-Text-A/B 只接受 query target 和 classifier scores，不接受候选真标签构造推理分数。所有 alpha 选择使用 validation；真实目标 recall 上限为 baseline R@100，不能用 iMaterialist 模拟标签或预测属性当作 FashionIQ 真目标属性。
+Oracle-GT 先核验 metadata.supervision_label_source_types 非空且仅含 real/deterministic_derived；来源缺失或含伪标签时跳过该方法并记录状态，其他分析继续。Oracle-GT 明确使用可信评价标签，满足>未知>违反，同区保持原序；仅作诊断，候选集合保持不变，提升有循环性。Oracle-Text-A/B 只接受 query target 和 classifier scores，不接受候选真标签构造推理分数。所有 alpha 选择使用 validation；真实目标 recall 上限为 baseline R@100，不能用 iMaterialist 模拟标签或预测属性当作 FashionIQ 真目标属性。
 
 Bootstrap 单位为 category+reference_id，同参考查询一起重采样；输出 query/cluster 数。主要属性对比有预先固定的多重比较家族，同时输出点态和 Bonferroni区间。极端全中/全未中经验 bootstrap 会退化：独立参考图采用保守二项 Clopper-Pearson联合界，共享参考图的边界情况输出无信息范围，原始bootstrap值仍保留；不据退化区间宣称显著。类别×总词数固定分箱的调整仅共同支持样本，报告样本覆盖和不足。
 

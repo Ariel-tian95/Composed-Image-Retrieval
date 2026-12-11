@@ -188,5 +188,16 @@ class BaselineAnalysisTests(unittest.TestCase):
         self.assertIn("DEVICE = 'cpu'",source);self.assertIn('RUN_FULL_INFERENCE = False',source)
         self.assertNotIn('train_from_cache(',source)
 
+    def test_oracle_gt_requires_trusted_source_provenance(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);cache=root/'cache';queries,_=sleeve_cache(cache)
+            metadata=json.loads((cache/'metadata.json').read_text(encoding='utf-8'))
+            metadata['supervision_label_source_types']=['clip_pseudo']
+            (cache/'metadata.json').write_text(json.dumps(metadata),encoding='utf-8')
+            _,_,summary=b.imaterialist_analysis(cache,queries,repeats=100)
+            self.assertNotIn('Oracle-GT',summary['methods'])
+            self.assertTrue(summary['oracle_gt_status'].startswith('skipped'))
+            self.assertIn('Oracle-Text-B',summary['methods'])
+
 
 if __name__=='__main__':unittest.main()

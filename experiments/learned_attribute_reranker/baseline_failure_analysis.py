@@ -453,6 +453,8 @@ def imaterialist_analysis(cache, queries_file, *, contrast_path=None, repeats=20
     dataset=CachedQueryDataset(cache,'validation');schema=schema_from_cache(cache)
     batch=collate_cached_queries([dataset[i] for i in range(len(dataset))]);inputs=batch['inputs'];sup=batch['supervision']
     metadata=json.loads((Path(cache)/'metadata.json').read_text(encoding='utf-8'))
+    label_sources=metadata.get('supervision_label_source_types',[])
+    trusted_labels=bool(label_sources) and set(label_sources).issubset({'real','deterministic_derived'})
     if metadata.get('query_annotations_sha256') not in (None,sha256_file(queries_file)):
         raise ValueError('查询标注与缓存哈希不一致')
     annotations=defaultdict(list)
@@ -491,13 +493,15 @@ def imaterialist_analysis(cache, queries_file, *, contrast_path=None, repeats=20
             pair=ranking_report(original[mask],original[mask],{k:v[mask] for k,v in sup.items()},valid[mask])
             groups.append({'dataset':'iMaterialist','method':'Baseline','group':f'{field}:{value}',**pair,'satisfaction':report})
     summary={'status':'complete','split':'validation','baseline':base,'oracle_notice':'Oracle-GT directly sorts using evaluation labels. Satisfaction improvement is circular diagnostic headroom, not independent evidence of FashionIQ target-recall improvement.',
+             'candidate_label_sources':label_sources,
+             'oracle_gt_status':'trusted real/deterministic labels' if trusted_labels else 'skipped: label-source provenance missing or includes pseudo labels',
              'reference_group_status':'trusted conditional labels' if states else 'conditional labels unavailable; reference states unknown',
              'oracle_gt_policy':'known satisfied, then unknown, then known violated; original order within partitions',
              'fashioniq_oracle_gt_status':'unavailable: no trusted FashionIQ candidate attribute labels supplied',
              'scope_notice':'simulated iMaterialist constraint satisfaction does not measure FashionIQ target Recall', 'methods':{}}
     all_rows=list(rows)
     if run_oracles:
-        methods={'Oracle-GT':[(None,oracle_gt_scores(original,sup,valid))]}
+        methods={'Oracle-GT':[(None,oracle_gt_scores(original,sup,valid))]} if trusted_labels else {}
         try:
             gallery,masks,mapping=load_gallery(cache);index={item:i for i,item in enumerate(mapping['item_ID'])}
             mapping_by_query={}

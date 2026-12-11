@@ -38,6 +38,8 @@ SCHEMA=fixtures.SCHEMA
 def sleeve_cache(root):
     fixtures.make_synthetic_cache(root)
     metadata=json.loads((root/'metadata.json').read_text(encoding='utf-8'))
+    metadata['supervision_label_source_types']=['deterministic_derived']
+    (root/'metadata.json').write_text(json.dumps(metadata),encoding='utf-8')
     core=[SCHEMA.attribute_ids.index(name) for name in CORE]
     mapping=json.loads((root/'row_mapping.json').read_text(encoding='utf-8'))
     rows, records=[],[]

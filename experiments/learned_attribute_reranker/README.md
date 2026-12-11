@@ -113,7 +113,7 @@ Notebook 用 nbformat 验证并编译所有代码单元；本轮没有 Kaggle �
 
 ### 本地真实统计与可得结论
 
-本地已有 shirt 官方 validation 2,038 条实际查询、6,346 个图库 ID，以及历史三组 baseline 逐查询精确排名。每条实际查询有两条 caption，不能拆成两个样本。历史结果中的 A/D/E/F/G 行只提取 A，重复 baseline 不叠加为新查询。
+本地已有完整三类官方 validation 文本：shirt 2,038、dress 2,017、toptee 1,961，共6,016条；另有 shirt 的6,346个图库ID与历史三组 baseline 逐查询精确排名。dress/toptee 标注是在项目外已存在的 attribute-transition-ivs/local_assets/fashion-iq/json 中只读找到；shirt 与当前副本语义一致。每条实际查询有两条 caption，不能拆成两个样本。历史结果中的 A/D/E/F/G 行只提取 A，重复 baseline 不叠加为新查询。
 
 | 历史样本 | n | 原始 R@10 | R@50 | R@100 | 范围 |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -133,7 +133,7 @@ Notebook 用 nbformat 验证并编译所有代码单元；本轮没有 Kaggle �
 
 ### 项目结构与资源审计
 
-只读审计结果在 `results/baseline_failure_analysis/20261211_uniform_shirt64/resource_inventory.json`。当前三套代码目录是已有 Git worktree，不是本轮生成的重复仓库；`attribute-transition-ivs` 另一个已有工作目录在项目外，远端分支也已核查，未修改它。
+只读审计结果在 `results/baseline_failure_analysis/20261211_uniform_shirt64/resource_inventory.json`。当前三套代码目录是已有 Git worktree，不是本轮生成的重复仓库；`attribute-transition-ivs` 另一个已有工作目录在项目外，远端分支和该已有目录也只读核查，未修改它。
 
 | 检查 | 实际发现与建议 |
 | --- | --- |
@@ -150,7 +150,7 @@ Notebook 用 nbformat 验证并编译所有代码单元；本轮没有 Kaggle �
 | 资源 | 状态及下一步 |
 | --- | --- |
 | shirt 官方验证文本与部分真实排名 | 本地可直接使用；部分 rank_changes.csv 也在 GitHub attribute-guidance-module 分支 |
-| dress/toptee 官方标注 | [官方仓库 captions](https://github.com/XiaoxiaoGuo/fashion-iq/tree/master/captions) 可获取；本轮未下载图片或全量数据 |
+| dress/toptee 官方标注 | 本地额外已有 attribute-transition-ivs 工作目录可直接读取；[官方仓库 captions](https://github.com/XiaoxiaoGuo/fashion-iq/tree/master/captions) 亦可获取。本轮未下载图片或全量数据 |
 | E6 全量 baseline/E6 逐查询输出 | 未在所查本地/远端分支找到。需田果提供 query_id/category/reference_id/target_id、两句 caption、baseline/E6 精确 rank、Top-100 IDs/scores、配置及 commit；报告汇总不能代替 |
 | 历史 gallery/query features | 仅见历史 Kaggle 缓存引用；本地 raw queries NPZ 是排名排列，不是特征，不能冒充图库/查询特征 |
 | Context-I2W checkpoint、A/B 权重与词表 | 当前本地已有 checkpoint 及历史 memberb12 包；本轮未启动模型或正式训练 |
@@ -184,7 +184,7 @@ python -m experiments.learned_attribute_reranker.baseline_failure_analysis --con
 
 随机参照针对**同一实际候选池**，逐查询计算精确已知覆盖、任一满足候选命中概率与 first-rank 期望；随机排列 Monte Carlo 估计整个池的 micro/macro 满足率，报告数值标准误，不假设满足率50%。随机 pairwise 期望在存在有效正负对时才为0.5。
 
-Oracle-GT 诊断按“已知满足 > 未知 > 已知违反”分区，同区保留 baseline 顺序，候选集合不变。它直接使用评价标签，满足率提升有循环性，不是独立研究证据。Oracle-Text-A/B 复用 diagnosis.rule_scores，只使用已知文本目标和冻结分类器属性分数；alpha 扫描及选择仅用 validation。真实 FashionIQ Top-100 覆盖（R@100）给固定池目标召回上限，iMaterialist 模拟满足率不能替代真实 Recall。
+Oracle-GT 先核验 metadata.supervision_label_source_types 仅含 real/deterministic_derived，来源缺失或含 CLIP 伪标签时明确跳过；再按“已知满足 > 未知 > 已知违反”分区，同区保留 baseline 顺序，候选集合不变。它直接使用评价标签，满足率提升有循环性，不是独立研究证据。Oracle-Text-A/B 复用 diagnosis.rule_scores，只使用已知文本目标和冻结分类器属性分数；alpha 扫描及选择仅用 validation。真实 FashionIQ Top-100 覆盖（R@100）给固定池目标召回上限，iMaterialist 模拟满足率不能替代真实 Recall。
 
 ### 缓存存储修复与空间预检
 
@@ -207,4 +207,8 @@ python -m experiments.learned_attribute_reranker.resources compact --cache /kagg
 
 真实 Kaggle V0 属性满足曲线、六类转换、A/B 与 Oracle-GT 对照仍须用户运行；Python 3.13/T4、网页运行和完整模型排名导出未验收。没有操作 Kaggle 网页、租服务器或启动正式训练；开发与现有本地 CPU 分析完成后停止。
 
-本轮最终本地验收：全套73项 unittest通过，compileall、Notebook nbformat/全部代码单元编译和实验目录 git diff --check 通过。真实部分排名的轻量 CPU 分析与图表已执行；真实 Kaggle Notebook、GPU推理和V0现场存储压紧未执行。
+本轮最终本地验收：全套74项 unittest通过，compileall、Notebook nbformat/全部代码单元编译和实验目录 git diff --check 通过。真实部分排名的轻量 CPU 分析与图表已执行；真实 Kaggle Notebook、GPU推理和V0现场存储压紧未执行。
+
+本轮最终三组报告均包含6,016条真实验证文本的规则计数；排名指标仍仅来自各组shirt样本。均匀64组袖长R@10差值的边界保护95%区间为[-42.19,+27.59]个百分点，包含零；R@50在多重比较校正后也不能据此断言差异。研究问题尚待全量排名及人工规则审核。
+
+另有 results/baseline/fashioniq_<类别>_baseline.log 三类聚合日志，但没有与之配套的全量逐查询排名及完整来源核验；未将聚合日志用于本轮分组指标，也未据此补造查询结果。
