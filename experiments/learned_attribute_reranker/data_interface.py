@@ -111,8 +111,10 @@ def _canonical_split(value: Any) -> str:
     name = str(value).strip().lower()
     aliases = {"valid": "validation", "val": "validation", "dev": "validation"}
     name = aliases.get(name, name)
-    if name not in {"train", "validation", "test"}:
-        raise ValueError(f"未知数据划分名称：{value!r}；只接受 train/validation/test")
+    if name not in {"train", "validation", "test", "excluded"}:
+        raise ValueError(
+            f"未知数据划分名称：{value!r}；只接受 train/validation/test/excluded"
+        )
     return name
 
 
@@ -281,6 +283,9 @@ def cross_split_duplicate_features(
     for source_row, item_id in zip(selected_rows, item_ids):
         row = array[source_row]
         split = split_by_item_id[item_id]
+        # excluded 记录保留用于索引审计，但不会进入任何图库或评估集合。
+        if split == "excluded":
+            continue
         digest = hashlib.sha256(np.ascontiguousarray(row).view(np.uint8)).hexdigest()
         prior = seen.get(digest)
         if prior is not None and prior[1] != split:
@@ -343,11 +348,14 @@ def load_attribute_provenance(
 ) -> torch.Tensor:
     """加载逐类别来源编码：0 未知、1 真实、2 确定性派生、3 CLIP 伪标签。"""
     with np.load(resolve_config_path(label_path), allow_pickle=False) as archive:
-        if "item_ID" not in archive.files or "attribute_ids" not in archive.files or "label_source" not in archive.files:
-            raise ValueError("标签缓存必须含 item_ID、真实顺序的 attribute_ids 和 label_source 来源矩阵")
+        source_key = "label_source" if "label_source" in archive.files else "source_code"
+        if "item_ID" not in archive.files or "attribute_ids" not in archive.files or source_key not in archive.files:
+            raise ValueError(
+                "标签缓存必须含 item_ID、真实顺序的 attribute_ids 和 label_source/source_code 来源矩阵"
+            )
         label_ids = [_identifier_text(value) for value in archive["item_ID"].tolist()]
         attribute_ids = [_identifier_text(value) for value in archive["attribute_ids"].tolist()]
-        provenance = np.asarray(archive["label_source"], dtype=np.uint8)
+        provenance = np.asarray(archive[source_key], dtype=np.uint8)
         if "known_mask" in archive.files:
             raw_known = np.asarray(archive["known_mask"])
             if not np.isin(raw_known, [0, 1]).all():
@@ -373,6 +381,81 @@ def load_attribute_provenance(
         if source_row is not None:
             mapped[row_index] = provenance[source_row]
     return torch.from_numpy(mapped)
+
+
+def load_conditional_contrast_states(
+    contrast_path: str | Path,
+    schema: AttributeSchema,
+    item_ids: Sequence[str],
+    split_by_item_id: Mapping[str, str],
+    *,
+    feature_rows: Mapping[str, int] | None = None,
+) -> tuple[dict[str, dict[str, bool]], list[dict[str, Any]]]:
+    """读取独立的条件对照；不把局部负类扩展成全局标签。"""
+    path = resolve_config_path(contrast_path)
+    if not path.is_file():
+        raise FileNotFoundError(f"条件对照监督尚未提供：{path}")
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if payload.get("format") != "conditional_attribute_contrast_v1":
+        raise ValueError("条件对照文件格式不匹配")
+    rows = payload.get("records")
+    if not isinstance(rows, list):
+        raise ValueError("条件对照文件必须包含 records 列表")
+    allowed_ids = {_identifier_text(value) for value in item_ids}
+    states: dict[str, dict[str, bool]] = {}
+    normalized: list[dict[str, Any]] = []
+    seen_items: set[str] = set()
+    for row in rows:
+        item_id = _identifier_text(row.get("item_ID", ""))
+        if item_id not in allowed_ids or item_id not in split_by_item_id:
+            raise ValueError(f"条件对照 item_ID 不在当前图库：{item_id}")
+        if item_id in seen_items:
+            raise ValueError(f"条件对照 item_ID 重复：{item_id}")
+        seen_items.add(item_id)
+        expected_split = str(split_by_item_id[item_id])
+        row_split = _canonical_split(row.get("safe_split", ""))
+        if row_split != expected_split:
+            raise ValueError(f"条件对照划分与正式划分不一致：{item_id}")
+        feature_row = int(row["feature_row"])
+        if feature_rows is not None and int(feature_rows[item_id]) != feature_row:
+            raise ValueError(f"条件对照 feature_row 与 row_manifest 不匹配：{item_id}")
+        positive = _identifier_text(row.get("source_positive", ""))
+        raw_contrasts = row.get("reliable_contrast_classes", [])
+        if isinstance(raw_contrasts, str):
+            raw_contrasts = json.loads(raw_contrasts)
+        if not isinstance(raw_contrasts, list) or len(raw_contrasts) != 2:
+            raise ValueError("当前袖长条件对照必须包含两个可靠对照类")
+        all_ids = [positive, *(_identifier_text(value) for value in raw_contrasts)]
+        if len(set(all_ids)) != 3:
+            raise ValueError(f"条件对照类重复或 source_positive 被列为负类：{item_id}")
+        indices: list[int] = []
+        for attribute_id in all_ids:
+            if attribute_id not in schema.attribute_ids:
+                raise ValueError(f"条件对照类别不在真实词表：{attribute_id}")
+            index = schema.attribute_ids.index(attribute_id)
+            if schema.attribute_dimensions[index] != "sleeve_length":
+                raise ValueError("交接包条件对照只适用于 sleeve_length 头")
+            indices.append(index)
+        source_weight = float(row.get("source_weight", 1.0))
+        if not np.isfinite(source_weight) or source_weight < 0:
+            raise ValueError(f"条件对照 source_weight 必须有限且非负：{item_id}")
+        status = {positive: True, **{attribute_id: False for attribute_id in all_ids[1:]}}
+        states[item_id] = status
+        normalized.append(
+            {
+                "feature_row": feature_row,
+                "item_ID": item_id,
+                "source_positive": positive,
+                "reliable_contrast_classes": list(all_ids[1:]),
+                "scope": str(row.get("scope", "")),
+                "source_weight": source_weight,
+                "loss": str(row.get("loss", "")),
+                "safe_split": row_split,
+            }
+        )
+    if payload.get("record_count") != len(normalized):
+        raise ValueError("条件对照 record_count 与 records 行数不一致")
+    return states, normalized
 
 
 def load_imaterialist_bundle(

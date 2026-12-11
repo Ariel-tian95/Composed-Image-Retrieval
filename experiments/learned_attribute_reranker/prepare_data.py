@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+from collections import Counter
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
@@ -295,11 +296,414 @@ def convert_original_split(
     return destination
 
 
+def import_prepared_handoff_bundle(
+    features_path: str | Path,
+    original_split_path: str | Path,
+    attribute_labels_path: str | Path,
+    schema: AttributeSchema,
+    output_dir: str | Path,
+    *,
+    safe_split_indices_path: str | Path | None = None,
+    expected_rows: int | None = 37952,
+    expected_dimension: int | None = 768,
+    expected_valid_shards: int | None = 19,
+) -> dict[str, Path]:
+    """适配已拼好的真实交接包，不重排特征或重建标签。"""
+    features_file = resolve_config_path(features_path)
+    split_file = resolve_config_path(original_split_path)
+    labels_file = resolve_config_path(attribute_labels_path)
+    for path, name in (
+        (features_file, "valid_features.npy"),
+        (split_file, "original_split.csv"),
+        (labels_file, "attribute_labels.npz"),
+    ):
+        if not path.is_file():
+            raise FileNotFoundError(f"真实资源包缺少 {name}：{path}")
+
+    features = _load_feature_array(features_file, "features")
+    if features.ndim != 2 or (expected_dimension is not None and features.shape[1] != expected_dimension):
+        raise ValueError(
+            f"valid_features.npy 应为 [N,{expected_dimension}]，实际 {features.shape}"
+        )
+    if expected_rows is not None and features.shape[0] != expected_rows:
+        raise ValueError(f"valid_features.npy 行数为 {features.shape[0]}，期望 {expected_rows}")
+    if features.dtype != np.float32 or not np.isfinite(features).all():
+        raise ValueError("valid_features.npy 必须为有限值 float32 矩阵")
+    feature_shape = tuple(int(value) for value in features.shape)
+    feature_dtype = str(features.dtype)
+    feature_count = feature_shape[0]
+    if isinstance(features, np.memmap) and getattr(features, "_mmap", None) is not None:
+        features._mmap.close()
+    del features
+
+    split_rows = read_csv_rows(split_file)
+    required_split_fields = {
+        "item_ID", "idx", "feature_row", "split", "source_shard", "source_row"
+    }
+    if not split_rows or not required_split_fields.issubset(split_rows[0]):
+        raise ValueError(
+            "original_split.csv 必须包含 item_ID、idx、feature_row、split、source_shard、source_row"
+        )
+    if len(split_rows) != feature_count:
+        raise ValueError("original_split.csv 与 valid_features.npy 行数不一致")
+    try:
+        ordered_rows = sorted(split_rows, key=lambda row: int(row["feature_row"]))
+        feature_rows = [int(row["feature_row"]) for row in ordered_rows]
+        raw_indices = [int(row["idx"]) for row in ordered_rows]
+    except (TypeError, ValueError) as exc:
+        raise ValueError("original_split.csv 的 idx/feature_row 必须是整数") from exc
+    if feature_rows != list(range(feature_count)):
+        raise ValueError("feature_row 必须连续覆盖 valid_features.npy 的 0..N-1 行")
+    if len({row["item_ID"] for row in ordered_rows}) != len(ordered_rows):
+        raise ValueError("original_split.csv 的 item_ID 不唯一")
+    if len(set(raw_indices)) != len(raw_indices):
+        raise ValueError("original_split.csv 的历史 idx 不唯一")
+    split_values = {row["split"].strip().lower() for row in ordered_rows}
+    if not split_values.issubset({"train", "val", "validation", "test", "excluded"}):
+        raise ValueError(f"original_split.csv 含未知划分：{sorted(split_values)}")
+    shard_ids = {row["source_shard"] for row in ordered_rows}
+    if "00012" in shard_ids:
+        raise ValueError("交接包已配对排除空分片 00012，但 original_split.csv 仍引用该分片")
+    if expected_valid_shards is not None and len(shard_ids) != expected_valid_shards:
+        raise ValueError(
+            f"有效分片数为 {len(shard_ids)}，期望 {expected_valid_shards}；请核验交接包"
+        )
+    safe_split_file: Path | None = None
+    if safe_split_indices_path is not None:
+        safe_split_file = resolve_config_path(safe_split_indices_path)
+        if not safe_split_file.is_file():
+            raise FileNotFoundError(f"安全划分索引 NPZ 不存在：{safe_split_file}")
+        expected_by_split = {
+            "train": {
+                int(row["feature_row"]) for row in ordered_rows
+                if row["split"].strip().lower() == "train"
+            },
+            "val": {
+                int(row["feature_row"]) for row in ordered_rows
+                if row["split"].strip().lower() in {"val", "validation"}
+            },
+            "test": {
+                int(row["feature_row"]) for row in ordered_rows
+                if row["split"].strip().lower() == "test"
+            },
+            "excluded": {
+                int(row["feature_row"]) for row in ordered_rows
+                if row["split"].strip().lower() == "excluded"
+            },
+        }
+        with np.load(safe_split_file, allow_pickle=False) as safe_split:
+            if not set(expected_by_split).issubset(safe_split.files):
+                raise ValueError("safe_split_indices.npz 必须含 train/val/test/excluded 数组")
+            seen_safe_rows: set[int] = set()
+            for split_name, expected_indices in expected_by_split.items():
+                safe_row_indices = np.asarray(safe_split[split_name])
+                if safe_row_indices.ndim != 1 or not np.issubdtype(safe_row_indices.dtype, np.integer):
+                    raise ValueError(f"safe_split_indices.{split_name} 必须是一维整数 feature_row 数组")
+                observed_indices = [int(value) for value in safe_row_indices.tolist()]
+                if len(observed_indices) != len(set(observed_indices)):
+                    raise ValueError(f"safe_split_indices.{split_name} 含重复 feature_row")
+                if seen_safe_rows.intersection(observed_indices):
+                    raise ValueError("safe_split_indices 的集合间存在重复 feature_row")
+                seen_safe_rows.update(observed_indices)
+                if set(observed_indices) != expected_indices:
+                    raise ValueError(
+                        f"safe_split_indices.{split_name} 与 original_split.csv 的 feature_row 不一致"
+                    )
+            if seen_safe_rows != set(range(feature_count)):
+                raise ValueError("safe_split_indices 未完整覆盖 valid_features.npy 行")
+
+    with np.load(labels_file, allow_pickle=False) as archive:
+        required_label_fields = {
+            "item_ID", "idx", "feature_row", "split", "targets", "known_mask",
+            "attribute_ids", "source_code", "active_class_mask",
+        }
+        missing = required_label_fields - set(archive.files)
+        if missing:
+            raise ValueError(f"attribute_labels.npz 缺少交接字段：{sorted(missing)}")
+        label_ids = [_identifier_text(value) for value in archive["item_ID"].tolist()]
+        attribute_ids = [_identifier_text(value) for value in archive["attribute_ids"].tolist()]
+        targets = np.asarray(archive["targets"])
+        known = np.asarray(archive["known_mask"])
+        source_code = np.asarray(archive["source_code"])
+        active = np.asarray(archive["active_class_mask"])
+        label_idx = np.asarray(archive["idx"])
+        label_feature_row = np.asarray(archive["feature_row"])
+        label_split = np.asarray(archive["split"]).astype(str)
+    if attribute_ids != list(schema.attribute_ids):
+        raise ValueError("attribute_labels.npz 的 attribute_ids 顺序不匹配 memberb 真实词表")
+    expected_ids = [_identifier_text(row["item_ID"]) for row in ordered_rows]
+    expected_splits = [
+        "validation" if row["split"].strip().lower() in {"val", "validation"}
+        else row["split"].strip().lower()
+        for row in ordered_rows
+    ]
+    if label_ids != expected_ids:
+        raise ValueError("attribute_labels.npz 的 item_ID 顺序未按 feature_row 对齐")
+    if not np.array_equal(label_idx, np.asarray(raw_indices, dtype=label_idx.dtype)):
+        raise ValueError("attribute_labels.npz 的 idx 与 original_split.csv 不匹配")
+    if not np.array_equal(label_feature_row, np.arange(feature_count, dtype=label_feature_row.dtype)):
+        raise ValueError("attribute_labels.npz 的 feature_row 与 valid_features.npy 不匹配")
+    normalized_label_split = np.asarray(
+        [
+            "validation" if value.strip().lower() in {"val", "valid", "dev"}
+            else value.strip().lower()
+            for value in label_split
+        ]
+    )
+    if not np.array_equal(normalized_label_split, np.asarray(expected_splits)):
+        raise ValueError("attribute_labels.npz 的 split 与 original_split.csv 不匹配")
+    if targets.shape != (feature_count, schema.num_classes):
+        raise ValueError(f"targets 应为 [N,{schema.num_classes}]，实际 {targets.shape}")
+    if known.shape != targets.shape or known.dtype != np.bool_:
+        raise ValueError("known_mask 必须为与 targets 同形的布尔数组")
+    if source_code.shape != targets.shape or not np.isin(source_code, [0, 1, 2, 3]).all():
+        raise ValueError("source_code 必须为 [N,258]，且只含 0/1/2/3")
+    if not np.array_equal(known, source_code > 0):
+        raise ValueError("交接包 known_mask 必须且仅能标识 source_code 非零位置")
+    if np.any(known & ~np.isfinite(targets)) or np.any(known & ~np.isin(targets, [0, 1])):
+        raise ValueError("known_mask=true 的 targets 必须是有限 0/1")
+    if np.any(~known & (targets != 0)):
+        raise ValueError("交接包未知位置必须满足 targets=0，并由 known_mask=false 表示")
+    if active.shape != (schema.num_classes,) or active.dtype != np.bool_:
+        raise ValueError("active_class_mask 必须为 258 维布尔向量")
+    if np.any(known[:, ~active]):
+        raise ValueError("交接标签在 active_class_mask=false 的类别上含有已知监督")
+
+    destination = resolve_config_path(output_dir)
+    destination.mkdir(parents=True, exist_ok=True)
+    manifest_path = destination / "row_manifest.csv"
+    manifest_rows = [
+        {
+            "idx": row["idx"],
+            "item_ID": _identifier_text(row["item_ID"]),
+            "feature_row": str(int(row["feature_row"])),
+            "shard_id": row["source_shard"],
+            "source_shard": row["source_shard"],
+            "source_row": row["source_row"],
+            "split": expected_splits[index],
+        }
+        for index, row in enumerate(ordered_rows)
+    ]
+    _write_csv(manifest_path, manifest_rows, list(manifest_rows[0]))
+    split_assignments_path = convert_original_split(
+        split_file, manifest_path, destination / "split_assignments.json", index_field="item_ID"
+    )
+    normalized_labels_path = destination / "attribute_labels.npz"
+    np.savez_compressed(
+        normalized_labels_path,
+        item_ID=np.asarray(expected_ids),
+        idx=label_idx,
+        feature_row=label_feature_row,
+        split=np.asarray(expected_splits),
+        targets=np.asarray(targets, dtype=np.float32),
+        known_mask=known,
+        attribute_ids=np.asarray(attribute_ids),
+        label_source=source_code.astype(np.uint8, copy=False),
+        source_code=source_code.astype(np.uint8, copy=False),
+        active_class_mask=active,
+        label_source_codes=json.dumps(LABEL_SOURCE_CODES, sort_keys=True),
+    )
+    split_counts = dict(Counter(expected_splits))
+    metadata = {
+        "format": "prepared_imaterialist_handoff_v1",
+        "features_path": str(features_file),
+        "features_sha256": sha256_file(features_file),
+        "original_split_sha256": sha256_file(split_file),
+        "safe_split_indices_sha256": sha256_file(safe_split_file) if safe_split_file else None,
+        "attribute_labels_sha256": sha256_file(labels_file),
+        "feature_shape": list(feature_shape),
+        "feature_dtype": feature_dtype,
+        "attribute_ids": attribute_ids,
+        "active_class_count": int(active.sum()),
+        "inactive_attribute_ids": [
+            attribute_ids[index] for index in np.flatnonzero(~active).tolist()
+        ],
+        "split_counts": split_counts,
+        "known_positions_by_source_code": {
+            str(code): int(np.count_nonzero(source_code == code))
+            for code in np.unique(source_code).tolist()
+        },
+        "raw_idx_missing_count_between_min_max": int(
+            max(raw_indices) - min(raw_indices) + 1 - len(set(raw_indices))
+        ),
+        "valid_shards": sorted(shard_ids),
+        "excluded_split_item_count": split_counts.get("excluded", 0),
+    }
+    metadata_path = destination / "bundle_metadata.json"
+    metadata_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
+    return {
+        "features": features_file,
+        "row_manifest": manifest_path,
+        "split": split_assignments_path,
+        "labels": normalized_labels_path,
+        "metadata": metadata_path,
+    }
+
+
+def convert_derived_contrast_supervision(
+    parquet_path: str | Path,
+    row_manifest_path: str | Path,
+    split_assignments_path: str | Path,
+    labels_path: str | Path,
+    schema: AttributeSchema,
+    output_path: str | Path,
+) -> Path:
+    """验证袖长条件三分类监督并导出独立 JSON，不混入普通逐图标签。"""
+    try:
+        import pyarrow.parquet as parquet
+    except ImportError as exc:
+        raise RuntimeError(
+            "读取 derived_contrast_supervision.parquet 需要安装 pyarrow"
+        ) from exc
+    source_path = resolve_config_path(parquet_path)
+    table = parquet.read_table(source_path)
+    required = {
+        "feature_index", "item_ID", "source_positive", "reliable_contrast_classes",
+        "scope", "source_weight", "loss", "safe_split",
+    }
+    if not required.issubset(table.column_names):
+        raise ValueError(f"对照监督 parquet 缺少字段：{sorted(required - set(table.column_names))}")
+    manifest = read_csv_rows(resolve_config_path(row_manifest_path))
+    if not manifest:
+        raise ValueError("row_manifest 为空")
+    by_feature_row = {int(row["feature_row"]): row for row in manifest}
+    if len(by_feature_row) != len(manifest):
+        raise ValueError("row_manifest 的 feature_row 不唯一")
+    assignments_payload = json.loads(
+        resolve_config_path(split_assignments_path).read_text(encoding="utf-8")
+    )
+    assignments = assignments_payload.get("assignments")
+    if not isinstance(assignments, Mapping):
+        raise ValueError("split_assignments 必须是 canonical item_ID JSON")
+    with np.load(resolve_config_path(labels_path), allow_pickle=False) as archive:
+        ids = [_identifier_text(value) for value in archive["item_ID"].tolist()]
+        label_targets = np.asarray(archive["targets"], dtype=np.float32)
+        label_known = np.asarray(archive["known_mask"], dtype=bool)
+        source_key = "label_source" if "label_source" in archive.files else "source_code"
+        label_source = np.asarray(archive[source_key], dtype=np.uint8)
+        label_ids = [_identifier_text(value) for value in archive["attribute_ids"].tolist()]
+    if label_ids != list(schema.attribute_ids):
+        raise ValueError("对照监督标签顺序与真实 12 头词表不一致")
+    labels_by_id = {item_id: row for row, item_id in enumerate(ids)}
+    records: list[dict[str, Any]] = []
+    seen_feature_rows: set[int] = set()
+    for raw in table.to_pylist():
+        feature_row = int(raw["feature_index"])
+        item_id = _identifier_text(raw["item_ID"])
+        manifest_row = by_feature_row.get(feature_row)
+        if manifest_row is None or _identifier_text(manifest_row["item_ID"]) != item_id:
+            raise ValueError(f"对照监督 feature_index/item_ID 错位：{feature_row}/{item_id}")
+        split = str(raw["safe_split"]).strip().lower()
+        split = "validation" if split in {"val", "valid", "dev"} else split
+        if assignments.get(item_id) != split:
+            raise ValueError(f"对照监督划分与正式划分不一致：item_ID={item_id}")
+        positive_id = str(raw["source_positive"])
+        try:
+            positive_index = schema.attribute_ids.index(positive_id)
+        except ValueError as exc:
+            raise ValueError(f"对照正类不在真实词表：{positive_id}") from exc
+        dimension = schema.attribute_dimensions[positive_index]
+        if dimension != "sleeve_length":
+            raise ValueError(f"当前交接包只声明 sleeve_length 条件对照，收到 {dimension}")
+        contrasts = json.loads(raw["reliable_contrast_classes"])
+        if not isinstance(contrasts, list) or len(contrasts) != 2:
+            raise ValueError("袖长条件对照必须列出两个 reliable_contrast_classes")
+        if positive_id in contrasts or len(set(contrasts)) != 2:
+            raise ValueError("袖长对照类必须与 source_positive 不同且彼此唯一")
+        contrast_indices: list[int] = []
+        for attribute_id in contrasts:
+            if attribute_id not in schema.attribute_ids:
+                raise ValueError(f"对照类不在真实词表：{attribute_id}")
+            index = schema.attribute_ids.index(attribute_id)
+            if schema.attribute_dimensions[index] != dimension:
+                raise ValueError("可靠对照类必须与 source_positive 同属袖长头")
+            contrast_indices.append(index)
+        label_row = labels_by_id.get(item_id)
+        if label_row is None or not label_known[label_row, positive_index] or label_targets[label_row, positive_index] != 1:
+            raise ValueError(f"source_positive 未被 attribute_labels.npz 真实/派生标签支持：{item_id}")
+        if label_source[label_row, positive_index] not in {1, 2}:
+            raise ValueError(f"source_positive 来源不是可靠真实/派生标签：{item_id}")
+        if any(label_known[label_row, index] and label_targets[label_row, index] == 1 for index in contrast_indices):
+            raise ValueError(f"可靠对照类与逐图正例冲突：{item_id}")
+        if feature_row in seen_feature_rows:
+            raise ValueError(f"对照监督 feature_index 重复：{feature_row}")
+        source_weight = float(raw["source_weight"])
+        if not np.isfinite(source_weight) or source_weight < 0:
+            raise ValueError(f"对照监督 source_weight 必须有限且非负：{item_id}")
+        seen_feature_rows.add(feature_row)
+        records.append(
+            {
+                "feature_row": feature_row,
+                "item_ID": item_id,
+                "source_positive": positive_id,
+                "reliable_contrast_classes": [str(value) for value in contrasts],
+                "scope": str(raw["scope"]),
+                "source_weight": source_weight,
+                "loss": str(raw["loss"]),
+                "safe_split": split,
+            }
+        )
+    payload = {
+        "format": "conditional_attribute_contrast_v1",
+        "source_path": str(source_path),
+        "source_sha256": sha256_file(source_path),
+        "record_count": len(records),
+        "scope": "仅 sleeve_length 的 Sleeveless/Short Sleeves/Long Sleeved 三类条件对照",
+        "records": records,
+    }
+    destination = resolve_config_path(output_path)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    temporary = destination.with_suffix(destination.suffix + ".tmp")
+    temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    temporary.replace(destination)
+    return destination
+
+
 def prepare_from_config(config_path: str | Path) -> dict[str, str]:
     """运行完整转换；正式划分和清洗标签缺失时明确失败，不生成替代数据。"""
     path = resolve_config_path(config_path)
     config = json.loads(path.read_text(encoding="utf-8"))
     data = config.get("data", {})
+    resource_bundle = data.get("resource_bundle")
+    if resource_bundle:
+        for field in (
+            "features", "original_split", "safe_split_indices", "attribute_labels",
+            "derived_contrast_supervision"
+        ):
+            if not resource_bundle.get(field):
+                raise FileNotFoundError(f"真实交接包配置缺少 data.resource_bundle.{field}")
+            if not resolve_config_path(resource_bundle[field]).is_file():
+                raise FileNotFoundError(
+                    f"真实交接资源未找到 data.resource_bundle.{field}: "
+                    f"{resource_bundle[field]}"
+                )
+        if not data.get("vocabulary_path") or not resolve_config_path(data["vocabulary_path"]).is_file():
+            raise FileNotFoundError("真实 memberb 12 头词表尚未提供 data.vocabulary_path")
+        if not data.get("prepared_output_dir"):
+            raise FileNotFoundError("缺少 data.prepared_output_dir")
+        schema = AttributeSchema.from_files(resolve_config_path(data["vocabulary_path"]))
+        bundle = import_prepared_handoff_bundle(
+            resource_bundle["features"],
+            resource_bundle["original_split"],
+            resource_bundle["attribute_labels"],
+            schema,
+            data["prepared_output_dir"],
+            safe_split_indices_path=resource_bundle["safe_split_indices"],
+            expected_rows=data.get("expected_effective_rows", 37952),
+            expected_dimension=data.get("expected_feature_dimension", 768),
+            expected_valid_shards=data.get("expected_valid_shards", 19),
+        )
+        conditional = convert_derived_contrast_supervision(
+            resource_bundle["derived_contrast_supervision"],
+            bundle["row_manifest"],
+            bundle["split"],
+            bundle["labels"],
+            schema,
+            resolve_config_path(data["prepared_output_dir"])
+            / "conditional_contrast_supervision.json",
+        )
+        return {**{key: str(value) for key, value in bundle.items()}, "conditional_contrast": str(conditional)}
+
     for key in ("original_split", "label_sources", "vocabulary_path", "prepared_output_dir"):
         if not data.get(key):
             raise FileNotFoundError(f"准备配置缺少必需正式输入 data.{key}")

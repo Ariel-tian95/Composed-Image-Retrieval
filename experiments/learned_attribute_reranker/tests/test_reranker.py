@@ -40,15 +40,18 @@ from experiments.learned_attribute_reranker.frozen_runtime import (
 from experiments.learned_attribute_reranker.data_interface import (
     cross_split_duplicate_features,
     load_attribute_provenance,
+    load_conditional_contrast_states,
     load_split_assignments,
     read_csv_rows,
 )
 from experiments.learned_attribute_reranker.prepare_data import (
     convert_attribute_labels,
+    import_prepared_handoff_bundle,
     convert_feature_shards,
     convert_original_split,
 )
 from experiments.learned_attribute_reranker.simulate_queries import construct_simulated_queries
+from experiments.learned_attribute_reranker.kaggle_cache import _query_groups
 from experiments.learned_attribute_reranker.training import (
     CachedQueryDataset,
     _capture_rng_state,
@@ -1009,6 +1012,181 @@ class AttributeTransitionRerankerTests(unittest.TestCase):
             )
             with self.assertRaises(ValueError):
                 load_split_assignments(source_split, read_csv_rows(manifest), index_field="idx")
+
+    def test_excluded_split_cannot_be_a_query_reference(self):
+        with self.assertRaisesRegex(ValueError, "excluded"):
+            _query_groups(
+                [{"query_id": "excluded-query", "reference_item_ID": "excluded-id", "caption1": "Keep Red."}],
+                {"excluded-id": "excluded"},
+            )
+
+    def test_prepared_handoff_bundle_preserves_source_code_mapping_and_excluded_split(self):
+        with tempfile.TemporaryDirectory(prefix="handoff-bundle-") as directory:
+            root = Path(directory)
+            features = np.arange(4 * 768, dtype=np.float32).reshape(4, 768)
+            features_path = root / "valid_features.npy"
+            np.save(features_path, features)
+            split_path = root / "original_split.csv"
+            split_path.write_text(
+                "item_ID,idx,feature_row,split,source_shard,source_row\n"
+                "10,0,0,train,00000,0\n"
+                "11,1,1,val,00000,1\n"
+                "12,26624,2,test,00001,0\n"
+                "13,26625,3,excluded,00001,1\n",
+                encoding="utf-8",
+            )
+            targets = np.zeros((4, SCHEMA.num_classes), dtype=np.uint8)
+            known = np.zeros((4, SCHEMA.num_classes), dtype=bool)
+            source_code = np.zeros((4, SCHEMA.num_classes), dtype=np.uint8)
+            red = class_index(SCHEMA, "color::Red")
+            targets[0, red], known[0, red], source_code[0, red] = 1, True, 1
+            labels_path = root / "attribute_labels.npz"
+            np.savez_compressed(
+                labels_path,
+                item_ID=np.asarray([10, 11, 12, 13], dtype=np.int64),
+                idx=np.asarray([0, 1, 26624, 26625], dtype=np.int64),
+                feature_row=np.arange(4, dtype=np.int64),
+                split=np.asarray(["train", "val", "test", "excluded"]),
+                targets=targets,
+                known_mask=known,
+                attribute_ids=np.asarray(SCHEMA.attribute_ids),
+                source_code=source_code,
+                active_class_mask=np.ones(SCHEMA.num_classes, dtype=bool),
+            )
+            safe_split_path = root / "safe_split_indices.npz"
+            np.savez(
+                safe_split_path,
+                train=np.asarray([0], dtype=np.int64),
+                val=np.asarray([1], dtype=np.int64),
+                test=np.asarray([2], dtype=np.int64),
+                excluded=np.asarray([3], dtype=np.int64),
+            )
+            result = import_prepared_handoff_bundle(
+                features_path,
+                split_path,
+                labels_path,
+                SCHEMA,
+                root / "prepared",
+                safe_split_indices_path=safe_split_path,
+                expected_rows=4,
+                expected_dimension=768,
+                expected_valid_shards=2,
+            )
+            rows = read_csv_rows(result["row_manifest"])
+            assignments = load_split_assignments(result["split"], rows)
+            self.assertEqual(assignments, {
+                "10": "train", "11": "validation", "12": "test", "13": "excluded"
+            })
+            self.assertEqual(rows[2]["idx"], "26624")
+            self.assertEqual(rows[2]["feature_row"], "2")
+            self.assertEqual(np.load(result["features"]).shape, (4, 768))
+            with np.load(result["labels"], allow_pickle=False) as archive:
+                self.assertEqual(int(archive["source_code"][0, red]), 1)
+                self.assertEqual(int(archive["label_source"][0, red]), 1)
+                self.assertFalse(bool(archive["known_mask"][0, class_index(SCHEMA, "color::Blue")]))
+            # 原始交接键名 source_code 可直接读取，未知项仍为来源 0。
+            provenance = load_attribute_provenance(labels_path, SCHEMA, ["10", "13"])
+            self.assertEqual(int(provenance[0, red]), 1)
+            self.assertEqual(int(provenance[1, red]), 0)
+            np.savez(
+                safe_split_path,
+                train=np.asarray([1], dtype=np.int64),
+                val=np.asarray([0], dtype=np.int64),
+                test=np.asarray([2], dtype=np.int64),
+                excluded=np.asarray([3], dtype=np.int64),
+            )
+            with self.assertRaisesRegex(ValueError, "safe_split_indices.train"):
+                import_prepared_handoff_bundle(
+                    features_path,
+                    split_path,
+                    labels_path,
+                    SCHEMA,
+                    root / "mismatched_split",
+                    safe_split_indices_path=safe_split_path,
+                    expected_rows=4,
+                    expected_dimension=768,
+                    expected_valid_shards=2,
+                )
+
+    def test_conditional_sleeve_contrast_generates_only_supported_modify_and_rank_labels(self):
+        item_ids = ["long-ref", "short-positive", "long-negative"]
+        long_id = "sleeve_length::Long Sleeved"
+        short_id = "sleeve_length::Short Sleeves"
+        sleeveless_id = "sleeve_length::Sleeveless"
+        rows = [
+            {"feature_row": 0, "item_ID": "long-ref", "source_positive": long_id,
+             "reliable_contrast_classes": [short_id, sleeveless_id], "safe_split": "train"},
+            {"feature_row": 1, "item_ID": "short-positive", "source_positive": short_id,
+             "reliable_contrast_classes": [long_id, sleeveless_id], "safe_split": "train"},
+            {"feature_row": 2, "item_ID": "long-negative", "source_positive": long_id,
+             "reliable_contrast_classes": [short_id, sleeveless_id], "safe_split": "train"},
+        ]
+        with tempfile.TemporaryDirectory(prefix="conditional-sleeve-") as directory:
+            path = Path(directory) / "contrast.json"
+            path.write_text(json.dumps({
+                "format": "conditional_attribute_contrast_v1",
+                "record_count": len(rows),
+                "records": rows,
+            }), encoding="utf-8")
+            split_map = {item_id: "train" for item_id in item_ids}
+            states, normalized = load_conditional_contrast_states(
+                path,
+                SCHEMA,
+                item_ids,
+                split_map,
+                feature_rows={item_id: index for index, item_id in enumerate(item_ids)},
+            )
+        self.assertEqual(states["long-ref"][long_id], True)
+        self.assertEqual(states["long-ref"][short_id], False)
+        self.assertEqual(len(normalized), 3)
+
+        targets = np.zeros((3, SCHEMA.num_classes), dtype=np.float32)
+        known = np.zeros_like(targets, dtype=bool)
+        source = np.zeros_like(targets, dtype=np.uint8)
+        for row, attribute_id in enumerate((long_id, short_id, long_id)):
+            index = class_index(SCHEMA, attribute_id)
+            targets[row, index], known[row, index], source[row, index] = 1.0, True, 1
+        queries = construct_simulated_queries(
+            item_ids,
+            targets,
+            known,
+            source,
+            split_map,
+            SCHEMA,
+            conditional_contrast_records=normalized,
+            max_queries_per_split=2,
+            seed=SEED,
+        )
+        self.assertEqual(len(queries), 2)
+        self.assertEqual({row["operation"] for row in queries}, {"modify"})
+        self.assertEqual({row["label_provenance"] for row in queries}, {"derived_conditional_contrast"})
+
+        # 条件负类经独立 overlay 后可监督袖长正负候选；未被记录的类别仍未知。
+        id_to_row = {item_id: index for index, item_id in enumerate(item_ids)}
+        labels_by_id = {item_id: torch.from_numpy(targets[index].copy()) for index, item_id in enumerate(item_ids)}
+        known_by_id = {item_id: torch.from_numpy(known[index].copy()) for index, item_id in enumerate(item_ids)}
+        for item_id, states_for_item in states.items():
+            for attribute_id, value in states_for_item.items():
+                index = class_index(SCHEMA, attribute_id)
+                labels_by_id[item_id][index] = float(value)
+                known_by_id[item_id][index] = True
+        modify = {
+            "query_id": "contrast-probe",
+            "reference_item_ID": "long-ref",
+            "dimension": "sleeve_length",
+            "operation": "modify",
+            "target_attribute_ids": json.dumps([short_id]),
+        }
+        supervision = build_constraint_supervision(
+            [modify],
+            ["contrast-probe"],
+            [["short-positive", "long-negative"]],
+            labels_by_id,
+            known_by_id,
+            SCHEMA,
+        )
+        self.assertEqual(supervision["candidate_satisfied"].tolist(), [[1.0, 0.0]])
+        self.assertTrue(bool(supervision["candidate_pair_mask"][0, 0, 1]))
 
     def test_feature_and_label_converters_preserve_rows_provenance_and_unknowns(self):
         with tempfile.TemporaryDirectory(prefix="prepare-converters-") as directory:

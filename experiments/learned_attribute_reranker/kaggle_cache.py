@@ -19,6 +19,7 @@ from .data_interface import (
     build_model_input_shard,
     load_attribute_labels,
     load_attribute_provenance,
+    load_conditional_contrast_states,
     load_imaterialist_bundle,
     load_reference_token_array,
     read_csv_rows,
@@ -90,6 +91,8 @@ def _query_groups(
         if reference_id not in split_by_item_id:
             raise ValueError(f"query reference_item_ID 不属于正式划分：{reference_id}")
         expected_split = split_by_item_id[reference_id]
+        if expected_split == "excluded":
+            raise ValueError(f"query reference_item_ID 属于正式 excluded 集合：{reference_id}")
         supplied_split = row.get("split", "").strip().lower()
         if supplied_split:
             supplied_split = {"val": "validation", "valid": "validation", "dev": "validation"}.get(
@@ -262,11 +265,23 @@ def generate_training_cache(config: Mapping[str, Any]) -> Path:
         ),
         "manifest_sha256": sha256_file(manifest_path),
         "labels_sha256": sha256_file(labels_path),
+        "conditional_contrast_sha256": (
+            sha256_file(resolve_config_path(data_cfg["conditional_contrast_supervision"]))
+            if data_cfg.get("conditional_contrast_supervision")
+            else None
+        ),
         "original_split_sha256": sha256_file(split_path),
         "query_annotations_sha256": sha256_file(queries_path),
         "excluded_shards": list(data_cfg.get("excluded_shard_ids", ["00012"])),
-        "excluded_item_count": len(bundle.excluded_item_ids),
+        "excluded_shard_item_count": len(bundle.excluded_item_ids),
+        "excluded_split_item_count": sum(
+            split == "excluded" for split in bundle.split_by_item_id.values()
+        ),
         "effective_rows": len(bundle.item_ids),
+        "eligible_gallery_rows": sum(
+            split in {"train", "validation", "test"}
+            for split in bundle.split_by_item_id.values()
+        ),
         "cross_split_duplicate_feature_count": bundle.cross_split_duplicate_count,
         "top_k": int(config.get("top_k", 100)),
         "gallery_batch_size": int(config.get("gallery_batch_size", 256)),
@@ -446,6 +461,38 @@ def generate_training_cache(config: Mapping[str, Any]) -> Path:
     label_known_mask &= torch.isin(provenance, allowed_codes)
     labels_by_id = {item_id: labels[i] for i, item_id in enumerate(gallery_ids)}
     known_by_id = {item_id: label_known_mask[i] for i, item_id in enumerate(gallery_ids)}
+    if data_cfg.get("conditional_contrast_supervision"):
+        feature_rows = {
+            row["item_ID"]: int(row["feature_row"]) for row in bundle.row_manifest
+        }
+        contrast_states, _ = load_conditional_contrast_states(
+            data_cfg["conditional_contrast_supervision"],
+            schema,
+            gallery_ids,
+            bundle.split_by_item_id,
+            feature_rows=feature_rows,
+        )
+        # 条件负类只叠加在标签监督视图；不会写入冻结模型输入或候选检索。
+        for item_id, states in contrast_states.items():
+            label_row = labels_by_id[item_id].clone()
+            known_row = known_by_id[item_id].clone()
+            for attribute_id, value in states.items():
+                class_index = schema.attribute_ids.index(attribute_id)
+                if value and (
+                    not known_row[class_index] or not bool(label_row[class_index] >= 0.5)
+                ):
+                    raise ValueError(
+                        f"条件对照正类没有对应的真实/派生标签：item_ID={item_id}, "
+                        f"attribute_id={attribute_id}"
+                    )
+                if known_row[class_index] and bool(label_row[class_index] >= 0.5) != value:
+                    raise ValueError(
+                        f"条件对照与来源标签冲突：item_ID={item_id}, attribute_id={attribute_id}"
+                    )
+                label_row[class_index] = float(value)
+                known_row[class_index] = True
+            labels_by_id[item_id] = label_row
+            known_by_id[item_id] = known_row
     for shard_index, groups in enumerate(query_batches):
         if cache.is_complete("supervision", shard_index):
             continue
@@ -473,8 +520,14 @@ def generate_training_cache(config: Mapping[str, Any]) -> Path:
         "source_split": [bundle.split_by_item_id[row["item_ID"]] for row in bundle.row_manifest],
         "split_by_item_id": bundle.split_by_item_id,
         "excluded_rows": [
-            {**row, "label_row": label_source_rows.get(row["item_ID"], "")}
+            {**row, "label_row": label_source_rows.get(row["item_ID"], ""),
+             "exclusion_reason": "excluded_shard"}
             for row in bundle.excluded_row_manifest
+        ] + [
+            {**row, "label_row": label_source_rows.get(row["item_ID"], ""),
+             "exclusion_reason": "official_split_excluded"}
+            for row in bundle.row_manifest
+            if bundle.split_by_item_id[row["item_ID"]] == "excluded"
         ],
     }
     mapping_path = cache_root / "row_mapping.json"

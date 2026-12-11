@@ -6,6 +6,23 @@
 
 属性顺序只从 memberb 真实 `image_attribute_vocabulary.json` 读取。适配器核验 12 个维度顺序、全部 258 个 `attribute_id`、每头 `head_indices`、A/B 检查点中的 `schema` 和 `trained_class_mask`，并保留 12 个独立 sigmoid 输出。未训练类别同时在训练损失和推理有效掩码中屏蔽。
 
+本次资源核验中，`attribute_labels.npz.attribute_ids` 与 memberb 分支词表逐项相同。模型实际头顺序及全局类别区间如下；头顺序不能由类别区间排序代替：
+
+| 头名 | 类别数 | 全局索引 |
+| --- | ---: | ---: |
+| category | 106 | 0–105 |
+| color | 29 | 106–134 |
+| sleeve_length | 6 | 232–237 |
+| sleeve_style | 3 | 238–240 |
+| strap_style | 6 | 241–246 |
+| neckline | 12 | 190–201 |
+| pattern | 30 | 202–231 |
+| material | 29 | 161–189 |
+| texture | 11 | 247–257 |
+| decorative_details | 19 | 135–153 |
+| fit | 3 | 154–156 |
+| garment_length | 4 | 157–160 |
+
 `memberb.root` 可指向包含 `inference/`、`vocabulary/`、`checkpoints/` 的分类头目录，也可指向含 `classification head/` 的 checkout 根目录。Kaggle 包布局不同，可用 `vocabulary_path`、`inference_file`、`checkpoint_paths.A/B` 显式指定，不要求挂载整个 Git 仓库。
 
 Context-I2W 的官方 epoch_30 文件按 `src/eval_retrieval.py::load_model` 的结构加载：需包含 CLIP `state_dict` 和 `state_dict_img2text`。实现从该检查点重建 CLIP；`cir-model-weights` 仅指 memberb A/B 分类头包，不作为 CLIP 初始化文件。查询组成仍调用官方 `encode_image_tokens`、VTE/伪词映射和 `encode_text_img_retrieval`。参考图输入必须是图像，或与配置模型版本匹配的官方 VTE token 缓存；图库特征必须是匹配的 ViT-L/14 768 维特征。
@@ -30,6 +47,16 @@ Context-I2W 的官方 epoch_30 文件按 `src/eval_retrieval.py::load_model` 的
 
 默认要求恰好 19 个有效分片、排除 `00012` 后 37,952 行。测试或小规模接口验证可以显式覆盖期望值；正式配置不得下调。
 
+### 已整理资源包
+
+交接包已经包含合并后的 `resources/step1/valid_features.npy [37952,768] float32`，以及根目录的 `original_split.csv` 和 `attribute_labels.npz`。可在 `prepare_config.example.json` 中配置 `data.resource_bundle`，直接调用 `import_prepared_handoff_bundle`；此路径不重新拼分片或重新编码特征，输出 manifest、canonical split、来源标准化标签和输入哈希 metadata。
+
+`original_split.csv` 字段为 `item_ID,idx,feature_row,split,source_shard,source_row`。`feature_row` 是 `valid_features.npy` 的连续零起始行号，`idx` 是保留的历史采样索引：因分片 `00012` 的 2,048 行为空，`idx=24576..26623` 缺失；`feature_row>=24576` 时 `idx=feature_row+2048`。两个索引不能互换。正式划分为 train 30,334、val 3,784、test 3,783、excluded 51；`excluded` 记录保留映射和标签审计，但从查询和三个候选图库中排除。
+
+`resources/step3a/safe_split_indices.npz` 中的 `train/val/test/excluded` 数组也按 `feature_row` 索引；导入器逐集合核验它与 CSV 完全一致，并要求无交叠且覆盖全部 37,952 行。不得将这些数组当作历史 `idx` 使用。
+
+交接包报告 `excluded` 的 51 行来自 16 个跨集合完全重复组；过滤这些记录后剩余跨集合完全相同特征对为 0。近重复风险仍存在：审计曾在跨集合特征对中发现余弦相似度不低于 0.98 的候选，现有接口只做完全相同向量检查，不据此自动移除近重复。
+
 ## 3. 正式划分与行映射
 
 原始划分可为 NPZ、JSON 或 CSV，并由 `split_index_field` 明确指定 `item_ID`、`idx` 或 `feature_row`。支持的常见形式：
@@ -38,9 +65,9 @@ Context-I2W 的官方 epoch_30 文件按 `src/eval_retrieval.py::load_model` 的
 - JSON：`{"train": [...], "validation": [...], "test": [...]}`、逐行对象列表，或 canonical `{"format":"item_id_split_v1","assignments":{"item_ID":"train"}}`。
 - NPZ：每个集合一个索引数组，或 `assignments` 与指定索引数组；同名索引字段长度须一致。
 
-`convert_original_split` 将划分映射到 `item_ID`。映射要求与排除后的 row manifest 完全覆盖、互斥、无未知 ID；`idx`/`feature_row` 不唯一或映射字段矛盾时失败。若 `feature_row` 指每分片的原始行号且跨分片重复，应改用 `item_ID` 或全局唯一的 `idx`，不得猜测。缓存加载会再次核验 `cache_row`、`idx`、`item_ID`、`feature_row` 和候选 Top-K 索引。
+`convert_original_split` 将划分映射到 `item_ID`。映射要求与 row manifest 完全覆盖、互斥、无未知 ID；train/val/test 为 canonical 集合，`excluded` 只用于保留交接映射。`idx`/`feature_row` 不唯一或映射字段矛盾时失败。若 `feature_row` 指每分片的原始行号且跨分片重复，应改用 `item_ID` 或全局唯一的 `idx`，不得猜测。缓存加载会再次核验 `cache_row`、`idx`、`item_ID`、`feature_row` 和候选 Top-K 索引。`excluded` 不得作为 query reference，也不进入任一 split 的 Top-K gallery。
 
-特征以逐行精确哈希检查是否跨 train/validation/test 完全重复；发现重复时停止。该检查不尝试近似重复图像识别。
+特征以逐行精确哈希检查是否跨 train/validation/test 完全重复；发现重复时停止。已标注 `excluded` 的行不参与图库和重复拒绝判断，但仍留在来源清单。该检查不尝试近似重复图像识别。
 
 缓存生成把每条 query 的参考图和 Context-I2W Top-K gallery 限制在该 query 的正式集合中。标签不参与检索或候选预筛选。`CachedQueryDataset` 加载时再次检查参考图、Top-K 候选、`topk_indices` 和 row mapping 全部属于对应 split。
 
@@ -55,7 +82,16 @@ Context-I2W 的官方 epoch_30 文件按 `src/eval_retrieval.py::load_model` 的
 
 也支持原有逐头 NPZ：`item_ID` 加 `head_target_keys` 映射到各头 `[N,head_width]` 数组；通过 `head_attribute_ids_keys` 或配置中的 `head_attribute_ids` 显式声明每个数组的类别顺序；`head_known_mask_keys` 可逐头提供已知掩码。没有逐头掩码时必须显式声明 `positive_only`、`negative_labels_complete` 或 `unknown_value` 语义。缺少的属性头保留全未知，绝不默认当负例。
 
-输出 `attribute_labels.npz` 含统一词表顺序的 `targets`、`known_mask`、`attribute_ids` 和逐类别 `label_source`：0 未知、1 真实、2 确定性派生、3 CLIP 伪标签。冲突合并优先级为真实 > 确定性派生 > 伪标签；同优先级冲突时报错。未出现的图像/类别维持未知。
+输出 `attribute_labels.npz` 含统一词表顺序的 `targets`、`known_mask`、`attribute_ids` 和逐类别 `label_source`：0 未知、1 真实、2 确定性派生、3 CLIP 伪标签。交接包原字段 `source_code` 使用同一编码；导入器验证后同时保留 `source_code` 并标准化为 `label_source`。冲突合并优先级为真实 > 确定性派生 > 伪标签；同优先级冲突时报错。未出现的图像/类别维持未知。
+
+交接包 `known_mask` 只有 198,596 个已知位置，且全为正标签；剩余 9,593,020 个位置未知，不能把其中的零值视为负例。来源计数为直接真实 195,590、确定性语义派生 3,006、CLIP 伪标签 0。`active_class_mask` 保留全部 258 个词表位置，其中 `category::Maternity` 与 `color::Clear` inactive；模型 A/B 的 `trained_class_mask` 仍以对应真实检查点为准，不能用标签包的 active mask 替代。
+
+| 划分 | 行数 | source_code=1 直接 | source_code=2 派生 | 已知正标签位置 |
+| --- | ---: | ---: | ---: | ---: |
+| train | 30,334 | 156,438 | 2,418 | 158,856 |
+| val | 3,784 | 19,369 | 278 | 19,647 |
+| test | 3,783 | 19,478 | 310 | 19,788 |
+| excluded | 51 | 305 | 0 | 305 |
 
 缓存监督默认只使用真实与确定性派生标签：
 
@@ -67,7 +103,11 @@ Context-I2W 的官方 epoch_30 文件按 `src/eval_retrieval.py::load_model` 的
 
 ## 5. 模拟组合查询
 
-`simulate_queries.py` 从同一正式集合内的图像对以及可靠已知标签构造 `Modify/Add/Remove/Keep` 文本和操作监督，优先处理袖长、领口、颜色与图案。属性状态没有可靠比较时排除该操作；不会把未知当负例。Modify 仅在两侧同头标签完整已知且均恰有一个正状态时由样本状态变化生成；颜色、图案等可共存属性不做互斥竞争。一个查询每个头只描述一个操作；未提及头不生成 Keep。
+`simulate_queries.py` 从同一正式集合内的图像对以及可靠已知标签构造 `Modify/Add/Remove/Keep` 文本和操作监督，优先处理袖长、领口、颜色与图案。通用标签路径只有已知两侧同类状态时能构造 Keep；属性状态没有可靠比较时排除该操作，不把未知当负例。颜色、图案等可共存属性不做互斥竞争。一个查询每个头只描述一个操作；未提及头不生成 Keep。对 30k 图像按固定随机种子抽样有向图像对，不构造全部 O(N²) 配对。
+
+交接包另有 `derived_contrast_supervision.parquet`，字段为 `feature_index,item_ID,source_positive,reliable_contrast_classes,scope,source_weight,loss,safe_split`。它含 18,976 行，全部 `safe_split=train`，每行给出一个袖长正类和另外两个可靠对照类；范围明确限定为 `Sleeveless/Short Sleeves/Long Sleeved`，不表示其他袖长状态、颜色、图案或领口为负类。导入器会核验 `feature_index`/`item_ID`/正式划分/真实词表和源标签，另存 `conditional_contrast_supervision.json`。每个参考状态可构造两个目标态 `Modify` 标注，即最多 37,952 条训练查询文本监督；候选正负对数量需等 Context-I2W 的 Top-K 缓存生成后才能计算。
+
+在该交接包里，Modify/Add/Remove 的通用完整标签状态数为 0。确定袖长状态的条件监督仅在训练集出现；val/test 的 observed-positive-only 标签可用于正例 Keep 文本或候选覆盖，但不能提供可靠的属性负候选对。因此目前不能用它们选择正式训练的 early stopping checkpoint。
 
 输出 CSV 每个 query 一行，至少含：
 

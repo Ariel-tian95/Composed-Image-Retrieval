@@ -1,18 +1,16 @@
 {
   "data": {
-    "shards_manifest": "${IMATERIALIST_FEATURE_SHARDS_MANIFEST_CSV}",
-    "excluded_shard_ids": ["00012"],
-    "expected_valid_shards": 19,
+    "resource_bundle": {
+      "features": "${IMATERIALIST_RESOURCE_DIR}/resources/step1/valid_features.npy",
+      "original_split": "${IMATERIALIST_RESOURCE_DIR}/original_split.csv",
+      "safe_split_indices": "${IMATERIALIST_RESOURCE_DIR}/resources/step3a/safe_split_indices.npz",
+      "attribute_labels": "${IMATERIALIST_RESOURCE_DIR}/attribute_labels.npz",
+      "derived_contrast_supervision": "${IMATERIALIST_RESOURCE_DIR}/resources/step6_clip_pseudo_multihead_training/derived_contrast_supervision.parquet"
+    },
+    "vocabulary_path": "${KAGGLE_12HEADS_PACKAGE_ROOT}/vocabulary/image_attribute_vocabulary.json",
+    "prepared_output_dir": "${RERANKER_PREPARED_DIR}",
     "expected_effective_rows": 37952,
-    "original_split": "${IMATERIALIST_ORIGINAL_12HEAD_SPLIT}",
-    "split_index_field": "item_ID",
-    "label_sources": [
-      {
-        "path": "${IMATERIALIST_CLEAN_12HEAD_LABELS_NPZ}",
-        "source_type": "real"
-      }
-    ],
-    "vocabulary_path": "${KAGGLE_12HEADS_VOCABULARY}",
-    "prepared_output_dir": "${RERANKER_PREPARED_DATA_DIR}"
+    "expected_feature_dimension": 768,
+    "expected_valid_shards": 19
   }
 }

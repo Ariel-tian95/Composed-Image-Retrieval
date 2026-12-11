@@ -1,13 +1,13 @@
 # 可学习属性状态转移重排序器
 
-阶段三提供真实数据转换、分集合缓存、可复现训练和验证入口。当前仓库没有收到原始安全划分与清洗标签，因此这里只运行合成接口测试；不启动正式训练、不下载数据或权重，也不报告 FashionIQ 检索指标。
+阶段三提供真实数据转换、分集合缓存、可复现训练和验证入口。已读取陈乙萱交付的资源包，并用实际特征、划分、属性标签和袖长对照文件验证了转换接口；同时从本地 `memberb` 分支临时读取 A/B 检查点，对真实特征各做了 4 行推理接口检查。只做接口核验，不启动正式训练、不下载完整数据或权重，也不报告 FashionIQ 检索指标。
 
 ## 结构
 
 - `model.py`：保留阶段一/二的轻量文本操作解析器和有界属性状态残差，默认 157,510 个可训练参数。推理不接收标签。
 - `frozen_runtime.py`：调用官方 Context-I2W 的 IVS/VTE、伪词映射与检索编码；从官方 epoch_30 检查点中的 `state_dict` 重建 CLIP，并用 `state_dict_img2text` 恢复映射模块。官方 loader 源码要求这两个键；不需要独立 CLIP 初始权重。memberb 12 头加载器接受完整 checkout、Kaggle 直接挂载目录或显式文件路径。
-- `prepare_data.py`：合并特征分片、按真实 `item_ID` 对齐正式划分和逐图 12 头标签。保留真实、确定性派生和 CLIP 伪标签来源及未知状态。
-- `simulate_queries.py`：仅由可靠标签构造 sleeve length、neckline、color、pattern 模拟查询；未知项不作为负例，未提及属性不生成 Keep。
+- `prepare_data.py`：既支持原分片，也直接导入交接包的 `valid_features.npy`、`original_split.csv`、`attribute_labels.npz` 和袖长对照 Parquet。保留 `idx`/`item_ID`/`feature_row`、`excluded` 状态、来源编码和未知状态。
+- `simulate_queries.py`：仅由可靠标签构造 sleeve length、neckline、color、pattern 模拟查询；额外袖长对照只用于 Sleeveless/Short Sleeves/Long Sleeved 三类。未知项不作为负例，未提及属性不生成 Keep；对有向图像对做有界随机抽样，不枚举全量平方组合。
 - `kaggle_cache.py`：调用冻结模型生成分集合初始 Top-K 缓存，再单独保存标签监督。查询图库只从相同正式集合检索，Top-K 不由标签筛选。
 - `training.py` / `train.py`：PyTorch Dataset、DataLoader、AdamW、训练/验证、早停、断点恢复及一次性测试评估。优化器只含新增重排序器参数。
 
@@ -22,7 +22,13 @@ python -m experiments.learned_attribute_reranker.kaggle_cache --config /kaggle/w
 python -m experiments.learned_attribute_reranker.train --config /kaggle/working/reranker.json
 ```
 
-`prepare_data` 要求显式提供 19 个有效分片清单、排除 shard `00012` 后共 37,952 行、真实 12 头词表、原始安全划分和清洗标签。缺任一正式输入时会报错，不会随机生成替代划分/标签。`simulate_queries` 的输出是训练监督来源；它不指定检索候选。`kaggle_cache` 用 Context-I2W 为每条查询生成同集合候选，然后再基于标签生成排序监督。
+`prepare_data` 可使用 `prepare_config.example.json` 的 `resource_bundle` 直接导入已整理资源；它会逐行核验 `idx`、`item_ID`、`feature_row`、split 与 12 头类别顺序，并将 51 条 `excluded` 留在审计映射内。交接包的 37,952×768 特征已排除空 shard `00012`，无需再拼接或重算。传统分片输入仍要求 19 个有效分片和对应 row manifest。缺少正式划分、标签或词表时会报错，不会生成替代数据。
+
+标签包里的 `known_mask=true` 仅表示已观察正例；`targets=0` 且 `known_mask=false` 表示未知。`source_code` 为 0 未知、1 直接真实标签、2 确定性语义派生；本包没有 CLIP 伪标签。`derived_contrast_supervision.parquet` 只有 18,976 条训练集袖长条件三分类记录，每条列出一个正类及两个可靠对照类；最多可构造 37,952 条目标态 Modify 标注。该范围不覆盖袖长其余状态、颜色、图案或领口的负例。验证/测试没有对应条件负类，因此不能据此进行正式早停或报告重排序 Recall。
+
+资源包没有原图、VTE 图像 token 缓存、A/B 检查点或 memberb 词表/推理代码；A/B 代码与权重仍从同仓库 `memberb` 分支读取。真实 A/B 检查点对 4 条真实特征均输出 `[4,258]`，词表顺序与标签矩阵一致，A/B 分别启用 206/256 类，模型无梯度且保持冻结。原始 `valid_features.npy` 的来源记录为 Context-I2W 检查点 SHA256 `155bb110234bc6aaba60045173eb6bfce402928ad288ba5188dbe13c46676eb4`，但本包仅附历史兼容性记录，epoch_30 检查点仍需独立挂载。缓存生成还需实际查询参考图或与该检查点兼容的 VTE token 缓存，不能用全局 768 维特征替代图像 token。
+
+`simulate_queries` 的输出只描述查询，不指定检索候选。`kaggle_cache` 用官方 Context-I2W 为每条查询生成同集合候选，再基于标签生成排序监督。当前真实资源只支持训练集袖长条件对照；图库/查询 Top-K 缓存和训练入口需待模型与参考图输入资源可用、验证监督补齐后再运行。
 
 Kaggle `cir-model-weights` 在此配置中只提供 memberb A/B 12 头交付包。Context-I2W epoch_30 检查点需由独立数据集挂载；若它缺少 `state_dict` 或 `state_dict_img2text`，模型加载会直接失败。
 
