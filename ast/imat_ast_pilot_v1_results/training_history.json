@@ -1,0 +1,2078 @@
+[
+  {
+    "epoch": 1,
+    "train": {
+      "groups": 400,
+      "loss": 2.1820088243484497,
+      "attribute_loss": 0.7936143749952316,
+      "bce": 0.6942887711524963,
+      "rank_loss": 0.6941056776046753,
+      "pairwise_accuracy": 0.4775,
+      "ties": 0,
+      "binary_accuracy": 0.4875,
+      "max_gradient_norm": 1.5637272596359253,
+      "by_constraint": {
+        "color:keep": {
+          "n": 20,
+          "accuracy": 0.75
+        },
+        "color:modify": {
+          "n": 26,
+          "accuracy": 0.34615384615384615
+        },
+        "fit:keep": {
+          "n": 25,
+          "accuracy": 0.44
+        },
+        "fit:modify": {
+          "n": 25,
+          "accuracy": 0.44
+        },
+        "length:keep": {
+          "n": 25,
+          "accuracy": 0.64
+        },
+        "length:longer": {
+          "n": 20,
+          "accuracy": 0.3
+        },
+        "length:modify": {
+          "n": 25,
+          "accuracy": 0.28
+        },
+        "length:shorter": {
+          "n": 14,
+          "accuracy": 0.6428571428571429
+        },
+        "neckline:keep": {
+          "n": 25,
+          "accuracy": 0.56
+        },
+        "neckline:modify": {
+          "n": 25,
+          "accuracy": 0.44
+        },
+        "pattern:add": {
+          "n": 25,
+          "accuracy": 0.28
+        },
+        "pattern:keep": {
+          "n": 25,
+          "accuracy": 0.76
+        },
+        "pattern:modify": {
+          "n": 25,
+          "accuracy": 0.24
+        },
+        "pattern:remove": {
+          "n": 8,
+          "accuracy": 0.625
+        },
+        "sleeve:keep": {
+          "n": 25,
+          "accuracy": 0.6
+        },
+        "sleeve:longer": {
+          "n": 21,
+          "accuracy": 0.38095238095238093
+        },
+        "sleeve:modify": {
+          "n": 25,
+          "accuracy": 0.44
+        },
+        "sleeve:shorter": {
+          "n": 16,
+          "accuracy": 0.6875
+        }
+      }
+    },
+    "validation": {
+      "groups": 144,
+      "loss": 2.955690542856852,
+      "attribute_loss": 1.5694814920425415,
+      "bce": 0.6932841075791253,
+      "rank_loss": 0.6929249034987556,
+      "pairwise_accuracy": 0.4722222222222222,
+      "ties": 0,
+      "binary_accuracy": 0.5069444444444444,
+      "max_gradient_norm": 0,
+      "by_constraint": {
+        "color:keep": {
+          "n": 3,
+          "accuracy": 0.6666666666666666
+        },
+        "color:modify": {
+          "n": 18,
+          "accuracy": 0.3333333333333333
+        },
+        "fit:keep": {
+          "n": 6,
+          "accuracy": 0.16666666666666666
+        },
+        "fit:modify": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "length:keep": {
+          "n": 6,
+          "accuracy": 0.16666666666666666
+        },
+        "length:longer": {
+          "n": 4,
+          "accuracy": 1.0
+        },
+        "length:modify": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "length:shorter": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "neckline:keep": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        },
+        "neckline:modify": {
+          "n": 14,
+          "accuracy": 0.35714285714285715
+        },
+        "pattern:add": {
+          "n": 8,
+          "accuracy": 0.375
+        },
+        "pattern:keep": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "pattern:modify": {
+          "n": 14,
+          "accuracy": 0.42857142857142855
+        },
+        "pattern:remove": {
+          "n": 3,
+          "accuracy": 0.3333333333333333
+        },
+        "sleeve:keep": {
+          "n": 4,
+          "accuracy": 0.75
+        },
+        "sleeve:longer": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "sleeve:modify": {
+          "n": 12,
+          "accuracy": 0.5
+        },
+        "sleeve:shorter": {
+          "n": 1,
+          "accuracy": 1.0
+        }
+      }
+    }
+  },
+  {
+    "epoch": 2,
+    "train": {
+      "groups": 400,
+      "loss": 1.4643384647369384,
+      "attribute_loss": 0.08881608366966248,
+      "bce": 0.6897133016586303,
+      "rank_loss": 0.6858090662956238,
+      "pairwise_accuracy": 0.6375,
+      "ties": 0,
+      "binary_accuracy": 0.5275,
+      "max_gradient_norm": 0.6727696657180786,
+      "by_constraint": {
+        "color:keep": {
+          "n": 20,
+          "accuracy": 0.85
+        },
+        "color:modify": {
+          "n": 26,
+          "accuracy": 0.46153846153846156
+        },
+        "fit:keep": {
+          "n": 25,
+          "accuracy": 0.84
+        },
+        "fit:modify": {
+          "n": 25,
+          "accuracy": 0.48
+        },
+        "length:keep": {
+          "n": 25,
+          "accuracy": 0.44
+        },
+        "length:longer": {
+          "n": 20,
+          "accuracy": 0.9
+        },
+        "length:modify": {
+          "n": 25,
+          "accuracy": 0.64
+        },
+        "length:shorter": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "neckline:keep": {
+          "n": 25,
+          "accuracy": 0.64
+        },
+        "neckline:modify": {
+          "n": 25,
+          "accuracy": 0.6
+        },
+        "pattern:add": {
+          "n": 25,
+          "accuracy": 0.68
+        },
+        "pattern:keep": {
+          "n": 25,
+          "accuracy": 0.92
+        },
+        "pattern:modify": {
+          "n": 25,
+          "accuracy": 0.28
+        },
+        "pattern:remove": {
+          "n": 8,
+          "accuracy": 0.0
+        },
+        "sleeve:keep": {
+          "n": 25,
+          "accuracy": 0.52
+        },
+        "sleeve:longer": {
+          "n": 21,
+          "accuracy": 0.9523809523809523
+        },
+        "sleeve:modify": {
+          "n": 25,
+          "accuracy": 0.72
+        },
+        "sleeve:shorter": {
+          "n": 16,
+          "accuracy": 0.6875
+        }
+      }
+    },
+    "validation": {
+      "groups": 144,
+      "loss": 3.214162164264255,
+      "attribute_loss": 1.8316181368298001,
+      "bce": 0.6919809248712327,
+      "rank_loss": 0.6905630959404839,
+      "pairwise_accuracy": 0.5763888888888888,
+      "ties": 0,
+      "binary_accuracy": 0.5069444444444444,
+      "max_gradient_norm": 0,
+      "by_constraint": {
+        "color:keep": {
+          "n": 3,
+          "accuracy": 0.6666666666666666
+        },
+        "color:modify": {
+          "n": 18,
+          "accuracy": 0.5
+        },
+        "fit:keep": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "fit:modify": {
+          "n": 14,
+          "accuracy": 0.6428571428571429
+        },
+        "length:keep": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "length:longer": {
+          "n": 4,
+          "accuracy": 1.0
+        },
+        "length:modify": {
+          "n": 14,
+          "accuracy": 0.42857142857142855
+        },
+        "length:shorter": {
+          "n": 6,
+          "accuracy": 0.16666666666666666
+        },
+        "neckline:keep": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        },
+        "neckline:modify": {
+          "n": 14,
+          "accuracy": 0.42857142857142855
+        },
+        "pattern:add": {
+          "n": 8,
+          "accuracy": 1.0
+        },
+        "pattern:keep": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        },
+        "pattern:modify": {
+          "n": 14,
+          "accuracy": 0.6428571428571429
+        },
+        "pattern:remove": {
+          "n": 3,
+          "accuracy": 0.0
+        },
+        "sleeve:keep": {
+          "n": 4,
+          "accuracy": 0.5
+        },
+        "sleeve:longer": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "sleeve:modify": {
+          "n": 12,
+          "accuracy": 0.5833333333333334
+        },
+        "sleeve:shorter": {
+          "n": 1,
+          "accuracy": 1.0
+        }
+      }
+    }
+  },
+  {
+    "epoch": 3,
+    "train": {
+      "groups": 400,
+      "loss": 1.360986394882202,
+      "attribute_loss": 0.013291025646030902,
+      "bce": 0.6802612924575806,
+      "rank_loss": 0.6674340724945068,
+      "pairwise_accuracy": 0.7125,
+      "ties": 0,
+      "binary_accuracy": 0.65125,
+      "max_gradient_norm": 0.24834279716014862,
+      "by_constraint": {
+        "color:keep": {
+          "n": 20,
+          "accuracy": 0.95
+        },
+        "color:modify": {
+          "n": 26,
+          "accuracy": 0.6153846153846154
+        },
+        "fit:keep": {
+          "n": 25,
+          "accuracy": 0.88
+        },
+        "fit:modify": {
+          "n": 25,
+          "accuracy": 0.6
+        },
+        "length:keep": {
+          "n": 25,
+          "accuracy": 0.28
+        },
+        "length:longer": {
+          "n": 20,
+          "accuracy": 0.9
+        },
+        "length:modify": {
+          "n": 25,
+          "accuracy": 0.76
+        },
+        "length:shorter": {
+          "n": 14,
+          "accuracy": 0.5
+        },
+        "neckline:keep": {
+          "n": 25,
+          "accuracy": 0.8
+        },
+        "neckline:modify": {
+          "n": 25,
+          "accuracy": 0.6
+        },
+        "pattern:add": {
+          "n": 25,
+          "accuracy": 0.96
+        },
+        "pattern:keep": {
+          "n": 25,
+          "accuracy": 0.88
+        },
+        "pattern:modify": {
+          "n": 25,
+          "accuracy": 0.8
+        },
+        "pattern:remove": {
+          "n": 8,
+          "accuracy": 0.0
+        },
+        "sleeve:keep": {
+          "n": 25,
+          "accuracy": 0.32
+        },
+        "sleeve:longer": {
+          "n": 21,
+          "accuracy": 1.0
+        },
+        "sleeve:modify": {
+          "n": 25,
+          "accuracy": 0.84
+        },
+        "sleeve:shorter": {
+          "n": 16,
+          "accuracy": 0.6875
+        }
+      }
+    },
+    "validation": {
+      "groups": 144,
+      "loss": 3.3937096860673694,
+      "attribute_loss": 2.017010794745551,
+      "bce": 0.6899943417972989,
+      "rank_loss": 0.6867046025064256,
+      "pairwise_accuracy": 0.5277777777777778,
+      "ties": 0,
+      "binary_accuracy": 0.5486111111111112,
+      "max_gradient_norm": 0,
+      "by_constraint": {
+        "color:keep": {
+          "n": 3,
+          "accuracy": 0.3333333333333333
+        },
+        "color:modify": {
+          "n": 18,
+          "accuracy": 0.5555555555555556
+        },
+        "fit:keep": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        },
+        "fit:modify": {
+          "n": 14,
+          "accuracy": 0.35714285714285715
+        },
+        "length:keep": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "length:longer": {
+          "n": 4,
+          "accuracy": 1.0
+        },
+        "length:modify": {
+          "n": 14,
+          "accuracy": 0.42857142857142855
+        },
+        "length:shorter": {
+          "n": 6,
+          "accuracy": 0.16666666666666666
+        },
+        "neckline:keep": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        },
+        "neckline:modify": {
+          "n": 14,
+          "accuracy": 0.42857142857142855
+        },
+        "pattern:add": {
+          "n": 8,
+          "accuracy": 0.75
+        },
+        "pattern:keep": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        },
+        "pattern:modify": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "pattern:remove": {
+          "n": 3,
+          "accuracy": 0.0
+        },
+        "sleeve:keep": {
+          "n": 4,
+          "accuracy": 0.0
+        },
+        "sleeve:longer": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "sleeve:modify": {
+          "n": 12,
+          "accuracy": 0.6666666666666666
+        },
+        "sleeve:shorter": {
+          "n": 1,
+          "accuracy": 0.0
+        }
+      }
+    }
+  },
+  {
+    "epoch": 4,
+    "train": {
+      "groups": 400,
+      "loss": 1.3078183937072754,
+      "attribute_loss": 0.004162003500387073,
+      "bce": 0.6651306557655334,
+      "rank_loss": 0.6385257053375244,
+      "pairwise_accuracy": 0.725,
+      "ties": 0,
+      "binary_accuracy": 0.7325,
+      "max_gradient_norm": 0.39273500442504883,
+      "by_constraint": {
+        "color:keep": {
+          "n": 20,
+          "accuracy": 1.0
+        },
+        "color:modify": {
+          "n": 26,
+          "accuracy": 0.6923076923076923
+        },
+        "fit:keep": {
+          "n": 25,
+          "accuracy": 0.8
+        },
+        "fit:modify": {
+          "n": 25,
+          "accuracy": 0.48
+        },
+        "length:keep": {
+          "n": 25,
+          "accuracy": 0.28
+        },
+        "length:longer": {
+          "n": 20,
+          "accuracy": 1.0
+        },
+        "length:modify": {
+          "n": 25,
+          "accuracy": 0.76
+        },
+        "length:shorter": {
+          "n": 14,
+          "accuracy": 0.5
+        },
+        "neckline:keep": {
+          "n": 25,
+          "accuracy": 0.96
+        },
+        "neckline:modify": {
+          "n": 25,
+          "accuracy": 0.6
+        },
+        "pattern:add": {
+          "n": 25,
+          "accuracy": 0.96
+        },
+        "pattern:keep": {
+          "n": 25,
+          "accuracy": 0.92
+        },
+        "pattern:modify": {
+          "n": 25,
+          "accuracy": 0.8
+        },
+        "pattern:remove": {
+          "n": 8,
+          "accuracy": 0.0
+        },
+        "sleeve:keep": {
+          "n": 25,
+          "accuracy": 0.44
+        },
+        "sleeve:longer": {
+          "n": 21,
+          "accuracy": 1.0
+        },
+        "sleeve:modify": {
+          "n": 25,
+          "accuracy": 0.72
+        },
+        "sleeve:shorter": {
+          "n": 16,
+          "accuracy": 0.6875
+        }
+      }
+    },
+    "validation": {
+      "groups": 144,
+      "loss": 3.485838148328993,
+      "attribute_loss": 2.115195963117811,
+      "bce": 0.687977155049642,
+      "rank_loss": 0.6826650434070163,
+      "pairwise_accuracy": 0.5694444444444444,
+      "ties": 0,
+      "binary_accuracy": 0.5625,
+      "max_gradient_norm": 0,
+      "by_constraint": {
+        "color:keep": {
+          "n": 3,
+          "accuracy": 0.6666666666666666
+        },
+        "color:modify": {
+          "n": 18,
+          "accuracy": 0.5
+        },
+        "fit:keep": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "fit:modify": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "length:keep": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "length:longer": {
+          "n": 4,
+          "accuracy": 1.0
+        },
+        "length:modify": {
+          "n": 14,
+          "accuracy": 0.35714285714285715
+        },
+        "length:shorter": {
+          "n": 6,
+          "accuracy": 0.16666666666666666
+        },
+        "neckline:keep": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        },
+        "neckline:modify": {
+          "n": 14,
+          "accuracy": 0.5
+        },
+        "pattern:add": {
+          "n": 8,
+          "accuracy": 0.75
+        },
+        "pattern:keep": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        },
+        "pattern:modify": {
+          "n": 14,
+          "accuracy": 0.6428571428571429
+        },
+        "pattern:remove": {
+          "n": 3,
+          "accuracy": 0.0
+        },
+        "sleeve:keep": {
+          "n": 4,
+          "accuracy": 0.75
+        },
+        "sleeve:longer": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "sleeve:modify": {
+          "n": 12,
+          "accuracy": 0.6666666666666666
+        },
+        "sleeve:shorter": {
+          "n": 1,
+          "accuracy": 0.0
+        }
+      }
+    }
+  },
+  {
+    "epoch": 5,
+    "train": {
+      "groups": 400,
+      "loss": 1.2363595724105836,
+      "attribute_loss": 0.0024069869611412285,
+      "bce": 0.6407844042778015,
+      "rank_loss": 0.5931681823730469,
+      "pairwise_accuracy": 0.785,
+      "ties": 0,
+      "binary_accuracy": 0.77125,
+      "max_gradient_norm": 0.40977463126182556,
+      "by_constraint": {
+        "color:keep": {
+          "n": 20,
+          "accuracy": 1.0
+        },
+        "color:modify": {
+          "n": 26,
+          "accuracy": 0.6538461538461539
+        },
+        "fit:keep": {
+          "n": 25,
+          "accuracy": 0.96
+        },
+        "fit:modify": {
+          "n": 25,
+          "accuracy": 0.68
+        },
+        "length:keep": {
+          "n": 25,
+          "accuracy": 0.28
+        },
+        "length:longer": {
+          "n": 20,
+          "accuracy": 1.0
+        },
+        "length:modify": {
+          "n": 25,
+          "accuracy": 0.84
+        },
+        "length:shorter": {
+          "n": 14,
+          "accuracy": 0.5
+        },
+        "neckline:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "neckline:modify": {
+          "n": 25,
+          "accuracy": 0.68
+        },
+        "pattern:add": {
+          "n": 25,
+          "accuracy": 0.96
+        },
+        "pattern:keep": {
+          "n": 25,
+          "accuracy": 0.92
+        },
+        "pattern:modify": {
+          "n": 25,
+          "accuracy": 0.88
+        },
+        "pattern:remove": {
+          "n": 8,
+          "accuracy": 0.0
+        },
+        "sleeve:keep": {
+          "n": 25,
+          "accuracy": 0.72
+        },
+        "sleeve:longer": {
+          "n": 21,
+          "accuracy": 1.0
+        },
+        "sleeve:modify": {
+          "n": 25,
+          "accuracy": 0.8
+        },
+        "sleeve:shorter": {
+          "n": 16,
+          "accuracy": 0.6875
+        }
+      }
+    },
+    "validation": {
+      "groups": 144,
+      "loss": 3.4907482200198703,
+      "attribute_loss": 2.13312209977044,
+      "bce": 0.6838298903571235,
+      "rank_loss": 0.6737962034013536,
+      "pairwise_accuracy": 0.5972222222222222,
+      "ties": 0,
+      "binary_accuracy": 0.5590277777777778,
+      "max_gradient_norm": 0,
+      "by_constraint": {
+        "color:keep": {
+          "n": 3,
+          "accuracy": 0.6666666666666666
+        },
+        "color:modify": {
+          "n": 18,
+          "accuracy": 0.5
+        },
+        "fit:keep": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "fit:modify": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "length:keep": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        },
+        "length:longer": {
+          "n": 4,
+          "accuracy": 1.0
+        },
+        "length:modify": {
+          "n": 14,
+          "accuracy": 0.5
+        },
+        "length:shorter": {
+          "n": 6,
+          "accuracy": 0.16666666666666666
+        },
+        "neckline:keep": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        },
+        "neckline:modify": {
+          "n": 14,
+          "accuracy": 0.42857142857142855
+        },
+        "pattern:add": {
+          "n": 8,
+          "accuracy": 0.75
+        },
+        "pattern:keep": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        },
+        "pattern:modify": {
+          "n": 14,
+          "accuracy": 0.7857142857142857
+        },
+        "pattern:remove": {
+          "n": 3,
+          "accuracy": 0.0
+        },
+        "sleeve:keep": {
+          "n": 4,
+          "accuracy": 0.75
+        },
+        "sleeve:longer": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "sleeve:modify": {
+          "n": 12,
+          "accuracy": 0.6666666666666666
+        },
+        "sleeve:shorter": {
+          "n": 1,
+          "accuracy": 0.0
+        }
+      }
+    }
+  },
+  {
+    "epoch": 6,
+    "train": {
+      "groups": 400,
+      "loss": 1.1299746704101563,
+      "attribute_loss": 0.001743804095312953,
+      "bce": 0.6025139522552491,
+      "rank_loss": 0.5257169222831726,
+      "pairwise_accuracy": 0.875,
+      "ties": 0,
+      "binary_accuracy": 0.82375,
+      "max_gradient_norm": 0.47799500823020935,
+      "by_constraint": {
+        "color:keep": {
+          "n": 20,
+          "accuracy": 1.0
+        },
+        "color:modify": {
+          "n": 26,
+          "accuracy": 0.6923076923076923
+        },
+        "fit:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "fit:modify": {
+          "n": 25,
+          "accuracy": 0.72
+        },
+        "length:keep": {
+          "n": 25,
+          "accuracy": 0.68
+        },
+        "length:longer": {
+          "n": 20,
+          "accuracy": 1.0
+        },
+        "length:modify": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "length:shorter": {
+          "n": 14,
+          "accuracy": 0.7142857142857143
+        },
+        "neckline:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "neckline:modify": {
+          "n": 25,
+          "accuracy": 0.72
+        },
+        "pattern:add": {
+          "n": 25,
+          "accuracy": 0.96
+        },
+        "pattern:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "pattern:modify": {
+          "n": 25,
+          "accuracy": 0.88
+        },
+        "pattern:remove": {
+          "n": 8,
+          "accuracy": 0.75
+        },
+        "sleeve:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "sleeve:longer": {
+          "n": 21,
+          "accuracy": 1.0
+        },
+        "sleeve:modify": {
+          "n": 25,
+          "accuracy": 0.8
+        },
+        "sleeve:shorter": {
+          "n": 16,
+          "accuracy": 0.6875
+        }
+      }
+    },
+    "validation": {
+      "groups": 144,
+      "loss": 3.508060269885593,
+      "attribute_loss": 2.166890117857191,
+      "bce": 0.6791521178351508,
+      "rank_loss": 0.6620181202888489,
+      "pairwise_accuracy": 0.6597222222222222,
+      "ties": 0,
+      "binary_accuracy": 0.5902777777777778,
+      "max_gradient_norm": 0,
+      "by_constraint": {
+        "color:keep": {
+          "n": 3,
+          "accuracy": 0.6666666666666666
+        },
+        "color:modify": {
+          "n": 18,
+          "accuracy": 0.5
+        },
+        "fit:keep": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "fit:modify": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "length:keep": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "length:longer": {
+          "n": 4,
+          "accuracy": 1.0
+        },
+        "length:modify": {
+          "n": 14,
+          "accuracy": 0.6428571428571429
+        },
+        "length:shorter": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "neckline:keep": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        },
+        "neckline:modify": {
+          "n": 14,
+          "accuracy": 0.42857142857142855
+        },
+        "pattern:add": {
+          "n": 8,
+          "accuracy": 0.75
+        },
+        "pattern:keep": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        },
+        "pattern:modify": {
+          "n": 14,
+          "accuracy": 0.7857142857142857
+        },
+        "pattern:remove": {
+          "n": 3,
+          "accuracy": 0.6666666666666666
+        },
+        "sleeve:keep": {
+          "n": 4,
+          "accuracy": 1.0
+        },
+        "sleeve:longer": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "sleeve:modify": {
+          "n": 12,
+          "accuracy": 0.6666666666666666
+        },
+        "sleeve:shorter": {
+          "n": 1,
+          "accuracy": 0.0
+        }
+      }
+    }
+  },
+  {
+    "epoch": 7,
+    "train": {
+      "groups": 400,
+      "loss": 1.004366521835327,
+      "attribute_loss": 0.0013908508326858282,
+      "bce": 0.5546723365783691,
+      "rank_loss": 0.448303325176239,
+      "pairwise_accuracy": 0.9225,
+      "ties": 0,
+      "binary_accuracy": 0.87,
+      "max_gradient_norm": 0.5438111424446106,
+      "by_constraint": {
+        "color:keep": {
+          "n": 20,
+          "accuracy": 1.0
+        },
+        "color:modify": {
+          "n": 26,
+          "accuracy": 0.6923076923076923
+        },
+        "fit:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "fit:modify": {
+          "n": 25,
+          "accuracy": 0.8
+        },
+        "length:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "length:longer": {
+          "n": 20,
+          "accuracy": 1.0
+        },
+        "length:modify": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "length:shorter": {
+          "n": 14,
+          "accuracy": 1.0
+        },
+        "neckline:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "neckline:modify": {
+          "n": 25,
+          "accuracy": 0.72
+        },
+        "pattern:add": {
+          "n": 25,
+          "accuracy": 0.96
+        },
+        "pattern:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "pattern:modify": {
+          "n": 25,
+          "accuracy": 0.88
+        },
+        "pattern:remove": {
+          "n": 8,
+          "accuracy": 1.0
+        },
+        "sleeve:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "sleeve:longer": {
+          "n": 21,
+          "accuracy": 1.0
+        },
+        "sleeve:modify": {
+          "n": 25,
+          "accuracy": 0.92
+        },
+        "sleeve:shorter": {
+          "n": 16,
+          "accuracy": 0.6875
+        }
+      }
+    },
+    "validation": {
+      "groups": 144,
+      "loss": 3.520421266555786,
+      "attribute_loss": 2.191724114947849,
+      "bce": 0.6771683229340447,
+      "rank_loss": 0.6515288419193692,
+      "pairwise_accuracy": 0.6527777777777778,
+      "ties": 0,
+      "binary_accuracy": 0.5833333333333334,
+      "max_gradient_norm": 0,
+      "by_constraint": {
+        "color:keep": {
+          "n": 3,
+          "accuracy": 0.6666666666666666
+        },
+        "color:modify": {
+          "n": 18,
+          "accuracy": 0.5
+        },
+        "fit:keep": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "fit:modify": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "length:keep": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "length:longer": {
+          "n": 4,
+          "accuracy": 1.0
+        },
+        "length:modify": {
+          "n": 14,
+          "accuracy": 0.6428571428571429
+        },
+        "length:shorter": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "neckline:keep": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "neckline:modify": {
+          "n": 14,
+          "accuracy": 0.5
+        },
+        "pattern:add": {
+          "n": 8,
+          "accuracy": 0.75
+        },
+        "pattern:keep": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        },
+        "pattern:modify": {
+          "n": 14,
+          "accuracy": 0.7142857142857143
+        },
+        "pattern:remove": {
+          "n": 3,
+          "accuracy": 0.6666666666666666
+        },
+        "sleeve:keep": {
+          "n": 4,
+          "accuracy": 1.0
+        },
+        "sleeve:longer": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "sleeve:modify": {
+          "n": 12,
+          "accuracy": 0.6666666666666666
+        },
+        "sleeve:shorter": {
+          "n": 1,
+          "accuracy": 0.0
+        }
+      }
+    }
+  },
+  {
+    "epoch": 8,
+    "train": {
+      "groups": 400,
+      "loss": 0.8656191873550415,
+      "attribute_loss": 0.0011438871547579765,
+      "bce": 0.4978786444664001,
+      "rank_loss": 0.3665966653823853,
+      "pairwise_accuracy": 0.9175,
+      "ties": 0,
+      "binary_accuracy": 0.90125,
+      "max_gradient_norm": 0.4735943675041199,
+      "by_constraint": {
+        "color:keep": {
+          "n": 20,
+          "accuracy": 1.0
+        },
+        "color:modify": {
+          "n": 26,
+          "accuracy": 0.6923076923076923
+        },
+        "fit:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "fit:modify": {
+          "n": 25,
+          "accuracy": 0.8
+        },
+        "length:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "length:longer": {
+          "n": 20,
+          "accuracy": 1.0
+        },
+        "length:modify": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "length:shorter": {
+          "n": 14,
+          "accuracy": 1.0
+        },
+        "neckline:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "neckline:modify": {
+          "n": 25,
+          "accuracy": 0.72
+        },
+        "pattern:add": {
+          "n": 25,
+          "accuracy": 0.96
+        },
+        "pattern:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "pattern:modify": {
+          "n": 25,
+          "accuracy": 0.88
+        },
+        "pattern:remove": {
+          "n": 8,
+          "accuracy": 1.0
+        },
+        "sleeve:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "sleeve:longer": {
+          "n": 21,
+          "accuracy": 1.0
+        },
+        "sleeve:modify": {
+          "n": 25,
+          "accuracy": 0.84
+        },
+        "sleeve:shorter": {
+          "n": 16,
+          "accuracy": 0.6875
+        }
+      }
+    },
+    "validation": {
+      "groups": 144,
+      "loss": 3.5553900135887995,
+      "attribute_loss": 2.2240814103020563,
+      "bce": 0.6826786994934082,
+      "rank_loss": 0.6486298441886902,
+      "pairwise_accuracy": 0.6597222222222222,
+      "ties": 0,
+      "binary_accuracy": 0.5868055555555556,
+      "max_gradient_norm": 0,
+      "by_constraint": {
+        "color:keep": {
+          "n": 3,
+          "accuracy": 0.6666666666666666
+        },
+        "color:modify": {
+          "n": 18,
+          "accuracy": 0.5
+        },
+        "fit:keep": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "fit:modify": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "length:keep": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "length:longer": {
+          "n": 4,
+          "accuracy": 1.0
+        },
+        "length:modify": {
+          "n": 14,
+          "accuracy": 0.6428571428571429
+        },
+        "length:shorter": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "neckline:keep": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "neckline:modify": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "pattern:add": {
+          "n": 8,
+          "accuracy": 0.75
+        },
+        "pattern:keep": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        },
+        "pattern:modify": {
+          "n": 14,
+          "accuracy": 0.7142857142857143
+        },
+        "pattern:remove": {
+          "n": 3,
+          "accuracy": 0.6666666666666666
+        },
+        "sleeve:keep": {
+          "n": 4,
+          "accuracy": 1.0
+        },
+        "sleeve:longer": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "sleeve:modify": {
+          "n": 12,
+          "accuracy": 0.6666666666666666
+        },
+        "sleeve:shorter": {
+          "n": 1,
+          "accuracy": 0.0
+        }
+      }
+    }
+  },
+  {
+    "epoch": 9,
+    "train": {
+      "groups": 400,
+      "loss": 0.7380229878425598,
+      "attribute_loss": 0.0009601099253632128,
+      "bce": 0.4422395062446594,
+      "rank_loss": 0.2948233616352081,
+      "pairwise_accuracy": 0.935,
+      "ties": 0,
+      "binary_accuracy": 0.90625,
+      "max_gradient_norm": 0.6487453579902649,
+      "by_constraint": {
+        "color:keep": {
+          "n": 20,
+          "accuracy": 1.0
+        },
+        "color:modify": {
+          "n": 26,
+          "accuracy": 0.7307692307692307
+        },
+        "fit:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "fit:modify": {
+          "n": 25,
+          "accuracy": 0.8
+        },
+        "length:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "length:longer": {
+          "n": 20,
+          "accuracy": 1.0
+        },
+        "length:modify": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "length:shorter": {
+          "n": 14,
+          "accuracy": 1.0
+        },
+        "neckline:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "neckline:modify": {
+          "n": 25,
+          "accuracy": 0.8
+        },
+        "pattern:add": {
+          "n": 25,
+          "accuracy": 0.96
+        },
+        "pattern:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "pattern:modify": {
+          "n": 25,
+          "accuracy": 0.92
+        },
+        "pattern:remove": {
+          "n": 8,
+          "accuracy": 1.0
+        },
+        "sleeve:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "sleeve:longer": {
+          "n": 21,
+          "accuracy": 1.0
+        },
+        "sleeve:modify": {
+          "n": 25,
+          "accuracy": 0.84
+        },
+        "sleeve:shorter": {
+          "n": 16,
+          "accuracy": 0.875
+        }
+      }
+    },
+    "validation": {
+      "groups": 144,
+      "loss": 3.576307773590088,
+      "attribute_loss": 2.244496398501926,
+      "bce": 0.687311589717865,
+      "rank_loss": 0.6444997919930352,
+      "pairwise_accuracy": 0.6736111111111112,
+      "ties": 0,
+      "binary_accuracy": 0.5902777777777778,
+      "max_gradient_norm": 0,
+      "by_constraint": {
+        "color:keep": {
+          "n": 3,
+          "accuracy": 0.6666666666666666
+        },
+        "color:modify": {
+          "n": 18,
+          "accuracy": 0.5555555555555556
+        },
+        "fit:keep": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "fit:modify": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "length:keep": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "length:longer": {
+          "n": 4,
+          "accuracy": 1.0
+        },
+        "length:modify": {
+          "n": 14,
+          "accuracy": 0.6428571428571429
+        },
+        "length:shorter": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "neckline:keep": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "neckline:modify": {
+          "n": 14,
+          "accuracy": 0.6428571428571429
+        },
+        "pattern:add": {
+          "n": 8,
+          "accuracy": 0.75
+        },
+        "pattern:keep": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        },
+        "pattern:modify": {
+          "n": 14,
+          "accuracy": 0.7142857142857143
+        },
+        "pattern:remove": {
+          "n": 3,
+          "accuracy": 0.6666666666666666
+        },
+        "sleeve:keep": {
+          "n": 4,
+          "accuracy": 1.0
+        },
+        "sleeve:longer": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "sleeve:modify": {
+          "n": 12,
+          "accuracy": 0.6666666666666666
+        },
+        "sleeve:shorter": {
+          "n": 1,
+          "accuracy": 0.0
+        }
+      }
+    }
+  },
+  {
+    "epoch": 10,
+    "train": {
+      "groups": 400,
+      "loss": 0.6300384974479676,
+      "attribute_loss": 0.0008180117793381214,
+      "bce": 0.3920483303070068,
+      "rank_loss": 0.2371721589565277,
+      "pairwise_accuracy": 0.9425,
+      "ties": 0,
+      "binary_accuracy": 0.91625,
+      "max_gradient_norm": 0.5498154163360596,
+      "by_constraint": {
+        "color:keep": {
+          "n": 20,
+          "accuracy": 1.0
+        },
+        "color:modify": {
+          "n": 26,
+          "accuracy": 0.7307692307692307
+        },
+        "fit:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "fit:modify": {
+          "n": 25,
+          "accuracy": 0.8
+        },
+        "length:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "length:longer": {
+          "n": 20,
+          "accuracy": 1.0
+        },
+        "length:modify": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "length:shorter": {
+          "n": 14,
+          "accuracy": 1.0
+        },
+        "neckline:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "neckline:modify": {
+          "n": 25,
+          "accuracy": 0.88
+        },
+        "pattern:add": {
+          "n": 25,
+          "accuracy": 0.96
+        },
+        "pattern:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "pattern:modify": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "pattern:remove": {
+          "n": 8,
+          "accuracy": 1.0
+        },
+        "sleeve:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "sleeve:longer": {
+          "n": 21,
+          "accuracy": 1.0
+        },
+        "sleeve:modify": {
+          "n": 25,
+          "accuracy": 0.8
+        },
+        "sleeve:shorter": {
+          "n": 16,
+          "accuracy": 0.875
+        }
+      }
+    },
+    "validation": {
+      "groups": 144,
+      "loss": 3.619717068142361,
+      "attribute_loss": 2.2639584011501737,
+      "bce": 0.7037862009472318,
+      "rank_loss": 0.6519724395540025,
+      "pairwise_accuracy": 0.6875,
+      "ties": 0,
+      "binary_accuracy": 0.5729166666666666,
+      "max_gradient_norm": 0,
+      "by_constraint": {
+        "color:keep": {
+          "n": 3,
+          "accuracy": 0.6666666666666666
+        },
+        "color:modify": {
+          "n": 18,
+          "accuracy": 0.6111111111111112
+        },
+        "fit:keep": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "fit:modify": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "length:keep": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "length:longer": {
+          "n": 4,
+          "accuracy": 1.0
+        },
+        "length:modify": {
+          "n": 14,
+          "accuracy": 0.6428571428571429
+        },
+        "length:shorter": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "neckline:keep": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "neckline:modify": {
+          "n": 14,
+          "accuracy": 0.6428571428571429
+        },
+        "pattern:add": {
+          "n": 8,
+          "accuracy": 0.75
+        },
+        "pattern:keep": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        },
+        "pattern:modify": {
+          "n": 14,
+          "accuracy": 0.7142857142857143
+        },
+        "pattern:remove": {
+          "n": 3,
+          "accuracy": 0.6666666666666666
+        },
+        "sleeve:keep": {
+          "n": 4,
+          "accuracy": 1.0
+        },
+        "sleeve:longer": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "sleeve:modify": {
+          "n": 12,
+          "accuracy": 0.6666666666666666
+        },
+        "sleeve:shorter": {
+          "n": 1,
+          "accuracy": 1.0
+        }
+      }
+    }
+  },
+  {
+    "epoch": 11,
+    "train": {
+      "groups": 400,
+      "loss": 0.5419763851165772,
+      "attribute_loss": 0.0007136615505442023,
+      "bce": 0.34831796050071717,
+      "rank_loss": 0.192944760620594,
+      "pairwise_accuracy": 0.945,
+      "ties": 0,
+      "binary_accuracy": 0.925,
+      "max_gradient_norm": 0.42943546175956726,
+      "by_constraint": {
+        "color:keep": {
+          "n": 20,
+          "accuracy": 1.0
+        },
+        "color:modify": {
+          "n": 26,
+          "accuracy": 0.7307692307692307
+        },
+        "fit:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "fit:modify": {
+          "n": 25,
+          "accuracy": 0.8
+        },
+        "length:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "length:longer": {
+          "n": 20,
+          "accuracy": 1.0
+        },
+        "length:modify": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "length:shorter": {
+          "n": 14,
+          "accuracy": 1.0
+        },
+        "neckline:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "neckline:modify": {
+          "n": 25,
+          "accuracy": 0.88
+        },
+        "pattern:add": {
+          "n": 25,
+          "accuracy": 0.96
+        },
+        "pattern:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "pattern:modify": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "pattern:remove": {
+          "n": 8,
+          "accuracy": 1.0
+        },
+        "sleeve:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "sleeve:longer": {
+          "n": 21,
+          "accuracy": 1.0
+        },
+        "sleeve:modify": {
+          "n": 25,
+          "accuracy": 0.8
+        },
+        "sleeve:shorter": {
+          "n": 16,
+          "accuracy": 0.9375
+        }
+      }
+    },
+    "validation": {
+      "groups": 144,
+      "loss": 3.648148695627848,
+      "attribute_loss": 2.2861479653252497,
+      "bce": 0.7059916588995192,
+      "rank_loss": 0.6560090449121263,
+      "pairwise_accuracy": 0.6875,
+      "ties": 0,
+      "binary_accuracy": 0.5763888888888888,
+      "max_gradient_norm": 0,
+      "by_constraint": {
+        "color:keep": {
+          "n": 3,
+          "accuracy": 0.3333333333333333
+        },
+        "color:modify": {
+          "n": 18,
+          "accuracy": 0.6111111111111112
+        },
+        "fit:keep": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "fit:modify": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "length:keep": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "length:longer": {
+          "n": 4,
+          "accuracy": 1.0
+        },
+        "length:modify": {
+          "n": 14,
+          "accuracy": 0.6428571428571429
+        },
+        "length:shorter": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "neckline:keep": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "neckline:modify": {
+          "n": 14,
+          "accuracy": 0.6428571428571429
+        },
+        "pattern:add": {
+          "n": 8,
+          "accuracy": 0.75
+        },
+        "pattern:keep": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        },
+        "pattern:modify": {
+          "n": 14,
+          "accuracy": 0.7857142857142857
+        },
+        "pattern:remove": {
+          "n": 3,
+          "accuracy": 0.6666666666666666
+        },
+        "sleeve:keep": {
+          "n": 4,
+          "accuracy": 1.0
+        },
+        "sleeve:longer": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "sleeve:modify": {
+          "n": 12,
+          "accuracy": 0.6666666666666666
+        },
+        "sleeve:shorter": {
+          "n": 1,
+          "accuracy": 1.0
+        }
+      }
+    }
+  },
+  {
+    "epoch": 12,
+    "train": {
+      "groups": 400,
+      "loss": 0.4759687399864197,
+      "attribute_loss": 0.0006484604068100453,
+      "bce": 0.31368890285491946,
+      "rank_loss": 0.16163137912750244,
+      "pairwise_accuracy": 0.9525,
+      "ties": 0,
+      "binary_accuracy": 0.92625,
+      "max_gradient_norm": 0.7279788851737976,
+      "by_constraint": {
+        "color:keep": {
+          "n": 20,
+          "accuracy": 1.0
+        },
+        "color:modify": {
+          "n": 26,
+          "accuracy": 0.8076923076923077
+        },
+        "fit:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "fit:modify": {
+          "n": 25,
+          "accuracy": 0.8
+        },
+        "length:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "length:longer": {
+          "n": 20,
+          "accuracy": 1.0
+        },
+        "length:modify": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "length:shorter": {
+          "n": 14,
+          "accuracy": 1.0
+        },
+        "neckline:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "neckline:modify": {
+          "n": 25,
+          "accuracy": 0.88
+        },
+        "pattern:add": {
+          "n": 25,
+          "accuracy": 0.96
+        },
+        "pattern:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "pattern:modify": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "pattern:remove": {
+          "n": 8,
+          "accuracy": 1.0
+        },
+        "sleeve:keep": {
+          "n": 25,
+          "accuracy": 1.0
+        },
+        "sleeve:longer": {
+          "n": 21,
+          "accuracy": 1.0
+        },
+        "sleeve:modify": {
+          "n": 25,
+          "accuracy": 0.8
+        },
+        "sleeve:shorter": {
+          "n": 16,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "validation": {
+      "groups": 144,
+      "loss": 3.730318652258979,
+      "attribute_loss": 2.3146973186069064,
+      "bce": 0.7440999746322632,
+      "rank_loss": 0.671521352397071,
+      "pairwise_accuracy": 0.6736111111111112,
+      "ties": 0,
+      "binary_accuracy": 0.5763888888888888,
+      "max_gradient_norm": 0,
+      "by_constraint": {
+        "color:keep": {
+          "n": 3,
+          "accuracy": 0.3333333333333333
+        },
+        "color:modify": {
+          "n": 18,
+          "accuracy": 0.6111111111111112
+        },
+        "fit:keep": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "fit:modify": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "length:keep": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "length:longer": {
+          "n": 4,
+          "accuracy": 1.0
+        },
+        "length:modify": {
+          "n": 14,
+          "accuracy": 0.6428571428571429
+        },
+        "length:shorter": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "neckline:keep": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "neckline:modify": {
+          "n": 14,
+          "accuracy": 0.5
+        },
+        "pattern:add": {
+          "n": 8,
+          "accuracy": 0.75
+        },
+        "pattern:keep": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        },
+        "pattern:modify": {
+          "n": 14,
+          "accuracy": 0.7857142857142857
+        },
+        "pattern:remove": {
+          "n": 3,
+          "accuracy": 0.6666666666666666
+        },
+        "sleeve:keep": {
+          "n": 4,
+          "accuracy": 1.0
+        },
+        "sleeve:longer": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "sleeve:modify": {
+          "n": 12,
+          "accuracy": 0.6666666666666666
+        },
+        "sleeve:shorter": {
+          "n": 1,
+          "accuracy": 1.0
+        }
+      }
+    }
+  }
+]

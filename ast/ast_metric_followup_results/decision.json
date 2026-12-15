@@ -1,0 +1,67 @@
+{
+  "decisions": {
+    "i2w": {
+      "primary": "fixed_query_1.5",
+      "metrics": {
+        "10": {
+          "delta_pp": 0.15105649467861693,
+          "ci95_pp": [
+            -0.33114202513647306,
+            0.6393969712816686
+          ],
+          "random_mean_pp": -0.037186120517911925,
+          "random_min_pp": -0.29922297359851746,
+          "random_max_pp": 0.22562140343168613,
+          "random_seeds_below_attribute": 9
+        },
+        "50": {
+          "delta_pp": 0.22562140343168613,
+          "ci95_pp": [
+            -0.2513392886716746,
+            0.7232411651738708
+          ],
+          "random_mean_pp": -0.027038537046499278,
+          "random_min_pp": -0.27661579404871794,
+          "random_max_pp": 0.20012420812317022,
+          "random_seeds_below_attribute": 10
+        }
+      },
+      "decision": "inconclusive_or_negative_stop_tuning_on_this_benchmark"
+    },
+    "mix": {
+      "primary": "fixed_shared_1.5",
+      "metrics": {
+        "10": {
+          "delta_pp": 0.8543812388684361,
+          "ci95_pp": [
+            0.3750534571605614,
+            1.3521998040021057
+          ],
+          "random_mean_pp": -0.006782153864939716,
+          "random_min_pp": -0.2049409010543679,
+          "random_max_pp": 0.15009315609237905,
+          "random_seeds_below_attribute": 10
+        },
+        "50": {
+          "delta_pp": 0.5267710542026821,
+          "ci95_pp": [
+            0.042916243848911566,
+            1.0208214893162921
+          ],
+          "random_mean_pp": -0.04570228383808217,
+          "random_min_pp": -0.37667789811030583,
+          "random_max_pp": 0.2708357625312824,
+          "random_seeds_below_attribute": 10
+        }
+      },
+      "decision": "positive_replication_freeze_and_report"
+    }
+  },
+  "limitations": [
+    "Shirt/Toptee are categories of FashionIQ, not independent datasets.",
+    "Descriptive 95% intervals, no multiplicity correction; 10 random seeds are sensitivity controls, not a formal p-value.",
+    "Leave-one-attribute-out changes rank/dimension; diagnostic only.",
+    "No training or FashionIQ-driven parameter selection.",
+    "The primary arms were fixed after prior Dress exploration. Further adaptive changes require new independent evaluation."
+  ]
+}

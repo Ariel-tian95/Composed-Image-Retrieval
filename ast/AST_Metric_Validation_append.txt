@@ -1,0 +1,285 @@
+# 复制此文件全部内容至 Kaggle 新 Code 单元运行
+from pathlib import Path
+import sys, importlib
+from IPython.display import display, FileLink
+WORK = Path('/kaggle/working')
+source = (
+    '"""Shared attribute metric validation. Append after semantic geometry in Kaggle.\n'
+    'No FashionIQ labels enter fitting. Original model frozen; no AST penalty.\n'
+    '"""\n'
+    'from pathlib import Path\n'
+    'import sys, json, time, shutil, gc, hashlib\n'
+    'import numpy as np\n'
+    'import pandas as pd\n'
+    'import torch\n'
+    'import torch.nn.functional as F\n'
+    'import joblib, requests\n'
+    'from threadpoolctl import threadpool_limits\n'
+    '\n'
+    "WORK=Path('/kaggle/working'); OUT=WORK/'ast_metric_validation'\n"
+    'OUT.mkdir(exist_ok=True); sys.path.insert(0,str(WORK))\n'
+    'import ast_fashioniq_dress as prev\n'
+    'import ast_attribute_ivs_v8 as v8\n'
+    'import ast_attribute_ivs_v9 as v9\n'
+    "ATTRS=('sleeve','color','neckline'); SEED=20261213\n"
+    "CATS=('dress','shirt','toptee'); BATCH=16\n"
+    "# Set CATS=('dress',) for cached exploratory evaluation only (external query fitting still uses GPU).\n"
+    '# No target labels are used for fitting, even for Dress.\n'
+    'FILES={\n'
+    " 'shirt':('deb212a7a20fb8da5d09fe96cff109439090b2e1','e7eda347d43305a0251a9828d9d97db57aadf9d1','99b5954718dbeedceba622aa89277872fbd27651'),\n"
+    " 'toptee':('da6e44a6c2af25e46aba791b09519263049fafcf','a45be27ee3f244bb793725fa058b897fec583311','78edba80b6d622f99bd40e19c4ca1f0cfd281aae')}\n"
+    '# Exact Git blob IDs pinned to the same baseline commit as Dress.\n'
+    '\n'
+    'def unit(x):\n'
+    ' x=np.asarray(x,dtype=np.float32);return x/np.maximum(np.linalg.norm(x,axis=-1,keepdims=True),1e-12)\n'
+    'def read(p):return json.loads(Path(p).read_text())\n'
+    "def write(p,x):Path(p).write_text(json.dumps(x,indent=2,ensure_ascii=False),encoding='utf-8')\n"
+    'def basis(w):\n'
+    ' u,s,_=np.linalg.svd(np.asarray(w,np.float64),full_matrices=False)\n'
+    ' return u[:,s>s[0]*1e-8].astype(np.float32)\n'
+    'def getfile(rel,sha,path):\n'
+    ' path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)\n'
+    ' if path.exists() and prev.blob_sha(path.read_bytes())==sha:return path\n'
+    ' for k in range(3):\n'
+    '  try:\n'
+    '   r=requests.get(prev.RAW+rel,timeout=(15,120));r.raise_for_status();b=r.content\n'
+    "   if prev.blob_sha(b)!=sha:raise ValueError('Blob hash mismatch '+rel)\n"
+    "   tmp=path.with_suffix(path.suffix+'.tmp');tmp.write_bytes(b);tmp.replace(path);return path\n"
+    '  except Exception:\n'
+    '   if k==2:raise\n'
+    '   time.sleep(k+1)\n'
+    'def atomic_npz(p,**kw):\n'
+    " tmp=p.with_suffix('.tmp.npz');np.savez_compressed(tmp,**kw);tmp.replace(p)\n"
+    "def phrase(a,c):return 'a photo of a garment that '+v9.phrase(a,c)\n"
+    "def modtext(c):return ' and '.join(c['captions'][::-1])\n"
+    "def proxytext(t):return ' and '.join(t['captions'])\n"
+    '\n'
+    'def ranks(q,g,t):\n'
+    ' out=[]\n'
+    ' for st in range(0,len(q),128):\n'
+    '  z=1-torch.from_numpy(np.ascontiguousarray(q[st:st+128]))@torch.from_numpy(np.ascontiguousarray(g)).T\n'
+    '  order=torch.argsort(z,dim=1).numpy();out.extend((np.argmax(order==t[st:st+128,None],axis=1)+1).tolist())\n'
+    ' return np.asarray(out)\n'
+    '\n'
+    'def fit_transform(x,B,beta):\n'
+    ' # x + sum beta_a P_a x. beta>=-.25, hence min eigenvalue >= .25 for 3 factors.\n'
+    ' z=np.array(x,dtype=np.float32,copy=True)\n'
+    ' for u,b in zip(B,beta):z+=float(b)*((x@u)@u.T)\n'
+    ' return unit(z)\n'
+    'def union_transform(x,U,alpha):return unit(x+(alpha-1)*((x@U)@U.T))\n'
+    '\n'
+    'def make_pack(tasks,Q,G,B):\n'
+    ' # Training hard positives/negatives are fixed by reference similarity (V9 tasks).\n'
+    ' # All positive-negative pairs per task; equal task weight.\n'
+    " n=len(tasks);m=max(len(t['train_gallery']) for t in tasks)\n"
+    ' ix=np.zeros((n,m),int); valid=np.zeros((n,m),bool); good=valid.copy()\n'
+    ' for i,t in enumerate(tasks):\n'
+    "  j=t['train_gallery'];ix[i,:len(j)]=j;valid[i,:len(j)]=True;good[i,:len(j)]=t['train_positive']\n"
+    ' X=G[ix]; q=torch.tensor(Q); g=torch.tensor(X)\n'
+    ' # [N,A,D] and [N,M,A,D], fixed projection components; no gradients to backbone.\n'
+    ' qb=torch.stack([q@torch.tensor(u)@torch.tensor(u).T for u in B],1)\n'
+    ' gb=torch.stack([g@torch.tensor(u)@torch.tensor(u).T for u in B],2)\n'
+    ' return q,g,qb,gb,torch.tensor(good[:,:,None]&valid[:,None,:]&~good[:,None,:])\n'
+    '\n'
+    'def batch_loss(pack,beta,ix):\n'
+    ' q,g,qb,gb,mask=[v[ix] for v in pack]\n'
+    " q=F.normalize(q+torch.einsum('nad,a->nd',qb,beta),dim=-1)\n"
+    " g=F.normalize(g+torch.einsum('nmad,a->nmd',gb,beta),dim=-1)\n"
+    " s=torch.einsum('nd,nmd->nm',q,g)\n"
+    ' loss=F.softplus((s[:,None,:]-s[:,:,None])/.07)\n'
+    ' return ((loss*mask).sum((1,2))/mask.sum((1,2)).clamp_min(1)).mean()\n'
+    '\n'
+    'def external_eval(tasks,q,g,B,beta):\n'
+    ' q=fit_transform(q,B,beta);g=fit_transform(g,B,beta);rs=[]\n'
+    ' for x,t in zip(q,tasks):\n'
+    "  idx=np.asarray(t['gallery']);pos=np.asarray(t['positive'],bool);o=np.argsort(-(g[idx]@x),kind='stable');rs.append(int(np.flatnonzero(pos[o])[0])+1)\n"
+    ' return np.asarray(rs)\n'
+    '\n'
+    'def run():\n'
+    ' torch.set_num_threads(min(4,torch.get_num_threads()));rng=np.random.default_rng(SEED)\n'
+    " v5,_,_,_,prov=prev.load_ast(WORK);v4=v5.v4;res=WORK/'ast_final_v4'/'results'\n"
+    " report=read(res/'summary.json');rows=read(res/'manifest.json');splits=read(res/'split_ids.json')\n"
+    " assert {k:v for k,v in report['feature_provenance'].items() if k!='rows'}=={k:v for k,v in prov.items() if k!='rows'}\n"
+    " pack=joblib.load(res/'selected_models.joblib');states={a:pack[a]['family_best']['label'] for a in ATTRS}\n"
+    " assert all(s['kind']=='factor' and s['rep']=='global' and s['W'].shape[0]==768 for s in states.values())\n"
+    " B=[basis(states[a]['W']) for a in ATTRS];U=basis(np.concatenate(B,1));rank=U.shape[1]\n"
+    ' RU=basis(np.random.default_rng(SEED).normal(size=U.shape)) # exact fixed random control from geometry test\n'
+    ' RB=[basis(rng.normal(size=u.shape)) for u in B];assert basis(np.concatenate(RB,1)).shape==U.shape\n'
+    " G4=unit(v5.cache_globals(WORK/'ast_final_v4',report,rows))\n"
+    " tasks=read(WORK/'ast_attribute_ivs_v9'/'tasks.json')\n"
+    " for split in ('train','validation','test'):\n"
+    "  allowed=set(map(str,splits[split]));assert all(str(rows[t['ref']]['id']) in allowed and all(str(rows[j]['id']) in allowed for j in t['gallery']+t['train_gallery']) for t in tasks[split])\n"
+    " ck=v4.locate('/kaggle/input','epoch_30.pt');cksha=v4.sha_file(ck);assert cksha==prov['clip_sha']\n"
+    " sig={'checkpoint':cksha,'factors':v8.sha(res/'selected_models.joblib'),'tasks':v8.sha(WORK/'ast_attribute_ivs_v9'/'tasks.json'),'commit':prev.COMMIT,'script':v8.sha(__file__)}\n"
+    " sp=OUT/'signature.json'\n"
+    " if sp.exists() and read(sp)!=sig:raise RuntimeError('Configuration changed; rename ast_metric_validation folder before rerun.')\n"
+    ' write(sp,sig)\n'
+    " if not torch.cuda.is_available():raise RuntimeError('Enable GPU for Shirt/Toptee and external query encoding.')\n"
+    " dev='cuda:0';gc.collect();torch.cuda.empty_cache();model,adapter,prep,_,txt_tokenize=v4.load_models(WORK/'context-i2w-official',ck,dev)\n"
+    ' try:\n'
+    '  import pkg_resources,packaging,packaging.version\n'
+    "  if not hasattr(pkg_resources,'packaging'):pkg_resources.packaging=packaging\n"
+    ' except ImportError:\n'
+    '  import types,packaging,packaging.version\n'
+    "  shim=types.ModuleType('pkg_resources');shim.packaging=packaging;sys.modules['pkg_resources']=shim\n"
+    ' from third_party.open_clip.clip import tokenize\n'
+    " split_token=int(tokenize(['<|replace|>'])[0,1])\n"
+    ' @torch.inference_mode()\n'
+    ' def enc_text(texts):\n'
+    '  return unit(np.concatenate([model.encode_text(txt_tokenize(texts[i:i+64]).to(dev)).float().cpu().numpy() for i in range(0,len(texts),64)]))\n'
+    ' # Use the original V9 cached visual tokens; signature checked by its loader.\n'
+    " vp=WORK/'ast_attribute_ivs_v9';vs=read(vp/'external_token_signature.json')\n"
+    " assert vs['checkpoint']==cksha and vs['manifest']==v8.sha(res/'manifest.json')\n"
+    " print('External query encoding, no backbone training',flush=True)\n"
+    " ep=OUT/'external_queries.npz'\n"
+    ' if ep.exists():\n'
+    '  with np.load(ep,allow_pickle=False) as z:ex={k:z[k] for k in z.files}\n'
+    ' else:\n'
+    '  tokens=v9.encode_external_tokens(model,prep,rows,WORK,vp,vs,dev,BATCH);ex={}\n'
+    "  for s in ('train','validation','test'):\n"
+    "   ex[s+'_i2w']=v9.prepare_external(model,adapter,tokenize,tasks[s],tokens,dev,split_token,BATCH)[2].numpy()\n"
+    "   ex[s+'_mix']=unit(G4[[t['ref'] for t in tasks[s]]]+enc_text([proxytext(t) for t in tasks[s]]))\n"
+    '  del tokens;atomic_npz(ep,**ex)\n'
+    ' # Cross-modal class prototypes are train-only auxiliary supervision.\n'
+    " class_text={a:enc_text([phrase(a,c) for c in states[a]['classes']]) for a in ATTRS}\n"
+    " train_ids=set(map(str,splits['train']));train_ix=[i for i,r in enumerate(rows) if str(r['id']) in train_ids]\n"
+    ' align_sets=[]\n'
+    ' for a in ATTRS:\n'
+    "  cls=list(states[a]['classes']);ix=[i for i in train_ix if rows[i]['labels'].get(a) in cls]\n"
+    "  if ix:align_sets.append((torch.tensor(G4[ix]),torch.tensor(class_text[a]),torch.tensor([cls.index(rows[i]['labels'][a]) for i in ix])))\n"
+    ' def alignloss(beta,Bt):\n'
+    '  vals=[]\n'
+    '  for x,t,y in align_sets:\n'
+    '   xx=x+sum(beta[j]*(x@u@u.T) for j,u in enumerate(Bt));tt=t+sum(beta[j]*(t@u@u.T) for j,u in enumerate(Bt))\n'
+    '   vals.append(F.cross_entropy(F.normalize(xx,dim=-1)@F.normalize(tt,dim=-1).T/.07,y))\n'
+    '  return torch.stack(vals).mean()\n'
+    ' learned={};hist=[];exrows=[];alignment_rows=[]\n'
+    ' with threadpool_limits(limits=4):\n'
+    "  for kind in ('i2w','mix'):\n"
+    "   for arm,bases,aux in [('learned_rank',B,0.),('learned_align',B,.2),('learned_random',RB,.2)]:\n"
+    "    tr=make_pack(tasks['train'],ex['train_'+kind],G4,bases);Bt=[torch.tensor(u) for u in bases];train_rng=np.random.default_rng(SEED)\n"
+    '    # Bound the three scaling offsets in [-.25,.75], zero init -> exact identity.\n'
+    '    # Zero baseline remains eligible; validation selects checkpoints, not Dress.\n'
+    '    p=torch.nn.Parameter(torch.zeros(3));opt=torch.optim.Adam([p],lr=.025)\n'
+    '    def beta():return torch.where(p>=0,.75*p.tanh(),.25*p.tanh())\n'
+    "    def vm(b):return float(np.mean(1/external_eval(tasks['validation'],ex['validation_'+kind],G4,bases,b)))\n"
+    '    best=np.zeros(3,np.float32);bestval=vm(best);bestepoch=0\n'
+    '    for epoch in range(1,31):\n'
+    "     for ix in np.array_split(train_rng.permutation(len(tasks['train'])),max(1,int(np.ceil(len(tasks['train'])/64)))):\n"
+    '      opt.zero_grad();b=beta();loss=batch_loss(tr,b,ix)+.02*b.square().mean()\n'
+    '      if aux:loss=loss+aux*alignloss(b,Bt)\n'
+    '      loss.backward();opt.step()\n'
+    "     b=beta().detach().numpy().copy();val=vm(b);hist.append({'query_type':kind,'arm':arm,'epoch':epoch,'validation_MRR':val,'loss_last_batch':float(loss.detach()),**{a:float(x) for a,x in zip(ATTRS,b)}})\n"
+    '     if val>bestval+1e-8:best,bestval,bestepoch=b,val,epoch\n'
+    '    learned[kind,arm]=best\n'
+    "    print(kind,arm,'selected epoch',bestepoch,'beta',best,'val MRR',round(bestval,5),flush=True)\n"
+    '    del tr\n'
+    "   for arm,bases in [('learned_rank',B),('learned_align',B),('learned_random',RB)]:\n"
+    '    b=learned[kind,arm]\n'
+    "    for s in ('validation','test'):\n"
+    "     for method,bb in [('baseline',np.zeros(3)),(arm,b)]:\n"
+    "      rr=external_eval(tasks[s],ex[s+'_'+kind],G4,bases,bb)\n"
+    "      for scope,mask in [('all',np.ones(len(rr),bool))]+[(a,np.array([t['attribute']==a for t in tasks[s]])) for a in ATTRS]:\n"
+    "       if mask.any():exrows.append({'query_type':kind,'arm':arm,'method':method,'split':s,'scope':scope,'n':int(mask.sum()),'MRR':float(np.mean(1/rr[mask])),'Hit@1':float(100*np.mean(rr[mask]==1)),'Hit@5':float(100*np.mean(rr[mask]<=5))})\n"
+    " for kind in ('i2w','mix'):\n"
+    "  for arm,bases,bb in [('baseline',B,np.zeros(3))]+[(a,B if a!='learned_random' else RB,learned[kind,a]) for a in ('learned_rank','learned_align','learned_random')]:\n"
+    "   for s in ('validation','test'):\n"
+    '    allowed=set(map(str,splits[s]))\n'
+    '    for a in ATTRS:\n'
+    "     cls=list(states[a]['classes']);ix=[i for i,r in enumerate(rows) if str(r['id']) in allowed and r['labels'].get(a) in cls]\n"
+    '     if not ix:continue\n'
+    "     y=np.array([cls.index(rows[i]['labels'][a]) for i in ix]);scores=fit_transform(G4[ix],bases,bb)@fit_transform(class_text[a],bases,bb).T;pred=scores.argmax(1)\n"
+    "     alignment_rows.append({'query_type':kind,'method':arm,'split':s,'attribute':a,'n':len(ix),'balanced_accuracy':float(np.mean([np.mean(pred[y==c]==c) for c in np.unique(y)])),'matched_minus_best_wrong':float(np.mean(scores[np.arange(len(y)),y]-np.max(np.where(np.eye(len(cls),dtype=bool)[y],-np.inf,scores),axis=1)))})\n"
+    " pd.DataFrame(alignment_rows).to_csv(OUT/'external_crossmodal_alignment.csv',index=False)\n"
+    " pd.DataFrame(hist).to_csv(OUT/'training_history.csv',index=False);pd.DataFrame(exrows).to_csv(OUT/'external_validation.csv',index=False)\n"
+    " write(OUT/'learned_parameters.json',{kind+'_'+arm:{a:float(x) for a,x in zip(ATTRS,b)} for (kind,arm),b in learned.items()})\n"
+    ' # Target-independent parameters frozen at this point.\n'
+    ' metrics=[];cis=[];preflight=[]\n'
+    ' def save_results():\n'
+    "  pd.DataFrame(metrics).to_csv(OUT/'retrieval_comparison.csv',index=False);pd.DataFrame(cis).to_csv(OUT/'paired_bootstrap.csv',index=False);write(OUT/'baseline_checks.json',preflight)\n"
+    '  finish()\n'
+    ' for cat in CATS:\n'
+    "  print('\\nCATEGORY',cat,flush=True);dest=OUT/cat;dest.mkdir(exist_ok=True)\n"
+    "  if cat=='dress':\n"
+    "   cache=prev.fetch_cache(WORK/'ast_fashioniq_cache_dress');G=np.load(cache/'dress_gallery_features.npy').astype(np.float32);Q=np.load(cache/'dress_query_features.npy').astype(np.float32);ids=read(cache/'dress_gallery_ids.json');caps=read(cache/'cap.dress.val.json');tids=read(cache/'dress_target_ids.json');stored=np.load(cache/'dress_target_ranks.npy').reshape(-1);source='pinned remote cache'\n"
+    "   assert tids==[c['target'] for c in caps]\n"
+    '  else:\n'
+    "   hashes=FILES[cat];caps=read(getfile(f'data/diagnostics/raw/cap.{cat}.val.json',hashes[0],dest/'captions.json'));ids=read(getfile(f'data/diagnostics/raw/split.{cat}.val.json',hashes[1],dest/'gallery_ids.json'));ids=list(ids);stored=np.load(getfile(prev.BASE+f'features/{cat}_target_ranks.npy',hashes[2],dest/'stored_ranks.npy')).reshape(-1)\n"
+    "   assert (len(ids),len(caps))=={'shirt':(6346,2038),'toptee':(5373,1961)}[cat]\n"
+    "   images,source=v8.fetch_images(WORK,set(ids)|{c['candidate'] for c in caps},None,True)\n"
+    "   gp=dest/'gallery.npy';qp=dest/'query.npy'\n"
+    '   # Cache per batch; interrupted runs resume without re-encoding completed batches.\n'
+    '   if not gp.exists():\n'
+    "    d=dest/'gallery_batches';d.mkdir(exist_ok=True);parts=[]\n"
+    '    for st in range(0,len(ids),BATCH):\n'
+    "     p=d/f'{st:06d}.npz';ii=ids[st:st+BATCH]\n"
+    '     if not p.exists():\n'
+    '      with torch.inference_mode():g=F.normalize(model.encode_image(v8.load_images([images[i] for i in ii],prep).to(dev)).float(),dim=-1).cpu().numpy()\n'
+    '      atomic_npz(p,ids=np.asarray(ii),g=g)\n'
+    "     with np.load(p,allow_pickle=False) as z:assert z['ids'].tolist()==ii;parts.append(z['g'])\n"
+    "     if st% (BATCH*30)==0:print(cat,'gallery',min(st+BATCH,len(ids)),'/',len(ids),flush=True)\n"
+    '    np.save(gp,np.concatenate(parts))\n'
+    '   G=np.load(gp).astype(np.float32)\n'
+    '   if not qp.exists():\n'
+    "    d=dest/'query_batches';d.mkdir(exist_ok=True);parts=[]\n"
+    '    for st in range(0,len(caps),BATCH):\n'
+    "     p=d/f'{st:06d}.npz';rr=caps[st:st+BATCH];ii=[c['candidate'] for c in rr]\n"
+    '     if not p.exists():\n'
+    '      with torch.inference_mode():\n'
+    '       x=model.encode_image_tokens(v8.load_images([images[i] for i in ii],prep).to(dev));tt,c=v9.get_text(model,tokenize,rr,dev);q=v9.composed(model,tt,adapter(c,x),split_token).cpu().numpy()\n'
+    '      atomic_npz(p,ids=np.asarray(ii),q=q)\n'
+    "     with np.load(p,allow_pickle=False) as z:assert z['ids'].tolist()==ii;parts.append(z['q'])\n"
+    "     if st%(BATCH*30)==0:print(cat,'query',min(st+BATCH,len(caps)),'/',len(caps),flush=True)\n"
+    '    np.save(qp,np.concatenate(parts))\n'
+    '   Q=np.load(qp).astype(np.float32)\n'
+    '  lookup={i:j for j,i in enumerate(ids)};assert len(lookup)==len(ids)==len(G) and len(Q)==len(caps)==len(stored)\n'
+    "  targets=np.array([lookup[c['target']] for c in caps]);refs=np.array([c['candidate'] for c in caps]);refidx=np.array([lookup[r] for r in refs]);base=ranks(Q,G,targets);bm=v8.metrics(base);sm=v8.metrics(stored)\n"
+    "  dif=max(abs(bm[f'R@{k}']-sm[f'R@{k}']) for k in (10,50,100));passed=dif<=.5\n"
+    "  preflight.append({'category':cat,'source':source,'n':len(caps),'gallery':len(ids),'reproduced':bm,'stored':sm,'rank_exact_fraction':float(np.mean(base==stored)),'max_recall_gap_pp':dif,'pass':passed})\n"
+    "  if not passed:save_results();raise RuntimeError(f'{cat} baseline mismatch {dif:.3f} pp; do not interpret results')\n"
+    "  mp=dest/'mix.npy'\n"
+    '  if not mp.exists():np.save(mp,unit(G[refidx]+enc_text([modtext(c) for c in caps])))\n'
+    "  M=np.load(mp);routes=np.array([v8.routing(c['captions']) for c in caps]);audit={'reference_id':refs,'target_id':[c['target'] for c in caps],'captions':[json.dumps(c['captions']) for c in caps]}\n"
+    "  for kind,X in [('i2w',Q),('mix',M)]:\n"
+    '   b0=ranks(X,G,targets)\n'
+    "   arms={'B0':(X,G),'fixed_query_1.5':(union_transform(X,U,1.5),G),'fixed_shared_1.5':(union_transform(X,U,1.5),union_transform(G,U,1.5)),'fixed_shared_2':(union_transform(X,U,2),union_transform(G,U,2)),'random_shared_1.5':(union_transform(X,RU,1.5),union_transform(G,RU,1.5))}\n"
+    "   for arm,bases in [('learned_rank',B),('learned_align',B),('learned_random',RB)]:\n"
+    '    beta=learned[kind,arm];arms[arm]=(fit_transform(X,bases,beta),fit_transform(G,bases,beta))\n'
+    '   for arm,(qq,gg) in arms.items():\n'
+    "    r=ranks(qq,gg,targets);audit[kind+'_'+arm]=r\n"
+    "    for scope,mask in [('all',np.ones(len(r),bool)),('routed',routes.any(1)),('unrouted',~routes.any(1))]+[(a,routes[:,j]) for j,a in enumerate(ATTRS)]:\n"
+    '     if not mask.any():continue\n'
+    "     m=v8.metrics(r[mask]);b=v8.metrics(b0[mask]);metrics.append({'category':cat,'query_type':kind,'method':arm,'scope':scope,**m,**{f'delta_R@{k}_pp':m[f'R@{k}']-b[f'R@{k}'] for k in (10,50,100)},'rank_improved':int((r[mask]<b0[mask]).sum()),'rank_worsened':int((r[mask]>b0[mask]).sum())})\n"
+    "    if arm!='B0':\n"
+    '     for k in (10,50,100):\n'
+    "      lo,hi=v8.paired_bootstrap(b0,r,refs,k,B=3000);cis.append({'category':cat,'query_type':kind,'method':arm,'metric':f'R@{k}','lo_pp':lo,'hi_pp':hi})\n"
+    '   del arms\n'
+    "  pd.DataFrame(audit).to_csv(OUT/f'{cat}_query_audit.csv',index=False);save_results()\n"
+    '  print(pd.DataFrame(metrics).query(\'category==@cat and scope=="all"\')[[\'query_type\',\'method\',\'R@10\',\'R@50\',\'R@100\']].round(4).to_string(index=False),flush=True)\n'
+    " df=pd.DataFrame(metrics);allr=df[df.scope=='all'];avg=allr.groupby(['query_type','method'],as_index=False)[['R@10','R@50','R@100','MRR']].mean();avg['mean_R10_R50']=(avg['R@10']+avg['R@50'])/2;avg.to_csv(OUT/'macro_average.csv',index=False)\n"
+    " held=allr[allr.category.isin(['shirt','toptee'])].groupby(['query_type','method'],as_index=False)[['R@10','R@50','R@100','MRR']].mean();held['mean_R10_R50']=(held['R@10']+held['R@50'])/2;held.to_csv(OUT/'heldout_macro_average.csv',index=False)\n"
+    " write(OUT/'summary.json',{'categories':list(CATS),'factor_dims':[u.shape[1] for u in B],'union_rank':rank,'fit':'external iMaterialist train only; checkpoints by external validation MRR, identity eligible','fixed_arms':'predeclared after Dress exploration; Shirt/Toptee held out from our metric development', 'primary_fixed_comparison':{'i2w':'fixed_query_1.5','mix':'fixed_shared_1.5'},'secondary':'all other fixed/learned arms, exploratory comparisons','limitations':['External compatibility proxy is not exact CIR target supervision.','Class text alignment auxiliary objective is not a proof of semantic disentanglement.','Dress previously inspected; all intervals descriptive, no multiple-testing correction.','Shirt/Toptee fresh encoding baseline compared to stored ranks with 0.5 pp tolerance; remote checkpoint hash unavailable.','Random control single seed; no claims of general superiority from one seed.','No AST or IVS/VTE changes.','Cached retrieval comparisons; not end-to-end latency.']})\n"
+    ' # Archive results only, not multi-GB image or intermediate feature caches.\n'
+    ' return finish()\n'
+    '\n'
+    'def finish():\n'
+    ' import zipfile\n'
+    " target=Path(str(OUT)+'_results.zip')\n"
+    " with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:\n"
+    '  for p in OUT.iterdir():\n'
+    "   if p.is_file() and p.suffix in ('.csv','.json'):z.write(p,p.name)\n"
+    '  z.write(__file__,Path(__file__).name)\n'
+    " print('Results:',target,flush=True);return target\n"
+    '\n'
+    "if __name__=='__main__':\n"
+    ' from IPython.display import display,FileLink\n'
+    ' display(FileLink(str(run())))\n'
+)
+path = WORK / 'ast_metric_validation.py'
+compile(source, str(path), 'exec')
+path.write_text(source, encoding='utf-8')
+sys.path.insert(0, str(WORK))
+import ast_metric_validation
+importlib.reload(ast_metric_validation)
+result = ast_metric_validation.run()
+display(FileLink(str(result)))

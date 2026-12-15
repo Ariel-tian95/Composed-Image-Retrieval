@@ -1,0 +1,107 @@
+{
+  "train": {
+    "pairs": 824,
+    "attributes": {
+      "sleeve": {
+        "available_changed": 87,
+        "available_same": 97,
+        "used_each": 87
+      },
+      "color": {
+        "available_changed": 132,
+        "available_same": 29,
+        "used_each": 29
+      },
+      "neckline": {
+        "available_changed": 153,
+        "available_same": 40,
+        "used_each": 40
+      },
+      "length": {
+        "available_changed": 86,
+        "available_same": 114,
+        "used_each": 86
+      },
+      "fit": {
+        "available_changed": 135,
+        "available_same": 74,
+        "used_each": 74
+      },
+      "pattern": {
+        "available_changed": 96,
+        "available_same": 104,
+        "used_each": 96
+      }
+    }
+  },
+  "validation": {
+    "pairs": 84,
+    "attributes": {
+      "sleeve": {
+        "available_changed": 11,
+        "available_same": 11,
+        "used_each": 11
+      },
+      "color": {
+        "available_changed": 13,
+        "available_same": 3,
+        "used_each": 3
+      },
+      "neckline": {
+        "available_changed": 14,
+        "available_same": 8,
+        "used_each": 8
+      },
+      "length": {
+        "available_changed": 15,
+        "available_same": 7,
+        "used_each": 7
+      },
+      "fit": {
+        "available_changed": 16,
+        "available_same": 6,
+        "used_each": 6
+      },
+      "pattern": {
+        "available_changed": 15,
+        "available_same": 7,
+        "used_each": 7
+      }
+    }
+  },
+  "test": {
+    "pairs": 42,
+    "attributes": {
+      "sleeve": {
+        "available_changed": 7,
+        "available_same": 5,
+        "used_each": 5
+      },
+      "color": {
+        "available_changed": 11,
+        "available_same": 1,
+        "used_each": 1
+      },
+      "neckline": {
+        "available_changed": 8,
+        "available_same": 4,
+        "used_each": 4
+      },
+      "length": {
+        "available_changed": 5,
+        "available_same": 5,
+        "used_each": 5
+      },
+      "fit": {
+        "available_changed": 6,
+        "available_same": 4,
+        "used_each": 4
+      },
+      "pattern": {
+        "available_changed": 2,
+        "available_same": 10,
+        "used_each": 2
+      }
+    }
+  }
+}

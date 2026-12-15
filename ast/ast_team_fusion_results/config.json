@@ -1,0 +1,25 @@
+{
+  "asml_signature": {
+    "checkpoint": "155bb110234bc6aaba60045173eb6bfce402928ad288ba5188dbe13c46676eb4",
+    "factors": "1d9fe6377a9f00f9a7c451bb93933b39e5979f36f696e32fd33c288e9da805ce",
+    "tasks": "c7b2c3b090d3dbe52a5f8242f81f71818240c23181f2266f9c69051fa7e4e89f",
+    "commit": "c17af8ab538b634efe5a9c7f48cad6b0c645f6f6",
+    "script": "fe3a3f514592c69809102e7a8c7e0907ddc85bf4d99cc0c28c0a8629d7c3b255"
+  },
+  "v6_gate": {
+    "sleeve": {
+      "Long Sleeved": 0.7,
+      "Sleeveless": 0.7
+    },
+    "color": {},
+    "neckline": {}
+  },
+  "alpha": 1.5,
+  "lambda_primary": 0.1,
+  "penalty": 0.005,
+  "topk": 100,
+  "random_seed": 20261213,
+  "team_commit": "c17af8ab538b634efe5a9c7f48cad6b0c645f6f6",
+  "bootstrap": 3000,
+  "script": "2554c0795115065b87f71be8e096580ac110a0ccdf1854ff332baa1b3e96fff4"
+}

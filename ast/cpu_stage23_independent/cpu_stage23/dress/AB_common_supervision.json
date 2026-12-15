@@ -1,0 +1,141 @@
+{
+  "category": {
+    "common_trained_count": 105,
+    "common_trained_mean_absolute_difference": 0.009792821481823921,
+    "untrained_A": [
+      "Maternity"
+    ],
+    "untrained_B": [
+      "Maternity"
+    ]
+  },
+  "color": {
+    "common_trained_count": 20,
+    "common_trained_mean_absolute_difference": 0.022962188348174095,
+    "untrained_A": [
+      "Burgundy",
+      "Clear",
+      "Cream",
+      "Dark Blue",
+      "Hot Pink",
+      "Ivory",
+      "Light Blue",
+      "Light Pink",
+      "Navy Blue"
+    ],
+    "untrained_B": [
+      "Clear"
+    ]
+  },
+  "sleeve_length": {
+    "common_trained_count": 3,
+    "common_trained_mean_absolute_difference": 0.023818863555788994,
+    "untrained_A": [
+      "Cap Sleeves",
+      "Elbow Length Sleeves",
+      "Three Quarter Sleeves"
+    ],
+    "untrained_B": []
+  },
+  "sleeve_style": {
+    "common_trained_count": 1,
+    "common_trained_mean_absolute_difference": 0.012581952847540379,
+    "untrained_A": [
+      "Bell Sleeves",
+      "Flared Sleeves"
+    ],
+    "untrained_B": []
+  },
+  "strap_style": {
+    "common_trained_count": 2,
+    "common_trained_mean_absolute_difference": 0.0628180280327797,
+    "untrained_A": [
+      "Spaghetti Straps",
+      "Straps Present",
+      "Thick Straps",
+      "Thin Straps"
+    ],
+    "untrained_B": []
+  },
+  "neckline": {
+    "common_trained_count": 8,
+    "common_trained_mean_absolute_difference": 0.04555140435695648,
+    "untrained_A": [
+      "Boat Neck",
+      "Crew Neck",
+      "Halter Neck",
+      "Scoop Neck"
+    ],
+    "untrained_B": []
+  },
+  "pattern": {
+    "common_trained_count": 21,
+    "common_trained_mean_absolute_difference": 0.015984846279025078,
+    "untrained_A": [
+      "Abstract",
+      "Animal Print",
+      "Color Block",
+      "Graphic",
+      "Horizontal Stripes",
+      "Letters",
+      "Plain",
+      "Printed",
+      "Vertical Stripes"
+    ],
+    "untrained_B": []
+  },
+  "material": {
+    "common_trained_count": 29,
+    "common_trained_mean_absolute_difference": 0.016774969175457954,
+    "untrained_A": [],
+    "untrained_B": []
+  },
+  "texture": {
+    "common_trained_count": 8,
+    "common_trained_mean_absolute_difference": 0.009401185438036919,
+    "untrained_A": [
+      "Shiny",
+      "Silky",
+      "Sparkly"
+    ],
+    "untrained_B": []
+  },
+  "decorative_details": {
+    "common_trained_count": 7,
+    "common_trained_mean_absolute_difference": 0.029001852497458458,
+    "untrained_A": [
+      "Asymmetric",
+      "Beaded",
+      "Bow",
+      "Buttons",
+      "Cutouts",
+      "Embroidered",
+      "Hood",
+      "Lace Up",
+      "Peplum",
+      "Pleated",
+      "Pockets",
+      "Zipper"
+    ],
+    "untrained_B": []
+  },
+  "fit": {
+    "common_trained_count": 1,
+    "common_trained_mean_absolute_difference": 0.0020654727704823017,
+    "untrained_A": [
+      "Fitted",
+      "Tight"
+    ],
+    "untrained_B": []
+  },
+  "garment_length": {
+    "common_trained_count": 1,
+    "common_trained_mean_absolute_difference": 0.01284303329885006,
+    "untrained_A": [
+      "Knee Length",
+      "Maxi",
+      "Mini"
+    ],
+    "untrained_B": []
+  }
+}

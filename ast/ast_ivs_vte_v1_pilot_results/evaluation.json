@@ -1,0 +1,333 @@
+{
+  "mode": "reused_exploratory_splits",
+  "not_fashioniq_recall": true,
+  "best_epoch": 10,
+  "cosine_threshold": 0.22604525089263916,
+  "weight_update_l1": 18.039955139160156,
+  "splits": {
+    "train": {
+      "V0_cosine": {
+        "overall": {
+          "n": 824,
+          "accuracy": 0.4890776699029126,
+          "balanced_accuracy": 0.4890776699029126,
+          "macro_f1": 0.4524934225789804,
+          "auroc": 0.48471227259873695
+        },
+        "per_attribute": {
+          "sleeve": {
+            "n": 174,
+            "accuracy": 0.47126436781609193,
+            "balanced_accuracy": 0.47126436781609193,
+            "macro_f1": 0.4351446718419195,
+            "auroc": 0.46346941471792835
+          },
+          "color": {
+            "n": 58,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "macro_f1": 0.46416056068811723,
+            "auroc": 0.5517241379310345
+          },
+          "neckline": {
+            "n": 80,
+            "accuracy": 0.4875,
+            "balanced_accuracy": 0.48750000000000004,
+            "macro_f1": 0.4413217509793902,
+            "auroc": 0.45875
+          },
+          "length": {
+            "n": 172,
+            "accuracy": 0.5116279069767442,
+            "balanced_accuracy": 0.5116279069767442,
+            "macro_f1": 0.4774305555555556,
+            "auroc": 0.5173066522444565
+          },
+          "fit": {
+            "n": 148,
+            "accuracy": 0.5540540540540541,
+            "balanced_accuracy": 0.5540540540540541,
+            "macro_f1": 0.5225806451612903,
+            "auroc": 0.5615412710007305
+          },
+          "pattern": {
+            "n": 192,
+            "accuracy": 0.4322916666666667,
+            "balanced_accuracy": 0.4322916666666667,
+            "macro_f1": 0.3927400400429446,
+            "auroc": 0.39952256944444436
+          }
+        }
+      },
+      "V1_linear": {
+        "overall": {
+          "n": 824,
+          "accuracy": 0.6116504854368932,
+          "balanced_accuracy": 0.6116504854368932,
+          "macro_f1": 0.5979703356752537,
+          "auroc": 0.6832376991233858
+        },
+        "per_attribute": {
+          "sleeve": {
+            "n": 174,
+            "accuracy": 0.5862068965517241,
+            "balanced_accuracy": 0.5862068965517242,
+            "macro_f1": 0.5781818181818181,
+            "auroc": 0.6669309023649096
+          },
+          "color": {
+            "n": 58,
+            "accuracy": 0.4827586206896552,
+            "balanced_accuracy": 0.4827586206896552,
+            "macro_f1": 0.4507575757575758,
+            "auroc": 0.6266349583828776
+          },
+          "neckline": {
+            "n": 80,
+            "accuracy": 0.5875,
+            "balanced_accuracy": 0.5875,
+            "macro_f1": 0.5724696356275304,
+            "auroc": 0.5837500000000001
+          },
+          "length": {
+            "n": 172,
+            "accuracy": 0.6162790697674418,
+            "balanced_accuracy": 0.6162790697674418,
+            "macro_f1": 0.6025210084033614,
+            "auroc": 0.6987560843699298
+          },
+          "fit": {
+            "n": 148,
+            "accuracy": 0.5878378378378378,
+            "balanced_accuracy": 0.5878378378378378,
+            "macro_f1": 0.5662743214028345,
+            "auroc": 0.5776113951789626
+          },
+          "pattern": {
+            "n": 192,
+            "accuracy": 0.6979166666666666,
+            "balanced_accuracy": 0.6979166666666667,
+            "macro_f1": 0.6881371121317352,
+            "auroc": 0.8221571180555556
+          }
+        }
+      }
+    },
+    "validation": {
+      "V0_cosine": {
+        "overall": {
+          "n": 84,
+          "accuracy": 0.5595238095238095,
+          "balanced_accuracy": 0.5595238095238095,
+          "macro_f1": 0.5357729648991785,
+          "auroc": 0.4965986394557823
+        },
+        "per_attribute": {
+          "sleeve": {
+            "n": 22,
+            "accuracy": 0.4090909090909091,
+            "balanced_accuracy": 0.40909090909090906,
+            "macro_f1": 0.3769063180827886,
+            "auroc": 0.44628099173553715
+          },
+          "color": {
+            "n": 6,
+            "accuracy": 0.3333333333333333,
+            "balanced_accuracy": 0.3333333333333333,
+            "macro_f1": 0.25,
+            "auroc": 0.3333333333333333
+          },
+          "neckline": {
+            "n": 16,
+            "accuracy": 0.6875,
+            "balanced_accuracy": 0.6875,
+            "macro_f1": 0.6536796536796536,
+            "auroc": 0.546875
+          },
+          "length": {
+            "n": 14,
+            "accuracy": 0.7142857142857143,
+            "balanced_accuracy": 0.7142857142857143,
+            "macro_f1": 0.6888888888888889,
+            "auroc": 0.6326530612244898
+          },
+          "fit": {
+            "n": 12,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "macro_f1": 0.4857142857142857,
+            "auroc": 0.3611111111111111
+          },
+          "pattern": {
+            "n": 14,
+            "accuracy": 0.6428571428571429,
+            "balanced_accuracy": 0.6428571428571428,
+            "macro_f1": 0.641025641025641,
+            "auroc": 0.5306122448979592
+          }
+        }
+      },
+      "V1_linear": {
+        "overall": {
+          "n": 84,
+          "accuracy": 0.5238095238095238,
+          "balanced_accuracy": 0.5238095238095238,
+          "macro_f1": 0.43050847457627117,
+          "auroc": 0.4540816326530612
+        },
+        "per_attribute": {
+          "sleeve": {
+            "n": 22,
+            "accuracy": 0.5909090909090909,
+            "balanced_accuracy": 0.5909090909090909,
+            "macro_f1": 0.5086848635235732,
+            "auroc": 0.5041322314049587
+          },
+          "color": {
+            "n": 6,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "macro_f1": 0.3333333333333333,
+            "auroc": 0.22222222222222224
+          },
+          "neckline": {
+            "n": 16,
+            "accuracy": 0.4375,
+            "balanced_accuracy": 0.4375,
+            "macro_f1": 0.30434782608695654,
+            "auroc": 0.359375
+          },
+          "length": {
+            "n": 14,
+            "accuracy": 0.5714285714285714,
+            "balanced_accuracy": 0.5714285714285714,
+            "macro_f1": 0.5333333333333333,
+            "auroc": 0.6326530612244898
+          },
+          "fit": {
+            "n": 12,
+            "accuracy": 0.4166666666666667,
+            "balanced_accuracy": 0.4166666666666667,
+            "macro_f1": 0.29411764705882354,
+            "auroc": 0.3055555555555555
+          },
+          "pattern": {
+            "n": 14,
+            "accuracy": 0.5714285714285714,
+            "balanced_accuracy": 0.5714285714285714,
+            "macro_f1": 0.475,
+            "auroc": 0.3877551020408163
+          }
+        }
+      }
+    },
+    "test": {
+      "V0_cosine": {
+        "overall": {
+          "n": 42,
+          "accuracy": 0.5476190476190477,
+          "balanced_accuracy": 0.5476190476190476,
+          "macro_f1": 0.4589830508474576,
+          "auroc": 0.4512471655328798
+        },
+        "per_attribute": {
+          "sleeve": {
+            "n": 10,
+            "accuracy": 0.6,
+            "balanced_accuracy": 0.6,
+            "macro_f1": 0.5238095238095238,
+            "auroc": 0.52
+          },
+          "color": {
+            "n": 2,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "macro_f1": 0.3333333333333333,
+            "auroc": 0.0
+          },
+          "neckline": {
+            "n": 8,
+            "accuracy": 0.625,
+            "balanced_accuracy": 0.625,
+            "macro_f1": 0.5636363636363637,
+            "auroc": 0.625
+          },
+          "length": {
+            "n": 10,
+            "accuracy": 0.4,
+            "balanced_accuracy": 0.4,
+            "macro_f1": 0.2857142857142857,
+            "auroc": 0.12
+          },
+          "fit": {
+            "n": 8,
+            "accuracy": 0.625,
+            "balanced_accuracy": 0.625,
+            "macro_f1": 0.5636363636363637,
+            "auroc": 0.75
+          },
+          "pattern": {
+            "n": 4,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "macro_f1": 0.3333333333333333,
+            "auroc": 0.25
+          }
+        }
+      },
+      "V1_linear": {
+        "overall": {
+          "n": 42,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.5,
+          "macro_f1": 0.46317711503347536,
+          "auroc": 0.40589569160997735
+        },
+        "per_attribute": {
+          "sleeve": {
+            "n": 10,
+            "accuracy": 0.4,
+            "balanced_accuracy": 0.4,
+            "macro_f1": 0.375,
+            "auroc": 0.44
+          },
+          "color": {
+            "n": 2,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "macro_f1": 1.0,
+            "auroc": 1.0
+          },
+          "neckline": {
+            "n": 8,
+            "accuracy": 0.625,
+            "balanced_accuracy": 0.625,
+            "macro_f1": 0.5636363636363637,
+            "auroc": 0.5625
+          },
+          "length": {
+            "n": 10,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "macro_f1": 0.45054945054945056,
+            "auroc": 0.52
+          },
+          "fit": {
+            "n": 8,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "macro_f1": 0.4666666666666667,
+            "auroc": 0.1875
+          },
+          "pattern": {
+            "n": 4,
+            "accuracy": 0.25,
+            "balanced_accuracy": 0.25,
+            "macro_f1": 0.2,
+            "auroc": 0.0
+          }
+        }
+      }
+    }
+  }
+}

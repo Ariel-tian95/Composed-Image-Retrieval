@@ -1,0 +1,95 @@
+{
+  "config": {
+    "seed": 20261213,
+    "max_images": 72,
+    "max_scan": 120,
+    "page_size": 12,
+    "offsets": [
+      0,
+      1000,
+      10000,
+      30000,
+      60000,
+      100000,
+      200000,
+      300000,
+      400000,
+      500000
+    ],
+    "max_groups_per_split": 400,
+    "epochs": 12,
+    "batch_size": 32,
+    "lr": 0.001,
+    "patience": 4,
+    "max_new_tokens": 160,
+    "teacher_revision": "main",
+    "encoder_revision": "main",
+    "min_teacher_images": 18,
+    "allow_stream_fallback": true
+  },
+  "dataset": "Marqo/iMaterialist",
+  "data_revision": "eb8784de7111ede9c186d22407ab72173a84dca8",
+  "teacher": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "encoder": "openai/clip-vit-large-patch14",
+  "prompt_hash": "7ea443337b4cd8b70493d5945578b7451670112da20b24c2464657b059d541fd",
+  "vocab": {
+    "sleeve": [
+      "sleeveless",
+      "short",
+      "three_quarter",
+      "long"
+    ],
+    "color": [
+      "black",
+      "white",
+      "gray",
+      "red",
+      "pink",
+      "orange",
+      "yellow",
+      "green",
+      "blue",
+      "purple",
+      "brown",
+      "beige",
+      "multicolor"
+    ],
+    "neckline": [
+      "round",
+      "v_neck",
+      "collared",
+      "square",
+      "high_neck",
+      "off_shoulder",
+      "halter"
+    ],
+    "length": [
+      "cropped",
+      "regular",
+      "long"
+    ],
+    "fit": [
+      "fitted",
+      "regular",
+      "loose"
+    ],
+    "pattern": [
+      "solid",
+      "striped",
+      "floral",
+      "plaid",
+      "graphic",
+      "polka_dot",
+      "other_pattern"
+    ]
+  },
+  "operations": [
+    "modify",
+    "shorter",
+    "longer",
+    "keep",
+    "add",
+    "remove"
+  ],
+  "code_version": "ast-pilot-v1"
+}

@@ -1,0 +1,31 @@
+{
+  "arrays": {
+    "G": [
+      3817,
+      768
+    ],
+    "Q": [
+      2017,
+      768
+    ],
+    "M": [
+      2017,
+      768
+    ],
+    "e1a": [
+      2017,
+      3817
+    ],
+    "visual": [
+      2017,
+      3817
+    ]
+  },
+  "missing": [
+    "独立Crop分数",
+    "独立Attr分数",
+    "原始CLIP编码器完整权重"
+  ],
+  "e6_split_status": "无法从混合visual唯一恢复Crop与Attr，未编造消融",
+  "feature_sha256": "88b64ee78d1842acf2d9bafebde2e916b79faac052953a78810dcc4f9888450b"
+}

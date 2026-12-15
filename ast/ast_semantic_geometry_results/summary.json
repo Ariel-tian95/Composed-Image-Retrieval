@@ -1,0 +1,26 @@
+{
+  "union_rank": 9,
+  "checkpoint": "155bb110234bc6aaba60045173eb6bfce402928ad288ba5188dbe13c46676eb4",
+  "methods": [
+    "E0_original",
+    "E1_orthogonal",
+    "E2_query_project",
+    "E3_shared_project",
+    "E4_equal_attr_residual",
+    "E5_query_residual_1.5",
+    "E6_shared_residual_1.5",
+    "E7_shared_residual_2",
+    "E8_shared_residual_0.5",
+    "E9_random_shared_project",
+    "E10_random_shared_residual_1.5"
+  ],
+  "notes": [
+    "All parameters fixed a priori; no target fitting.",
+    "E1 and E4 preserve Euclidean geometry up to numerical error; E4 is a redundant decomposition, not dimensionality reduction.",
+    "E2/E3 remove residual semantics; weighted variants change the metric.",
+    "Factor input centering is omitted to test linear direction geometry, not to reproduce the affine V4 classifier.",
+    "Arithmetic is an external label-based compatibility proxy, not exact CIR ground truth.",
+    "Dress uses actual target IDs only for evaluation; direct CLIP addition is separate from official Context-I2W.",
+    "Previously inspected data; exploratory, not confirmatory."
+  ]
+}

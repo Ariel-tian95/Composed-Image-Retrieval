@@ -1,0 +1,61 @@
+{
+  "train": {
+    "images": 35,
+    "groups": 400,
+    "attributes": {
+      "color": 46,
+      "sleeve": 87,
+      "pattern": 83,
+      "fit": 50,
+      "length": 84,
+      "neckline": 50
+    },
+    "operations": {
+      "modify": 151,
+      "keep": 145,
+      "shorter": 30,
+      "remove": 8,
+      "longer": 41,
+      "add": 25
+    }
+  },
+  "validation": {
+    "images": 9,
+    "groups": 144,
+    "attributes": {
+      "fit": 20,
+      "pattern": 31,
+      "length": 30,
+      "color": 21,
+      "sleeve": 22,
+      "neckline": 20
+    },
+    "operations": {
+      "modify": 86,
+      "keep": 31,
+      "shorter": 7,
+      "remove": 3,
+      "longer": 9,
+      "add": 8
+    }
+  },
+  "test": {
+    "images": 10,
+    "groups": 78,
+    "attributes": {
+      "fit": 10,
+      "length": 15,
+      "neckline": 10,
+      "sleeve": 15,
+      "pattern": 6,
+      "color": 22
+    },
+    "operations": {
+      "keep": 24,
+      "modify": 42,
+      "add": 2,
+      "shorter": 5,
+      "longer": 5
+    }
+  }
+}

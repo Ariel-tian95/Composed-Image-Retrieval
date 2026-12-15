@@ -1,0 +1,31 @@
+{
+  "full_team_complete": false,
+  "status": {
+    "dress": {
+      "team_export": null,
+      "available": [
+        "i2w"
+      ]
+    },
+    "shirt": {
+      "team_export": null,
+      "available": [
+        "i2w"
+      ]
+    },
+    "toptee": {
+      "team_export": null,
+      "available": [
+        "i2w"
+      ]
+    }
+  },
+  "limitations": [
+    "ASML fixed alpha 1.5 and fusion lambda .10 are frozen exploratory choices; no fitting on FashionIQ. All categories already inspected in earlier research, not independent confirmation.",
+    "Sensitivity weights are descriptive only.",
+    "AST V6 gates fitted on external iMaterialist; confidence not calibrated on FashionIQ; only two sleeve classes enabled. Top100 membership fixed by each arm; no bonus, no accumulation.",
+    "Team export must be supplied in original score units; reproduced against reported Recall tolerance .10 pp, not byte-exact identity.",
+    "Reference-group bootstrap descriptive; no multiple-testing correction.",
+    "Timing is cached analysis (including metrics), not end-to-end latency."
+  ]
+}

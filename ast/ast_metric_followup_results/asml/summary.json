@@ -1,0 +1,29 @@
+{
+  "categories": [
+    "dress",
+    "shirt",
+    "toptee"
+  ],
+  "factor_dims": [
+    2,
+    2,
+    5
+  ],
+  "union_rank": 9,
+  "fit": "external iMaterialist train only; checkpoints by external validation MRR, identity eligible",
+  "fixed_arms": "predeclared after Dress exploration; Shirt/Toptee held out from our metric development",
+  "primary_fixed_comparison": {
+    "i2w": "fixed_query_1.5",
+    "mix": "fixed_shared_1.5"
+  },
+  "secondary": "all other fixed/learned arms, exploratory comparisons",
+  "limitations": [
+    "External compatibility proxy is not exact CIR target supervision.",
+    "Class text alignment auxiliary objective is not a proof of semantic disentanglement.",
+    "Dress previously inspected; all intervals descriptive, no multiple-testing correction.",
+    "Shirt/Toptee fresh encoding baseline compared to stored ranks with 0.5 pp tolerance; remote checkpoint hash unavailable.",
+    "Random control single seed; no claims of general superiority from one seed.",
+    "No AST or IVS/VTE changes.",
+    "Cached retrieval comparisons; not end-to-end latency."
+  ]
+}

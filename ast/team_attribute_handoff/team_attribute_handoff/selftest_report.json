@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "original_V6_rules": true,
+  "V4_projection_arrays_exact": {
+    "sleeve_W_max_abs": 0.0,
+    "color_W_max_abs": 0.0,
+    "neckline_W_max_abs": 0.0
+  },
+  "union_basis_shape": [
+    768,
+    9
+  ],
+  "max_orthogonality_error": 5.960464477539062e-07,
+  "synthetic_three_category_full_integration": true,
+  "actual_teammate_cache_tested": false,
+  "note": "Synthetic data only for integration; no measured FashionIQ gain."
+}

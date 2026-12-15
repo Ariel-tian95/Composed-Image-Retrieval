@@ -1,0 +1,25 @@
+{
+  "cfg": {
+    "seed": 20261213,
+    "new_images": 0,
+    "max_scan": 480,
+    "teacher_batch": 4,
+    "feature_batch": 4,
+    "pair_cap_per_class": 250,
+    "epochs": 30,
+    "batch_size": 64,
+    "lr": 0.001,
+    "patience": 6,
+    "target_pad": true,
+    "context_commit": "a81192007981bf547b5966e06c1d95e79628af1f"
+  },
+  "archive_sha": "ff778ba8219e26d491a64e783f27837ddbfa7a52c974235dd6de11c8f4dd77af",
+  "prompts": {
+    "sleeve": "sleeve length",
+    "color": "garment color",
+    "neckline": "neckline shape",
+    "length": "garment length",
+    "fit": "garment fit and silhouette",
+    "pattern": "fabric pattern"
+  }
+}

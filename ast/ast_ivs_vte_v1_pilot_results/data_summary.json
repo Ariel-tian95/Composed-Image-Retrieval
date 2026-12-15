@@ -1,0 +1,13 @@
+{
+  "mode": "reused_exploratory_splits",
+  "images": {
+    "train": 35,
+    "validation": 9,
+    "test": 10
+  },
+  "category": {
+    "top": 16,
+    "dress": 27,
+    "outerwear": 11
+  }
+}

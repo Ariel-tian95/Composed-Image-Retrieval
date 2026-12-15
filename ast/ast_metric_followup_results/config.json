@@ -1,0 +1,31 @@
+{
+  "asml_signature": {
+    "checkpoint": "155bb110234bc6aaba60045173eb6bfce402928ad288ba5188dbe13c46676eb4",
+    "factors": "1d9fe6377a9f00f9a7c451bb93933b39e5979f36f696e32fd33c288e9da805ce",
+    "tasks": "c7b2c3b090d3dbe52a5f8242f81f71818240c23181f2266f9c69051fa7e4e89f",
+    "commit": "c17af8ab538b634efe5a9c7f48cad6b0c645f6f6",
+    "script": "fe3a3f514592c69809102e7a8c7e0907ddc85bf4d99cc0c28c0a8629d7c3b255"
+  },
+  "seeds": [
+    20261213,
+    20261214,
+    20261215,
+    20261216,
+    20261217,
+    20261218,
+    20261219,
+    20261220,
+    20261221,
+    20261222
+  ],
+  "bootstrap": 3000,
+  "categories": [
+    "shirt",
+    "toptee"
+  ],
+  "primary": {
+    "i2w": "fixed_query_1.5",
+    "mix": "fixed_shared_1.5"
+  },
+  "scale": 1.5
+}

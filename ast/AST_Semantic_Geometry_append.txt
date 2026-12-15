@@ -1,0 +1,210 @@
+# Kaggle: append after V9. No training, no new images.
+from pathlib import Path
+import sys, json, shutil, gc, time
+import numpy as np
+import pandas as pd
+import torch, joblib
+from threadpoolctl import threadpool_limits
+
+WORK=Path('/kaggle/working')
+OUT=WORK/'ast_semantic_geometry'; OUT.mkdir(exist_ok=True)
+sys.path.insert(0,str(WORK))
+import ast_fashioniq_dress as prev
+import ast_attribute_ivs_v9 as v9
+ATTRS=('sleeve','color','neckline')
+SEED=20261213
+
+def unit(x):
+    x=np.asarray(x,dtype=np.float32)
+    return x/np.maximum(np.linalg.norm(x,axis=-1,keepdims=True),1e-12)
+
+def basis(w):
+    u,s,_=np.linalg.svd(np.asarray(w,dtype=np.float64),full_matrices=False)
+    return u[:,s>s[0]*1e-8].astype(np.float32)
+
+def make_maps(U, R):
+    # U spans the union of attribute directions. Keep the complement explicitly.
+    def P(x): return (x@U)@U.T
+    def RP(x): return (x@R)@R.T
+    def sym(x,a): return x+(a-1)*P(x)
+    def rsym(x,a): return x+(a-1)*RP(x)
+    I=lambda x:x
+    return {
+        'E0_original':(I,I),
+        'E1_orthogonal':(lambda x:x@ROT,lambda x:x@ROT),
+        'E2_query_project':(P,I),
+        'E3_shared_project':(P,P),
+        'E4_equal_attr_residual':(lambda x:np.concatenate([P(x),x-P(x)],axis=-1),)*2,
+        'E5_query_residual_1.5':(lambda x:sym(x,1.5),I),
+        'E6_shared_residual_1.5':(lambda x:sym(x,1.5),)*2,
+        'E7_shared_residual_2':(lambda x:sym(x,2.),)*2,
+        'E8_shared_residual_0.5':(lambda x:sym(x,.5),)*2,
+        'E9_random_shared_project':(RP,RP),
+        'E10_random_shared_residual_1.5':(lambda x:rsym(x,1.5),)*2,
+    }
+
+def rank(Q,G,tgt):
+    # Official FashionIQ convention: descending cosine via ascending 1-score.
+    scores=torch.from_numpy(np.ascontiguousarray(Q))@torch.from_numpy(np.ascontiguousarray(G)).T
+    order=torch.argsort(1-scores,dim=1).numpy()
+    return np.argmax(order==tgt[:,None],axis=1)+1, scores.numpy(),order[:,:10]
+
+def recall(r):
+    return {**prev.metric(r),'MRR':float(np.mean(1/r)),'mean_rank':float(np.mean(r))}
+
+def evaluate_dress(name,Q,G,tgt,maps,refs):
+    results=[]; detail={}; base_r,base_s,base_top=rank(Q,G,tgt)
+    for key,(fq,fg) in maps.items():
+        q=Q if key=='E0_original' else unit(fq(Q))
+        g=G if key=='E0_original' else unit(fg(G))
+        r,s,top=rank(q,g,tgt)
+        z=s-base_s
+        row={'query_type':name,'method':key,**recall(r),
+             'delta_R@10_pp':float(100*np.mean((r<=10).astype(float)-(base_r<=10))),
+             'delta_R@50_pp':float(100*np.mean((r<=50).astype(float)-(base_r<=50))),
+             'rank_changed':int((r!=base_r).sum()),'score_mae':float(np.abs(z).mean()),
+             'score_max_abs':float(np.abs(z).max()),
+             'top10_overlap':float(np.mean([len(set(a)&set(b))/10 for a,b in zip(base_top,top)])),
+             'target_cosine_mean':float(s[np.arange(len(tgt)),tgt].mean())}
+        if key in ('E1_orthogonal','E4_equal_attr_residual'):
+            assert row['score_max_abs']<1e-4, ('Geometry control failed',key,row)
+        results.append(row);detail[key]=r
+        del s,z,top
+    pd.DataFrame({'reference_id':refs,**detail}).to_csv(OUT/f'dress_{name}_ranks.csv',index=False)
+    return results
+
+def phrase(a,label):
+    return 'a photo of a garment that '+v9.phrase(a,label)
+
+# ---------------- 1. Frozen factors & true Dress cache ----------------
+torch.set_num_threads(min(4,torch.get_num_threads()))
+v5,_,_,_,prov=prev.load_ast(WORK); v4=v5.v4
+res=WORK/'ast_final_v4'/'results'; report=prev.readj(res/'summary.json')
+rows=prev.readj(res/'manifest.json'); splits=prev.readj(res/'split_ids.json')
+assert {k:v for k,v in report['feature_provenance'].items() if k!='rows'}=={k:v for k,v in prov.items() if k!='rows'}
+pack=joblib.load(res/'selected_models.joblib')
+states={a:pack[a]['family_best']['label'] for a in ATTRS}
+for a,s in states.items():
+    assert s['kind']=='factor' and s['rep']=='global' and s['W'].shape[0]==768
+# V4 input scale is scalar; h_scale rescales coordinates but does not alter their span.
+# Preserve raw origin: centering is affine, not a linear rotation.
+with threadpool_limits(limits=4):
+    U=basis(np.concatenate([states[a]['W'] for a in ATTRS],axis=1))
+    rng=np.random.default_rng(SEED)
+    R=basis(rng.normal(size=U.shape))
+    ROT=np.linalg.qr(rng.normal(size=(768,768)))[0].astype(np.float32)
+MAPS=make_maps(U,R)
+print('Union rank:',U.shape[1],flush=True)
+cache=prev.fetch_cache(WORK/'ast_fashioniq_cache_dress')
+G=np.load(cache/'dress_gallery_features.npy').astype(np.float32)
+Q=np.load(cache/'dress_query_features.npy').astype(np.float32)
+ids=prev.readj(cache/'dress_gallery_ids.json'); tids=prev.readj(cache/'dress_target_ids.json'); caps=prev.readj(cache/'cap.dress.val.json')
+assert G.shape==(3817,768) and Q.shape==(2017,768)
+assert len(set(ids))==len(ids)==len(G) and len(tids)==len(caps)==len(Q)
+assert all(c['target']==t for c,t in zip(caps,tids))
+lookup={x:i for i,x in enumerate(ids)}; targets=np.array([lookup[t] for t in tids]); refs=[c['candidate'] for c in caps]
+refidx=np.array([lookup[x] for x in refs]); stored=np.load(cache/'dress_target_ranks.npy').reshape(-1)
+r,_,_=rank(Q,G,targets); assert np.array_equal(r,stored),'Cached baseline mismatch'
+print('Verified baseline:',recall(r),flush=True)
+with threadpool_limits(limits=4):
+    results=evaluate_dress('official_composed',Q,G,targets,MAPS,refs)
+pd.DataFrame(results).to_csv(OUT/'dress_comparison.csv',index=False)
+print(pd.DataFrame(results)[['query_type','method','R@10','R@50','R@100','score_mae','top10_overlap']].round(6).to_string(index=False),flush=True)
+# Save stage 1 even if text-model loading is unavailable.
+shutil.make_archive(str(OUT)+'_results','zip',root_dir=OUT)
+
+# ---------------- 2. Encode text only, no training ----------------
+# Existing official checkpoint. No image encoder forward pass required.
+G4=unit(v5.cache_globals(WORK/'ast_final_v4',report,rows))
+taskfile=WORK/'ast_attribute_ivs_v9'/'tasks.json'
+tasks=prev.readj(taskfile) if taskfile.is_file() else {s:v9.build_tasks(rows,splits[s],{a:states[a]['classes'] for a in ATTRS},G4,120,i) for i,s in enumerate(('validation','test'))}
+for s in ('validation','test'):
+    allowed=set(map(str,splits[s]))
+    for t in tasks[s]:
+        assert str(rows[t['ref']]['id'])==t['id'] and t['id'] in allowed
+        assert all(str(rows[j]['id']) in allowed for j in t['gallery'])
+        assert len(t['gallery'])==len(t['positive']) and any(t['positive'])
+texts=set()
+for a in ATTRS:
+    texts.update(phrase(a,c) for c in states[a]['classes'])
+for s in ('validation','test'):
+    for t in tasks[s]: texts.add(' and '.join(t['captions']))
+texts.update(' and '.join(c['captions'][::-1]) for c in caps)
+texts=sorted(texts)
+ck=v4.locate('/kaggle/input','epoch_30.pt'); assert v4.sha_file(ck)==prov['clip_sha']
+# Reuse text cache only with exact text list and checkpoint hash.
+meta={'texts':texts,'checkpoint':prov['clip_sha'],'template':'v1: class prompt + literal modification'}
+tp=OUT/'text_embeddings.npy'; mp=OUT/'text_signature.json'
+if tp.exists() and mp.exists() and prev.readj(mp)==meta:
+    T=np.load(tp); assert T.shape==(len(texts),768)
+else:
+    dev='cuda:0' if torch.cuda.is_available() else 'cpu'
+    print('Loading official checkpoint for text encoding:',dev,flush=True)
+    gc.collect()
+    if torch.cuda.is_available():torch.cuda.empty_cache()
+    model,adapter,_,_,tokenize=v4.load_models(WORK/'context-i2w-official',ck,dev)
+    del adapter
+    chunks=[]
+    with torch.inference_mode():
+        for i in range(0,len(texts),64):
+            tok=tokenize(texts[i:i+64]).to(dev)
+            chunks.append(model.encode_text(tok).float().cpu().numpy())
+    T=unit(np.concatenate(chunks));np.save(tp,T);mp.write_text(json.dumps(meta,ensure_ascii=False))
+    del model;gc.collect()
+    if torch.cuda.is_available():torch.cuda.empty_cache()
+text={s:T[i] for i,s in enumerate(texts)}
+# Direct image+text addition is a separate baseline, NOT Context-I2W pseudo-word fusion.
+Qmix=unit(G[refidx]+np.stack([text[' and '.join(c['captions'][::-1])] for c in caps]))
+with threadpool_limits(limits=4):
+    results+=evaluate_dress('clip_image_plus_text',Qmix,G,targets,MAPS,refs)
+pd.DataFrame(results).to_csv(OUT/'dress_comparison.csv',index=False)
+
+# ---------------- 3. External semantic arithmetic ----------------
+# Reference labels describe old state. New state comes from the synthetic query.
+# Candidate labels only define evaluation positives; not input to query features.
+records=[];arith=[];align=[]
+# Precompute transformed external gallery features once per method.
+limits=threadpool_limits(limits=4)
+external_gallery={k:unit(fg(G4)) for k,(fq,fg) in MAPS.items()}
+attribute_basis={a:basis(states[a]['W']) for a in ATTRS}
+for split in ('validation','test'):
+    for t in tasks[split]:
+        a=t['attribute'];i=t['ref'];old=rows[i]['labels'][a];new=t['target_attribute']
+        x=G4[i];oldv=text[phrase(a,old)];newv=text[phrase(a,new)];mod=text[' and '.join(t['captions'])]
+        ix=np.asarray(t['gallery']);pos=np.asarray(t['positive'],bool)
+        Ua=attribute_basis[a];delta=newv-oldv
+        vectors={'image_only':x,'image_plus_modification':x+mod,'image_minus_old_plus_new':x-oldv+newv,'attribute_projected_delta':x+(delta@Ua)@Ua.T}
+        for method,(fq,fg) in MAPS.items():
+            # Direct linear additivity check before any L2 normalization.
+            err=np.linalg.norm(fq((x-oldv+newv)[None])- (fq(x[None])-fq(oldv[None])+fq(newv[None])))
+            arith.append({'split':split,'attribute':a,'method':method,'linear_additivity_error':float(err)})
+            gallery=external_gallery[method][ix]
+            for form,q in vectors.items():
+                sc=unit(fq(q[None]))[0]@gallery.T
+                order=np.argsort(-sc,kind='stable');rr=int(np.flatnonzero(pos[order])[0])+1
+                records.append({'split':split,'attribute':a,'reference_id':t['id'],'method':method,'composition':form,'rank':rr,'hit1':float(rr==1),'hit5':float(rr<=5),'MRR':1/rr,'positive_minus_negative_cosine':float(sc[pos].mean()-sc[~pos].mean())})
+    # Cross-modal classification using class text prototypes: no learned classifier.
+    subset=np.array([i for i,r in enumerate(rows) if str(r['id']) in set(map(str,splits[split]))])
+    for a in ATTRS:
+        cls=states[a]['classes'];ix=[i for i in subset if rows[i]['labels'].get(a) in cls]
+        if not ix:continue
+        yy=np.array([cls.index(rows[i]['labels'][a]) for i in ix]);pt=np.stack([text[phrase(a,c)] for c in cls])
+        for key,(fq,fg) in MAPS.items():
+            scores=external_gallery[key][ix]@unit(fq(pt)).T;pred=scores.argmax(1);seen=np.unique(yy)
+            align.append({'split':split,'attribute':a,'method':key,'n':len(ix),'balanced_accuracy':float(np.mean([np.mean(pred[yy==c]==c) for c in seen])),'matched_cosine':float(scores[np.arange(len(yy)),yy].mean()),'matched_minus_best_wrong':float(np.mean(scores[np.arange(len(yy)),yy]-np.max(np.where(np.eye(len(cls),dtype=bool)[yy],-np.inf,scores),axis=1)))})
+limits.restore_original_limits()
+df=pd.DataFrame(records);df.to_csv(OUT/'external_query_audit.csv',index=False)
+agg=df.groupby(['split','attribute','method','composition'],as_index=False).agg(n=('rank','size'),MRR=('MRR','mean'),hit1=('hit1','mean'),hit5=('hit5','mean'),positive_minus_negative_cosine=('positive_minus_negative_cosine','mean'))
+agg.to_csv(OUT/'external_semantic_arithmetic.csv',index=False)
+allagg=df.groupby(['split','method','composition'],as_index=False).agg(n=('rank','size'),MRR=('MRR','mean'),hit1=('hit1','mean'),hit5=('hit5','mean'))
+allagg.to_csv(OUT/'external_semantic_arithmetic_all.csv',index=False)
+pd.DataFrame(arith).groupby(['split','attribute','method'],as_index=False).agg(max_error=('linear_additivity_error','max'),mean_error=('linear_additivity_error','mean')).to_csv(OUT/'linear_additivity_check.csv',index=False)
+pd.DataFrame(align).to_csv(OUT/'crossmodal_attribute_alignment.csv',index=False)
+(OUT/'summary.json').write_text(json.dumps({'union_rank':int(U.shape[1]),'checkpoint':prov['clip_sha'],'methods':list(MAPS),'notes':['All parameters fixed a priori; no target fitting.','E1 and E4 preserve Euclidean geometry up to numerical error; E4 is a redundant decomposition, not dimensionality reduction.','E2/E3 remove residual semantics; weighted variants change the metric.','Factor input centering is omitted to test linear direction geometry, not to reproduce the affine V4 classifier.','Arithmetic is an external label-based compatibility proxy, not exact CIR ground truth.','Dress uses actual target IDs only for evaluation; direct CLIP addition is separate from official Context-I2W.','Previously inspected data; exploratory, not confirmatory.']},indent=2))
+print('\nExternal test (arithmetic):',flush=True)
+print(allagg[(allagg.split=='test')&(allagg.composition=='image_minus_old_plus_new')].round(5).to_string(index=False),flush=True)
+print('\nDress comparisons:',flush=True)
+print(pd.DataFrame(results)[['query_type','method','R@10','R@50','R@100']].round(4).to_string(index=False),flush=True)
+archive=shutil.make_archive(str(OUT)+'_results','zip',root_dir=OUT)
+from IPython.display import display,FileLink
+display(FileLink(archive))

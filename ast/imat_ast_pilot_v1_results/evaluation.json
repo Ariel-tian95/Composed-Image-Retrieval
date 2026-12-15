@@ -1,0 +1,150 @@
+{
+  "mode": "real",
+  "real_teacher_labels": true,
+  "metrics_meaning": "pairwise agreement with constructed teacher pseudo-labels; not FashionIQ Recall",
+  "best_epoch": 10,
+  "parameters_changed_l1": 6524.080035096034,
+  "checkpoint_reload_passed": true,
+  "delta_example": [
+    0.1794409453868866,
+    -0.5715016722679138
+  ],
+  "split_summary": {
+    "train": {
+      "images": 35,
+      "groups": 400,
+      "attributes": {
+        "color": 46,
+        "sleeve": 87,
+        "pattern": 83,
+        "fit": 50,
+        "length": 84,
+        "neckline": 50
+      },
+      "operations": {
+        "modify": 151,
+        "keep": 145,
+        "shorter": 30,
+        "remove": 8,
+        "longer": 41,
+        "add": 25
+      }
+    },
+    "validation": {
+      "images": 9,
+      "groups": 144,
+      "attributes": {
+        "fit": 20,
+        "pattern": 31,
+        "length": 30,
+        "color": 21,
+        "sleeve": 22,
+        "neckline": 20
+      },
+      "operations": {
+        "modify": 86,
+        "keep": 31,
+        "shorter": 7,
+        "remove": 3,
+        "longer": 9,
+        "add": 8
+      }
+    },
+    "test": {
+      "images": 10,
+      "groups": 78,
+      "attributes": {
+        "fit": 10,
+        "length": 15,
+        "neckline": 10,
+        "sleeve": 15,
+        "pattern": 6,
+        "color": 22
+      },
+      "operations": {
+        "keep": 24,
+        "modify": 42,
+        "add": 2,
+        "shorter": 5,
+        "longer": 5
+      }
+    }
+  },
+  "test": {
+    "groups": 78,
+    "loss": 3.3158241418691783,
+    "attribute_loss": 1.85490720699995,
+    "bce": 0.750697835897788,
+    "rank_loss": 0.7102189935170687,
+    "pairwise_accuracy": 0.6153846153846154,
+    "ties": 0,
+    "binary_accuracy": 0.532051282051282,
+    "max_gradient_norm": 0,
+    "by_constraint": {
+      "color:keep": {
+        "n": 2,
+        "accuracy": 1.0
+      },
+      "color:modify": {
+        "n": 20,
+        "accuracy": 0.55
+      },
+      "fit:keep": {
+        "n": 5,
+        "accuracy": 1.0
+      },
+      "fit:modify": {
+        "n": 5,
+        "accuracy": 1.0
+      },
+      "length:keep": {
+        "n": 5,
+        "accuracy": 0.6
+      },
+      "length:modify": {
+        "n": 5,
+        "accuracy": 0.6
+      },
+      "length:shorter": {
+        "n": 5,
+        "accuracy": 0.4
+      },
+      "neckline:keep": {
+        "n": 5,
+        "accuracy": 0.2
+      },
+      "neckline:modify": {
+        "n": 5,
+        "accuracy": 0.4
+      },
+      "pattern:add": {
+        "n": 2,
+        "accuracy": 0.0
+      },
+      "pattern:keep": {
+        "n": 2,
+        "accuracy": 0.5
+      },
+      "pattern:modify": {
+        "n": 2,
+        "accuracy": 0.0
+      },
+      "sleeve:keep": {
+        "n": 5,
+        "accuracy": 0.8
+      },
+      "sleeve:longer": {
+        "n": 5,
+        "accuracy": 1.0
+      },
+      "sleeve:modify": {
+        "n": 5,
+        "accuracy": 0.8
+      }
+    }
+  },
+  "untrained_constraints": "Any attribute/operation absent from training groups is unsupported; guard at integration",
+  "encoder": "openai/clip-vit-large-patch14",
+  "encoder_commit": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+  "checkpoint_sha256": "5afc8e6efc03f6ff6503d67cee0a6b7f5f46de87051d8b9f58ba6d3f67ae3c81"
+}
