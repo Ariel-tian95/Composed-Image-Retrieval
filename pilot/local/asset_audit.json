@@ -1,0 +1,21 @@
+{
+  "category": "shirt",
+  "expected_paths": {
+    "captions": "data/fashion-iq/json/cap.shirt.val.json",
+    "gallery_split": "data/fashion-iq/image_splits/split.shirt.val.json",
+    "images": "data/fashion-iq/images"
+  },
+  "missing_files": [
+    "data/fashion-iq/json/cap.shirt.val.json",
+    "data/fashion-iq/image_splits/split.shirt.val.json"
+  ],
+  "parse_errors": [],
+  "image_errors": [],
+  "counts": {},
+  "images_dir_present": false,
+  "checkpoint": {
+    "path": "checkpoints/epoch_30.pt",
+    "present": false
+  },
+  "ready_for_inference": false
+}

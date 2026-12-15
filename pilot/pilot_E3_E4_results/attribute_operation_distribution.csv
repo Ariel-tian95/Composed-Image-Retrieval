@@ -1,0 +1,7 @@
+attribute,operation,constraint_count,query_count
+color,modify,35,35
+garment_type,exclude,2,2
+garment_type,modify,18,18
+pattern,exclude,3,3
+pattern,modify,24,24
+sleeve_length,modify,5,5

@@ -1,0 +1,13 @@
+method,metric,delta_percentage_points,ci95_lower,ci95_upper
+M1_ungated,R@1,0.0,-1.875,1.875
+M1_ungated,R@5,-1.875,-5.0,1.25
+M1_ungated,R@10,0.0,-1.875,1.875
+M1_ungated,R@50,-1.875,-4.375,0.0
+M2_gated,R@1,0.0,-1.875,1.875
+M2_gated,R@5,-1.875,-5.0,1.25
+M2_gated,R@10,0.0,-1.875,1.875
+M2_gated,R@50,-1.875,-4.375,0.0
+M3_shuffled,R@1,1.25,0.0,3.125
+M3_shuffled,R@5,-1.875,-5.0,1.25
+M3_shuffled,R@10,-0.625,-3.125,1.875
+M3_shuffled,R@50,-2.5,-5.0,-0.625

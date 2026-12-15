@@ -1,0 +1,89 @@
+{
+  "audit_time_local": "2026-11-06T16:14:05.834789+08:00",
+  "workspace_root": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w",
+  "python_executable": "D:\\Projects\\CourseProjects\\Context-I2W\\context-i2w\\experiments\\pilot_study\\.venv\\Scripts\\python.exe",
+  "python_version": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "memory": {
+    "status": "available",
+    "total_bytes": 16859586560,
+    "available_bytes": 1057882112,
+    "memory_load_percent": 93
+  },
+  "workspace_disk_free_bytes": 25617100800,
+  "git_root": "D:/Projects/CourseProjects/Context-I2W/context-i2w",
+  "git_commit": "c524d5b9f1551ef14e26791b2bb21654319d0493",
+  "git_status_porcelain": "?? .gitignore\n?? experiments/",
+  "nvidia_smi": "unavailable: [WinError 2] 系统找不到指定的文件。",
+  "torch": {
+    "installed": true,
+    "version": "2.12.0+cpu",
+    "cuda_available": false,
+    "cuda_build": null,
+    "device_count": 0,
+    "devices": []
+  },
+  "official_runtime_import_smoke": {
+    "status": "passed",
+    "token_shape": [
+      2,
+      77
+    ],
+    "replace_token_id": 49405,
+    "official_metric": "get_metrics_fashion",
+    "official_transform_imported": true
+  },
+  "argparse_flag_smoke": {
+    "status": "passed",
+    "eval_mode": "fashion",
+    "source_data": "shirt",
+    "resume": "checkpoints/epoch_30.pt"
+  },
+  "modules": {
+    "torch": true,
+    "torchvision": true,
+    "numpy": true,
+    "PIL": true,
+    "pandas": true,
+    "matplotlib": true,
+    "tqdm": true,
+    "ftfy": true,
+    "regex": true,
+    "einops": true,
+    "einops_exts": true,
+    "wandb": false,
+    "tensorboard": false,
+    "pyarrow": false,
+    "braceexpand": false
+  },
+  "module_versions": {
+    "torch": "2.12.0+cpu",
+    "torchvision": "0.27.0+cpu",
+    "numpy": "2.1.2",
+    "PIL": "11.2.1",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.3",
+    "tqdm": "4.67.1",
+    "ftfy": "6.3.1",
+    "regex": "2026.5.9",
+    "einops": "0.8.2",
+    "einops_exts": "0.0.4",
+    "wandb": null,
+    "tensorboard": null,
+    "pyarrow": null,
+    "braceexpand": null
+  },
+  "dataset_expected_paths": {
+    "captions": "data/fashion-iq/json/cap.shirt.val.json",
+    "gallery_split": "data/fashion-iq/image_splits/split.shirt.val.json",
+    "images": "data/fashion-iq/images"
+  },
+  "dataset_files_present": {
+    "captions": false,
+    "gallery_split": false,
+    "images": false
+  },
+  "checkpoint_candidates": [],
+  "configured_checkpoint_present": false,
+  "legacy_requirements_note": "Not installed; the pinned legacy stack includes Python 3.6-era packages incompatible with current Python/Torch."
+}

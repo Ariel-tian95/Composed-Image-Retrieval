@@ -1,0 +1,6 @@
+{
+  "status": "not_run",
+  "reason": "CUDA GPU unavailable; FashionIQ data and official checkpoint unavailable; A/B/C stages have no completed score artifacts",
+  "target_ids_read": false,
+  "ivs_directly_verified": false
+}

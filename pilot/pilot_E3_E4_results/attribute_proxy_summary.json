@@ -1,0 +1,13 @@
+{
+  "method": "CLIP zero-shot attribute classification proxy",
+  "checkpoint": "checkpoints/epoch_30.pt",
+  "device": "cuda:0",
+  "unique_images_scored": 4587,
+  "query_count": 160,
+  "attribute_confidence_min": 0.35,
+  "attribute_margin_min": 0.06,
+  "explicitly_constrained_queries": 56,
+  "query_ids_considered": 160,
+  "target_ids_read": false,
+  "note": "Evidence is exploratory until manually checked; low-confidence predictions are marked evidence_insufficient and receive zero feedback score."
+}

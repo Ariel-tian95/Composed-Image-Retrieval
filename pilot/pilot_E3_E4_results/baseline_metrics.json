@@ -1,0 +1,45 @@
+{
+  "scope": "sampled",
+  "seed": 20261106,
+  "category": "shirt",
+  "model": "ViT-L/14",
+  "checkpoint": "/kaggle/working/Composed-Image-Retrieval/checkpoints/epoch_30.pt",
+  "checkpoint_sha256": "155bb110234bc6aaba60045173eb6bfce402928ad288ba5188dbe13c46676eb4",
+  "checkpoint_epoch": 30,
+  "device": "cuda:0",
+  "batch_size": 8,
+  "query_count": 160,
+  "gallery_count": 6346,
+  "gallery_unique_count": 6346,
+  "top100_exported": true,
+  "metrics_percent": {
+    "R@1": 9.375,
+    "R@5": 20.0,
+    "R@10": 25.624999999999996,
+    "R@50": 50.0,
+    "R@100": 58.12500000000001,
+    "top100_coverage": 58.12500000000001,
+    "query_count": 160,
+    "gallery_count": 6346,
+    "scope": "sampled"
+  },
+  "official_get_metrics_fashion_percent": {
+    "R@1": 9.375,
+    "R@5": 20.000000298023224,
+    "R@10": 25.624999403953552,
+    "R@50": 50.0,
+    "R@100": 58.125001192092896
+  },
+  "official_metric_absolute_difference": {
+    "R@1": 0.0,
+    "R@5": 2.980232238769531e-07,
+    "R@10": 5.960464442011926e-07,
+    "R@50": 0.0,
+    "R@100": 1.1920928884023851e-06
+  },
+  "official_metric_consistency_pass": true,
+  "inference_seconds": 399.442,
+  "target_ids_loaded_after_ranking": true,
+  "target_ids_used_for_model_inference_or_feedback": false,
+  "feature_cache": "experiments/pilot_study/results/cache/gallery_features_shirt_155bb110234b.pt"
+}

@@ -1,0 +1,20 @@
+{
+  "query_count": 160,
+  "candidate_count_per_query": 100,
+  "weight": 0.02,
+  "weight_selected_using_target_labels": false,
+  "model_parameters_updated": false,
+  "gallery_cache_reused": true,
+  "bootstrap_iterations": 2000,
+  "checkpoint_sha256": "155bb110234bc6aaba60045173eb6bfce402928ad288ba5188dbe13c46676eb4",
+  "evaluation_scope": "all sampled queries",
+  "attribute_evaluator": "CLIP zero-shot proxy",
+  "experiment_status": "exploratory pilot",
+  "limitations": [
+    "Attribute parser is not yet independently validated.",
+    "Attribute proxy is not a calibrated classifier.",
+    "Attribute violation metrics use the scoring proxy.",
+    "No IVS adaptation is performed.",
+    "No complete state-transition ablation yet."
+  ]
+}
