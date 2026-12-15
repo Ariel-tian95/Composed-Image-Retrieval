@@ -1,0 +1,11 @@
+# Install a compatible torch / torchvision pair for the host first.
+numpy>=1.26
+Pillow>=10
+einops>=0.8
+einops-exts==0.0.4
+ftfy>=6
+regex
+tqdm
+setuptools==65.5.0
+psutil
+pytest>=8
