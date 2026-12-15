@@ -1,0 +1,16 @@
+{
+  "shape": [
+    4,
+    5373
+  ],
+  "finite": true,
+  "training_performed": false,
+  "production_enabled": false,
+  "query_weights": [
+    0,
+    0.05,
+    0.1,
+    0.15
+  ],
+  "note": "development interface only; no retrieval improvement claimed"
+}

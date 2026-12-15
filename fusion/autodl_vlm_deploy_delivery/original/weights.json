@@ -1,0 +1,44 @@
+{
+  "checkpoint_sha256": "155bb110234bc6aaba60045173eb6bfce402928ad288ba5188dbe13c46676eb4",
+  "source_v4_sha256": "1d9fe6377a9f00f9a7c451bb93933b39e5979f36f696e32fd33c288e9da805ce",
+  "source_v5_sha256": "3ed8c4d282abfc5f1017e55cc3e920f694f8e46f31d2a634fd077bd287bb4899",
+  "alpha": 1.5,
+  "lambda": 0.1,
+  "penalty": 0.005,
+  "topk": 100,
+  "seed": 20261213,
+  "gates": {
+    "sleeve": {
+      "Long Sleeved": 0.7,
+      "Sleeveless": 0.7
+    },
+    "color": {},
+    "neckline": {}
+  },
+  "classes": {
+    "sleeve": [
+      "Long Sleeved",
+      "Short Sleeves",
+      "Sleeveless"
+    ],
+    "color": [
+      "Black",
+      "Blue",
+      "Red",
+      "White"
+    ],
+    "neckline": [
+      "Collared",
+      "Off The Shoulder",
+      "Round Neck",
+      "Sweetheart Neckline",
+      "Turtlenecks",
+      "V-Necks"
+    ]
+  },
+  "models": {
+    "sleeve": "logreg",
+    "color": "clip",
+    "neckline": "logreg"
+  }
+}

@@ -1,0 +1,10 @@
+{
+ "expected": 1961,
+ "finished": 1961,
+ "json_parsed_successfully": 1961,
+ "worker_exit_codes": [
+  0,
+  0
+ ],
+ "failed_or_missing_indices": []
+}

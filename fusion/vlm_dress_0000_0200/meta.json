@@ -1,0 +1,26 @@
+{
+  "version": "staged_team_v1",
+  "category": "dress",
+  "start": 0,
+  "end": 200,
+  "visual_identity": "ce4148614999eefca863e07587aad0b8910a9db821cbd363da6b098bf16bbf0b",
+  "generation": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "transformers_version": "5.20.2",
+    "torch_version": "2.11.0+cu130",
+    "prompt_sha": "2d0cad3b9100d7999317c90095063168249800942477adf036a01a28556eab47",
+    "precision": "float16",
+    "attention": "sdpa",
+    "min_pixels": 3136,
+    "max_pixels": 401408,
+    "max_new_tokens": 192,
+    "do_sample": false,
+    "batch_size": 1
+  },
+  "parsed": 200,
+  "n": 200,
+  "ranks_sha": "3c60387e2d233ff7ce97f90ff7de4a873cf9e0c17d0bb423f3b18fa3d6fcc77f",
+  "descriptions_sha": "9fb525f8d95b8703b54acac1605b10c1e252dba03bf1c6cca56c2da01229fb2a",
+  "vlm_features_sha": "d6affdeb32d920e3b4613de78f31b552a236611309bb0018430cd86d2e5e0555"
+}

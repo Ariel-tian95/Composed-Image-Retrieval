@@ -1,0 +1,47 @@
+# 只运行这个单元，不要点 Run All。
+# 前置：Kaggle GPU T4 x2、Internet On；添加 epoch_30.pt 权重和 staged_team_bundle.zip。
+STAGE = "visual"           # visual / vlm / summary
+CATEGORY = "dress"         # dress / shirt / toptee
+BLOCK_INDEX = -1           # -1 自动找第一个未完成的200条分段
+BLOCKS_PER_RUN = 1         # 每次1段最稳；可设2或3，记得备份每段输出
+CHECKPOINT = ""           # 权重有多个时手动填写绝对路径
+# -------------------- 以下无需修改 --------------------
+from pathlib import Path
+import sys, subprocess, zipfile, os
+from IPython.display import display, FileLink
+
+W = Path("/kaggle/working")
+dest = W / "staged_team_code"
+if not (dest / "run_staged.py").exists():
+    hits = sorted(Path("/kaggle/input").rglob("staged_team_bundle.zip"))
+    direct = W / "staged_team_bundle.zip"
+    if direct.is_file(): hits = [direct]
+    assert len(hits) == 1, f"请添加包含 staged_team_bundle.zip 的私有 Dataset：{hits}"
+    dest.mkdir(exist_ok=True)
+    with zipfile.ZipFile(hits[0]) as z:
+        for name in z.namelist():
+            assert not Path(name).is_absolute() and ".." not in Path(name).parts
+        z.extractall(dest)
+
+# 不重复安装已有依赖，不升级 torch / transformers（避免跨会话配置变化）。
+if STAGE != "summary":
+    import importlib.util
+    req = {"einops":"einops", "einops_exts":"einops-exts", "ftfy":"ftfy",
+           "regex":"regex", "threadpoolctl":"threadpoolctl", "requests":"requests"}
+    missing = [pkg for mod,pkg in req.items() if importlib.util.find_spec(mod) is None]
+    if missing: subprocess.check_call([sys.executable,"-m","pip","install","-q",*missing])
+    if STAGE == "vlm":
+        import transformers
+        print("transformers:", transformers.__version__)
+        from transformers import Qwen2_5_VLForConditionalGeneration, AutoProcessor
+
+env = os.environ.copy()
+if CHECKPOINT: env["TEAM_CHECKPOINT"] = CHECKPOINT
+cmd = [sys.executable, "-u", str(dest/"run_staged.py"), STAGE, "--category", CATEGORY,
+       "--block", str(BLOCK_INDEX), "--blocks-per-run", str(BLOCKS_PER_RUN)]
+subprocess.run(cmd, check=True, env=env)
+
+print("\n已生成的可备份文件（必须下载或另存为持久 Dataset 才能跨会话恢复）：")
+for f in sorted((W/"staged_exports").glob("*.zip")):
+    print(f.name, round(f.stat().st_size / 2**20, 2), "MiB")
+    display(FileLink(str(f)))
