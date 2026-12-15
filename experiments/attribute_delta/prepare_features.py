@@ -9,7 +9,7 @@ import numpy as np
 import torch
 from PIL import Image
 
-from .build_text_deltas import canonical, parse
+from .build_text_deltas import canonical, parse_detail
 from .core import CHECKPOINT, check, digest, read, save, signature, validate
 
 
@@ -213,7 +213,10 @@ def split_rows(rows, cfg):
 
 def metadata(root, cat, cfg):
     ids = read(root / "image_splits" / f"split.{cat}.val.json")
-    caps = read(root / "captions" / f"cap.{cat}.val.json")
+    folder = (
+        "captions" if (root / "captions" / f"cap.{cat}.val.json").exists() else "json"
+    )
+    caps = read(root / folder / f"cap.{cat}.val.json")
     check(
         [len(caps), len(ids)] == cfg["counts"][cat] and len(set(ids)) == len(ids),
         "FashionIQ counts or duplicate gallery IDs",
@@ -315,12 +318,13 @@ def head_labels(path, g, refs, store):
             if isinstance(val, list):
                 val = val[0] if len(val) == 1 else None
             top = sorted(p["probabilities"].items(), key=lambda x: -x[1])
-            if (
-                val == top[0][0]
-                and top[0][1] >= store.cfg["confidence"]
-                and top[0][1] - top[1][1] >= store.cfg["margin"]
-            ):
-                evidence[a] = canonical(a, val, store.cfg)
+            evidence[a] = {
+                "source": "step5b",
+                "label": canonical(a, top[0][0], store.cfg),
+                "confidence": float(top[0][1]),
+                "margin": float(top[0][1] - top[1][1]),
+                "reliable": val == top[0][0],
+            }
         result[i] = evidence
     return result
 
@@ -374,18 +378,7 @@ def fashion(root, cat, s, enc, heads=None, smoke=False):
             cat + "_text", texts, lambda: {"T": enc.text(texts)}, {"T": (n, d)}
         )["T"],
     )
-    evidence = {}
-    if heads:
-        evidence = (
-            s.job(
-                cat + "_heads",
-                lambda: head_labels(heads, g, {r["index"] for r in rows}, s),
-            )
-            or {}
-        )
-    for r in rows:
-        r["reference_labels"] = evidence.get(r["index"], {})
-        r["change"] = parse(r["captions"], r["reference_labels"], s.cfg)
+    annotate(rows, s, g, heads)
     path = s.out / (cat + "_queries.json")
     if path.exists():
         check(
@@ -403,3 +396,12 @@ def fashion(root, cat, s, enc, heads=None, smoke=False):
         "t": t,
         "visual": None if not imported else imported["visual"],
     }
+
+
+def annotate(rows, s, g=None, heads=None):
+    evidence = {}
+    if heads:
+        evidence = head_labels(heads, g, {r["index"] for r in rows}, s)
+    for r in rows:
+        r["reference_labels"] = evidence.get(r["index"], {})
+        r.update(parse_detail(r["captions"], r["reference_labels"], s.cfg))

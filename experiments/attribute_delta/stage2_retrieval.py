@@ -42,6 +42,8 @@ def ranks(scores, target):
 
 
 def transform(name, x, t, q, d, supported, w, seed):
+    if name == "Image-only":
+        return x
     if name[0] == "A":
         if name == "A1":
             return slerp(x, t, w)
@@ -147,7 +149,7 @@ class Retrieval:
                 x, supported, delta = inputs(data, self.ds, ix)
                 d = (
                     delta(name == "A2")
-                    if name not in ("A0", "A1", "B0", "C0")
+                    if name not in ("Image-only", "A0", "A1", "B0", "C0")
                     else np.zeros_like(x)
                 )
                 g = data["g"]
@@ -183,13 +185,30 @@ class Retrieval:
         return {c: np.array(result["ranks"][c]) for c in CATS}
 
     def select(self, route):
-        methods = {"A": ["A0", "A1", "A2", "A3"], "B": ["B0", "B1"], "C": ["C0", "C1"]}[
-            route
-        ]
+        methods = {
+            "A": ["A0", "Image-only", "A1", "A2", "A3"],
+            "B": ["B0", "B1"],
+            "C": ["C0", "C1"],
+        }[route]
         for name in methods:
             self.search[name] = []
             for w in self.cfg["grid"].get(name, [0]):
                 parts = self.trial(name, "select", w)
+                if name in ("A2", "A3") and w == 0:
+                    image = self.trial("Image-only", "select")
+                    fallback = self.trial("A0", "select")
+                    for c in CATS:
+                        supported = [
+                            r["change"] is not None
+                            for r in self.data[c]["rows"]
+                            if r["split"] == "select"
+                        ]
+                        check(
+                            np.array_equal(
+                                parts[c], np.where(supported, image[c], fallback[c])
+                            ),
+                            "zero weight image or fallback discrepancy",
+                        )
                 if name in ("B1", "C1") and w == 0:
                     ref = self.trial(route + "0", "select")
                     check(
@@ -235,7 +254,11 @@ class Retrieval:
 
     def evaluate(self, route, decision):
         weights = decision["weights"]
-        for name in [route + "0", *weights]:
+        for name in [
+            route + "0",
+            *(["Image-only"] if route == "A" else []),
+            *sorted(weights),
+        ]:
             w = weights.get(name, 0)
             if name == "B2":
                 self.seeds = {
@@ -251,6 +274,11 @@ class Retrieval:
             self.evaluated[name] = parts
             base = self.evaluated[route + "0"]
             self.metrics[name] = subset_stats(parts, base, self.rows, self.cfg)
+            if name in ("A2", "A3"):
+                for comparator in ("Image-only", "A1"):
+                    self.metrics[name + "_vs_" + comparator] = subset_stats(
+                        parts, self.evaluated[comparator], self.rows, self.cfg
+                    )
             if name == "B2":
                 for seed, rr in self.seeds.items():
                     self.metrics["B2_seed_" + seed] = subset_stats(
@@ -282,8 +310,18 @@ class Retrieval:
                     rank = float(np.mean(p[c][i]))
                     out[name + "_rank"] = rank
                     out[name + "_rank_gain"] = (
-                        float(self.evaluated[name[0] + "0"][c][i]) - rank
+                        float(
+                            self.evaluated[
+                                "A0" if name == "Image-only" else name[0] + "0"
+                            ][c][i]
+                        )
+                        - rank
                     )
+                    if name in ("A2", "A3"):
+                        for comp in ("Image-only", "A1"):
+                            out[name + "_vs_" + comp + "_rank_gain"] = (
+                                float(self.evaluated[comp][c][i]) - rank
+                            )
                     if name == "B2":
                         for key, z in self.seeds.items():
                             out["B2_seed_" + key] = int(z[c][i])
@@ -312,7 +350,7 @@ class Retrieval:
             "historical B0 discrepancy",
         )
 
-    def run(self):
+    def run(self, e6_ready=True):
         s = self.s
         decisions = {}
         for route in ("A", "B"):
@@ -337,7 +375,9 @@ class Retrieval:
             flags = {"B_evaluation_complete": False}
         self.events["C1_gate"] = flags
         self.flush()
-        if all(flags.values()):
+        if all(flags.values()) and not e6_ready:
+            self.events["C_skip"] = "E6 预检失败，已阻止 C0/C1"
+        elif all(flags.values()):
 
             def extension():
                 for c in CATS:

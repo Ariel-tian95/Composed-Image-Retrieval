@@ -33,6 +33,7 @@ def smoke(s, data, ds):
         residual(z["q"], d, 0.1)
         results[c] = {}
         for name, w in [
+            ("Image-only", 0),
             ("A0", 0),
             ("A1", 0.5),
             ("A2", 1),
@@ -52,47 +53,37 @@ def smoke(s, data, ds):
     save(s.out / "smoke_only.json", results)
 
 
-def pipeline(s, args, encoder):
+def pipeline(s, args, encoder, plan):
+    from .coverage_audit import coverage
+
     stage = args.stage
-    if stage in ("preflight", "all", "prepare", "geometry"):
-        if stage == "preflight" and not (args.imat / "provenance.json").exists():
-            import json
-
-            from .prepare_features import files
-
-            shards = sorted(args.imat.glob("labels_*.jsonl")) or [
-                args.imat / "labels.jsonl"
-            ]
-
-            def raw_check():
-                ids = [
-                    str(json.loads(line)["item_ID"])
-                    for p in shards
-                    for line in p.read_text(encoding="utf-8-sig").splitlines()
-                    if line.strip()
-                ]
-                check(len(ids) > 1 and len(set(ids)) == len(ids), "invalid iMat IDs")
-                files(args.imat, ids)
-
-            s.job("imat_raw", raw_check)
-            imat = None
-        else:
-            imat = s.job("imat", lambda: load_imat(args.imat, s, encoder))
-        if stage == "preflight":
-            return
+    imat = None
+    if stage in ("all", "prepare", "geometry") and plan["imat"]:
+        imat = s.job("imat", lambda: load_imat(args.imat, s, encoder))
     ds = s.job("deltas", lambda: build(s, encoder)) if stage != "prepare" else None
     if stage in ("geometry", "all") and ds:
         s.job("geometry", lambda: stage1_geometry.geometry(s, ds, imat))
     if stage in ("smoke", "baseline", "prepare", "retrieval", "all"):
+        if not plan["fashion"]:
+            return
         data = {
             c: s.job(
                 "features_" + c,
                 lambda c=c: fashion(
-                    args.fashion, c, s, encoder, args.heads, stage == "smoke"
+                    args.fashion,
+                    c,
+                    s,
+                    encoder,
+                    args.heads if plan["heads"] else None,
+                    stage == "smoke",
                 ),
             )
             for c in CATS
         }
+        if all(data.values()):
+            coverage(
+                [r for c in CATS for r in data[c]["rows"]], s.cfg, s.out, plan["heads"]
+            )
         if stage == "prepare":
             return
         check(all(data.values()) and ds, "three categories and directions required")
@@ -103,7 +94,9 @@ def pipeline(s, args, encoder):
         elif stage == "smoke":
             smoke(s, data, ds)
         else:
-            stage2_retrieval.Retrieval(s, data, ds, args.fashion, encoder).run()
+            stage2_retrieval.Retrieval(s, data, ds, args.fashion, encoder).run(
+                plan["e6"]
+            )
 
 
 def usage(s, start):
@@ -167,12 +160,12 @@ def main(argv=None):
         torch.backends.cudnn.benchmark = False
         torch.backends.cudnn.deterministic = True
         resources = preflight_check.lock(s, args)
-        if args.stage == "preflight":
-            s.job("preflight", lambda: preflight_check.inspect(s, args, resources))
-        s.job(
-            args.stage + "_pipeline",
-            lambda: pipeline(s, args, Frozen(s, args.checkpoint)),
-        )
+        plan = s.job("preflight", lambda: preflight_check.inspect(s, args, resources))
+        if plan is not None and args.stage != "preflight":
+            s.job(
+                args.stage + "_pipeline",
+                lambda: pipeline(s, args, Frozen(s, args.checkpoint), plan),
+            )
     except Exception as exc:  # noqa: BLE001 - report initialization failures as well
         problem = str(exc)
 

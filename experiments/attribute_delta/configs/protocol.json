@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "seed": 20261215,
   "random_seeds": [
     17,
@@ -142,5 +142,8 @@
       52.9322
     ]
   },
-  "baseline_tolerance_pp": 0.5
+  "baseline_tolerance_pp": 0.5,
+  "minimum_reference_clusters_per_category": 30,
+  "minimum_supported_fraction": 0.05,
+  "g2_candidate_cap": 128
 }

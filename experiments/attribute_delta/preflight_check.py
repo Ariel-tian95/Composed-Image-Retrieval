@@ -10,7 +10,7 @@ import numpy as np
 import torch
 
 from .core import CATS, CHECKPOINT, HERE, REPO, check, digest, read, save, signature
-from .prepare_features import files, load_heads, metadata, staged
+from .prepare_features import files, load_heads, load_imat, metadata, staged
 
 
 def git(*args):
@@ -65,7 +65,10 @@ def versions(device):
 def lock(s, args):
     cfg = s.cfg
     check(
-        len(set(cfg["random_seeds"])) >= 2
+        len(set(cfg["random_seeds"])) == len(cfg["random_seeds"]) == 3
+        and cfg["g2_candidate_cap"] > 0
+        and cfg["minimum_reference_clusters_per_category"] >= 2
+        and 0 < cfg["minimum_supported_fraction"] <= 1
         and len(cfg["templates"]) >= 2
         and cfg["bootstrap"] > 0,
         "invalid protocol",
@@ -140,38 +143,110 @@ def lock(s, args):
     return resources
 
 
-def inspect(s, args, res):
+def verify_common(res):
+    check(res["checkpoint"] == CHECKPOINT, "epoch_30.pt missing or wrong SHA256")
     from third_party.open_clip.clip import tokenize
 
     check(int(tokenize(["<|replace|>"])[0, 1]) == 49405, "unexpected tokenizer")
-    s.job(
-        "checkpoint",
-        lambda: check(
-            res["checkpoint"] == CHECKPOINT, "epoch_30.pt missing or wrong SHA256"
-        ),
+
+
+def verify_fashion(s, root, cat):
+    from PIL import Image
+
+    ids, rows, targets = metadata(root, cat, s.cfg)
+    if (root / "visual" / cat / "meta.json").exists():
+        z = staged(root, cat, ids, rows, targets, s.space)
+        if z["visual"] is not None:
+            v = z["visual"]
+            return (
+                v.shape == (len(rows), len(ids))
+                and np.isfinite(v).all()
+                and np.abs(v).max() <= 1.001
+            )
+    for path in files(root, ids):
+        with Image.open(path) as image:
+            image.verify()
+    return True
+
+
+def verify_imat(s, root):
+    if (root / "provenance.json").exists():
+        load_imat(root, s, None)
+        return
+    import json
+
+    from PIL import Image
+
+    shards = sorted(root.glob("labels_*.jsonl")) or [root / "labels.jsonl"]
+    ids = []
+    for p in shards:
+        for line in p.read_text(encoding="utf-8-sig").splitlines():
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            check(
+                r.get("idx", len(ids)) == len(ids) and isinstance(r["labels"], dict),
+                "invalid iMat row",
+            )
+            ids.append(str(r["item_ID"]))
+    check(
+        len(ids) > 1 and len(set(ids)) == len(ids) and not {"None", ""} & set(ids),
+        "invalid iMat IDs",
     )
-    if args.heads:
-        s.job("reference_tool", lambda: load_heads(args.heads, s))
-    for cat in CATS:
+    for path in files(root, ids):
+        with Image.open(path) as image:
+            image.verify()
 
-        def verify(cat=cat):
-            ids, rows, targets = metadata(args.fashion, cat, s.cfg)
-            if (args.fashion / "visual" / cat / "meta.json").exists():
-                z = staged(args.fashion, cat, ids, rows, targets, s.space)
-                check(
-                    z["visual"] is not None
-                    and z["visual"].shape == (len(rows), len(ids))
-                    and np.isfinite(z["visual"]).all(),
-                    "invalid E6",
-                )
-            else:
-                from PIL import Image
 
-                for path in files(args.fashion, ids):
-                    with Image.open(path) as image:
-                        image.verify()
-
-        s.job("verify_" + cat, verify)
-    check(res["imat"], "missing iMaterialist")
-    if args.heads:
-        check(res["heads"], "missing reference tool")
+def inspect(s, args, res):
+    """Recheck on each invocation, including direct --stage all."""
+    verify_common(res)
+    plan = {
+        "imat": False,
+        "fashion": False,
+        "heads": False,
+        "e6": False,
+        "warnings": [],
+    }
+    if args.stage in ("all", "preflight", "geometry", "prepare"):
+        if (
+            not res["imat"]
+            or not (args.imat / "labels.jsonl").exists()
+            and not any(args.imat.glob("labels_*.jsonl"))
+        ):
+            plan["warnings"].append(
+                "缺少 iMaterialist，跳过 G2、G3，G1 和 FashionIQ 独立执行。"
+            )
+        else:
+            s.job("verify_imat", lambda: verify_imat(s, args.imat))
+            plan["imat"] = "verify_imat" not in s.errors
+    if args.stage not in ("geometry", "deltas"):
+        if args.heads and res["heads"]:
+            try:
+                load_heads(args.heads, s)
+                plan["heads"] = True
+            except (
+                OSError,
+                ValueError,
+                RuntimeError,
+                KeyError,
+                ImportError,
+                TypeError,
+            ) as exc:
+                plan["warnings"].append(f"属性头校验失败，禁用该输入。{exc}")
+        if not plan["heads"]:
+            plan["warnings"].append(
+                "未使用可选属性识别头，仅依赖明确的新旧属性文本。覆盖率可能为零。"
+            )
+        checks = [
+            s.job("verify_" + c, lambda c=c: verify_fashion(s, args.fashion, c))
+            for c in CATS
+        ]
+        plan["fashion"] = all(x is not None for x in checks)
+        plan["e6"] = all(bool(x) for x in checks)
+        if plan["fashion"] and not plan["e6"]:
+            plan["warnings"].append("E6 缓存无效，禁止启动 C 路线。")
+    for msg in plan["warnings"]:
+        print(msg)
+    save(s.out / "preflight.json", plan)
+    return plan

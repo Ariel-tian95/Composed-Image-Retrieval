@@ -1,0 +1,157 @@
+{
+  "mode": "caption_only",
+  "sha256": {
+    "cap.dress.val.json": "5e5117d45695df9c3ca91fac3e0bc49e6422ae9c8b3793f0ac9b3ab83adb7de9",
+    "cap.shirt.val.json": "7b7ca3797b85dddfd83e74cdb4454cb63e3e7c09acef2590155efbacea6d7feb",
+    "cap.toptee.val.json": "b4e09f428e6c255cc4b4ec46e77908305ab83075d82840c960be81af15cdc5eb"
+  },
+  "config": {
+    "schema": 2,
+    "seed": 20261215,
+    "random_seeds": [
+      17,
+      41,
+      83
+    ],
+    "bootstrap": 3000,
+    "selection_fraction": 0.4,
+    "grid": {
+      "A1": [
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+      ],
+      "A2": [
+        0,
+        0.25,
+        0.5,
+        1,
+        2,
+        3
+      ],
+      "A3": [
+        0,
+        0.25,
+        0.5,
+        1,
+        2,
+        3
+      ],
+      "B1": [
+        0,
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1
+      ],
+      "C1": [
+        0,
+        0.025,
+        0.05,
+        0.1,
+        0.2
+      ]
+    },
+    "fallback": {
+      "A2": 1,
+      "A3": 1,
+      "B1": 0.1
+    },
+    "r50_floor_pp": -1,
+    "geometry_lambda": 1,
+    "batch": 16,
+    "confidence": 0.9,
+    "margin": 0.3,
+    "templates": [
+      "a {state} shirt",
+      "a photo of a {state} shirt",
+      "a {state} dress",
+      "a photo of a {state} top",
+      "a {state} garment"
+    ],
+    "states": {
+      "sleeve": {
+        "short-sleeved": [
+          "short sleeves",
+          "short sleeve",
+          "short sleeved"
+        ],
+        "long-sleeved": [
+          "long sleeved",
+          "long sleeve",
+          "long sleeves"
+        ],
+        "sleeveless": [
+          "sleeveless"
+        ]
+      },
+      "color": {
+        "black": [
+          "black"
+        ],
+        "white": [
+          "white"
+        ],
+        "red": [
+          "red"
+        ],
+        "blue": [
+          "blue"
+        ]
+      },
+      "neckline": {
+        "v-neck": [
+          "v neck",
+          "v necks",
+          "vneck"
+        ],
+        "round-neck": [
+          "round neck",
+          "round necked"
+        ],
+        "collared": [
+          "collared"
+        ],
+        "turtleneck": [
+          "turtleneck",
+          "turtlenecks"
+        ]
+      }
+    },
+    "counts": {
+      "dress": [
+        2017,
+        3817
+      ],
+      "shirt": [
+        2038,
+        6346
+      ],
+      "toptee": [
+        1961,
+        5373
+      ]
+    },
+    "historical_B0": {
+      "dress": [
+        23.5994,
+        45.8106
+      ],
+      "shirt": [
+        29.8332,
+        48.8714
+      ],
+      "toptee": [
+        30.7496,
+        52.9322
+      ]
+    },
+    "baseline_tolerance_pp": 0.5,
+    "minimum_reference_clusters_per_category": 30,
+    "minimum_supported_fraction": 0.05,
+    "g2_candidate_cap": 128
+  }
+}
