@@ -1,0 +1,137 @@
+{
+  "schema": 2,
+  "seed": 20261215,
+  "random_seeds": [
+    17,
+    41,
+    83
+  ],
+  "selection_fraction": 0.4,
+  "bootstrap": 3000,
+  "batch": 16,
+  "score_batch": 128,
+  "lambda_grid": [
+    0,
+    0.1,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "slerp_grid": [
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "fallback_lambda": 0.25,
+  "rank_cap": 4,
+  "svd_relative_tol": 0.05,
+  "r50_floor_pp": -1.0,
+  "practical_gain_pp": 1.0,
+  "baseline_tolerance_pp": 0.5,
+  "counts": {
+    "dress": [
+      2017,
+      3817
+    ],
+    "shirt": [
+      2038,
+      6346
+    ],
+    "toptee": [
+      1961,
+      5373
+    ]
+  },
+  "historical_B0": {
+    "dress": [
+      23.5994,
+      45.8106
+    ],
+    "shirt": [
+      29.8332,
+      48.8714
+    ],
+    "toptee": [
+      30.7496,
+      52.9322
+    ]
+  },
+  "concepts": {
+    "color": [
+      "black",
+      "white",
+      "red",
+      "blue",
+      "green",
+      "yellow",
+      "pink",
+      "grey",
+      "dark-colored",
+      "light-colored"
+    ],
+    "sleeve": [
+      "sleeveless",
+      "short-sleeved",
+      "three-quarter-sleeved",
+      "long-sleeved",
+      "flared-sleeved"
+    ],
+    "neckline": [
+      "with a round neckline",
+      "with a V neckline",
+      "with a high neckline",
+      "with a low neckline",
+      "with a collar",
+      "off the shoulder"
+    ],
+    "length": [
+      "very short",
+      "knee-length",
+      "long",
+      "cropped"
+    ],
+    "pattern": [
+      "plain",
+      "striped",
+      "floral-patterned",
+      "checkered",
+      "polka-dotted",
+      "graphic-printed"
+    ],
+    "fit": [
+      "tight-fitting",
+      "loose-fitting",
+      "fitted at the waist",
+      "flowing",
+      "wide-cut"
+    ],
+    "texture": [
+      "shiny",
+      "matte",
+      "transparent",
+      "opaque",
+      "knitted",
+      "smooth",
+      "lace-textured"
+    ],
+    "style": [
+      "casual",
+      "formal",
+      "elegant",
+      "sporty",
+      "simple",
+      "ornate"
+    ]
+  },
+  "templates": [
+    "a photo of a garment that is {state}",
+    "a clothing item that is {state}",
+    "a fashion product that is {state}"
+  ],
+  "fixed_lambda": 0.25,
+  "fixed_slerp_alpha": 0.8,
+  "visual_pair_cap": 256,
+  "visual_candidate_cap": 128
+}
